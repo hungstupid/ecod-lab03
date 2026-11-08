@@ -1,0 +1,61 @@
+# Python và bộ nhớ đệm
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Môi trường ảo
+.venv/
+venv/
+env/
+ENV/
+.tox/
+.nox/
+
+# Thông tin bí mật và cấu hình cục bộ
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets.*
+.secrets/
+
+# Dữ liệu và kết quả: chỉ giữ hướng dẫn trong Git
+/data/*
+!/data/README.md
+/results/*
+!/results/README.md
+
+# Tệp dữ liệu, mô hình và tệp nén lớn ngoài các thư mục trên
+*.npy
+*.npz
+*.parquet
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Tệp cục bộ
+.DS_Store
+*.log
+.idea/
+.vscode/
