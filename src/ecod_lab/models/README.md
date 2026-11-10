@@ -1,5 +1,9 @@
 # Mô hình
 
-Nơi triển khai ECOD sát paper và các mô hình so sánh Isolation Forest, LOF, HBOS sau này. Hiện chưa có thuật toán.
+- `ecod_paper.py`: ECOD theo công thức bài báo, chỉ cần NumPy. Dùng cùng ma
+  trận trong `fit` và `decision_function` để tái hiện quy trình theo lô; khớp
+  trên tập huấn luyện rồi chấm các tập khác để giữ nguyên tham chiếu.
 
-Khi triển khai, ghi rõ đâu là PyOD nguyên bản, bản sát paper và cải tiến của nhóm; trích nguồn và giữ giấy phép phù hợp cho code tái sử dụng.
+Xem [ghi chú ECOD](../../../docs/ecod-paper.md) để biết công thức, ví dụ tính
+tay, khác biệt giữa các quy trình, đối chiếu với mã PyOD upstream và cách
+tích hợp. Mã PyOD không được sao chép vào repository.
