@@ -87,14 +87,15 @@ từng đặc trưng, không cần tham số thuật toán, nhưng vẫn có cá
 | 8 | 100 | 6 |
 
 Hai cột có dấu độ lệch lần lượt dương và âm, vì vậy auto chọn đuôi phải cho
-`x` và đuôi trái cho `y`. Với hàng 8 `(100, 6)`, mỗi xác suất đuôi phía ngoài
-là `1/8`; xác suất phía trong là `8/8`. Suy ra:
+`x` và đuôi trái cho `y`. Chọn hàng 8 `(100, 6)` để minh họa vì cả hai giá trị
+đều là cực đại trong cột tương ứng; do đó với mỗi cột `F_left = 8/8` và
+`F_right = 1/8`. Suy ra:
 
 ```text
-O_left  = -log(8/8) - log(1/8) = log(8) ≈ 2.079442
-O_right = -log(1/8) - log(8/8) = log(8) ≈ 2.079442
-O_auto  = -log(1/8) - log(1/8) = 2 log(8) ≈ 4.158883
-O       = max(O_left, O_right, O_auto) ≈ 4.158883
+O_left  = -log(8/8) - log(8/8) = 0
+O_right = -log(1/8) - log(1/8) = 2 log(8) ≈ 4.158883
+O_auto  = -log(1/8) - log(8/8) = log(8) ≈ 2.079442
+O       = max(O_left, O_right, O_auto) = O_right ≈ 4.158883
 ```
 
 Lệnh sau tính cả batch theo đúng ví dụ và in điểm của hàng 8. Điểm được so
@@ -177,6 +178,12 @@ tổng hợp điểm của bài báo và cung cấp API rõ ràng cho tham chi�
 ```powershell
 $env:PYTHONPATH = "src"
 python -c "from ecod_lab.models import ECODPaper; import numpy as np; X=np.array([[0,1],[1,0],[2,2]], dtype=float); m=ECODPaper().fit(X); print(m.decision_function(X))"
+```
+
+Khối lệnh sau chỉ dành cho bash/zsh :
+
+```bash
+PYTHONPATH=src python -c 'from ecod_lab.models import ECODPaper; import numpy as np; X=np.array([[0,1],[1,0],[2,2]], dtype=float); m=ECODPaper().fit(X); print(m.decision_function(X))'
 ```
 
 ## Tài liệu tham khảo

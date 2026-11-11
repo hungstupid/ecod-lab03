@@ -23,6 +23,30 @@ class ECODPaperTests(unittest.TestCase):
 
         self.assertAlmostEqual(scores[-1], 2 * math.log(8), places=12)
 
+    def test_auto_tail_follows_skew_sign_for_opposite_extreme_query(self):
+        X = np.array([
+            [0, -100],
+            [1, 0],
+            [2, 1],
+            [3, 2],
+            [4, 3],
+            [5, 4],
+            [6, 5],
+            [100, 6],
+        ], dtype=float)
+        model = ECODPaper().fit(X)
+        left, right = model._compute_tail_probabilities([[100, -100]])
+
+        self.assertAlmostEqual(-np.log(left).sum(), math.log(8), places=12)
+        self.assertAlmostEqual(-np.log(right).sum(), math.log(8), places=12)
+        selected = np.where(model.skewness_[None, :] < 0, left, right)
+        self.assertAlmostEqual(-np.log(selected).sum(), 2 * math.log(8), places=12)
+        self.assertAlmostEqual(
+            model.decision_function([[100, -100]])[0],
+            2 * math.log(8),
+            places=12,
+        )
+
     def test_inclusive_tails_handle_duplicate_values(self):
         X = np.array([[0, 1], [0, 1], [1, 0], [1, 0]], dtype=float)
 

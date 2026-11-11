@@ -15,7 +15,7 @@ python -c "from ecod_lab.models import ECODPaper; print(ECODPaper.__name__)"
 
 Kết quả mong đợi:
 
-- `unittest`: kết thúc với `Ran 7 tests ...` và `OK`.
+- `unittest`: kết thúc với `Ran 8 tests ...` và `OK`.
 - `compileall -q`: không in gì khi thành công; mã thoát là `0`.
 - Lệnh import: in `ECODPaper`.
 
@@ -27,3 +27,11 @@ python -c "import numpy as np; from ecod_lab.models import ECODPaper; X=np.array
 
 Kết quả mong đợi là khoảng `4.1588830833596715` (`2 * log(8)`). Để rà lại
 phần bàn giao, dùng danh sách kiểm tra trong [`reports/README.md`](../reports/README.md).
+
+Khối lệnh  dành cho bash/zsh từ thư mục gốc `ecod-lab03`:
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+PYTHONPATH=src python -m compileall -q src tests
+PYTHONPATH=src python -c 'from ecod_lab.models import ECODPaper; print(ECODPaper.__name__)'
+```
