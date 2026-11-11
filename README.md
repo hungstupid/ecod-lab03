@@ -1,6 +1,6 @@
 # Machine Learning Lab 03 — ECOD
 
-Đồ án Machine Learning Lab 03 về ECOD. Repository hiện chỉ có khung thư mục và tài liệu tổ chức công việc; **chưa có thuật toán hoặc kết quả thực nghiệm**, chưa có chương trình để chạy thực nghiệm.
+Đồ án Machine Learning Lab 03 về ECOD. Nhánh này bổ sung phần Hưng: **chuẩn bị 6 bộ dữ liệu, chia tập và chương trình chạy validation chung**. Mô hình ECOD và metrics/baseline của đồng đội là dependency tích hợp; chưa có kết quả so sánh đầy đủ và chưa chấm test cuối. Xem [cài và chạy](experiments/README.md), [dữ liệu](data/README.md) và [Experimental Setup](reports/experimental-setup.md).
 
 ## Tài liệu tham khảo
 
@@ -19,9 +19,9 @@
 | [results/](results/README.md) | Hướng dẫn lưu kết quả chạy |
 | [reports/](reports/README.md) | Báo cáo và hình minh họa |
 | [docs/](docs/README.md) | Ghi chú lý thuyết và phương pháp |
-| [tests/](tests/README.md) | Kiểm tra thuật toán sẽ bổ sung sau |
+| [tests/](tests/README.md) | Kiểm tra dữ liệu, chia tập, tiền xử lý và hợp đồng runner |
 
-Các file `__init__.py` chỉ đánh dấu package Python. Chưa chọn thư viện, cài dependency hoặc khóa phiên bản; nhóm sẽ bổ sung khi có implementation cụ thể.
+Dependency phần dữ liệu/runner: NumPy, SciPy và scikit-learn trong `requirements.txt`. Không sao chép hoặc triển khai lại mô hình/metrics của đồng đội. Hướng dẫn ghi rõ phần đã kiểm tra bằng worktree tạm và dependency còn chờ.
 
 ## Phân công dự kiến
 
@@ -32,7 +32,7 @@ Các file `__init__.py` chỉ đánh dấu package Python. Chưa chọn thư vi�
 | Người 3 | Dữ liệu, xử lý/chia tập và chương trình chạy chung |
 | Người 4 | Chỉ số, bảng/biểu đồ, phân tích và ghép báo cáo |
 
-Mỗi người viết phần báo cáo mình phụ trách. Issue và hạn bàn giao sẽ được tạo sau; bảng trên chưa gán tài khoản GitHub cụ thể.
+Mỗi người viết phần báo cáo mình phụ trách. Công việc và hạn bàn giao cụ thể được theo dõi trong issue; phần Hưng thuộc issue #3, reviewer là `phuctran33`.
 
 Tuần 1 làm ECOD gốc và đối chứng. Nghiên cứu, code và đánh giá cải tiến bắt đầu từ tuần 2.
 
@@ -50,4 +50,4 @@ Tuần 1 làm ECOD gốc và đối chứng. Nghiên cứu, code và đánh giá
 
 Xem [CONTRIBUTING.md](CONTRIBUTING.md) để tạo nhánh, mở PR và kiểm tra chéo.
 
-Nhóm sẽ tạo issue, chốt hạn bàn giao, triển khai thuật toán và đối chứng, chuẩn bị dữ liệu, bổ sung kiểm tra có ý nghĩa, chạy thực nghiệm rồi viết báo cáo. Khung hiện tại không chứa thuật toán, dữ liệu, benchmark, số liệu hay tuyên bố về hiệu quả cải tiến.
+Phần còn chờ: chốt factory/API các baseline, nối metrics của Phúc và xác nhận định dạng bàn giao; sau đó mới chạy đủ ma trận so sánh validation. Test giữ cố định, chưa được dùng chọn tham số hoặc chấm cuối. Dữ liệu tải về và đầu ra chạy lưu cục bộ, không đưa lên Git.

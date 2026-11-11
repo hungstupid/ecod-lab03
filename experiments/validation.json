@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "protocol": "fixed_train_validation_only",
+  "seeds": [0, 1, 2, 3, 4],
+  "models": [
+    {
+      "name": "ecod-paper",
+      "factory": "ecod_lab.models:ECODPaper",
+      "parameters": {},
+      "score_direction": "higher"
+    },
+    {
+      "name": "isolation-forest",
+      "factory": null,
+      "blocked_reason": "Await teammate baseline factory and fixed-reference API"
+    },
+    {
+      "name": "lof",
+      "factory": null,
+      "blocked_reason": "Await teammate baseline factory supporting out-of-sample queries"
+    },
+    {
+      "name": "hbos",
+      "factory": null,
+      "blocked_reason": "Await teammate baseline factory and fixed-reference API"
+    }
+  ],
+  "metrics": null
+}
