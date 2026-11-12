@@ -10,6 +10,8 @@ Triển khai ba mô hình phát hiện bất thường làm baseline để so s�
 
 Các baseline nhận dữ liệu không có nhãn khi huấn luyện. Nhãn chỉ được sử dụng ở bước đánh giá bên ngoài detector.
 
+Cách dựng môi trường và chạy kiểm thử: xem mục 6.
+
 ## 2. Quy ước API chung
 
 Các mô hình được triển khai trong `src/ecod_lab/models/baselines.py` với API thống nhất:
@@ -35,7 +37,7 @@ Có thể khởi tạo trực tiếp bằng các lớp `IForestBaseline`, `LOFBa
 | Mô hình | Thư viện triển khai | Tham số mặc định |
 |---|---|---|
 | Isolation Forest | scikit-learn | `n_estimators=100`, `max_samples="auto"`, `random_state=0` |
-| LOF | scikit-learn | `n_neighbors=20`, `novelty=True` |
+| LOF | scikit-learn | `n_neighbors=20` (`novelty=True` được cố định trong lớp) |
 | HBOS | PyOD nếu khả dụng; nếu không dùng backend NumPy | `n_bins=10`, `alpha=0.1`, `tol=0.5`, `use_pyod=True` |
 
 ### 3.1 Isolation Forest
@@ -66,7 +68,7 @@ Nếu số mẫu train nhỏ hơn `n_neighbors + 1`, implementation giảm số 
 
 HBOS ước lượng mật độ phân phối của từng đặc trưng bằng histogram, sau đó tổng hợp mức độ hiếm của các giá trị theo từng chiều.
 
-Implementation ưu tiên `pyod.models.hbos.HBOS`. Nếu không import được PyOD, mô hình sử dụng backend NumPy dự phòng.
+Implementation ưu tiên `pyod.models.hbos.HBOS`. Nếu không import được PyOD, mô hình sử dụng backend NumPy dự phòng. Việc chuyển sang NumPy diễn ra âm thầm, không có cảnh báo, kể cả khi `use_pyod=True`.
 
 Hai backend có cách triển khai riêng; không giả định kết quả giống nhau tuyệt đối. Sau khi fit, model có thuộc tính `backend_` (`"pyod"` hoặc `"numpy"`) để nhận biết backend thực tế.
 
@@ -101,7 +103,62 @@ Trong Table 4 của paper ECOD (arXiv:2201.00382v3), LOF có ROC-AUC được b�
 
 Đây là bằng chứng tham khảo cho thấy LOF cũng có thể đạt kết quả thấp trên các dataset này trong thiết lập của paper. Đây chỉ là đối chiếu định tính, khác protocol đánh giá của nhóm; không nên xem các con số là kết quả có thể so sánh trực tiếp hoặc là bằng chứng xác nhận nguyên nhân kết quả thấp.
 
-## 6. Kiểm thử
+## 6. Cài đặt và kiểm thử
+
+### 6.1 Cài đặt môi trường
+
+Nên dùng môi trường ảo.
+
+```bash
+# bash/zsh
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+```powershell
+# PowerShell (chưa được chạy kiểm tra)
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**Bắt buộc** (Isolation Forest, LOF và backend NumPy của HBOS):
+
+```bash
+python -m pip install scikit-learn
+```
+
+`scikit-learn` kéo theo các thư viện phụ thuộc như `numpy`, `scipy` và `joblib`.
+
+**Tùy chọn** (backend PyOD cho HBOS):
+
+```bash
+python -m pip install pyod
+```
+
+Nếu không cài PyOD, `HBOSBaseline` tự dùng backend NumPy (xem mục 3.3). Với các
+lượt chạy chung cần HBOS bản PyOD, hãy cài PyOD và dùng phiên bản đã kiểm tra,
+`pyod==3.6.7` (xem bảng phiên bản ở mục 4).
+
+### 6.2 Chạy kiểm thử
+
+```bash
+# bash/zsh, chạy ở thư mục gốc repo
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+```powershell
+# PowerShell (chưa được chạy kiểm tra)
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -v
+```
+
+Xác nhận HBOS đang dùng backend nào (`pyod` hoặc `numpy`):
+
+```bash
+PYTHONPATH=src python3 -c "import numpy as np; from ecod_lab.models.baselines import HBOSBaseline; print(HBOSBaseline().fit(np.random.default_rng(0).normal(size=(50, 3))).backend_)"
+```
+
+### 6.3 Nội dung kiểm thử
 
 Các kiểm thử nằm trong `tests/test_baselines.py`, bao gồm:
 
