@@ -68,7 +68,9 @@ HBOS ước lượng mật độ phân phối của từng đặc trưng bằng 
 
 Implementation ưu tiên `pyod.models.hbos.HBOS`. Nếu không import được PyOD, mô hình sử dụng backend NumPy dự phòng.
 
-Hai backend có cách triển khai riêng; không giả định kết quả giống nhau tuyệt đối. Khi ghi nhận kết quả thực nghiệm, cần lưu backend thực tế qua thuộc tính `backend_` (`"pyod"` hoặc `"numpy"`).
+Hai backend có cách triển khai riêng; không giả định kết quả giống nhau tuyệt đối. Sau khi fit, model có thuộc tính `backend_` (`"pyod"` hoặc `"numpy"`) để nhận biết backend thực tế.
+
+Lưu ý: runner hiện tại chưa ghi `backend_` vào artifact `run.json`. Vì vậy, không được giả định artifact của mỗi lượt chạy đã lưu backend thực tế. Khi cần xác nhận backend, phải kiểm tra trực tiếp thuộc tính trên model hoặc bổ sung việc ghi nhận vào runner trong một thay đổi riêng.
 
 `use_pyod` điều khiển lựa chọn backend, không phải tham số thuật toán được lưu trong `params`.
 
@@ -78,9 +80,28 @@ Hai backend có cách triển khai riêng; không giả định kết quả gi�
 - HBOS: PyOD, giấy phép BSD-2-Clause khi sử dụng backend PyOD.
 - Backend NumPy của HBOS được triển khai trong repository này.
 
-Cần ghi rõ thư viện và phiên bản thực tế trong từng môi trường chạy. Không đồng nhất backend PyOD với backend NumPy.
+Môi trường đã dùng để kiểm tra các baseline:
 
-## 5. Kiểm thử
+| Thành phần | Phiên bản |
+|---|---:|
+| Python | 3.12.6 |
+| NumPy | 2.5.4 |
+| scikit-learn | 1.9.1 |
+| SciPy | 1.18.1 |
+| PyOD | 3.6.7 |
+| joblib | 1.6.0 |
+
+Đây là phiên bản trong môi trường kiểm thử của người triển khai. Chưa kiểm chứng trên Python 3.14 trong môi trường của Hưng. Không mặc định rằng các phiên bản hoặc kết quả sẽ giống nhau giữa hai môi trường.
+
+Không đồng nhất backend PyOD với backend NumPy. Khi báo cáo thực nghiệm, cần ghi rõ thư viện, phiên bản và backend thực tế nếu đã xác minh được.
+
+## 5. Quan sát về LOF và đối chiếu với paper
+
+Trong Table 4 của paper ECOD (arXiv:2201.00382v3), LOF có ROC-AUC được báo cáo là 0.47 trên Breastw và 0.458 trên Satimage-2.
+
+Đây là bằng chứng tham khảo cho thấy LOF cũng có thể đạt kết quả thấp trên các dataset này trong thiết lập của paper. Đây chỉ là đối chiếu định tính, khác protocol đánh giá của nhóm; không nên xem các con số là kết quả có thể so sánh trực tiếp hoặc là bằng chứng xác nhận nguyên nhân kết quả thấp.
+
+## 6. Kiểm thử
 
 Các kiểm thử nằm trong `tests/test_baselines.py`, bao gồm:
 
@@ -91,7 +112,7 @@ Các kiểm thử nằm trong `tests/test_baselines.py`, bao gồm:
 - Kiểm tra việc giảm `n_neighbors` khi tập train nhỏ.
 - Kiểm tra tính tái lập của Isolation Forest.
 
-## 6. Giới hạn và lưu ý thực nghiệm
+## 7. Giới hạn và lưu ý thực nghiệm
 
 Các baseline này phục vụ so sánh mô hình, không phải kết quả tái hiện chính thức của paper ECOD.
 
