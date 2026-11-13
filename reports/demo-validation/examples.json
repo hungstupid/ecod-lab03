@@ -1,0 +1,282 @@
+[
+  {
+    "dataset": "synthetic-demo",
+    "seed": 0,
+    "protocol": "fixed_train",
+    "category": "TP",
+    "row_id": "seed0-row60",
+    "y_true": 1,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.793528231296736,
+    "features": {
+      "feature_1": "8.0",
+      "feature_2": "8.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 0,
+    "protocol": "fixed_train",
+    "category": "TP",
+    "row_id": "seed0-row61",
+    "y_true": 1,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.793528231296736,
+    "features": {
+      "feature_1": "-8.0",
+      "feature_2": "-8.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 0,
+    "protocol": "fixed_train",
+    "category": "FP",
+    "row_id": "seed0-row62",
+    "y_true": 0,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.793528231296736,
+    "features": {
+      "feature_1": "9.0",
+      "feature_2": "9.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 0,
+    "protocol": "fixed_train",
+    "category": "FN",
+    "row_id": "seed0-row64",
+    "y_true": 1,
+    "anomaly_score": 1.477630226761426,
+    "threshold": 4.793528231296736,
+    "features": {
+      "feature_1": "0.0",
+      "feature_2": "0.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 1,
+    "protocol": "fixed_train",
+    "category": "TP",
+    "row_id": "seed1-row60",
+    "y_true": 1,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.807427737636745,
+    "features": {
+      "feature_1": "8.0",
+      "feature_2": "8.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 1,
+    "protocol": "fixed_train",
+    "category": "TP",
+    "row_id": "seed1-row61",
+    "y_true": 1,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.807427737636745,
+    "features": {
+      "feature_1": "-8.0",
+      "feature_2": "-8.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 1,
+    "protocol": "fixed_train",
+    "category": "FP",
+    "row_id": "seed1-row62",
+    "y_true": 0,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.807427737636745,
+    "features": {
+      "feature_1": "9.0",
+      "feature_2": "9.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 1,
+    "protocol": "fixed_train",
+    "category": "FN",
+    "row_id": "seed1-row64",
+    "y_true": 1,
+    "anomaly_score": 1.3948643118029578,
+    "threshold": 4.807427737636745,
+    "features": {
+      "feature_1": "0.0",
+      "feature_2": "0.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 2,
+    "protocol": "fixed_train",
+    "category": "TP",
+    "row_id": "seed2-row60",
+    "y_true": 1,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.977042279218919,
+    "features": {
+      "feature_1": "8.0",
+      "feature_2": "8.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 2,
+    "protocol": "fixed_train",
+    "category": "TP",
+    "row_id": "seed2-row61",
+    "y_true": 1,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.977042279218919,
+    "features": {
+      "feature_1": "-8.0",
+      "feature_2": "-8.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 2,
+    "protocol": "fixed_train",
+    "category": "FP",
+    "row_id": "seed2-row62",
+    "y_true": 0,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.977042279218919,
+    "features": {
+      "feature_1": "9.0",
+      "feature_2": "9.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 2,
+    "protocol": "fixed_train",
+    "category": "FN",
+    "row_id": "seed2-row64",
+    "y_true": 1,
+    "anomaly_score": 1.497151436705541,
+    "threshold": 4.977042279218919,
+    "features": {
+      "feature_1": "0.0",
+      "feature_2": "0.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 3,
+    "protocol": "fixed_train",
+    "category": "TP",
+    "row_id": "seed3-row60",
+    "y_true": 1,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.709054716248996,
+    "features": {
+      "feature_1": "8.0",
+      "feature_2": "8.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 3,
+    "protocol": "fixed_train",
+    "category": "TP",
+    "row_id": "seed3-row61",
+    "y_true": 1,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.709054716248996,
+    "features": {
+      "feature_1": "-8.0",
+      "feature_2": "-8.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 3,
+    "protocol": "fixed_train",
+    "category": "FP",
+    "row_id": "seed3-row62",
+    "y_true": 0,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.709054716248996,
+    "features": {
+      "feature_1": "9.0",
+      "feature_2": "9.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 3,
+    "protocol": "fixed_train",
+    "category": "FN",
+    "row_id": "seed3-row65",
+    "y_true": 1,
+    "anomaly_score": 1.4368861472359507,
+    "threshold": 4.709054716248996,
+    "features": {
+      "feature_1": "0.1",
+      "feature_2": "0.1"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 4,
+    "protocol": "fixed_train",
+    "category": "TP",
+    "row_id": "seed4-row60",
+    "y_true": 1,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.442203329703503,
+    "features": {
+      "feature_1": "8.0",
+      "feature_2": "8.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 4,
+    "protocol": "fixed_train",
+    "category": "TP",
+    "row_id": "seed4-row61",
+    "y_true": 1,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.442203329703503,
+    "features": {
+      "feature_1": "-8.0",
+      "feature_2": "-8.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 4,
+    "protocol": "fixed_train",
+    "category": "FP",
+    "row_id": "seed4-row62",
+    "y_true": 0,
+    "anomaly_score": 11.407564949312402,
+    "threshold": 4.442203329703503,
+    "features": {
+      "feature_1": "9.0",
+      "feature_2": "9.0"
+    }
+  },
+  {
+    "dataset": "synthetic-demo",
+    "seed": 4,
+    "protocol": "fixed_train",
+    "category": "FN",
+    "row_id": "seed4-row64",
+    "y_true": 1,
+    "anomaly_score": 1.4403986201130914,
+    "threshold": 4.442203329703503,
+    "features": {
+      "feature_1": "0.0",
+      "feature_2": "0.0"
+    }
+  }
+]

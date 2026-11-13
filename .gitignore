@@ -59,3 +59,18 @@ secrets.*
 *.log
 .idea/
 .vscode/
+
+# Đầu ra báo cáo cục bộ; bộ minh họa đã chọn ở reports/demo-validation được giữ
+/reports/demo-local/
+/reports/validation/
+/reports/validation-final/
+
+# Sản phẩm build LaTeX
+/reports/ieee/*.aux
+/reports/ieee/*.bbl
+/reports/ieee/*.blg
+/reports/ieee/*.out
+/reports/ieee/*.toc
+/reports/ieee/*.fls
+/reports/ieee/*.fdb_latexmk
+/reports/ieee/*.synctex.gz

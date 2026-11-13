@@ -1,5 +1,24 @@
 # Báo cáo
 
+Phần Người 4:
+
+- [120 lượt validation thật, bảng/biểu đồ](week1-validation/summary.md).
+- [So sánh ECOD với đối chứng và phân tích lỗi](validation-analysis.md).
+- [24 ví dụ thật với đóng góp từng đặc trưng](week1-cases/cases.md).
+- [Tích hợp schema NPZ/runner của Hưng](../docs/hung-integration.md).
+
+- [Bảng/biểu đồ minh họa tự sinh](demo-validation/summary.md) — dữ liệu tổng hợp,
+  không thay 120 lượt validation thật.
+- [Phân tích 2 TP và 2 lỗi](demo-analysis.md).
+- [Bản nháp IEEE theo template Moodle và cách mở Overleaf](ieee/README.md).
+- [Nghiệm thu, môi trường và phần chờ bàn giao](week1-handoff.md).
+- [Định dạng đầu vào và cách tính bảng](../docs/evaluation.md).
+
+Bảng thật được tạo từ file điểm bằng `python -m ecod_lab.evaluation.report`;
+không gõ lại số. Reporter tạo thư mục mới để tránh giữ hình cũ. Kết quả sinh
+trong `reports/demo-local/`, `reports/validation/`, `reports/validation-final/`
+được bỏ qua bởi Git; bộ demo đã chọn tại `demo-validation/` được lưu để rà PR.
+
 Phần lý thuyết ECOD, trích dẫn xuất bản, công thức, ví dụ tính tay và đối chiếu
 PyOD được chuẩn bị tại [`docs/ecod-paper.md`](../docs/ecod-paper.md), phù hợp
 đưa vào báo cáo tuần 1. Tài liệu chưa đưa ra kết luận hiệu năng vì chưa đánh

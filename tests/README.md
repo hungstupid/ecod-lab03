@@ -15,7 +15,8 @@ python -c "from ecod_lab.models import ECODPaper; print(ECODPaper.__name__)"
 
 Kết quả mong đợi:
 
-- `unittest`: kết thúc với `Ran 8 tests ...` và `OK`.
+- `unittest`: kết thúc với `OK`; số lượng hiện tại được ghi trong
+  [`reports/week1-handoff.md`](../reports/week1-handoff.md).
 - `compileall -q`: không in gì khi thành công; mã thoát là `0`.
 - Lệnh import: in `ECODPaper`.
 
@@ -35,3 +36,8 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 PYTHONPATH=src python -m compileall -q src tests
 PYTHONPATH=src python -c 'from ecod_lab.models import ECODPaper; print(ECODPaper.__name__)'
 ```
+
+Phần `test_evaluation.py` kiểm AP/AUC bằng kết quả tính tay, điểm hòa, khai báo
+chiều điểm, nhãn một lớp/NaN/Inf, SD mẫu, ví dụ TP/FP/FN, định dạng bàn giao,
+lượt trùng/thiếu, cùng split, backend, demo/thật, độ phủ 120 lượt và truy vết nguồn.
+Các 120 lượt trong test là fixture tạm thời, không phải kết quả thực nghiệm.

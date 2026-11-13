@@ -1,11 +1,70 @@
 # Machine Learning Lab 03 — ECOD
 
-Đồ án Machine Learning Lab 03 về ECOD. Repository hiện chỉ có khung thư mục và tài liệu tổ chức công việc; **chưa có thuật toán hoặc kết quả thực nghiệm**, chưa có chương trình để chạy thực nghiệm.
+Đồ án Machine Learning Lab 03 về **ECOD 2022**. Đã có ECOD theo công thức paper,
+Isolation Forest/LOF/HBOS và công cụ đánh giá validation. Đã chạy đủ **120 lượt
+validation thật**, dùng mã dữ liệu/chia tập từ branch Hưng tại commit `dbd9a84`.
+Đọc [bảng/biểu đồ thật](reports/week1-validation/summary.md),
+[phân tích kết quả và lỗi](reports/validation-analysis.md),
+[24 ví dụ có đóng góp từng cột](reports/week1-cases/cases.md).
+Kết quả ở `reports/demo-validation` là minh họa tổng hợp riêng; test cuối chưa chấm.
 
 ## Tài liệu tham khảo
 
-- Paper: [ECOD](https://arxiv.org/abs/2201.00382).
+- Paper nghiên cứu: [ECOD 2022, arXiv v3](https://arxiv.org/abs/2201.00382v3).
 - Thư viện tham chiếu: [PyOD](https://github.com/yzhao062/pyod).
+- Mẫu báo cáo Moodle: [IEEE Conference Template](https://www.overleaf.com/latex/templates/ieee-conference-template/grfzhhncsfqn).
+
+## Cài đặt và chạy nhanh
+
+Python 3.11 được dùng để kiểm tra phần đánh giá; các thư viện bắt buộc nằm trong
+`requirements.txt`. Trên PowerShell, tại thư mục gốc repo:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+# Minh họa offline: không tải dữ liệu, không chấm test cuối.
+.venv\Scripts\python.exe experiments/demo_evaluation.py --output results/demo-raw
+.venv\Scripts\python.exe -m ecod_lab.evaluation.report --input results/demo-raw --output reports/demo-local
+```
+
+Với bash/zsh: tạo venv bằng `python3 -m venv .venv`, dùng `.venv/bin/python`,
+đặt `export PYTHONPATH=src`; các đối số lệnh Python giữ nguyên. Nếu `python` trên
+Windows trỏ vào bản MSYS không có pip/venv, chọn đường dẫn Python CPython đã cài
+trước khi tạo môi trường.
+
+Demo và reporter từ chối ghi đè đầu ra đã có; chọn thư mục mới để chạy lại.
+Không cần PyOD cho demo. Để chạy HBOS backend PyOD, cài `pyod` vào môi trường
+của runner và ghi lại phiên bản/backend thực sự dùng; xem [hướng dẫn baseline](docs/baselines.md).
+
+## Dữ liệu thật và kết quả
+
+Người 3 chuẩn bị Breastw, Cardio, Mammography, Satimage-2, Ionosphere và AI4I;
+ghi nguồn/checksum và danh sách ID chia tập. Test 20% cố định seed 2026;
+80% còn lại chia train/validation 3:1 với seed 0–4; tiền xử lý chỉ học từ train.
+AI4I dùng 5 thông số vận hành, nhãn Machine failure, bỏ ID/cột nguyên nhân hỏng.
+Loader/runner ở nhánh `feat/hung-data-experiments`, chưa merge vào main tại thời
+điểm làm phần này. Đã dùng đúng snapshot Hưng trong `results/hung-integration`
+cục bộ để tải dữ liệu/checksum, tạo split và chạy thật. Mã phần Hưng không được
+chép vào commit Người 4; xem [cách tái lập tích hợp](docs/hung-integration.md).
+
+Reporter nhận trực tiếp `run.json` + `validation_scores.npz` của Hưng và cả
+định dạng CSV nhỏ cho demo. Tạo bảng từ bộ điểm thật đang lưu cục bộ bằng:
+
+```powershell
+$env:PYTHONPATH = "src"
+.venv\Scripts\python.exe -m ecod_lab.evaluation.report --input results/week1-validation-raw --output reports/validation --require-complete
+```
+
+Xem `reports/validation/summary.md` để đọc bảng AP/AUC/thời gian, biểu đồ và ví dụ;
+`summary.csv` để xử lý tiếp, `summary.tex` để ghép IEEE. Bỏ `--require-complete`
+để kiểm tra bảng đầu tiên khi chưa đủ 120 lượt; số lượt thực tế luôn được ghi rõ.
+
+Đọc ngay [kết quả demo](reports/demo-validation/summary.md),
+[phân tích hai TP và hai lỗi](reports/demo-analysis.md),
+[bản nháp IEEE và cách mở Overleaf](reports/ieee/README.md),
+[tình trạng bàn giao Người 4](reports/week1-handoff.md).
 
 ## Cấu trúc dự án
 
@@ -19,9 +78,11 @@
 | [results/](results/README.md) | Hướng dẫn lưu kết quả chạy |
 | [reports/](reports/README.md) | Báo cáo và hình minh họa |
 | [docs/](docs/README.md) | Ghi chú lý thuyết và phương pháp |
-| [tests/](tests/README.md) | Kiểm tra thuật toán sẽ bổ sung sau |
+| [tests/](tests/README.md) | Kiểm tra công thức, chiều điểm, metric và tổng hợp |
 
-Các file `__init__.py` chỉ đánh dấu package Python. Chưa chọn thư viện, cài dependency hoặc khóa phiên bản; nhóm sẽ bổ sung khi có implementation cụ thể.
+`src` chứa package `ecod_lab`; chạy qua `PYTHONPATH=src`. `requirements.txt`
+khai báo khoảng phiên bản tương thích, chưa phải lockfile. Metadata từng lượt
+lưu phiên bản thực tế; môi trường đã kiểm tra của Người 4 nằm trong tài liệu bàn giao.
 
 ## Phân công dự kiến
 
@@ -50,4 +111,7 @@ Tuần 1 làm ECOD gốc và đối chứng. Nghiên cứu, code và đánh giá
 
 Xem [CONTRIBUTING.md](CONTRIBUTING.md) để tạo nhánh, mở PR và kiểm tra chéo.
 
-Nhóm sẽ tạo issue, chốt hạn bàn giao, triển khai thuật toán và đối chứng, chuẩn bị dữ liệu, bổ sung kiểm tra có ý nghĩa, chạy thực nghiệm rồi viết báo cáo. Khung hiện tại không chứa thuật toán, dữ liệu, benchmark, số liệu hay tuyên bố về hiệu quả cải tiến.
+Phần Phúc thuộc [issue #4](https://github.com/hungstupid/ecod-lab03/issues/4),
+reviewer Hưng (`@hungstupid`). Còn chờ bảng tái hiện riêng của Khang Hy và rà
+chéo bảng thật của Hưng/nhóm trước khi chốt issue. Chưa có tuyên bố hiệu quả
+cải tiến; tuần này chưa mở tập test cuối.

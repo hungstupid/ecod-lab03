@@ -1,0 +1,4856 @@
+{
+  "cases": [
+    {
+      "dataset": "breastw",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "467",
+      "y_true": 1,
+      "anomaly_score": 24.543746597963462,
+      "threshold": 17.616716198526706,
+      "features": {
+        "scaled_feature_0": "1.6632744343299484",
+        "scaled_feature_1": "2.2940493175980734",
+        "scaled_feature_2": "2.315425831482439",
+        "scaled_feature_3": "2.5627497489868816",
+        "scaled_feature_4": "3.2658283757697166",
+        "scaled_feature_5": "0.39808081011007307",
+        "scaled_feature_6": "2.7492549287511356",
+        "scaled_feature_7": "2.4912978781091435",
+        "scaled_feature_8": "5.359591903877136"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 9.0,
+          "scaled_value": 1.6632744343299484,
+          "contribution": 2.1635675543327433,
+          "left_tail": 0.9070904645476773,
+          "right_tail": 0.11491442542787286
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 10.0,
+          "scaled_value": 2.2940493175980734,
+          "contribution": 2.3248357019288655,
+          "left_tail": 1.0,
+          "right_tail": 0.097799511002445
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 10.0,
+          "scaled_value": 2.315425831482439,
+          "contribution": 2.4873546314266406,
+          "left_tail": 1.0,
+          "right_tail": 0.08312958435207823
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 10.0,
+          "scaled_value": 2.5627497489868816,
+          "contribution": 2.6125177743806463,
+          "left_tail": 1.0,
+          "right_tail": 0.07334963325183375
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 10.0,
+          "scaled_value": 3.2658283757697166,
+          "contribution": 3.2411264338030206,
+          "left_tail": 1.0,
+          "right_tail": 0.039119804400977995
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 5.0,
+          "scaled_value": 0.39808081011007307,
+          "contribution": 1.2015308006703842,
+          "left_tail": 0.7457212713936431,
+          "right_tail": 0.30073349633251834
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 10.0,
+          "scaled_value": 2.7492549287511356,
+          "contribution": 3.5288085062548014,
+          "left_tail": 1.0,
+          "right_tail": 0.029339853300733496
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 10.0,
+          "scaled_value": 2.4912978781091435,
+          "contribution": 2.5797279515576554,
+          "left_tail": 1.0,
+          "right_tail": 0.07579462102689487
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 10.0,
+          "scaled_value": 5.359591903877136,
+          "contribution": 4.404277243608702,
+          "left_tail": 1.0,
+          "right_tail": 0.012224938875305624
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "52a126d746e935d328e7b2502ab925d9ffe334c5de3b86b8d2834394bfee6332",
+      "artifact": "results\\week1-validation-raw\\breastw\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "breastw",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "346",
+      "y_true": 1,
+      "anomaly_score": 23.19671187135625,
+      "threshold": 17.616716198526706,
+      "features": {
+        "scaled_feature_0": "0.5942132866490438",
+        "scaled_feature_1": "2.2940493175980734",
+        "scaled_feature_2": "2.315425831482439",
+        "scaled_feature_3": "2.5627497489868816",
+        "scaled_feature_4": "3.2658283757697166",
+        "scaled_feature_5": "1.7755347131136252",
+        "scaled_feature_6": "1.9172569517927824",
+        "scaled_feature_7": "2.4912978781091435",
+        "scaled_feature_8": "5.359591903877136"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 6.0,
+          "scaled_value": 0.5942132866490438,
+          "contribution": 1.3597548058852784,
+          "left_tail": 0.7921760391198044,
+          "right_tail": 0.2567237163814181
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 10.0,
+          "scaled_value": 2.2940493175980734,
+          "contribution": 2.3248357019288655,
+          "left_tail": 1.0,
+          "right_tail": 0.097799511002445
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 10.0,
+          "scaled_value": 2.315425831482439,
+          "contribution": 2.4873546314266406,
+          "left_tail": 1.0,
+          "right_tail": 0.08312958435207823
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 10.0,
+          "scaled_value": 2.5627497489868816,
+          "contribution": 2.6125177743806463,
+          "left_tail": 1.0,
+          "right_tail": 0.07334963325183375
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 10.0,
+          "scaled_value": 3.2658283757697166,
+          "contribution": 3.2411264338030206,
+          "left_tail": 1.0,
+          "right_tail": 0.039119804400977995
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 10.0,
+          "scaled_value": 1.7755347131136252,
+          "contribution": 1.6699097341891178,
+          "left_tail": 1.0,
+          "right_tail": 0.1882640586797066
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 8.0,
+          "scaled_value": 1.9172569517927824,
+          "contribution": 2.5172075945763215,
+          "left_tail": 0.960880195599022,
+          "right_tail": 0.08068459657701711
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 10.0,
+          "scaled_value": 2.4912978781091435,
+          "contribution": 2.5797279515576554,
+          "left_tail": 1.0,
+          "right_tail": 0.07579462102689487
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 10.0,
+          "scaled_value": 5.359591903877136,
+          "contribution": 4.404277243608702,
+          "left_tail": 1.0,
+          "right_tail": 0.012224938875305624
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "52a126d746e935d328e7b2502ab925d9ffe334c5de3b86b8d2834394bfee6332",
+      "artifact": "results\\week1-validation-raw\\breastw\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "breastw",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FN",
+      "row_id": "440",
+      "y_true": 1,
+      "anomaly_score": 7.15273403239957,
+      "threshold": 17.616716198526706,
+      "features": {
+        "scaled_feature_0": "2.0196281502235833",
+        "scaled_feature_1": "-0.35735632252234206",
+        "scaled_feature_2": "-0.3951549630114932",
+        "scaled_feature_3": "-0.6372101648600352",
+        "scaled_feature_4": "-0.5355912064140302",
+        "scaled_feature_5": "0.6735715907107835",
+        "scaled_feature_6": "-0.9947359675614542",
+        "scaled_feature_7": "-0.5974415928641664",
+        "scaled_feature_8": "0.29852849565607137"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 10.0,
+          "scaled_value": 2.0196281502235833,
+          "contribution": 2.376128996316416,
+          "left_tail": 1.0,
+          "right_tail": 0.09290953545232274
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 2.0,
+          "scaled_value": -0.35735632252234206,
+          "contribution": 0.8042290032013808,
+          "left_tail": 0.6161369193154034,
+          "right_tail": 0.4474327628361858
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 2.0,
+          "scaled_value": -0.3951549630114932,
+          "contribution": 0.705447458641597,
+          "left_tail": 0.5965770171149144,
+          "right_tail": 0.4938875305623472
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 1.0,
+          "scaled_value": -0.6372101648600352,
+          "contribution": -0.0,
+          "left_tail": 0.5721271393643031,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 2.0,
+          "scaled_value": -0.5355912064140302,
+          "contribution": 0.07354390332237035,
+          "left_tail": 0.6259168704156479,
+          "right_tail": 0.9290953545232273
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 6.0,
+          "scaled_value": 0.6735715907107835,
+          "contribution": 1.369324256901429,
+          "left_tail": 0.7481662591687042,
+          "right_tail": 0.254278728606357
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 1.0,
+          "scaled_value": -0.9947359675614542,
+          "contribution": -0.0,
+          "left_tail": 0.22493887530562348,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 1.0,
+          "scaled_value": -0.5974415928641664,
+          "contribution": -0.0,
+          "left_tail": 0.6381418092909535,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 2.0,
+          "scaled_value": 0.29852849565607137,
+          "contribution": 1.8240604140163763,
+          "left_tail": 0.8899755501222494,
+          "right_tail": 0.16136919315403422
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "52a126d746e935d328e7b2502ab925d9ffe334c5de3b86b8d2834394bfee6332",
+      "artifact": "results\\week1-validation-raw\\breastw\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "breastw",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FN",
+      "row_id": "49",
+      "y_true": 1,
+      "anomaly_score": 7.297909561094615,
+      "threshold": 17.616716198526706,
+      "features": {
+        "scaled_feature_0": "0.237859570755409",
+        "scaled_feature_1": "-0.025930617507290102",
+        "scaled_feature_2": "-0.05633236369975169",
+        "scaled_feature_3": "0.4294431397556036",
+        "scaled_feature_4": "-0.5355912064140302",
+        "scaled_feature_5": "0.12259002950936264",
+        "scaled_feature_6": "-0.1627379906031009",
+        "scaled_feature_7": "0.4321382307936035",
+        "scaled_feature_8": "-0.33410443037156173"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 5.0,
+          "scaled_value": 0.237859570755409,
+          "contribution": 0.8097084689660065,
+          "left_tail": 0.7432762836185819,
+          "right_tail": 0.4449877750611247
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 3.0,
+          "scaled_value": -0.025930617507290102,
+          "contribution": 0.9574693506944937,
+          "left_tail": 0.6968215158924206,
+          "right_tail": 0.38386308068459657
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 3.0,
+          "scaled_value": -0.05633236369975169,
+          "contribution": 0.9077696821422211,
+          "left_tail": 0.6821515892420538,
+          "right_tail": 0.4034229828850856
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 4.0,
+          "scaled_value": 0.4294431397556036,
+          "contribution": 1.378986167813166,
+          "left_tail": 0.80440097799511,
+          "right_tail": 0.25183374083129584
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 2.0,
+          "scaled_value": -0.5355912064140302,
+          "contribution": 0.07354390332237035,
+          "left_tail": 0.6259168704156479,
+          "right_tail": 0.9290953545232273
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 4.0,
+          "scaled_value": 0.12259002950936264,
+          "contribution": 1.1158753560918904,
+          "left_tail": 0.6992665036674817,
+          "right_tail": 0.3276283618581907
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 3.0,
+          "scaled_value": -0.1627379906031009,
+          "contribution": 0.6155524545250489,
+          "left_tail": 0.6919315403422983,
+          "right_tail": 0.5403422982885085
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 4.0,
+          "scaled_value": 0.4321382307936035,
+          "contribution": 1.439004177539419,
+          "left_tail": 0.7921760391198044,
+          "right_tail": 0.2371638141809291
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 1.0,
+          "scaled_value": -0.33410443037156173,
+          "contribution": -0.0,
+          "left_tail": 0.8386308068459658,
+          "right_tail": 1.0
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "52a126d746e935d328e7b2502ab925d9ffe334c5de3b86b8d2834394bfee6332",
+      "artifact": "results\\week1-validation-raw\\breastw\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "cardio",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "1713",
+      "y_true": 1,
+      "anomaly_score": 50.36070788480369,
+      "threshold": 32.524434806744026,
+      "features": {
+        "scaled_feature_0": "0.018763179534007104",
+        "scaled_feature_1": "-0.9265985564816955",
+        "scaled_feature_2": "5.919318857965881",
+        "scaled_feature_3": "-0.3931642396213023",
+        "scaled_feature_4": "0.500843908071737",
+        "scaled_feature_5": "-0.03019233393195844",
+        "scaled_feature_6": "5.567124437330775",
+        "scaled_feature_7": "-0.5575570691653606",
+        "scaled_feature_8": "1.4843447440696642",
+        "scaled_feature_9": "-0.4290410974575091",
+        "scaled_feature_10": "-1.3633168437373784",
+        "scaled_feature_11": "1.9073410258007588",
+        "scaled_feature_12": "-1.2979510968695098",
+        "scaled_feature_13": "1.9747751091001342",
+        "scaled_feature_14": "1.6462590239757198",
+        "scaled_feature_15": "2.2480420669091155",
+        "scaled_feature_16": "-3.743504093062193",
+        "scaled_feature_17": "-2.785912353362111",
+        "scaled_feature_18": "-4.08201919465247",
+        "scaled_feature_19": "2.8807600831996756",
+        "scaled_feature_20": "-2.165119073452002"
+      },
+      "branch": "auto",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 0.004912314661768384,
+          "scaled_value": 0.018763179534007104,
+          "contribution": 0.6538564124134657,
+          "left_tail": 0.5145719489981785,
+          "right_tail": 0.5200364298724954
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": -0.9199884374438398,
+          "scaled_value": -0.9265985564816955,
+          "contribution": -0.0,
+          "left_tail": 0.3524590163934426,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 6.2424624092995336,
+          "scaled_value": 5.919318857965881,
+          "contribution": 4.293195420967266,
+          "left_tail": 0.9863387978142076,
+          "right_tail": 0.01366120218579235
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": -0.37781522413505264,
+          "scaled_value": -0.3931642396213023,
+          "contribution": 0.4178363999107113,
+          "left_tail": 0.34153005464480873,
+          "right_tail": 0.6584699453551912
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 0.48558519563088787,
+          "scaled_value": 0.500843908071737,
+          "contribution": 1.3557987244262382,
+          "left_tail": 0.7422586520947176,
+          "right_tail": 0.25774134790528236
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": -0.06140064449540183,
+          "scaled_value": -0.03019233393195844,
+          "contribution": -0.0,
+          "left_tail": 0.9990892531876139,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 5.685267331426125,
+          "scaled_value": 5.567124437330775,
+          "contribution": 5.391807709635375,
+          "left_tail": 0.9954462659380692,
+          "right_tail": 0.004553734061930784
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": -0.5735860423743596,
+          "scaled_value": -0.5575570691653606,
+          "contribution": 0.4192204831766497,
+          "left_tail": 0.3551912568306011,
+          "right_tail": 0.6575591985428051
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 1.4539453912498692,
+          "scaled_value": 1.4843447440696642,
+          "contribution": 2.46864612891622,
+          "left_tail": 0.9289617486338798,
+          "right_tail": 0.08469945355191257
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": -0.42048734791506204,
+          "scaled_value": -0.4290410974575091,
+          "contribution": -0.0,
+          "left_tail": 0.6621129326047359,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": -1.398087924648133,
+          "scaled_value": -1.3633168437373784,
+          "contribution": -0.0,
+          "left_tail": 0.075591985428051,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": 1.8831182837223952,
+          "scaled_value": 1.9073410258007588,
+          "contribution": 3.7431490840479937,
+          "left_tail": 0.9817850637522769,
+          "right_tail": 0.023679417122040074
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": -1.297293605607911,
+          "scaled_value": -1.2979510968695098,
+          "contribution": 0.10657558263599436,
+          "left_tail": 0.11839708561020036,
+          "right_tail": 0.8989071038251366
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": 1.9097290090979495,
+          "scaled_value": 1.9747751091001342,
+          "contribution": 3.7054087560651467,
+          "left_tail": 0.982695810564663,
+          "right_tail": 0.02459016393442623
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": 1.6546504243847289,
+          "scaled_value": 1.6462590239757198,
+          "contribution": 2.3568547229281034,
+          "left_tail": 0.9398907103825137,
+          "right_tail": 0.0947176684881603
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": 2.4144439679785683,
+          "scaled_value": 2.2480420669091155,
+          "contribution": 2.670512281783145,
+          "left_tail": 0.9836065573770492,
+          "right_tail": 0.0692167577413479
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": -3.6661636851589483,
+          "scaled_value": -3.743504093062193,
+          "contribution": 4.92180408038964,
+          "left_tail": 0.007285974499089253,
+          "right_tail": 0.9963570127504554
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": -2.7438985728362946,
+          "scaled_value": -2.785912353362111,
+          "contribution": 4.362188292454217,
+          "left_tail": 0.012750455373406194,
+          "right_tail": 0.98816029143898
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": -4.044471826958565,
+          "scaled_value": -4.08201919465247,
+          "contribution": 7.001245622069476,
+          "left_tail": 0.0009107468123861566,
+          "right_tail": 0.9990892531876139
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": 2.783044942168017,
+          "scaled_value": 2.8807600831996756,
+          "contribution": 3.9102031687111602,
+          "left_tail": 0.9799635701275046,
+          "right_tail": 0.020036429872495445
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": -2.1266054668088588,
+          "scaled_value": -2.165119073452002,
+          "contribution": 2.582405014272878,
+          "left_tail": 0.075591985428051,
+          "right_tail": 1.0
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "c4de10c9ed4ebe4bc370a9cc87e7eec170a447cfa301421339b05813395cdd5d",
+      "artifact": "results\\week1-validation-raw\\cardio\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "cardio",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "1781",
+      "y_true": 1,
+      "anomaly_score": 46.20080981771224,
+      "threshold": 32.524434806744026,
+      "features": {
+        "scaled_feature_0": "-1.1493898225883528",
+        "scaled_feature_1": "-0.9265985564816955",
+        "scaled_feature_2": "-0.2007199955803888",
+        "scaled_feature_3": "-0.22993127291805351",
+        "scaled_feature_4": "2.4289437558680524",
+        "scaled_feature_5": "38.055537944194626",
+        "scaled_feature_6": "-0.283724564148263",
+        "scaled_feature_7": "1.5285998939370449",
+        "scaled_feature_8": "0.5387733297605821",
+        "scaled_feature_9": "-0.4290410974575091",
+        "scaled_feature_10": "-1.3633168437373784",
+        "scaled_feature_11": "0.7584248446834341",
+        "scaled_feature_12": "-1.2620187105964342",
+        "scaled_feature_13": "-0.37726727141748734",
+        "scaled_feature_14": "0.6184392315238583",
+        "scaled_feature_15": "2.2480420669091155",
+        "scaled_feature_16": "-4.234067264631442",
+        "scaled_feature_17": "-3.696637842928544",
+        "scaled_feature_18": "-4.012255208167265",
+        "scaled_feature_19": "1.6405278248434687",
+        "scaled_feature_20": "-2.165119073452002"
+      },
+      "branch": "auto",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": -1.1590750924282394,
+          "scaled_value": -1.1493898225883528,
+          "contribution": 0.11471397953896562,
+          "left_tail": 0.1302367941712204,
+          "right_tail": 0.8916211293260473
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": -0.9199884374438398,
+          "scaled_value": -0.9265985564816955,
+          "contribution": -0.0,
+          "left_tail": 0.3524590163934426,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": -0.20364048566636067,
+          "scaled_value": -0.2007199955803888,
+          "contribution": -0.0,
+          "left_tail": 0.6375227686703097,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": -0.2160895030257884,
+          "scaled_value": -0.22993127291805351,
+          "contribution": 0.49546156194124746,
+          "left_tail": 0.3907103825136612,
+          "right_tail": 0.6092896174863388
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 2.3951991179016545,
+          "scaled_value": 2.4289437558680524,
+          "contribution": 3.4748850974533143,
+          "left_tail": 0.9690346083788707,
+          "right_tail": 0.030965391621129327
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 19.90038690536899,
+          "scaled_value": 38.055537944194626,
+          "contribution": 7.001245622069476,
+          "left_tail": 1.0,
+          "right_tail": 0.0009107468123861566
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": -0.27829494600614724,
+          "scaled_value": -0.283724564148263,
+          "contribution": -0.0,
+          "left_tail": 0.9116575591985429,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 1.520305243616004,
+          "scaled_value": 1.5285998939370449,
+          "contribution": 2.8581108956779433,
+          "left_tail": 0.9499089253187614,
+          "right_tail": 0.05737704918032787
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 0.5274481497208258,
+          "scaled_value": 0.5387733297605821,
+          "contribution": 1.399126801189775,
+          "left_tail": 0.7896174863387978,
+          "right_tail": 0.24681238615664844
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": -0.42048734791506204,
+          "scaled_value": -0.4290410974575091,
+          "contribution": -0.0,
+          "left_tail": 0.6621129326047359,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": -1.398087924648133,
+          "scaled_value": -1.3633168437373784,
+          "contribution": -0.0,
+          "left_tail": 0.075591985428051,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": 0.7446349057319681,
+          "scaled_value": 0.7584248446834341,
+          "contribution": 1.3176658547307942,
+          "left_tail": 0.7504553734061931,
+          "right_tail": 0.2677595628415301
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": -1.2616566657113093,
+          "scaled_value": -1.2620187105964342,
+          "contribution": 0.1260135347928989,
+          "left_tail": 0.12750455373406194,
+          "right_tail": 0.8816029143897997
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": -0.4003296658159391,
+          "scaled_value": -0.37726727141748734,
+          "contribution": 0.44021495617290324,
+          "left_tail": 0.38524590163934425,
+          "right_tail": 0.6438979963570127
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": 0.6226310328614728,
+          "scaled_value": 0.6184392315238583,
+          "contribution": 1.2329246262757037,
+          "left_tail": 0.7868852459016393,
+          "right_tail": 0.29143897996357016
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": 2.4144439679785683,
+          "scaled_value": 2.2480420669091155,
+          "contribution": 2.670512281783145,
+          "left_tail": 0.9836065573770492,
+          "right_tail": 0.0692167577413479
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": -4.147088295241055,
+          "scaled_value": -4.234067264631442,
+          "contribution": 5.902633333401366,
+          "left_tail": 0.00273224043715847,
+          "right_tail": 0.9981785063752276
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": -3.6377717938621887,
+          "scaled_value": -3.696637842928544,
+          "contribution": 7.001245622069476,
+          "left_tail": 0.0009107468123861566,
+          "right_tail": 0.9990892531876139
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": -3.9755045724961047,
+          "scaled_value": -4.012255208167265,
+          "contribution": 7.001245622069476,
+          "left_tail": 0.0009107468123861566,
+          "right_tail": 0.9990892531876139
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": 1.5806329341980432,
+          "scaled_value": 1.6405278248434687,
+          "contribution": 2.582405014272878,
+          "left_tail": 0.9253187613843351,
+          "right_tail": 0.075591985428051
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": -2.1266054668088588,
+          "scaled_value": -2.165119073452002,
+          "contribution": 2.582405014272878,
+          "left_tail": 0.075591985428051,
+          "right_tail": 1.0
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "c4de10c9ed4ebe4bc370a9cc87e7eec170a447cfa301421339b05813395cdd5d",
+      "artifact": "results\\week1-validation-raw\\cardio\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "cardio",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FP",
+      "row_id": "312",
+      "y_true": 0,
+      "anomaly_score": 43.932558572824334,
+      "threshold": 32.524434806744026,
+      "features": {
+        "scaled_feature_0": "1.0807204541906978",
+        "scaled_feature_1": "2.9445186278640274",
+        "scaled_feature_2": "1.0513313231265697",
+        "scaled_feature_3": "-1.0741225354413204",
+        "scaled_feature_4": "-0.4059469420210356",
+        "scaled_feature_5": "-0.03019233393195844",
+        "scaled_feature_6": "-0.283724564148263",
+        "scaled_feature_7": "-0.4979525845052919",
+        "scaled_feature_8": "0.5387733297605821",
+        "scaled_feature_9": "-0.4290410974575091",
+        "scaled_feature_10": "-0.9513048723557749",
+        "scaled_feature_11": "1.9874979686694094",
+        "scaled_feature_12": "-1.4057482556887364",
+        "scaled_feature_13": "1.9747751091001342",
+        "scaled_feature_14": "2.674078816427581",
+        "scaled_feature_15": "-0.4764062658350443",
+        "scaled_feature_16": "2.695137533784195",
+        "scaled_feature_17": "2.0279223772033195",
+        "scaled_feature_18": "2.406031548471496",
+        "scaled_feature_19": "1.1237643838617157",
+        "scaled_feature_20": "1.1551333604171297"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 1.0630826847435937,
+          "scaled_value": 1.0807204541906978,
+          "contribution": 1.728246063505729,
+          "left_tail": 0.8615664845173042,
+          "right_tail": 0.17759562841530055
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 2.8761626544879104,
+          "scaled_value": 2.9445186278640274,
+          "contribution": 4.92180408038964,
+          "left_tail": 0.9927140255009107,
+          "right_tail": 0.007285974499089253
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 1.1151177482762422,
+          "scaled_value": 1.0513313231265697,
+          "contribution": 3.5672584175843296,
+          "left_tail": 0.9717668488160291,
+          "right_tail": 0.028233151183970857
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": -1.052485749709935,
+          "scaled_value": -1.0741225354413204,
+          "contribution": 0.1900012434681827,
+          "left_tail": 0.1785063752276867,
+          "right_tail": 0.8269581056466302
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": -0.412511671035029,
+          "scaled_value": -0.4059469420210356,
+          "contribution": 0.8109302162163288,
+          "left_tail": 0.5619307832422586,
+          "right_tail": 0.4444444444444444
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": -0.06140064449540183,
+          "scaled_value": -0.03019233393195844,
+          "contribution": -0.0,
+          "left_tail": 0.9990892531876139,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": -0.27829494600614724,
+          "scaled_value": -0.283724564148263,
+          "contribution": -0.0,
+          "left_tail": 0.9116575591985429,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": -0.5137605770603492,
+          "scaled_value": -0.4979525845052919,
+          "contribution": 0.4388015283757561,
+          "left_tail": 0.3697632058287796,
+          "right_tail": 0.644808743169399
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 0.5274481497208258,
+          "scaled_value": 0.5387733297605821,
+          "contribution": 1.399126801189775,
+          "left_tail": 0.7896174863387978,
+          "right_tail": 0.24681238615664844
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": -0.42048734791506204,
+          "scaled_value": -0.4290410974575091,
+          "contribution": -0.0,
+          "left_tail": 0.6621129326047359,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": -0.9725501649882548,
+          "scaled_value": -0.9513048723557749,
+          "contribution": 0.17037138742329658,
+          "left_tail": 0.16029143897996356,
+          "right_tail": 0.843351548269581
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": 1.9625473566054483,
+          "scaled_value": 1.9874979686694094,
+          "contribution": 4.110873864173311,
+          "left_tail": 0.9854280510018215,
+          "right_tail": 0.01639344262295082
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": -1.4042044252977157,
+          "scaled_value": -1.4057482556887364,
+          "contribution": 0.03994957615930908,
+          "left_tail": 0.058287795992714025,
+          "right_tail": 0.9608378870673953
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": 1.9097290090979495,
+          "scaled_value": 1.9747751091001342,
+          "contribution": 3.7054087560651467,
+          "left_tail": 0.982695810564663,
+          "right_tail": 0.02459016393442623
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": 2.686669815907985,
+          "scaled_value": 2.674078816427581,
+          "contribution": 4.110873864173311,
+          "left_tail": 0.9927140255009107,
+          "right_tail": 0.01639344262295082
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": -0.48827888518542284,
+          "scaled_value": -0.4764062658350443,
+          "contribution": -0.0,
+          "left_tail": 0.7468123861566485,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": 2.645971822168692,
+          "scaled_value": 2.695137533784195,
+          "contribution": 5.391807709635375,
+          "left_tail": 0.9954462659380692,
+          "right_tail": 0.004553734061930784
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": 1.9808598811577178,
+          "scaled_value": 2.0279223772033195,
+          "contribution": 4.516338972281476,
+          "left_tail": 0.9927140255009107,
+          "right_tail": 0.01092896174863388
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": 2.36948283805024,
+          "scaled_value": 2.406031548471496,
+          "contribution": 5.614951260949585,
+          "left_tail": 0.9963570127504554,
+          "right_tail": 0.0036429872495446266
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": 1.0796279308772208,
+          "scaled_value": 1.1237643838617157,
+          "contribution": 2.2476554309631114,
+          "left_tail": 0.8979963570127505,
+          "right_tail": 0.10564663023679417
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": 1.1400175279285745,
+          "scaled_value": 1.1551333604171297,
+          "contribution": 0.9681594002706746,
+          "left_tail": 1.0,
+          "right_tail": 0.3797814207650273
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "c4de10c9ed4ebe4bc370a9cc87e7eec170a447cfa301421339b05813395cdd5d",
+      "artifact": "results\\week1-validation-raw\\cardio\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "cardio",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FN",
+      "row_id": "1728",
+      "y_true": 1,
+      "anomaly_score": 19.168179767890106,
+      "threshold": 32.524434806744026,
+      "features": {
+        "scaled_feature_0": "0.33735036193101436",
+        "scaled_feature_1": "-0.9265985564816955",
+        "scaled_feature_2": "-0.2007199955803888",
+        "scaled_feature_3": "-1.662944941358031",
+        "scaled_feature_4": "-0.6796579881195829",
+        "scaled_feature_5": "-0.03019233393195844",
+        "scaled_feature_6": "-0.283724564148263",
+        "scaled_feature_7": "1.3497864399568387",
+        "scaled_feature_8": "-1.234173072068946",
+        "scaled_feature_9": "3.820535530281517",
+        "scaled_feature_10": "-0.6052148163952281",
+        "scaled_feature_11": "0.0637313398217959",
+        "scaled_feature_12": "-0.830830075319528",
+        "scaled_feature_13": "-1.1612813982566945",
+        "scaled_feature_14": "-0.7519871584119568",
+        "scaled_feature_15": "-0.4764062658350443",
+        "scaled_feature_16": "0.058360486599483695",
+        "scaled_feature_17": "0.20647139807045395",
+        "scaled_feature_18": "0.10381999445976615",
+        "scaled_feature_19": "-0.7021331076071442",
+        "scaled_feature_20": "1.1551333604171297"
+      },
+      "branch": "left",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 0.322363425686316,
+          "scaled_value": 0.33735036193101436,
+          "contribution": 0.42896307937546824,
+          "left_tail": 0.651183970856102,
+          "right_tail": 0.3743169398907104
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": -0.9199884374438398,
+          "scaled_value": -0.9265985564816955,
+          "contribution": 1.0428209290396941,
+          "left_tail": 0.3524590163934426,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": -0.20364048566636067,
+          "scaled_value": -0.2007199955803888,
+          "contribution": 0.4501652870260713,
+          "left_tail": 0.6375227686703097,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": -1.635871141309735,
+          "scaled_value": -1.662944941358031,
+          "contribution": 2.2563134937062257,
+          "left_tail": 0.10473588342440801,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": -0.6835984744007735,
+          "scaled_value": -0.6796579881195829,
+          "contribution": 0.6026506875342683,
+          "left_tail": 0.5473588342440802,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": -0.06140064449540183,
+          "scaled_value": -0.03019233393195844,
+          "contribution": 0.000911161794245659,
+          "left_tail": 0.9990892531876139,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": -0.27829494600614724,
+          "scaled_value": -0.283724564148263,
+          "contribution": 0.0924908427542553,
+          "left_tail": 0.9116575591985429,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 1.340828847673973,
+          "scaled_value": 1.3497864399568387,
+          "contribution": 0.07368771579115914,
+          "left_tail": 0.9289617486338798,
+          "right_tail": 0.07832422586520947
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": -1.2097341781461302,
+          "scaled_value": -1.234173072068946,
+          "contribution": 2.9581943542349256,
+          "left_tail": 0.05191256830601093,
+          "right_tail": 0.9672131147540983
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": 3.8740923649581007,
+          "scaled_value": 3.820535530281517,
+          "contribution": 0.02676671104443067,
+          "left_tail": 0.9735883424408015,
+          "right_tail": 0.0273224043715847
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": -0.6150984468739572,
+          "scaled_value": -0.6052148163952281,
+          "contribution": 1.2711458390959014,
+          "left_tail": 0.28051001821493626,
+          "right_tail": 0.7249544626593807
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": 0.056249607412174996,
+          "scaled_value": 0.0637313398217959,
+          "contribution": 0.638217518529011,
+          "left_tail": 0.5282331511839709,
+          "right_tail": 0.4781420765027322
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": -0.8340133869520897,
+          "scaled_value": -0.830830075319528,
+          "contribution": 1.2518526361612226,
+          "left_tail": 0.2859744990892532,
+          "right_tail": 0.7358834244080146
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": -1.1703492241205686,
+          "scaled_value": -1.1612813982566945,
+          "contribution": 2.0959708436310467,
+          "left_tail": 0.12295081967213115,
+          "right_tail": 0.8879781420765027
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": -0.7533948225028685,
+          "scaled_value": -0.7519871584119568,
+          "contribution": 1.03253806208411,
+          "left_tail": 0.3561020036429873,
+          "right_tail": 0.8060109289617486
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": -0.48827888518542284,
+          "scaled_value": -0.4764062658350443,
+          "contribution": 0.2919412818111771,
+          "left_tail": 0.7468123861566485,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": 0.06100204297737269,
+          "scaled_value": 0.058360486599483695,
+          "contribution": 0.6521066306896781,
+          "left_tail": 0.5209471766848816,
+          "right_tail": 0.4990892531876138
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": 0.19311343910592937,
+          "scaled_value": 0.20647139807045395,
+          "contribution": 0.5413411676919412,
+          "left_tail": 0.5819672131147541,
+          "right_tail": 0.4471766848816029
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": 0.09356344078905118,
+          "scaled_value": 0.10381999445976615,
+          "contribution": 0.6177389871854703,
+          "left_tail": 0.5391621129326047,
+          "right_tail": 0.4981785063752277
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": -0.6905897475230182,
+          "scaled_value": -0.7021331076071442,
+          "contribution": 2.842362538709804,
+          "left_tail": 0.058287795992714025,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": 1.1400175279285745,
+          "scaled_value": 1.1551333604171297,
+          "contribution": -0.0,
+          "left_tail": 1.0,
+          "right_tail": 0.3797814207650273
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "c4de10c9ed4ebe4bc370a9cc87e7eec170a447cfa301421339b05813395cdd5d",
+      "artifact": "results\\week1-validation-raw\\cardio\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "mammography",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "3337",
+      "y_true": 1,
+      "anomaly_score": 20.07869418912402,
+      "threshold": 11.734554049458387,
+      "features": {
+        "scaled_feature_0": "1.8902057965496102",
+        "scaled_feature_1": "1.0346402879757843",
+        "scaled_feature_2": "-0.5291635871027222",
+        "scaled_feature_3": "2.964650244215385",
+        "scaled_feature_4": "13.664091667588972",
+        "scaled_feature_5": "0.686743474128072"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 1.8069748,
+          "scaled_value": 1.8902057965496102,
+          "contribution": 3.590849362484563,
+          "left_tail": 0.9724251006111194,
+          "right_tail": 0.027574899388880608
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 1.0426766,
+          "scaled_value": 1.0346402879757843,
+          "contribution": 2.399386919852991,
+          "left_tail": 0.9095245193024296,
+          "right_tail": 0.09077358771799075
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": -0.54654991,
+          "scaled_value": -0.5291635871027222,
+          "contribution": 0.35695179592052484,
+          "left_tail": 0.31137278282903563,
+          "right_tail": 0.6998062304367267
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 3.0016598,
+          "scaled_value": 2.964650244215385,
+          "contribution": 5.410007805900733,
+          "left_tail": 0.9956774482039052,
+          "right_tail": 0.004471605306304963
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 13.750423,
+          "scaled_value": 13.664091667588972,
+          "contribution": 7.424910826442997,
+          "left_tail": 0.9997018929795797,
+          "right_tail": 0.0005962140408406618
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 0.69057261,
+          "scaled_value": 0.686743474128072,
+          "contribution": 0.896587478522209,
+          "left_tail": 0.5926367565956179,
+          "right_tail": 0.40795945744522283
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "f6687993295e98009111fee0089c22fc5749b64a8c8d5a803518d6aa6eb6bfcb",
+      "artifact": "results\\week1-validation-raw\\mammography\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "mammography",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "7822",
+      "y_true": 1,
+      "anomaly_score": 20.077750869998727,
+      "threshold": 11.734554049458387,
+      "features": {
+        "scaled_feature_0": "2.3651434859311697",
+        "scaled_feature_1": "0.2093788818780525",
+        "scaled_feature_2": "-0.5291635871027222",
+        "scaled_feature_3": "2.964650244215385",
+        "scaled_feature_4": "13.664091667588972",
+        "scaled_feature_5": "0.9584410449036049"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 2.2592272,
+          "scaled_value": 2.3651434859311697,
+          "contribution": 3.898550301826836,
+          "left_tail": 0.9797287226114175,
+          "right_tail": 0.0202712773885825
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 0.21546301,
+          "scaled_value": 0.2093788818780525,
+          "contribution": 1.7103532786188378,
+          "left_tail": 0.8202414666865405,
+          "right_tail": 0.1808019078849307
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": -0.54654991,
+          "scaled_value": -0.5291635871027222,
+          "contribution": 0.35695179592052484,
+          "left_tail": 0.31137278282903563,
+          "right_tail": 0.6998062304367267
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 3.0016598,
+          "scaled_value": 2.964650244215385,
+          "contribution": 5.410007805900733,
+          "left_tail": 0.9956774482039052,
+          "right_tail": 0.004471605306304963
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 13.750423,
+          "scaled_value": 13.664091667588972,
+          "contribution": 7.424910826442997,
+          "left_tail": 0.9997018929795797,
+          "right_tail": 0.0005962140408406618
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 0.96176503,
+          "scaled_value": 0.9584410449036049,
+          "contribution": 1.2769768612887984,
+          "left_tail": 0.7232076315397228,
+          "right_tail": 0.27887911760321954
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "f6687993295e98009111fee0089c22fc5749b64a8c8d5a803518d6aa6eb6bfcb",
+      "artifact": "results\\week1-validation-raw\\mammography\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "mammography",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FP",
+      "row_id": "428",
+      "y_true": 0,
+      "anomaly_score": 16.228829017231647,
+      "threshold": 11.734554049458387,
+      "features": {
+        "scaled_feature_0": "1.8738409325905228",
+        "scaled_feature_1": "2.124691534706733",
+        "scaled_feature_2": "0.42474882696549815",
+        "scaled_feature_3": "1.9442572551474617",
+        "scaled_feature_4": "0.22840964795260796",
+        "scaled_feature_5": "1.2911942827690888"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 1.7913916,
+          "scaled_value": 1.8738409325905228,
+          "contribution": 3.585458513849687,
+          "left_tail": 0.9722760471009092,
+          "right_tail": 0.027723952899090774
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 2.1353064,
+          "scaled_value": 2.124691534706733,
+          "contribution": 3.012112533102362,
+          "left_tail": 0.9508123416306454,
+          "right_tail": 0.0491876583693546
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 0.44524439,
+          "scaled_value": 0.42474882696549815,
+          "contribution": 1.7370883713655256,
+          "left_tail": 0.835146817707557,
+          "right_tail": 0.1760321955582054
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 1.9716938,
+          "scaled_value": 1.9442572551474617,
+          "contribution": 3.8005698934666325,
+          "left_tail": 0.9777910269786854,
+          "right_tail": 0.022358026531524817
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 0.22907967,
+          "scaled_value": 0.22840964795260796,
+          "contribution": 1.6085439910396504,
+          "left_tail": 0.7998211357877478,
+          "right_tail": 0.2001788642122522
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 1.2938996,
+          "scaled_value": 1.2911942827690888,
+          "contribution": 2.485055714407789,
+          "left_tail": 0.9178715158741988,
+          "right_tail": 0.08332091220748249
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "f6687993295e98009111fee0089c22fc5749b64a8c8d5a803518d6aa6eb6bfcb",
+      "artifact": "results\\week1-validation-raw\\mammography\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "mammography",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FN",
+      "row_id": "8928",
+      "y_true": 1,
+      "anomaly_score": 3.4510480667119525,
+      "threshold": 11.734554049458387,
+      "features": {
+        "scaled_feature_0": "0.41949968789142",
+        "scaled_feature_1": "-0.34667962283165427",
+        "scaled_feature_2": "-0.4424442749841482",
+        "scaled_feature_3": "-0.8606740977944293",
+        "scaled_feature_4": "-0.374690591325245",
+        "scaled_feature_5": "-0.9526003081025884"
+      },
+      "branch": "left",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 0.40651663,
+          "scaled_value": 0.41949968789142,
+          "contribution": 0.24293872596264995,
+          "left_tail": 0.7843195707258906,
+          "right_tail": 0.2156804292741094
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": -0.34191087,
+          "scaled_value": -0.34667962283165427,
+          "contribution": 0.5507123309897032,
+          "left_tail": 0.5765389774929199,
+          "right_tail": 0.427932627813385
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": -0.45638679,
+          "scaled_value": -0.4424442749841482,
+          "contribution": 1.0464846427914107,
+          "left_tail": 0.3511700700551498,
+          "right_tail": 0.6722313310478462
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": -0.85955255,
+          "scaled_value": -0.8606740977944293,
+          "contribution": 0.6700153941051961,
+          "left_tail": 0.511700700551498,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": -0.37786573,
+          "scaled_value": -0.374690591325245,
+          "contribution": 0.27088157875779617,
+          "left_tail": 0.7627068117454167,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": -0.94572324,
+          "scaled_value": -0.9526003081025884,
+          "contribution": 0.6700153941051961,
+          "left_tail": 0.511700700551498,
+          "right_tail": 1.0
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "f6687993295e98009111fee0089c22fc5749b64a8c8d5a803518d6aa6eb6bfcb",
+      "artifact": "results\\week1-validation-raw\\mammography\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "satimage-2",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "5742",
+      "y_true": 1,
+      "anomaly_score": 108.35911234398722,
+      "threshold": 93.40486379009846,
+      "features": {
+        "scaled_feature_0": "-2.0928509893746625",
+        "scaled_feature_1": "-3.0345855584417882",
+        "scaled_feature_2": "2.487218498034318",
+        "scaled_feature_3": "4.531605244508308",
+        "scaled_feature_4": "-2.0874776986395975",
+        "scaled_feature_5": "-3.0255601700090446",
+        "scaled_feature_6": "2.188547487915205",
+        "scaled_feature_7": "4.561716392947585",
+        "scaled_feature_8": "-2.0726029441539486",
+        "scaled_feature_9": "-3.000664399034537",
+        "scaled_feature_10": "2.22001648218819",
+        "scaled_feature_11": "3.995937858836752",
+        "scaled_feature_12": "-2.0768922579654983",
+        "scaled_feature_13": "-3.0553183348060586",
+        "scaled_feature_14": "2.2914706174835673",
+        "scaled_feature_15": "4.3932805228232175",
+        "scaled_feature_16": "-2.080099792838841",
+        "scaled_feature_17": "-3.0474790431086967",
+        "scaled_feature_18": "1.9988865794830586",
+        "scaled_feature_19": "4.4040359286569934",
+        "scaled_feature_20": "-2.0778191416400094",
+        "scaled_feature_21": "-3.0285399568362537",
+        "scaled_feature_22": "1.652782222411231",
+        "scaled_feature_23": "4.218696593581892",
+        "scaled_feature_24": "-2.211534661108134",
+        "scaled_feature_25": "-3.0458249255021475",
+        "scaled_feature_26": "1.6288665326171132",
+        "scaled_feature_27": "4.418015875877286",
+        "scaled_feature_28": "-2.213714063722512",
+        "scaled_feature_29": "-2.8981364323181977",
+        "scaled_feature_30": "1.3238390806903892",
+        "scaled_feature_31": "4.241332193151278",
+        "scaled_feature_32": "-2.2095576745345653",
+        "scaled_feature_33": "-2.8772076748180555",
+        "scaled_feature_34": "1.6422285253752078",
+        "scaled_feature_35": "4.250349004689151"
+      },
+      "branch": "auto",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 46.0,
+          "scaled_value": -2.0928509893746625,
+          "contribution": 0.004029942126415511,
+          "left_tail": 0.008905486929043378,
+          "right_tail": 0.9959781671933352
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 32.0,
+          "scaled_value": -3.0345855584417882,
+          "contribution": 5.110552450088016,
+          "left_tail": 0.006032749209997127,
+          "right_tail": 0.9965527147371445
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 138.0,
+          "scaled_value": 2.487218498034318,
+          "contribution": 0.0014374014261562592,
+          "left_tail": 0.9985636311404769,
+          "right_tail": 0.0017236426314277506
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 144.0,
+          "scaled_value": 4.531605244508308,
+          "contribution": 7.056462599143329,
+          "left_tail": 0.9994254524561907,
+          "right_tail": 0.0008618213157138753
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 46.0,
+          "scaled_value": -2.0874776986395975,
+          "contribution": 0.0037415499110064697,
+          "left_tail": 0.008618213157138753,
+          "right_tail": 0.9962654409652398
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 32.0,
+          "scaled_value": -3.0255601700090446,
+          "contribution": 5.447024686709229,
+          "left_tail": 0.0043091065785693765,
+          "right_tail": 0.9971272622809537
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 133.0,
+          "scaled_value": 2.188547487915205,
+          "contribution": 0.0023008350673649055,
+          "left_tail": 0.997701809824763,
+          "right_tail": 0.0034472852628555013
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 144.0,
+          "scaled_value": 4.561716392947585,
+          "contribution": 7.056462599143329,
+          "left_tail": 0.9994254524561907,
+          "right_tail": 0.0008618213157138753
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 46.0,
+          "scaled_value": -2.0726029441539486,
+          "contribution": 0.004606976187435343,
+          "left_tail": 0.01005458201666188,
+          "right_tail": 0.995403619649526
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": 32.0,
+          "scaled_value": -3.000664399034537,
+          "contribution": 5.110552450088016,
+          "left_tail": 0.006032749209997127,
+          "right_tail": 0.9959781671933352
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": 133.0,
+          "scaled_value": 2.22001648218819,
+          "contribution": 0.0014374014261562592,
+          "left_tail": 0.9985636311404769,
+          "right_tail": 0.002298190175237001
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": 136.0,
+          "scaled_value": 3.995937858836752,
+          "contribution": 5.957850310475219,
+          "left_tail": 0.9974145360528583,
+          "right_tail": 0.002585463947141626
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": 46.0,
+          "scaled_value": -2.0768922579654983,
+          "contribution": 0.005762044176094597,
+          "left_tail": 0.009480034472852629,
+          "right_tail": 0.9942545245619075
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": 32.0,
+          "scaled_value": -3.0553183348060586,
+          "contribution": 5.516017558196181,
+          "left_tail": 0.004021832806664752,
+          "right_tail": 0.9971272622809537
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": 135.0,
+          "scaled_value": 2.2914706174835673,
+          "contribution": 0.001725129812546413,
+          "left_tail": 0.9982763573685722,
+          "right_tail": 0.002010916403332376
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": 142.0,
+          "scaled_value": 4.3932805228232175,
+          "contribution": 6.768780526691549,
+          "left_tail": 0.9991381786842861,
+          "right_tail": 0.0011490950876185005
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": 46.0,
+          "scaled_value": -2.080099792838841,
+          "contribution": 0.006340078874270139,
+          "left_tail": 0.009767308244757253,
+          "right_tail": 0.9936799770180983
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": 32.0,
+          "scaled_value": -3.0474790431086967,
+          "contribution": 5.264703129915274,
+          "left_tail": 0.005170927894283252,
+          "right_tail": 0.9965527147371445
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": 130.0,
+          "scaled_value": 1.9988865794830586,
+          "contribution": 0.003165014870534058,
+          "left_tail": 0.9968399885090491,
+          "right_tail": 0.005170927894283252
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": 142.0,
+          "scaled_value": 4.4040359286569934,
+          "contribution": 7.056462599143329,
+          "left_tail": 0.9994254524561907,
+          "right_tail": 0.0008618213157138753
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": 46.0,
+          "scaled_value": -2.0778191416400094,
+          "contribution": 0.005184343409016994,
+          "left_tail": 0.008618213157138753,
+          "right_tail": 0.9948290721057167
+        },
+        {
+          "name": "feature_21",
+          "original_column": 21,
+          "raw_value": 32.0,
+          "scaled_value": -3.0285399568362537,
+          "contribution": 5.321861543755223,
+          "left_tail": 0.004883654122378627,
+          "right_tail": 0.9959781671933352
+        },
+        {
+          "name": "feature_22",
+          "original_column": 22,
+          "raw_value": 124.0,
+          "scaled_value": 1.652782222411231,
+          "contribution": 0.019142115806548437,
+          "left_tail": 0.9810399310542948,
+          "right_tail": 0.028727377190462512
+        },
+        {
+          "name": "feature_23",
+          "original_column": 23,
+          "raw_value": 139.0,
+          "scaled_value": 4.218696593581892,
+          "contribution": 6.545636975377339,
+          "left_tail": 0.9988509049123815,
+          "right_tail": 0.0014363688595231256
+        },
+        {
+          "name": "feature_24",
+          "original_column": 24,
+          "raw_value": 44.0,
+          "scaled_value": -2.211534661108134,
+          "contribution": 0.001725129812546413,
+          "left_tail": 0.006320022981901752,
+          "right_tail": 0.9982763573685722
+        },
+        {
+          "name": "feature_25",
+          "original_column": 25,
+          "raw_value": 31.0,
+          "scaled_value": -3.0458249255021475,
+          "contribution": 5.957850310475219,
+          "left_tail": 0.002585463947141626,
+          "right_tail": 0.9982763573685722
+        },
+        {
+          "name": "feature_26",
+          "original_column": 26,
+          "raw_value": 124.0,
+          "scaled_value": 1.6288665326171132,
+          "contribution": 0.020314105392793158,
+          "left_tail": 0.9798908359666763,
+          "right_tail": 0.03418557885665039
+        },
+        {
+          "name": "feature_27",
+          "original_column": 27,
+          "raw_value": 143.0,
+          "scaled_value": 4.418015875877286,
+          "contribution": 6.768780526691549,
+          "left_tail": 0.9991381786842861,
+          "right_tail": 0.0011490950876185005
+        },
+        {
+          "name": "feature_28",
+          "original_column": 28,
+          "raw_value": 44.0,
+          "scaled_value": -2.213714063722512,
+          "contribution": 0.002012941010388678,
+          "left_tail": 0.005458201666187877,
+          "right_tail": 0.9979890835966676
+        },
+        {
+          "name": "feature_29",
+          "original_column": 29,
+          "raw_value": 34.0,
+          "scaled_value": -2.8981364323181977,
+          "contribution": 4.689338985011712,
+          "left_tail": 0.009192760700948004,
+          "right_tail": 0.9945417983338122
+        },
+        {
+          "name": "feature_30",
+          "original_column": 30,
+          "raw_value": 119.0,
+          "scaled_value": 1.3238390806903892,
+          "contribution": 0.07918125751258193,
+          "left_tail": 0.9238724504452743,
+          "right_tail": 0.09796035621947716
+        },
+        {
+          "name": "feature_31",
+          "original_column": 31,
+          "raw_value": 140.0,
+          "scaled_value": 4.241332193151278,
+          "contribution": 7.056462599143329,
+          "left_tail": 0.9991381786842861,
+          "right_tail": 0.0008618213157138753
+        },
+        {
+          "name": "feature_32",
+          "original_column": 32,
+          "raw_value": 44.0,
+          "scaled_value": -2.2095576745345653,
+          "contribution": 0.0014374014261562592,
+          "left_tail": 0.005458201666187877,
+          "right_tail": 0.9985636311404769
+        },
+        {
+          "name": "feature_33",
+          "original_column": 33,
+          "raw_value": 34.0,
+          "scaled_value": -2.8772076748180555,
+          "contribution": 4.721087683326293,
+          "left_tail": 0.008905486929043378,
+          "right_tail": 0.9942545245619075
+        },
+        {
+          "name": "feature_34",
+          "original_column": 34,
+          "raw_value": 124.0,
+          "scaled_value": 1.6422285253752078,
+          "contribution": 0.020900615673535797,
+          "left_tail": 0.979316288422867,
+          "right_tail": 0.033611031312841134
+        },
+        {
+          "name": "feature_35",
+          "original_column": 35,
+          "raw_value": 140.0,
+          "scaled_value": 4.250349004689151,
+          "contribution": 6.768780526691549,
+          "left_tail": 0.9988509049123815,
+          "right_tail": 0.0011490950876185005
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "c3d2b2bd1b6dcf53567aba6b61118d054e7942edde1705129b35e94980f83ae1",
+      "artifact": "results\\week1-validation-raw\\satimage-2\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "satimage-2",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "5754",
+      "y_true": 1,
+      "anomaly_score": 104.40860652437297,
+      "threshold": 93.40486379009846,
+      "features": {
+        "scaled_feature_0": "-2.2567570424488106",
+        "scaled_feature_1": "-3.088789323413263",
+        "scaled_feature_2": "2.0557604211655494",
+        "scaled_feature_3": "4.39260188844499",
+        "scaled_feature_4": "-2.2521951387158627",
+        "scaled_feature_5": "-3.1886780061236775",
+        "scaled_feature_6": "2.373219445060474",
+        "scaled_feature_7": "4.701271386895413",
+        "scaled_feature_8": "-2.237669541769943",
+        "scaled_feature_9": "-3.0549480415321812",
+        "scaled_feature_10": "2.4058110512611357",
+        "scaled_feature_11": "4.413427782249461",
+        "scaled_feature_12": "-1.7495656880384869",
+        "scaled_feature_13": "-2.836930069377033",
+        "scaled_feature_14": "1.2514795390804547",
+        "scaled_feature_15": "3.422529125203295",
+        "scaled_feature_16": "-2.327162360501637",
+        "scaled_feature_17": "-3.102080656970093",
+        "scaled_feature_18": "2.551259917008746",
+        "scaled_feature_19": "4.473489329045047",
+        "scaled_feature_20": "-2.0778191416400094",
+        "scaled_feature_21": "-3.1923045795896052",
+        "scaled_feature_22": "2.209006325942377",
+        "scaled_feature_23": "4.218696593581892",
+        "scaled_feature_24": "-1.6403979183737014",
+        "scaled_feature_25": "-2.2914658671120387",
+        "scaled_feature_26": "0.40096424359007155",
+        "scaled_feature_27": "1.4591972955113839",
+        "scaled_feature_28": "-1.8863276883970004",
+        "scaled_feature_29": "-2.735911131681421",
+        "scaled_feature_30": "1.5699653589745142",
+        "scaled_feature_31": "3.479175829016818",
+        "scaled_feature_32": "-2.2095576745345653",
+        "scaled_feature_33": "-2.985024175429412",
+        "scaled_feature_34": "1.8890618243888457",
+        "scaled_feature_35": "4.042022814866617"
+      },
+      "branch": "auto",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 44.0,
+          "scaled_value": -2.2567570424488106,
+          "contribution": 0.0023008350673649055,
+          "left_tail": 0.004021832806664752,
+          "right_tail": 0.997701809824763
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 31.0,
+          "scaled_value": -3.088789323413263,
+          "contribution": 5.670168238023439,
+          "left_tail": 0.0034472852628555013,
+          "right_tail": 0.9991381786842861
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 131.0,
+          "scaled_value": 2.0557604211655494,
+          "contribution": 0.004318417535887557,
+          "left_tail": 0.9956908934214306,
+          "right_tail": 0.004883654122378627
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 142.0,
+          "scaled_value": 4.39260188844499,
+          "contribution": 6.768780526691549,
+          "left_tail": 0.9988509049123815,
+          "right_tail": 0.0011490950876185005
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 44.0,
+          "scaled_value": -2.2521951387158627,
+          "contribution": 0.0014374014261562592,
+          "left_tail": 0.0037345590347601263,
+          "right_tail": 0.9985636311404769
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 29.0,
+          "scaled_value": -3.1886780061236775,
+          "contribution": 6.768780526691549,
+          "left_tail": 0.0011490950876185005,
+          "right_tail": 0.9997127262280954
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 136.0,
+          "scaled_value": 2.373219445060474,
+          "contribution": 0.001149755803577513,
+          "left_tail": 0.9988509049123815,
+          "right_tail": 0.0011490950876185005
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 146.0,
+          "scaled_value": 4.701271386895413,
+          "contribution": 7.461927707251493,
+          "left_tail": 1.0,
+          "right_tail": 0.0005745475438092502
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 44.0,
+          "scaled_value": -2.237669541769943,
+          "contribution": 0.002012941010388678,
+          "left_tail": 0.004596380350474002,
+          "right_tail": 0.9979890835966676
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": 31.0,
+          "scaled_value": -3.0549480415321812,
+          "contribution": 5.516017558196181,
+          "left_tail": 0.004021832806664752,
+          "right_tail": 0.9974145360528583
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": 136.0,
+          "scaled_value": 2.4058110512611357,
+          "contribution": 0.0005747126594968757,
+          "left_tail": 0.9994254524561907,
+          "right_tail": 0.0005745475438092502
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": 142.0,
+          "scaled_value": 4.413427782249461,
+          "contribution": 6.363315418583384,
+          "left_tail": 0.9988509049123815,
+          "right_tail": 0.0017236426314277506
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": 50.0,
+          "scaled_value": -1.7495656880384869,
+          "contribution": 0.019727938904731842,
+          "left_tail": 0.032461936225222636,
+          "right_tail": 0.9804653835104855
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": 36.0,
+          "scaled_value": -2.836930069377033,
+          "contribution": 4.977021057463493,
+          "left_tail": 0.0068945705257110025,
+          "right_tail": 0.993105429474289
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": 118.0,
+          "scaled_value": 1.2514795390804547,
+          "contribution": 0.10884578673606149,
+          "left_tail": 0.8968687158862396,
+          "right_tail": 0.13300775639184143
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": 128.0,
+          "scaled_value": 3.422529125203295,
+          "contribution": 5.516017558196181,
+          "left_tail": 0.9959781671933352,
+          "right_tail": 0.004021832806664752
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": 43.0,
+          "scaled_value": -2.327162360501637,
+          "contribution": 0.002012941010388678,
+          "left_tail": 0.002872737719046251,
+          "right_tail": 0.9979890835966676
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": 31.0,
+          "scaled_value": -3.102080656970093,
+          "contribution": 5.670168238023439,
+          "left_tail": 0.0034472852628555013,
+          "right_tail": 0.9979890835966676
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": 139.0,
+          "scaled_value": 2.551259917008746,
+          "contribution": -0.0,
+          "left_tail": 1.0,
+          "right_tail": 0.0002872737719046251
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": 143.0,
+          "scaled_value": 4.473489329045047,
+          "contribution": 7.461927707251493,
+          "left_tail": 0.9994254524561907,
+          "right_tail": 0.0005745475438092502
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": 46.0,
+          "scaled_value": -2.0778191416400094,
+          "contribution": 0.005184343409016994,
+          "left_tail": 0.008618213157138753,
+          "right_tail": 0.9948290721057167
+        },
+        {
+          "name": "feature_21",
+          "original_column": 21,
+          "raw_value": 29.0,
+          "scaled_value": -3.1923045795896052,
+          "contribution": 5.8524897948173935,
+          "left_tail": 0.002872737719046251,
+          "right_tail": 0.9994254524561907
+        },
+        {
+          "name": "feature_22",
+          "original_column": 22,
+          "raw_value": 133.0,
+          "scaled_value": 2.209006325942377,
+          "contribution": 0.001725129812546413,
+          "left_tail": 0.9982763573685722,
+          "right_tail": 0.002298190175237001
+        },
+        {
+          "name": "feature_23",
+          "original_column": 23,
+          "raw_value": 139.0,
+          "scaled_value": 4.218696593581892,
+          "contribution": 6.545636975377339,
+          "left_tail": 0.9988509049123815,
+          "right_tail": 0.0014363688595231256
+        },
+        {
+          "name": "feature_24",
+          "original_column": 24,
+          "raw_value": 51.0,
+          "scaled_value": -1.6403979183737014,
+          "contribution": 0.038060800074128445,
+          "left_tail": 0.04481470841712152,
+          "right_tail": 0.9626544096523988
+        },
+        {
+          "name": "feature_25",
+          "original_column": 25,
+          "raw_value": 45.0,
+          "scaled_value": -2.2914658671120387,
+          "contribution": 4.147741702578968,
+          "left_tail": 0.01580005745475438,
+          "right_tail": 0.9853490376328641
+        },
+        {
+          "name": "feature_26",
+          "original_column": 26,
+          "raw_value": 104.0,
+          "scaled_value": 0.40096424359007155,
+          "contribution": 0.48045739044707586,
+          "left_tail": 0.6185004309106579,
+          "right_tail": 0.42602700373455904
+        },
+        {
+          "name": "feature_27",
+          "original_column": 27,
+          "raw_value": 100.0,
+          "scaled_value": 1.4591972955113839,
+          "contribution": 3.03111090840818,
+          "left_tail": 0.967825337546682,
+          "right_tail": 0.048261993679977015
+        },
+        {
+          "name": "feature_28",
+          "original_column": 28,
+          "raw_value": 48.0,
+          "scaled_value": -1.8863276883970004,
+          "contribution": 0.01388509435374688,
+          "left_tail": 0.01580005745475438,
+          "right_tail": 0.986210858948578
+        },
+        {
+          "name": "feature_29",
+          "original_column": 29,
+          "raw_value": 37.0,
+          "scaled_value": -2.735911131681421,
+          "contribution": 4.491513241681792,
+          "left_tail": 0.01120367710428038,
+          "right_tail": 0.990807239299052
+        },
+        {
+          "name": "feature_30",
+          "original_column": 30,
+          "raw_value": 123.0,
+          "scaled_value": 1.5699653589745142,
+          "contribution": 0.03122062470552528,
+          "left_tail": 0.9692617064062051,
+          "right_tail": 0.04136742315426602
+        },
+        {
+          "name": "feature_31",
+          "original_column": 31,
+          "raw_value": 129.0,
+          "scaled_value": 3.479175829016818,
+          "contribution": 5.516017558196181,
+          "left_tail": 0.9965527147371445,
+          "right_tail": 0.004021832806664752
+        },
+        {
+          "name": "feature_32",
+          "original_column": 32,
+          "raw_value": 44.0,
+          "scaled_value": -2.2095576745345653,
+          "contribution": 0.0014374014261562592,
+          "left_tail": 0.005458201666187877,
+          "right_tail": 0.9985636311404769
+        },
+        {
+          "name": "feature_33",
+          "original_column": 33,
+          "raw_value": 32.0,
+          "scaled_value": -2.985024175429412,
+          "contribution": 5.159342614257448,
+          "left_tail": 0.005745475438092502,
+          "right_tail": 0.9962654409652398
+        },
+        {
+          "name": "feature_34",
+          "original_column": 34,
+          "raw_value": 128.0,
+          "scaled_value": 1.8890618243888457,
+          "contribution": 0.0074971516096685965,
+          "left_tail": 0.9925308819304798,
+          "right_tail": 0.01177822464808963
+        },
+        {
+          "name": "feature_35",
+          "original_column": 35,
+          "raw_value": 137.0,
+          "scaled_value": 4.042022814866617,
+          "contribution": 6.768780526691549,
+          "left_tail": 0.9988509049123815,
+          "right_tail": 0.0011490950876185005
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "c3d2b2bd1b6dcf53567aba6b61118d054e7942edde1705129b35e94980f83ae1",
+      "artifact": "results\\week1-validation-raw\\satimage-2\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "satimage-2",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FP",
+      "row_id": "353",
+      "y_true": 0,
+      "anomaly_score": 164.1143212836772,
+      "threshold": 93.40486379009846,
+      "features": {
+        "scaled_feature_0": "2.0867533640161158",
+        "scaled_feature_1": "2.331587173734188",
+        "scaled_feature_2": "2.3639447617860987",
+        "scaled_feature_3": "1.8210398012736237",
+        "scaled_feature_4": "1.7010234231145012",
+        "scaled_feature_5": "1.7592296893535295",
+        "scaled_feature_6": "1.696088935527821",
+        "scaled_feature_7": "1.3519515321475495",
+        "scaled_feature_8": "1.3937956057819387",
+        "scaled_feature_9": "1.7762961407581663",
+        "scaled_feature_10": "1.7245642979936675",
+        "scaled_feature_11": "1.3518350105562624",
+        "scaled_feature_12": "1.687363296195133",
+        "scaled_feature_13": "2.076805902776037",
+        "scaled_feature_14": "2.536174400637241",
+        "scaled_feature_15": "1.9664020287734119",
+        "scaled_feature_16": "1.3787761544403037",
+        "scaled_feature_17": "2.085072659862552",
+        "scaled_feature_18": "2.551259917008746",
+        "scaled_feature_19": "1.6953533135229168",
+        "scaled_feature_20": "1.3974624460831029",
+        "scaled_feature_21": "1.8298105181798394",
+        "scaled_feature_22": "2.209006325942377",
+        "scaled_feature_23": "1.706208618174447",
+        "scaled_feature_24": "1.7864225380328926",
+        "scaled_feature_25": "2.073040113573589",
+        "scaled_feature_26": "2.242817677130634",
+        "scaled_feature_27": "2.009675170928296",
+        "scaled_feature_28": "1.3875360648581172",
+        "scaled_feature_29": "2.076772787209616",
+        "scaled_feature_30": "2.246812624255858",
+        "scaled_feature_31": "1.7470022741657718",
+        "scaled_feature_32": "1.4031187739256992",
+        "scaled_feature_33": "1.8128101017759504",
+        "scaled_feature_34": "1.8890618243888457",
+        "scaled_feature_35": "1.7504347268187395"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 97.0,
+          "scaled_value": 2.0867533640161158,
+          "contribution": 4.223249255087113,
+          "left_tail": 0.9959781671933352,
+          "right_tail": 0.01465096236713588
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 131.0,
+          "scaled_value": 2.331587173734188,
+          "contribution": 8.15507488781144,
+          "left_tail": 0.9997127262280954,
+          "right_tail": 0.0002872737719046251
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 136.0,
+          "scaled_value": 2.3639447617860987,
+          "contribution": 6.209164738756125,
+          "left_tail": 0.9982763573685722,
+          "right_tail": 0.002010916403332376
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 105.0,
+          "scaled_value": 1.8210398012736237,
+          "contribution": 4.223249255087113,
+          "left_tail": 0.9870726802642918,
+          "right_tail": 0.01465096236713588
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 92.0,
+          "scaled_value": 1.7010234231145012,
+          "contribution": 2.734539888539153,
+          "left_tail": 0.9661016949152542,
+          "right_tail": 0.06492387245044527
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 120.0,
+          "scaled_value": 1.7592296893535295,
+          "contribution": 4.936199062943238,
+          "left_tail": 0.9956908934214306,
+          "right_tail": 0.007181844297615628
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 125.0,
+          "scaled_value": 1.696088935527821,
+          "contribution": 3.9209683832141797,
+          "left_tail": 0.9847744900890548,
+          "right_tail": 0.01982189026141913
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 98.0,
+          "scaled_value": 1.3519515321475495,
+          "contribution": 2.6059988029162193,
+          "left_tail": 0.9465670784257397,
+          "right_tail": 0.07382935937948865
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 88.0,
+          "scaled_value": 1.3937956057819387,
+          "contribution": 2.00447211936516,
+          "left_tail": 0.9178397012352772,
+          "right_tail": 0.13473139902326917
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": 120.0,
+          "scaled_value": 1.7762961407581663,
+          "contribution": 4.936199062943238,
+          "left_tail": 0.9962654409652398,
+          "right_tail": 0.007181844297615628
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": 125.0,
+          "scaled_value": 1.7245642979936675,
+          "contribution": 3.9355671826353325,
+          "left_tail": 0.9836253950014364,
+          "right_tail": 0.019534616489514506
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": 98.0,
+          "scaled_value": 1.3518350105562624,
+          "contribution": 2.6098974433318762,
+          "left_tail": 0.9439816144785981,
+          "right_tail": 0.07354208560758403
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": 92.0,
+          "scaled_value": 1.687363296195133,
+          "contribution": 2.6870147466763075,
+          "left_tail": 0.9600689457052571,
+          "right_tail": 0.06808388394139615
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": 126.0,
+          "scaled_value": 2.076805902776037,
+          "contribution": 5.957850310475219,
+          "left_tail": 0.9985636311404769,
+          "right_tail": 0.002585463947141626
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": 139.0,
+          "scaled_value": 2.536174400637241,
+          "contribution": 7.056462599143329,
+          "left_tail": 0.9997127262280954,
+          "right_tail": 0.0008618213157138753
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": 107.0,
+          "scaled_value": 1.9664020287734119,
+          "contribution": 4.4415028211071315,
+          "left_tail": 0.9896581442114335,
+          "right_tail": 0.01177822464808963
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": 88.0,
+          "scaled_value": 1.3787761544403037,
+          "contribution": 1.9980959022258835,
+          "left_tail": 0.9118069520252801,
+          "right_tail": 0.13559322033898305
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": 126.0,
+          "scaled_value": 2.085072659862552,
+          "contribution": 6.768780526691549,
+          "left_tail": 0.9994254524561907,
+          "right_tail": 0.0011490950876185005
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": 139.0,
+          "scaled_value": 2.551259917008746,
+          "contribution": 8.15507488781144,
+          "left_tail": 1.0,
+          "right_tail": 0.0002872737719046251
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": 103.0,
+          "scaled_value": 1.6953533135229168,
+          "contribution": 3.996191804451767,
+          "left_tail": 0.9864981327204826,
+          "right_tail": 0.018385521401896008
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": 88.0,
+          "scaled_value": 1.3974624460831029,
+          "contribution": 2.017347833725205,
+          "left_tail": 0.9138178684286125,
+          "right_tail": 0.13300775639184143
+        },
+        {
+          "name": "feature_21",
+          "original_column": 21,
+          "raw_value": 121.0,
+          "scaled_value": 1.8298105181798394,
+          "contribution": 5.590125530349902,
+          "left_tail": 0.9979890835966676,
+          "right_tail": 0.0037345590347601263
+        },
+        {
+          "name": "feature_22",
+          "original_column": 22,
+          "raw_value": 133.0,
+          "scaled_value": 2.209006325942377,
+          "contribution": 6.075633346131603,
+          "left_tail": 0.9982763573685722,
+          "right_tail": 0.002298190175237001
+        },
+        {
+          "name": "feature_23",
+          "original_column": 23,
+          "raw_value": 103.0,
+          "scaled_value": 1.706208618174447,
+          "contribution": 4.060730325589338,
+          "left_tail": 0.9873599540361965,
+          "right_tail": 0.017236426314277506
+        },
+        {
+          "name": "feature_24",
+          "original_column": 24,
+          "raw_value": 93.0,
+          "scaled_value": 1.7864225380328926,
+          "contribution": 3.2498001093730093,
+          "left_tail": 0.9773053720195346,
+          "right_tail": 0.03878195920712439
+        },
+        {
+          "name": "feature_25",
+          "original_column": 25,
+          "raw_value": 126.0,
+          "scaled_value": 2.073040113573589,
+          "contribution": 6.075633346131603,
+          "left_tail": 0.9985636311404769,
+          "right_tail": 0.002298190175237001
+        },
+        {
+          "name": "feature_26",
+          "original_column": 26,
+          "raw_value": 134.0,
+          "scaled_value": 2.242817677130634,
+          "contribution": 5.957850310475219,
+          "left_tail": 0.997701809824763,
+          "right_tail": 0.002585463947141626
+        },
+        {
+          "name": "feature_27",
+          "original_column": 27,
+          "raw_value": 108.0,
+          "scaled_value": 2.009675170928296,
+          "contribution": 4.370885253893178,
+          "left_tail": 0.9876472278081011,
+          "right_tail": 0.012640045963803505
+        },
+        {
+          "name": "feature_28",
+          "original_column": 28,
+          "raw_value": 88.0,
+          "scaled_value": 1.3875360648581172,
+          "contribution": 1.995979499319506,
+          "left_tail": 0.9106578569376615,
+          "right_tail": 0.13588049411088768
+        },
+        {
+          "name": "feature_29",
+          "original_column": 29,
+          "raw_value": 126.0,
+          "scaled_value": 2.076772787209616,
+          "contribution": 6.545636975377339,
+          "left_tail": 0.9988509049123815,
+          "right_tail": 0.0014363688595231256
+        },
+        {
+          "name": "feature_30",
+          "original_column": 30,
+          "raw_value": 134.0,
+          "scaled_value": 2.246812624255858,
+          "contribution": 6.363315418583384,
+          "left_tail": 0.9982763573685722,
+          "right_tail": 0.0017236426314277506
+        },
+        {
+          "name": "feature_31",
+          "original_column": 31,
+          "raw_value": 104.0,
+          "scaled_value": 1.7470022741657718,
+          "contribution": 4.147741702578968,
+          "left_tail": 0.9864981327204826,
+          "right_tail": 0.01580005745475438
+        },
+        {
+          "name": "feature_32",
+          "original_column": 32,
+          "raw_value": 88.0,
+          "scaled_value": 1.4031187739256992,
+          "contribution": 2.0347774688604883,
+          "left_tail": 0.9126687733409939,
+          "right_tail": 0.13070956621660443
+        },
+        {
+          "name": "feature_33",
+          "original_column": 33,
+          "raw_value": 121.0,
+          "scaled_value": 1.8128101017759504,
+          "contribution": 5.447024686709229,
+          "left_tail": 0.9974145360528583,
+          "right_tail": 0.0043091065785693765
+        },
+        {
+          "name": "feature_34",
+          "original_column": 34,
+          "raw_value": 128.0,
+          "scaled_value": 1.8890618243888457,
+          "contribution": 4.4415028211071315,
+          "left_tail": 0.9925308819304798,
+          "right_tail": 0.01177822464808963
+        },
+        {
+          "name": "feature_35",
+          "original_column": 35,
+          "raw_value": 104.0,
+          "scaled_value": 1.7504347268187395,
+          "contribution": 4.184782974259317,
+          "left_tail": 0.986210858948578,
+          "right_tail": 0.01522550991094513
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "c3d2b2bd1b6dcf53567aba6b61118d054e7942edde1705129b35e94980f83ae1",
+      "artifact": "results\\week1-validation-raw\\satimage-2\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "satimage-2",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FN",
+      "row_id": "5749",
+      "y_true": 1,
+      "anomaly_score": 42.199991158108716,
+      "threshold": 93.40486379009846,
+      "features": {
+        "scaled_feature_0": "-0.617696511707329",
+        "scaled_feature_1": "-0.8122311946113336",
+        "scaled_feature_2": "0.5148387180628031",
+        "scaled_feature_3": "0.29200288457713536",
+        "scaled_feature_4": "1.0421536628094403",
+        "scaled_feature_5": "0.7805226726657303",
+        "scaled_feature_6": "0.5264998736077843",
+        "scaled_feature_7": "0.30528907753884205",
+        "scaled_feature_8": "1.3937956057819387",
+        "scaled_feature_9": "1.2877433582793671",
+        "scaled_feature_10": "0.8575229756532532",
+        "scaled_feature_11": "0.8647634332414355",
+        "scaled_feature_12": "-1.7495656880384869",
+        "scaled_feature_13": "-2.017974074018188",
+        "scaled_feature_14": "0.9455998101383628",
+        "scaled_feature_15": "1.6890444865962913",
+        "scaled_feature_16": "-0.0212450623155406",
+        "scaled_feature_17": "-0.04439028073190221",
+        "scaled_feature_18": "0.4031413821866274",
+        "scaled_feature_19": "0.16737850498574533",
+        "scaled_feature_20": "1.3974624460831029",
+        "scaled_feature_21": "0.8472227816597308",
+        "scaled_feature_22": "0.6639393716891933",
+        "scaled_feature_23": "0.6593386284213447",
+        "scaled_feature_24": "-1.8851708081170295",
+        "scaled_feature_25": "-2.722528186192101",
+        "scaled_feature_26": "1.5674714181657612",
+        "scaled_feature_27": "3.179440656189234",
+        "scaled_feature_28": "-0.986015156251843",
+        "scaled_feature_29": "-1.6003340272239854",
+        "scaled_feature_30": "0.4008655371249204",
+        "scaled_feature_31": "0.9155589678372696",
+        "scaled_feature_32": "0.664162227649736",
+        "scaled_feature_33": "0.19556259260560355",
+        "scaled_feature_34": "0.16122873129338106",
+        "scaled_feature_35": "0.014383144964287106"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 64.0,
+          "scaled_value": -0.617696511707329,
+          "contribution": 0.315943239537106,
+          "left_tail": 0.3240448147084171,
+          "right_tail": 0.7291008330939385
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 73.0,
+          "scaled_value": -0.8122311946113336,
+          "contribution": 0.22702928693666202,
+          "left_tail": 0.23096811261131858,
+          "right_tail": 0.79689744326343
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 106.0,
+          "scaled_value": 0.5148387180628031,
+          "contribution": 1.0330150061822965,
+          "left_tail": 0.6615914966963516,
+          "right_tail": 0.3559322033898305
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 83.0,
+          "scaled_value": 0.29200288457713536,
+          "contribution": 0.7936994588340903,
+          "left_tail": 0.6127549554725653,
+          "right_tail": 0.4521689169778799
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 84.0,
+          "scaled_value": 1.0421536628094403,
+          "contribution": 1.5125880864441827,
+          "left_tail": 0.8236139040505602,
+          "right_tail": 0.22033898305084745
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 102.0,
+          "scaled_value": 0.7805226726657303,
+          "contribution": 1.2033027234125275,
+          "left_tail": 0.7265153691467969,
+          "right_tail": 0.30020109164033326
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 106.0,
+          "scaled_value": 0.5264998736077843,
+          "contribution": 1.0533989161919954,
+          "left_tail": 0.6633151393277794,
+          "right_tail": 0.34875035909221486
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 83.0,
+          "scaled_value": 0.30528907753884205,
+          "contribution": 0.8007125573899623,
+          "left_tail": 0.6130422292444699,
+          "right_tail": 0.44900890548692907
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 88.0,
+          "scaled_value": 1.3937956057819387,
+          "contribution": 2.00447211936516,
+          "left_tail": 0.9178397012352772,
+          "right_tail": 0.13473139902326917
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": 111.0,
+          "scaled_value": 1.2877433582793671,
+          "contribution": 2.1316272948504063,
+          "left_tail": 0.9281815570238438,
+          "right_tail": 0.11864406779661017
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": 111.0,
+          "scaled_value": 0.8575229756532532,
+          "contribution": 1.3616087552314295,
+          "left_tail": 0.7635736857224935,
+          "right_tail": 0.2562482045389256
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": 91.0,
+          "scaled_value": 0.8647634332414355,
+          "contribution": 1.5524869956221024,
+          "left_tail": 0.8052283826486641,
+          "right_tail": 0.2117207698937087
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": 50.0,
+          "scaled_value": -1.7495656880384869,
+          "contribution": 0.019727938904731842,
+          "left_tail": 0.032461936225222636,
+          "right_tail": 0.9804653835104855
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": 51.0,
+          "scaled_value": -2.017974074018188,
+          "contribution": 0.02002097919986915,
+          "left_tail": 0.025567365699511634,
+          "right_tail": 0.9801781097385809
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": 113.0,
+          "scaled_value": 0.9455998101383628,
+          "contribution": 1.4742202090212237,
+          "left_tail": 0.8058029301924734,
+          "right_tail": 0.2289571962079862
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": 103.0,
+          "scaled_value": 1.6890444865962913,
+          "contribution": 3.950382268420473,
+          "left_tail": 0.9853490376328641,
+          "right_tail": 0.019247342717609882
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": 71.0,
+          "scaled_value": -0.0212450623155406,
+          "contribution": 0.7495792246119667,
+          "left_tail": 0.5866130422292445,
+          "right_tail": 0.4725653547831083
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": 87.0,
+          "scaled_value": -0.04439028073190221,
+          "contribution": 0.6049395453230096,
+          "left_tail": 0.4831944843435794,
+          "right_tail": 0.5461074403906924
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": 104.0,
+          "scaled_value": 0.4031413821866274,
+          "contribution": 0.8552775210532781,
+          "left_tail": 0.6202240735420856,
+          "right_tail": 0.42516518241884516
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": 81.0,
+          "scaled_value": 0.16737850498574533,
+          "contribution": 0.7374944853968947,
+          "left_tail": 0.5544383797759265,
+          "right_tail": 0.4783108302212008
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": 88.0,
+          "scaled_value": 1.3974624460831029,
+          "contribution": 2.017347833725205,
+          "left_tail": 0.9138178684286125,
+          "right_tail": 0.13300775639184143
+        },
+        {
+          "name": "feature_21",
+          "original_column": 21,
+          "raw_value": 103.0,
+          "scaled_value": 0.8472227816597308,
+          "contribution": 1.2871004788411464,
+          "left_tail": 0.7690318873886814,
+          "right_tail": 0.2760700948003447
+        },
+        {
+          "name": "feature_22",
+          "original_column": 22,
+          "raw_value": 108.0,
+          "scaled_value": 0.6639393716891933,
+          "contribution": 1.0971769503995823,
+          "left_tail": 0.6975007181844297,
+          "right_tail": 0.33381212295317436
+        },
+        {
+          "name": "feature_23",
+          "original_column": 23,
+          "raw_value": 88.0,
+          "scaled_value": 0.6593386284213447,
+          "contribution": 1.2829467864724529,
+          "left_tail": 0.7443263430048837,
+          "right_tail": 0.27721918988796324
+        },
+        {
+          "name": "feature_24",
+          "original_column": 24,
+          "raw_value": 48.0,
+          "scaled_value": -1.8851708081170295,
+          "contribution": 0.014467844952989225,
+          "left_tail": 0.016661878770468257,
+          "right_tail": 0.9856363114047687
+        },
+        {
+          "name": "feature_25",
+          "original_column": 25,
+          "raw_value": 37.0,
+          "scaled_value": -2.722528186192101,
+          "contribution": 0.009525256027855172,
+          "left_tail": 0.011490950876185005,
+          "right_tail": 0.9905199655271474
+        },
+        {
+          "name": "feature_26",
+          "original_column": 26,
+          "raw_value": 123.0,
+          "scaled_value": 1.5674714181657612,
+          "contribution": 3.157862614047324,
+          "left_tail": 0.9658144211433496,
+          "right_tail": 0.042516518241884516
+        },
+        {
+          "name": "feature_27",
+          "original_column": 27,
+          "raw_value": 125.0,
+          "scaled_value": 3.179440656189234,
+          "contribution": 4.977021057463493,
+          "left_tail": 0.9942545245619075,
+          "right_tail": 0.0068945705257110025
+        },
+        {
+          "name": "feature_28",
+          "original_column": 28,
+          "raw_value": 59.0,
+          "scaled_value": -0.986015156251843,
+          "contribution": 0.15573193509815655,
+          "left_tail": 0.1760988221775352,
+          "right_tail": 0.8557885665038782
+        },
+        {
+          "name": "feature_29",
+          "original_column": 29,
+          "raw_value": 58.0,
+          "scaled_value": -1.6003340272239854,
+          "contribution": 0.07545685842159947,
+          "left_tail": 0.0767020970985349,
+          "right_tail": 0.9273197357081299
+        },
+        {
+          "name": "feature_30",
+          "original_column": 30,
+          "raw_value": 104.0,
+          "scaled_value": 0.4008655371249204,
+          "contribution": 0.8566297863032919,
+          "left_tail": 0.6170640620511347,
+          "right_tail": 0.4245906348750359
+        },
+        {
+          "name": "feature_31",
+          "original_column": 31,
+          "raw_value": 92.0,
+          "scaled_value": 0.9155589678372696,
+          "contribution": 1.564773839614753,
+          "left_tail": 0.8374030451019822,
+          "right_tail": 0.20913530594656707
+        },
+        {
+          "name": "feature_32",
+          "original_column": 32,
+          "raw_value": 79.0,
+          "scaled_value": 0.664162227649736,
+          "contribution": 1.2363796687909676,
+          "left_tail": 0.734846308532031,
+          "right_tail": 0.29043378339557596
+        },
+        {
+          "name": "feature_33",
+          "original_column": 33,
+          "raw_value": 91.0,
+          "scaled_value": 0.19556259260560355,
+          "contribution": 0.7465443209168126,
+          "left_tail": 0.5630565929330652,
+          "right_tail": 0.47400172364263143
+        },
+        {
+          "name": "feature_34",
+          "original_column": 34,
+          "raw_value": 100.0,
+          "scaled_value": 0.16122873129338106,
+          "contribution": 0.7055768824285896,
+          "left_tail": 0.5435219764435507,
+          "right_tail": 0.49382361390405055
+        },
+        {
+          "name": "feature_35",
+          "original_column": 35,
+          "raw_value": 79.0,
+          "scaled_value": 0.014383144964287106,
+          "contribution": 0.6139224326751306,
+          "left_tail": 0.5047400172364264,
+          "right_tail": 0.5412237862683137
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "c3d2b2bd1b6dcf53567aba6b61118d054e7942edde1705129b35e94980f83ae1",
+      "artifact": "results\\week1-validation-raw\\satimage-2\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "ionosphere",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "196",
+      "y_true": 1,
+      "anomaly_score": 54.27288633618183,
+      "threshold": 49.58350734270614,
+      "features": {
+        "scaled_feature_0": "0.35070593437582037",
+        "scaled_feature_1": "0.7061790660363283",
+        "scaled_feature_2": "-2.2532179312247496",
+        "scaled_feature_3": "0.7412992201491646",
+        "scaled_feature_4": "1.9878424238973498",
+        "scaled_feature_5": "0.8750564682934151",
+        "scaled_feature_6": "1.700389727018204",
+        "scaled_feature_7": "0.9391687569161244",
+        "scaled_feature_8": "-1.309153399854851",
+        "scaled_feature_9": "0.907778359056327",
+        "scaled_feature_10": "1.8532059704044195",
+        "scaled_feature_11": "0.9044096323919388",
+        "scaled_feature_12": "1.9229330060457839",
+        "scaled_feature_13": "0.9669837026272471",
+        "scaled_feature_14": "2.1859705801790605",
+        "scaled_feature_15": "-0.6727444394178105",
+        "scaled_feature_16": "0.07833474657868943",
+        "scaled_feature_17": "0.9915165265038172",
+        "scaled_feature_18": "2.0314243865197814",
+        "scaled_feature_19": "1.0340055331336087",
+        "scaled_feature_20": "1.928201560866979",
+        "scaled_feature_21": "0.9988787334198517",
+        "scaled_feature_22": "-1.7084889904844411",
+        "scaled_feature_23": "0.9993939249816052",
+        "scaled_feature_24": "2.2508427455295053",
+        "scaled_feature_25": "0.8493153816166313",
+        "scaled_feature_26": "1.3047586405675193",
+        "scaled_feature_27": "1.0648640626075878",
+        "scaled_feature_28": "-1.4403284206788196",
+        "scaled_feature_29": "-1.9105072577438302",
+        "scaled_feature_30": "2.0375424692834674",
+        "scaled_feature_31": "1.1983783033573625",
+        "scaled_feature_32": "2.13073703408709"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 1.0,
+          "scaled_value": 0.35070593437582037,
+          "contribution": 0.11599891386288212,
+          "left_tail": 1.0,
+          "right_tail": 0.8904761904761904
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 1.0,
+          "scaled_value": 0.7061790660363283,
+          "contribution": 1.2866645201710494,
+          "left_tail": 1.0,
+          "right_tail": 0.2761904761904762
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": -1.0,
+          "scaled_value": -2.2532179312247496,
+          "contribution": -0.0,
+          "left_tail": 0.07142857142857142,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 1.0,
+          "scaled_value": 0.7412992201491646,
+          "contribution": 1.2362336665441573,
+          "left_tail": 1.0,
+          "right_tail": 0.2904761904761905
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 1.0,
+          "scaled_value": 1.9878424238973498,
+          "contribution": 2.7821581732559317,
+          "left_tail": 1.0,
+          "right_tail": 0.06190476190476191
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 1.0,
+          "scaled_value": 0.8750564682934151,
+          "contribution": 1.5859074150239063,
+          "left_tail": 1.0,
+          "right_tail": 0.20476190476190476
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 1.0,
+          "scaled_value": 1.700389727018204,
+          "contribution": 2.456735772821304,
+          "left_tail": 1.0,
+          "right_tail": 0.08571428571428572
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 1.0,
+          "scaled_value": 0.9391687569161244,
+          "contribution": 1.7635885922613588,
+          "left_tail": 1.0,
+          "right_tail": 0.17142857142857143
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": -0.5,
+          "scaled_value": -1.309153399854851,
+          "contribution": 0.07410797215372185,
+          "left_tail": 0.07142857142857142,
+          "right_tail": 0.9285714285714286
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": 1.0,
+          "scaled_value": 0.907778359056327,
+          "contribution": 1.6835458845878222,
+          "left_tail": 1.0,
+          "right_tail": 0.18571428571428572
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": 1.0,
+          "scaled_value": 1.8532059704044195,
+          "contribution": 2.7821581732559317,
+          "left_tail": 1.0,
+          "right_tail": 0.06190476190476191
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": 1.0,
+          "scaled_value": 0.9044096323919388,
+          "contribution": 1.633535464013161,
+          "left_tail": 1.0,
+          "right_tail": 0.19523809523809524
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": 1.0,
+          "scaled_value": 1.9229330060457839,
+          "contribution": 2.70805020110221,
+          "left_tail": 1.0,
+          "right_tail": 0.06666666666666667
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": 1.0,
+          "scaled_value": 0.9669837026272471,
+          "contribution": 1.709521370991083,
+          "left_tail": 1.0,
+          "right_tail": 0.18095238095238095
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": 1.0,
+          "scaled_value": 2.1859705801790605,
+          "contribution": 3.044522437723423,
+          "left_tail": 1.0,
+          "right_tail": 0.047619047619047616
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": 0.0,
+          "scaled_value": -0.6727444394178105,
+          "contribution": 0.2533573299107063,
+          "left_tail": 0.28095238095238095,
+          "right_tail": 0.7761904761904762
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": 0.0,
+          "scaled_value": 0.07833474657868943,
+          "contribution": 0.702716631576096,
+          "left_tail": 0.580952380952381,
+          "right_tail": 0.49523809523809526
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": 1.0,
+          "scaled_value": 0.9915165265038172,
+          "contribution": 1.8813716279177422,
+          "left_tail": 1.0,
+          "right_tail": 0.1523809523809524
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": 1.0,
+          "scaled_value": 2.0314243865197814,
+          "contribution": 2.639057329615259,
+          "left_tail": 1.0,
+          "right_tail": 0.07142857142857142
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": 1.0,
+          "scaled_value": 1.0340055331336087,
+          "contribution": 1.8207470061013074,
+          "left_tail": 1.0,
+          "right_tail": 0.1619047619047619
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": 1.0,
+          "scaled_value": 1.928201560866979,
+          "contribution": 2.402668551551028,
+          "left_tail": 1.0,
+          "right_tail": 0.09047619047619047
+        },
+        {
+          "name": "feature_21",
+          "original_column": 21,
+          "raw_value": 1.0,
+          "scaled_value": 0.9988787334198517,
+          "contribution": 1.7361896180732441,
+          "left_tail": 1.0,
+          "right_tail": 0.1761904761904762
+        },
+        {
+          "name": "feature_22",
+          "original_column": 22,
+          "raw_value": -1.0,
+          "scaled_value": -1.7084889904844411,
+          "contribution": -0.0,
+          "left_tail": 0.09047619047619047,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_23",
+          "original_column": 23,
+          "raw_value": 1.0,
+          "scaled_value": 0.9993939249816052,
+          "contribution": 1.7361896180732441,
+          "left_tail": 1.0,
+          "right_tail": 0.1761904761904762
+        },
+        {
+          "name": "feature_24",
+          "original_column": 24,
+          "raw_value": 1.0,
+          "scaled_value": 2.2508427455295053,
+          "contribution": 3.2676659890376327,
+          "left_tail": 1.0,
+          "right_tail": 0.0380952380952381
+        },
+        {
+          "name": "feature_25",
+          "original_column": 25,
+          "raw_value": 1.0,
+          "scaled_value": 0.8493153816166313,
+          "contribution": 1.415281897993143,
+          "left_tail": 1.0,
+          "right_tail": 0.24285714285714285
+        },
+        {
+          "name": "feature_26",
+          "original_column": 26,
+          "raw_value": 0.625,
+          "scaled_value": 1.3047586405675193,
+          "contribution": 2.128231705849268,
+          "left_tail": 0.8809523809523809,
+          "right_tail": 0.11904761904761904
+        },
+        {
+          "name": "feature_27",
+          "original_column": 27,
+          "raw_value": 1.0,
+          "scaled_value": 1.0648640626075878,
+          "contribution": 1.9131203262323224,
+          "left_tail": 1.0,
+          "right_tail": 0.14761904761904762
+        },
+        {
+          "name": "feature_28",
+          "original_column": 28,
+          "raw_value": -0.75,
+          "scaled_value": -1.4403284206788196,
+          "contribution": 0.12136085700426748,
+          "left_tail": 0.11428571428571428,
+          "right_tail": 0.8857142857142857
+        },
+        {
+          "name": "feature_29",
+          "original_column": 29,
+          "raw_value": -0.75,
+          "scaled_value": -1.9105072577438302,
+          "contribution": 0.08961215868968717,
+          "left_tail": 0.08571428571428572,
+          "right_tail": 0.9142857142857143
+        },
+        {
+          "name": "feature_30",
+          "original_column": 30,
+          "raw_value": 1.0,
+          "scaled_value": 2.0375424692834674,
+          "contribution": 2.5745188084776873,
+          "left_tail": 1.0,
+          "right_tail": 0.0761904761904762
+        },
+        {
+          "name": "feature_31",
+          "original_column": 31,
+          "raw_value": 1.0,
+          "scaled_value": 1.1983783033573625,
+          "contribution": 2.089010992695987,
+          "left_tail": 1.0,
+          "right_tail": 0.12380952380952381
+        },
+        {
+          "name": "feature_32",
+          "original_column": 32,
+          "raw_value": 1.0,
+          "scaled_value": 2.13073703408709,
+          "contribution": 2.639057329615259,
+          "left_tail": 1.0,
+          "right_tail": 0.07142857142857142
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "1c2271739c3b4d6a902475aa9da6ed2e6ff07d2885dd6aa0919b7bc6691478d5",
+      "artifact": "results\\week1-validation-raw\\ionosphere\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "ionosphere",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "136",
+      "y_true": 1,
+      "anomaly_score": 53.801525419203436,
+      "threshold": 49.58350734270614,
+      "features": {
+        "scaled_feature_0": "0.35070593437582037",
+        "scaled_feature_1": "-3.2615171011187227",
+        "scaled_feature_2": "0.5041103598816139",
+        "scaled_feature_3": "-0.751994033977116",
+        "scaled_feature_4": "0.11590482679825335",
+        "scaled_feature_5": "-2.537754055862961",
+        "scaled_feature_6": "-1.5337079555627802",
+        "scaled_feature_7": "-1.551125229449183",
+        "scaled_feature_8": "1.1671261279637741",
+        "scaled_feature_9": "-2.7176593680871917",
+        "scaled_feature_10": "1.8532059704044195",
+        "scaled_feature_11": "-1.9006207233841401",
+        "scaled_feature_12": "0.5394529588746195",
+        "scaled_feature_13": "-1.7315090371561084",
+        "scaled_feature_14": "-0.18901410512979605",
+        "scaled_feature_15": "-2.2548787058519575",
+        "scaled_feature_16": "-1.6199532530631524",
+        "scaled_feature_17": "-1.55442548077159",
+        "scaled_feature_18": "-0.9721175019733244",
+        "scaled_feature_19": "-0.6686964712760428",
+        "scaled_feature_20": "-1.536451630051869",
+        "scaled_feature_21": "0.9006057583751376",
+        "scaled_feature_22": "-1.601177281359523",
+        "scaled_feature_23": "-2.6279413869577",
+        "scaled_feature_24": "-0.6371679160800976",
+        "scaled_feature_25": "0.3478888579802586",
+        "scaled_feature_26": "0.3379912935352784",
+        "scaled_feature_27": "-2.501037565862758",
+        "scaled_feature_28": "0.14692428704499072",
+        "scaled_feature_29": "-0.31552597086951495",
+        "scaled_feature_30": "0.08162064325913496",
+        "scaled_feature_31": "-1.4286881756740126",
+        "scaled_feature_32": "-1.084198759218054"
+      },
+      "branch": "left",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 1.0,
+          "scaled_value": 0.35070593437582037,
+          "contribution": -0.0,
+          "left_tail": 1.0,
+          "right_tail": 0.8904761904761904
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": -1.0,
+          "scaled_value": -3.2615171011187227,
+          "contribution": 3.044522437723423,
+          "left_tail": 0.047619047619047616,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 0.28105,
+          "scaled_value": 0.5041103598816139,
+          "contribution": 0.24724110289327025,
+          "left_tail": 0.780952380952381,
+          "right_tail": 0.21904761904761905
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 0.22222,
+          "scaled_value": -0.751994033977116,
+          "contribution": 1.6094379124341003,
+          "left_tail": 0.2,
+          "right_tail": 0.8
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 0.15033,
+          "scaled_value": 0.11590482679825335,
+          "contribution": 0.3983476403393005,
+          "left_tail": 0.6714285714285714,
+          "right_tail": 0.32857142857142857
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": -0.75693,
+          "scaled_value": -2.537754055862961,
+          "contribution": 2.9492122579190982,
+          "left_tail": 0.05238095238095238,
+          "right_tail": 0.9476190476190476
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": -0.70984,
+          "scaled_value": -1.5337079555627802,
+          "contribution": 2.256065077359153,
+          "left_tail": 0.10476190476190476,
+          "right_tail": 0.8952380952380953
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": -0.30719,
+          "scaled_value": -1.551125229449183,
+          "contribution": 2.70805020110221,
+          "left_tail": 0.06666666666666667,
+          "right_tail": 0.9333333333333333
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 0.71242,
+          "scaled_value": 1.1671261279637741,
+          "contribution": 0.19961305390401568,
+          "left_tail": 0.819047619047619,
+          "right_tail": 0.18095238095238095
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": -1.0,
+          "scaled_value": -2.7176593680871917,
+          "contribution": 3.5553480614894135,
+          "left_tail": 0.02857142857142857,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": 1.0,
+          "scaled_value": 1.8532059704044195,
+          "contribution": -0.0,
+          "left_tail": 1.0,
+          "right_tail": 0.06190476190476191
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": -0.81699,
+          "scaled_value": -1.9006207233841401,
+          "contribution": 2.5138941866612527,
+          "left_tail": 0.08095238095238096,
+          "right_tail": 0.919047619047619
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": 0.33987,
+          "scaled_value": 0.5394529588746195,
+          "contribution": 0.2719337154836418,
+          "left_tail": 0.7619047619047619,
+          "right_tail": 0.23809523809523808
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": -0.79085,
+          "scaled_value": -1.7315090371561084,
+          "contribution": 2.089010992695987,
+          "left_tail": 0.12380952380952381,
+          "right_tail": 0.8761904761904762
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": -0.02614,
+          "scaled_value": -0.18901410512979605,
+          "contribution": 1.0986122886681098,
+          "left_tail": 0.3333333333333333,
+          "right_tail": 0.6666666666666666
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": -0.98039,
+          "scaled_value": -2.2548787058519575,
+          "contribution": 3.4011973816621555,
+          "left_tail": 0.03333333333333333,
+          "right_tail": 0.9666666666666667
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": -0.83007,
+          "scaled_value": -1.6199532530631524,
+          "contribution": 2.402668551551028,
+          "left_tail": 0.09047619047619047,
+          "right_tail": 0.9095238095238095
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": -0.60131,
+          "scaled_value": -1.55442548077159,
+          "contribution": 2.05127066471314,
+          "left_tail": 0.12857142857142856,
+          "right_tail": 0.8714285714285714
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": -0.54248,
+          "scaled_value": -0.9721175019733244,
+          "contribution": 1.791759469228055,
+          "left_tail": 0.16666666666666666,
+          "right_tail": 0.8333333333333334
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": -0.04575,
+          "scaled_value": -0.6686964712760428,
+          "contribution": 1.455287232606842,
+          "left_tail": 0.23333333333333334,
+          "right_tail": 0.7666666666666667
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": -0.83007,
+          "scaled_value": -1.536451630051869,
+          "contribution": 2.3513752571634776,
+          "left_tail": 0.09523809523809523,
+          "right_tail": 0.9047619047619048
+        },
+        {
+          "name": "feature_21",
+          "original_column": 21,
+          "raw_value": 0.94118,
+          "scaled_value": 0.9006057583751376,
+          "contribution": 0.2719337154836418,
+          "left_tail": 0.7619047619047619,
+          "right_tail": 0.23809523809523808
+        },
+        {
+          "name": "feature_22",
+          "original_column": 22,
+          "raw_value": -0.94118,
+          "scaled_value": -1.601177281359523,
+          "contribution": 2.3025850929940455,
+          "left_tail": 0.1,
+          "right_tail": 0.9
+        },
+        {
+          "name": "feature_23",
+          "original_column": 23,
+          "raw_value": -1.0,
+          "scaled_value": -2.6279413869577,
+          "contribution": 3.1498829533812494,
+          "left_tail": 0.04285714285714286,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_24",
+          "original_column": 24,
+          "raw_value": -0.43137,
+          "scaled_value": -0.6371679160800976,
+          "contribution": 1.3958638121360414,
+          "left_tail": 0.24761904761904763,
+          "right_tail": 0.7523809523809524
+        },
+        {
+          "name": "feature_25",
+          "original_column": 25,
+          "raw_value": 0.74385,
+          "scaled_value": 0.3478888579802586,
+          "contribution": 0.6197197120051282,
+          "left_tail": 0.5380952380952381,
+          "right_tail": 0.46190476190476193
+        },
+        {
+          "name": "feature_26",
+          "original_column": 26,
+          "raw_value": 0.09176,
+          "scaled_value": 0.3379912935352784,
+          "contribution": 0.3364722366212129,
+          "left_tail": 0.7142857142857143,
+          "right_tail": 0.2857142857142857
+        },
+        {
+          "name": "feature_27",
+          "original_column": 27,
+          "raw_value": -1.0,
+          "scaled_value": -2.501037565862758,
+          "contribution": 2.70805020110221,
+          "left_tail": 0.06666666666666667,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_28",
+          "original_column": 28,
+          "raw_value": 0.05229,
+          "scaled_value": 0.14692428704499072,
+          "contribution": 0.456758402495715,
+          "left_tail": 0.6333333333333333,
+          "right_tail": 0.36666666666666664
+        },
+        {
+          "name": "feature_29",
+          "original_column": 29,
+          "raw_value": 0.18301,
+          "scaled_value": -0.31552597086951495,
+          "contribution": 1.0986122886681098,
+          "left_tail": 0.3333333333333333,
+          "right_tail": 0.6666666666666666
+        },
+        {
+          "name": "feature_30",
+          "original_column": 30,
+          "raw_value": 0.02614,
+          "scaled_value": 0.08162064325913496,
+          "contribution": 0.4950772667978514,
+          "left_tail": 0.6095238095238096,
+          "right_tail": 0.3904761904761905
+        },
+        {
+          "name": "feature_31",
+          "original_column": 31,
+          "raw_value": -0.40201,
+          "scaled_value": -1.4286881756740126,
+          "contribution": 2.402668551551028,
+          "left_tail": 0.09047619047619047,
+          "right_tail": 0.9095238095238095
+        },
+        {
+          "name": "feature_32",
+          "original_column": 32,
+          "raw_value": -0.48241,
+          "scaled_value": -1.084198759218054,
+          "contribution": 2.169053700369523,
+          "left_tail": 0.11428571428571428,
+          "right_tail": 0.8857142857142857
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "1c2271739c3b4d6a902475aa9da6ed2e6ff07d2885dd6aa0919b7bc6691478d5",
+      "artifact": "results\\week1-validation-raw\\ionosphere\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "ionosphere",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FN",
+      "row_id": "85",
+      "y_true": 1,
+      "anomaly_score": 29.30132828942222,
+      "threshold": 49.58350734270614,
+      "features": {
+        "scaled_feature_0": "0.35070593437582037",
+        "scaled_feature_1": "-0.5004171768763586",
+        "scaled_feature_2": "-0.2373473894024266",
+        "scaled_feature_3": "0.6926094660739215",
+        "scaled_feature_4": "-0.11994076004070561",
+        "scaled_feature_5": "0.8750564682934151",
+        "scaled_feature_6": "1.700389727018204",
+        "scaled_feature_7": "-0.2834888349484024",
+        "scaled_feature_8": "0.024531106232382912",
+        "scaled_feature_9": "0.08259247798119072",
+        "scaled_feature_10": "0.02278625612959029",
+        "scaled_feature_11": "0.3110891866903002",
+        "scaled_feature_12": "-1.893252923837683",
+        "scaled_feature_13": "0.3316471424450688",
+        "scaled_feature_14": "1.4432526415784679",
+        "scaled_feature_15": "0.4051156957263986",
+        "scaled_feature_16": "-0.13542690027347926",
+        "scaled_feature_17": "0.1431712740280243",
+        "scaled_feature_18": "-0.14102619872936512",
+        "scaled_feature_19": "0.47347749867215355",
+        "scaled_feature_20": "0.31506015593813375",
+        "scaled_feature_21": "0.7183446422984991",
+        "scaled_feature_22": "0.9464267754584901",
+        "scaled_feature_23": "0.03842211746608466",
+        "scaled_feature_24": "0.5644464460496095",
+        "scaled_feature_25": "-0.14298646923839012",
+        "scaled_feature_26": "0.43687264359742384",
+        "scaled_feature_27": "-0.13928742880242098",
+        "scaled_feature_28": "-0.008202269203527872",
+        "scaled_feature_29": "0.04034079849911587",
+        "scaled_feature_30": "0.3006792282348748",
+        "scaled_feature_31": "-0.03061908819611327",
+        "scaled_feature_32": "0.23863516424738787"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 1.0,
+          "scaled_value": 0.35070593437582037,
+          "contribution": 0.11599891386288212,
+          "left_tail": 1.0,
+          "right_tail": 0.8904761904761904
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 0.39179,
+          "scaled_value": -0.5004171768763586,
+          "contribution": 0.2231435513142097,
+          "left_tail": 0.2,
+          "right_tail": 0.8
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": -0.06343,
+          "scaled_value": -0.2373473894024266,
+          "contribution": 0.2845124976905019,
+          "left_tail": 0.24761904761904763,
+          "right_tail": 0.7523809523809524
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 0.97464,
+          "scaled_value": 0.6926094660739215,
+          "contribution": 1.0986122886681098,
+          "left_tail": 0.6666666666666666,
+          "right_tail": 0.3333333333333333
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": 0.04328,
+          "scaled_value": -0.11994076004070561,
+          "contribution": 0.8145080375642128,
+          "left_tail": 0.5571428571428572,
+          "right_tail": 0.44285714285714284
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 1.0,
+          "scaled_value": 0.8750564682934151,
+          "contribution": 1.5859074150239063,
+          "left_tail": 1.0,
+          "right_tail": 0.20476190476190476
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 1.0,
+          "scaled_value": 1.700389727018204,
+          "contribution": 2.456735772821304,
+          "left_tail": 1.0,
+          "right_tail": 0.08571428571428572
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 0.35821,
+          "scaled_value": -0.2834888349484024,
+          "contribution": 0.419853845560264,
+          "left_tail": 0.34285714285714286,
+          "right_tail": 0.6571428571428571
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 0.15299,
+          "scaled_value": 0.024531106232382912,
+          "contribution": 1.0704414117014134,
+          "left_tail": 0.6571428571428571,
+          "right_tail": 0.34285714285714286
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": 0.54478,
+          "scaled_value": 0.08259247798119072,
+          "contribution": 0.5029204442588775,
+          "left_tail": 0.3952380952380952,
+          "right_tail": 0.6047619047619047
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": 0.1306,
+          "scaled_value": 0.02278625612959029,
+          "contribution": 1.0704414117014134,
+          "left_tail": 0.6571428571428571,
+          "right_tail": 0.34285714285714286
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": 0.61567,
+          "scaled_value": 0.3110891866903002,
+          "contribution": 0.5764229062518039,
+          "left_tail": 0.4380952380952381,
+          "right_tail": 0.5619047619047619
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": -0.8209,
+          "scaled_value": -1.893252923837683,
+          "contribution": 0.07924937165414049,
+          "left_tail": 0.0761904761904762,
+          "right_tail": 0.9238095238095239
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": 0.57836,
+          "scaled_value": 0.3316471424450688,
+          "contribution": 0.6109090823229733,
+          "left_tail": 0.45714285714285713,
+          "right_tail": 0.5428571428571428
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": 0.6791,
+          "scaled_value": 1.4432526415784679,
+          "contribution": 2.3025850929940455,
+          "left_tail": 0.9,
+          "right_tail": 0.1
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": 0.66791,
+          "scaled_value": 0.4051156957263986,
+          "contribution": 0.7123785424878329,
+          "left_tail": 0.5095238095238095,
+          "right_tail": 0.49047619047619045
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": -0.10448,
+          "scaled_value": -0.13542690027347926,
+          "contribution": 0.4795730802618862,
+          "left_tail": 0.38095238095238093,
+          "right_tail": 0.6190476190476191
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": 0.46642,
+          "scaled_value": 0.1431712740280243,
+          "contribution": 0.5349231753450512,
+          "left_tail": 0.4142857142857143,
+          "right_tail": 0.5857142857142857
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": -0.11567,
+          "scaled_value": -0.14102619872936512,
+          "contribution": 0.4418327522790392,
+          "left_tail": 0.35714285714285715,
+          "right_tail": 0.6428571428571429
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": 0.65574,
+          "scaled_value": 0.47347749867215355,
+          "contribution": 0.7723965522140858,
+          "left_tail": 0.5380952380952381,
+          "right_tail": 0.46190476190476193
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": 0.14792,
+          "scaled_value": 0.31506015593813375,
+          "contribution": 1.455287232606842,
+          "left_tail": 0.7666666666666667,
+          "right_tail": 0.23333333333333334
+        },
+        {
+          "name": "feature_21",
+          "original_column": 21,
+          "raw_value": 0.83209,
+          "scaled_value": 0.7183446422984991,
+          "contribution": 1.0986122886681098,
+          "left_tail": 0.6666666666666666,
+          "right_tail": 0.3333333333333333
+        },
+        {
+          "name": "feature_22",
+          "original_column": 22,
+          "raw_value": 0.45522,
+          "scaled_value": 0.9464267754584901,
+          "contribution": 1.8813716279177422,
+          "left_tail": 0.8476190476190476,
+          "right_tail": 0.1523809523809524
+        },
+        {
+          "name": "feature_23",
+          "original_column": 23,
+          "raw_value": 0.47015,
+          "scaled_value": 0.03842211746608466,
+          "contribution": 0.5268259651124318,
+          "left_tail": 0.4095238095238095,
+          "right_tail": 0.5904761904761905
+        },
+        {
+          "name": "feature_24",
+          "original_column": 24,
+          "raw_value": 0.16418,
+          "scaled_value": 0.5644464460496095,
+          "contribution": 1.6094379124341003,
+          "left_tail": 0.8,
+          "right_tail": 0.2
+        },
+        {
+          "name": "feature_25",
+          "original_column": 25,
+          "raw_value": 0.49309,
+          "scaled_value": -0.14298646923839012,
+          "contribution": 0.40546510810816444,
+          "left_tail": 0.3333333333333333,
+          "right_tail": 0.6666666666666666
+        },
+        {
+          "name": "feature_26",
+          "original_column": 26,
+          "raw_value": 0.1463,
+          "scaled_value": 0.43687264359742384,
+          "contribution": 1.4350845252893227,
+          "left_tail": 0.7619047619047619,
+          "right_tail": 0.23809523809523808
+        },
+        {
+          "name": "feature_27",
+          "original_column": 27,
+          "raw_value": 0.32463,
+          "scaled_value": -0.13928742880242098,
+          "contribution": 0.46430560813109784,
+          "left_tail": 0.37142857142857144,
+          "right_tail": 0.6285714285714286
+        },
+        {
+          "name": "feature_28",
+          "original_column": 28,
+          "raw_value": -0.02612,
+          "scaled_value": -0.008202269203527872,
+          "contribution": 0.543086485984212,
+          "left_tail": 0.41904761904761906,
+          "right_tail": 0.580952380952381
+        },
+        {
+          "name": "feature_29",
+          "original_column": 29,
+          "raw_value": 0.39118,
+          "scaled_value": 0.04034079849911587,
+          "contribution": 0.5679840376059393,
+          "left_tail": 0.43333333333333335,
+          "right_tail": 0.5666666666666667
+        },
+        {
+          "name": "feature_30",
+          "original_column": 30,
+          "raw_value": 0.13521,
+          "scaled_value": 0.3006792282348748,
+          "contribution": 1.252762968495368,
+          "left_tail": 0.7142857142857143,
+          "right_tail": 0.2857142857142857
+        },
+        {
+          "name": "feature_31",
+          "original_column": 31,
+          "raw_value": 0.34411,
+          "scaled_value": -0.03061908819611327,
+          "contribution": 0.5679840376059393,
+          "left_tail": 0.43333333333333335,
+          "right_tail": 0.5666666666666667
+        },
+        {
+          "name": "feature_32",
+          "original_column": 32,
+          "raw_value": 0.12755,
+          "scaled_value": 0.23863516424738787,
+          "contribution": 1.3397743454849977,
+          "left_tail": 0.7380952380952381,
+          "right_tail": 0.2619047619047619
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "1c2271739c3b4d6a902475aa9da6ed2e6ff07d2885dd6aa0919b7bc6691478d5",
+      "artifact": "results\\week1-validation-raw\\ionosphere\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "ionosphere",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FN",
+      "row_id": "63",
+      "y_true": 1,
+      "anomaly_score": 32.49198350614079,
+      "threshold": 49.58350734270614,
+      "features": {
+        "scaled_feature_0": "0.35070593437582037",
+        "scaled_feature_1": "-0.011656524525363659",
+        "scaled_feature_2": "2.0515762471544914",
+        "scaled_feature_3": "-0.7786620420254252",
+        "scaled_feature_4": "-2.418427297521781",
+        "scaled_feature_5": "0.8750564682934151",
+        "scaled_feature_6": "1.700389727018204",
+        "scaled_feature_7": "0.7052065903867574",
+        "scaled_feature_8": "0.3435990759424055",
+        "scaled_feature_9": "-2.1173956436040395",
+        "scaled_feature_10": "1.8532059704044195",
+        "scaled_feature_11": "-0.7307761436121012",
+        "scaled_feature_12": "1.05888932700116",
+        "scaled_feature_13": "-0.5134089473029846",
+        "scaled_feature_14": "-0.01177091492090427",
+        "scaled_feature_15": "-1.5044062211647047",
+        "scaled_feature_16": "-1.9676228228333386",
+        "scaled_feature_17": "-0.37176942909401883",
+        "scaled_feature_18": "0.020164349951628673",
+        "scaled_feature_19": "-0.062187748691682206",
+        "scaled_feature_20": "-0.7953281841459738",
+        "scaled_feature_21": "-2.342602906998854",
+        "scaled_feature_22": "1.940328048785128",
+        "scaled_feature_23": "0.6533642728991551",
+        "scaled_feature_24": "-1.7844670089149821",
+        "scaled_feature_25": "0.8493153816166313",
+        "scaled_feature_26": "0.06031128665008973",
+        "scaled_feature_27": "1.0648640626075878",
+        "scaled_feature_28": "2.0218763164071074",
+        "scaled_feature_29": "-0.27598521871744486",
+        "scaled_feature_30": "-1.9793014836960832",
+        "scaled_feature_31": "1.1983783033573625",
+        "scaled_feature_32": "2.13073703408709"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "feature_0",
+          "original_column": 0,
+          "raw_value": 1.0,
+          "scaled_value": 0.35070593437582037,
+          "contribution": 0.11599891386288212,
+          "left_tail": 1.0,
+          "right_tail": 0.8904761904761904
+        },
+        {
+          "name": "feature_1",
+          "original_column": 1,
+          "raw_value": 0.63816,
+          "scaled_value": -0.011656524525363659,
+          "contribution": 0.37729423114146804,
+          "left_tail": 0.3142857142857143,
+          "right_tail": 0.6857142857142857
+        },
+        {
+          "name": "feature_2",
+          "original_column": 2,
+          "raw_value": 1.0,
+          "scaled_value": 2.0515762471544914,
+          "contribution": 2.402668551551028,
+          "left_tail": 1.0,
+          "right_tail": 0.09047619047619047
+        },
+        {
+          "name": "feature_3",
+          "original_column": 3,
+          "raw_value": 0.20833,
+          "scaled_value": -0.7786620420254252,
+          "contribution": 0.2231435513142097,
+          "left_tail": 0.2,
+          "right_tail": 0.8
+        },
+        {
+          "name": "feature_4",
+          "original_column": 4,
+          "raw_value": -1.0,
+          "scaled_value": -2.418427297521781,
+          "contribution": -0.0,
+          "left_tail": 0.06666666666666667,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_5",
+          "original_column": 5,
+          "raw_value": 1.0,
+          "scaled_value": 0.8750564682934151,
+          "contribution": 1.5859074150239063,
+          "left_tail": 1.0,
+          "right_tail": 0.20476190476190476
+        },
+        {
+          "name": "feature_6",
+          "original_column": 6,
+          "raw_value": 1.0,
+          "scaled_value": 1.700389727018204,
+          "contribution": 2.456735772821304,
+          "left_tail": 1.0,
+          "right_tail": 0.08571428571428572
+        },
+        {
+          "name": "feature_7",
+          "original_column": 7,
+          "raw_value": 0.87719,
+          "scaled_value": 0.7052065903867574,
+          "contribution": 1.0844276536761532,
+          "left_tail": 0.6619047619047619,
+          "right_tail": 0.3380952380952381
+        },
+        {
+          "name": "feature_8",
+          "original_column": 8,
+          "raw_value": 0.30921,
+          "scaled_value": 0.3435990759424055,
+          "contribution": 1.252762968495368,
+          "left_tail": 0.7142857142857143,
+          "right_tail": 0.2857142857142857
+        },
+        {
+          "name": "feature_9",
+          "original_column": 9,
+          "raw_value": -0.66886,
+          "scaled_value": -2.1173956436040395,
+          "contribution": 0.053802705992976325,
+          "left_tail": 0.05238095238095238,
+          "right_tail": 0.9476190476190476
+        },
+        {
+          "name": "feature_10",
+          "original_column": 10,
+          "raw_value": 1.0,
+          "scaled_value": 1.8532059704044195,
+          "contribution": 2.7821581732559317,
+          "left_tail": 1.0,
+          "right_tail": 0.06190476190476191
+        },
+        {
+          "name": "feature_11",
+          "original_column": 11,
+          "raw_value": -0.05921,
+          "scaled_value": -0.7307761436121012,
+          "contribution": 0.22911371830071364,
+          "left_tail": 0.20476190476190476,
+          "right_tail": 0.7952380952380952
+        },
+        {
+          "name": "feature_12",
+          "original_column": 12,
+          "raw_value": 0.58772,
+          "scaled_value": 1.05888932700116,
+          "contribution": 1.8505999692509885,
+          "left_tail": 0.8428571428571429,
+          "right_tail": 0.15714285714285714
+        },
+        {
+          "name": "feature_13",
+          "original_column": 13,
+          "raw_value": 0.01754,
+          "scaled_value": -0.5134089473029846,
+          "contribution": 0.419853845560264,
+          "left_tail": 0.34285714285714286,
+          "right_tail": 0.6571428571428571
+        },
+        {
+          "name": "feature_14",
+          "original_column": 14,
+          "raw_value": 0.05044,
+          "scaled_value": -0.01177091492090427,
+          "contribution": 0.8811994120628849,
+          "left_tail": 0.5857142857142857,
+          "right_tail": 0.4142857142857143
+        },
+        {
+          "name": "feature_15",
+          "original_column": 15,
+          "raw_value": -0.51535,
+          "scaled_value": -1.5044062211647047,
+          "contribution": 0.13762137787604772,
+          "left_tail": 0.12857142857142856,
+          "right_tail": 0.8714285714285714
+        },
+        {
+          "name": "feature_16",
+          "original_column": 16,
+          "raw_value": -1.0,
+          "scaled_value": -1.9676228228333386,
+          "contribution": -0.0,
+          "left_tail": 0.08571428571428572,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_17",
+          "original_column": 17,
+          "raw_value": 0.14254,
+          "scaled_value": -0.37176942909401883,
+          "contribution": 0.38426290045756134,
+          "left_tail": 0.319047619047619,
+          "right_tail": 0.680952380952381
+        },
+        {
+          "name": "feature_18",
+          "original_column": 18,
+          "raw_value": -0.03289,
+          "scaled_value": 0.020164349951628673,
+          "contribution": 0.5849335959197125,
+          "left_tail": 0.44285714285714284,
+          "right_tail": 0.5571428571428572
+        },
+        {
+          "name": "feature_19",
+          "original_column": 19,
+          "raw_value": 0.32675,
+          "scaled_value": -0.062187748691682206,
+          "contribution": 0.4950772667978514,
+          "left_tail": 0.3904761904761905,
+          "right_tail": 0.6095238095238096
+        },
+        {
+          "name": "feature_20",
+          "original_column": 20,
+          "raw_value": -0.4386,
+          "scaled_value": -0.7953281841459738,
+          "contribution": 0.2172088157943952,
+          "left_tail": 0.19523809523809524,
+          "right_tail": 0.8047619047619048
+        },
+        {
+          "name": "feature_21",
+          "original_column": 21,
+          "raw_value": -1.0,
+          "scaled_value": -2.342602906998854,
+          "contribution": -0.0,
+          "left_tail": 0.04285714285714286,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_22",
+          "original_column": 22,
+          "raw_value": 1.0,
+          "scaled_value": 1.940328048785128,
+          "contribution": 2.402668551551028,
+          "left_tail": 1.0,
+          "right_tail": 0.09047619047619047
+        },
+        {
+          "name": "feature_23",
+          "original_column": 23,
+          "raw_value": 0.80921,
+          "scaled_value": 0.6533642728991551,
+          "contribution": 1.0033021088637848,
+          "left_tail": 0.6333333333333333,
+          "right_tail": 0.36666666666666664
+        },
+        {
+          "name": "feature_24",
+          "original_column": 24,
+          "raw_value": -1.0,
+          "scaled_value": -1.7844670089149821,
+          "contribution": -0.0,
+          "left_tail": 0.09523809523809523,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_25",
+          "original_column": 25,
+          "raw_value": 1.0,
+          "scaled_value": 0.8493153816166313,
+          "contribution": 1.415281897993143,
+          "left_tail": 1.0,
+          "right_tail": 0.24285714285714285
+        },
+        {
+          "name": "feature_26",
+          "original_column": 26,
+          "raw_value": -0.0614,
+          "scaled_value": 0.06031128665008973,
+          "contribution": 0.6109090823229733,
+          "left_tail": 0.45714285714285713,
+          "right_tail": 0.5428571428571428
+        },
+        {
+          "name": "feature_27",
+          "original_column": 27,
+          "raw_value": 1.0,
+          "scaled_value": 1.0648640626075878,
+          "contribution": 1.9131203262323224,
+          "left_tail": 1.0,
+          "right_tail": 0.14761904761904762
+        },
+        {
+          "name": "feature_28",
+          "original_column": 28,
+          "raw_value": 1.0,
+          "scaled_value": 2.0218763164071074,
+          "contribution": 2.456735772821304,
+          "left_tail": 1.0,
+          "right_tail": 0.08571428571428572
+        },
+        {
+          "name": "feature_29",
+          "original_column": 29,
+          "raw_value": 0.20614,
+          "scaled_value": -0.27598521871744486,
+          "contribution": 0.42712660488934373,
+          "left_tail": 0.3476190476190476,
+          "right_tail": 0.6523809523809524
+        },
+        {
+          "name": "feature_30",
+          "original_column": 30,
+          "raw_value": -1.0,
+          "scaled_value": -1.9793014836960832,
+          "contribution": -0.0,
+          "left_tail": 0.07142857142857142,
+          "right_tail": 1.0
+        },
+        {
+          "name": "feature_31",
+          "original_column": 31,
+          "raw_value": 1.0,
+          "scaled_value": 1.1983783033573625,
+          "contribution": 2.089010992695987,
+          "left_tail": 1.0,
+          "right_tail": 0.12380952380952381
+        },
+        {
+          "name": "feature_32",
+          "original_column": 32,
+          "raw_value": 1.0,
+          "scaled_value": 2.13073703408709,
+          "contribution": 2.639057329615259,
+          "left_tail": 1.0,
+          "right_tail": 0.07142857142857142
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "1c2271739c3b4d6a902475aa9da6ed2e6ff07d2885dd6aa0919b7bc6691478d5",
+      "artifact": "results\\week1-validation-raw\\ionosphere\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "ai4i",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "1784",
+      "y_true": 1,
+      "anomaly_score": 13.7651452064826,
+      "threshold": 10.576306075466439,
+      "features": {
+        "scaled_feature_0": "-0.8510407219093776",
+        "scaled_feature_1": "-1.362424331155266",
+        "scaled_feature_2": "7.751982211196361",
+        "scaled_feature_3": "-3.6677413867932085",
+        "scaled_feature_4": "-0.7997224724247867"
+      },
+      "branch": "left",
+      "feature_explanation": [
+        {
+          "name": "Air temperature [K]",
+          "original_column": 0,
+          "raw_value": 298.3,
+          "scaled_value": -0.8510407219093776,
+          "contribution": 1.3704210119636004,
+          "left_tail": 0.254,
+          "right_tail": 0.7645
+        },
+        {
+          "name": "Process temperature [K]",
+          "original_column": 1,
+          "raw_value": 308.0,
+          "scaled_value": -1.362424331155266,
+          "contribution": 2.3914163067006613,
+          "left_tail": 0.0915,
+          "right_tail": 0.9211666666666667
+        },
+        {
+          "name": "Rotational speed [rpm]",
+          "original_column": 2,
+          "raw_value": 2886.0,
+          "scaled_value": 7.751982211196361,
+          "contribution": -0.0,
+          "left_tail": 1.0,
+          "right_tail": 0.00016666666666666666
+        },
+        {
+          "name": "Torque [Nm]",
+          "original_column": 3,
+          "raw_value": 3.8,
+          "scaled_value": -3.6677413867932085,
+          "contribution": 8.699514748210191,
+          "left_tail": 0.00016666666666666666,
+          "right_tail": 1.0
+        },
+        {
+          "name": "Tool wear [min]",
+          "original_column": 4,
+          "raw_value": 57.0,
+          "scaled_value": -0.7997224724247867,
+          "contribution": 1.3037931396081468,
+          "left_tail": 0.2715,
+          "right_tail": 0.733
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "b35af4733982e521c295712cabfea5bfcc6a2fcf5df8ffd1f063e3429a9eb0d8",
+      "artifact": "results\\week1-validation-raw\\ai4i\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "ai4i",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "TP",
+      "row_id": "5334",
+      "y_true": 1,
+      "anomaly_score": 13.513080463744068,
+      "threshold": 10.576306075466439,
+      "features": {
+        "scaled_feature_0": "1.6997057485766638",
+        "scaled_feature_1": "1.7498584292825994",
+        "scaled_feature_2": "6.717651868529906",
+        "scaled_feature_3": "-3.0602641999661",
+        "scaled_feature_4": "-0.6744575670052328"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "Air temperature [K]",
+          "original_column": 0,
+          "raw_value": 303.4,
+          "scaled_value": 1.6997057485766638,
+          "contribution": 2.756715373083491,
+          "left_tail": 0.945,
+          "right_tail": 0.0635
+        },
+        {
+          "name": "Process temperature [K]",
+          "original_column": 1,
+          "raw_value": 312.6,
+          "scaled_value": 1.7498584292825994,
+          "contribution": 3.079113882493042,
+          "left_tail": 0.9586666666666667,
+          "right_tail": 0.046
+        },
+        {
+          "name": "Rotational speed [rpm]",
+          "original_column": 2,
+          "raw_value": 2706.0,
+          "scaled_value": 6.717651868529906,
+          "contribution": 7.313220387090301,
+          "left_tail": 0.9993333333333333,
+          "right_tail": 0.0006666666666666666
+        },
+        {
+          "name": "Torque [Nm]",
+          "original_column": 3,
+          "raw_value": 9.8,
+          "scaled_value": -3.0602641999661,
+          "contribution": 0.0006668889877037677,
+          "left_tail": 0.0006666666666666666,
+          "right_tail": 0.9993333333333333
+        },
+        {
+          "name": "Tool wear [min]",
+          "original_column": 4,
+          "raw_value": 65.0,
+          "scaled_value": -0.6744575670052328,
+          "contribution": 0.36336393208952894,
+          "left_tail": 0.30916666666666665,
+          "right_tail": 0.6953333333333334
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "b35af4733982e521c295712cabfea5bfcc6a2fcf5df8ffd1f063e3429a9eb0d8",
+      "artifact": "results\\week1-validation-raw\\ai4i\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "ai4i",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FP",
+      "row_id": "919",
+      "y_true": 0,
+      "anomaly_score": 19.249707413322007,
+      "threshold": 10.576306075466439,
+      "features": {
+        "scaled_feature_0": "-2.301465185519114",
+        "scaled_feature_1": "-2.8509073904950997",
+        "scaled_feature_2": "-0.7467654377130153",
+        "scaled_feature_3": "1.080705290238686",
+        "scaled_feature_4": "1.3141228065301847"
+      },
+      "branch": "left",
+      "feature_explanation": [
+        {
+          "name": "Air temperature [K]",
+          "original_column": 0,
+          "raw_value": 295.4,
+          "scaled_value": -2.301465185519114,
+          "contribution": 8.699514748210191,
+          "left_tail": 0.00016666666666666666,
+          "right_tail": 0.9998333333333334
+        },
+        {
+          "name": "Process temperature [K]",
+          "original_column": 1,
+          "raw_value": 305.8,
+          "scaled_value": -2.8509073904950997,
+          "contribution": 8.699514748210191,
+          "left_tail": 0.00016666666666666666,
+          "right_tail": 0.9998333333333334
+        },
+        {
+          "name": "Rotational speed [rpm]",
+          "original_column": 2,
+          "raw_value": 1407.0,
+          "scaled_value": -0.7467654377130153,
+          "contribution": 1.5855586386441571,
+          "left_tail": 0.20483333333333334,
+          "right_tail": 0.7971666666666667
+        },
+        {
+          "name": "Torque [Nm]",
+          "original_column": 3,
+          "raw_value": 50.7,
+          "scaled_value": 1.080705290238686,
+          "contribution": 0.14483311238296306,
+          "left_tail": 0.8651666666666666,
+          "right_tail": 0.13833333333333334
+        },
+        {
+          "name": "Tool wear [min]",
+          "original_column": 4,
+          "raw_value": 192.0,
+          "scaled_value": 1.3141228065301847,
+          "contribution": 0.12028616587450193,
+          "left_tail": 0.8866666666666667,
+          "right_tail": 0.118
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "b35af4733982e521c295712cabfea5bfcc6a2fcf5df8ffd1f063e3429a9eb0d8",
+      "artifact": "results\\week1-validation-raw\\ai4i\\seed_0\\ecod-paper\\run.json"
+    },
+    {
+      "dataset": "ai4i",
+      "seed": 0,
+      "protocol": "fixed_train",
+      "category": "FN",
+      "row_id": "5941",
+      "y_true": 1,
+      "anomaly_score": 4.343186803127329,
+      "threshold": 10.576306075466439,
+      "features": {
+        "scaled_feature_0": "0.29929592164316415",
+        "scaled_feature_1": "0.4643503325799861",
+        "scaled_feature_2": "-0.5686307675871257",
+        "scaled_feature_3": "0.8579636550687462",
+        "scaled_feature_4": "-0.4709020956984578"
+      },
+      "branch": "right",
+      "feature_explanation": [
+        {
+          "name": "Air temperature [K]",
+          "original_column": 0,
+          "raw_value": 300.6,
+          "scaled_value": 0.29929592164316415,
+          "contribution": 0.8867319296326107,
+          "left_tail": 0.6098333333333333,
+          "right_tail": 0.412
+        },
+        {
+          "name": "Process temperature [K]",
+          "original_column": 1,
+          "raw_value": 310.7,
+          "scaled_value": 0.4643503325799861,
+          "contribution": 1.030019497202498,
+          "left_tail": 0.6703333333333333,
+          "right_tail": 0.357
+        },
+        {
+          "name": "Rotational speed [rpm]",
+          "original_column": 2,
+          "raw_value": 1438.0,
+          "scaled_value": -0.5686307675871257,
+          "contribution": 0.3497939107377035,
+          "left_tail": 0.2985,
+          "right_tail": 0.7048333333333333
+        },
+        {
+          "name": "Torque [Nm]",
+          "original_column": 3,
+          "raw_value": 48.5,
+          "scaled_value": 0.8579636550687462,
+          "contribution": 1.6287906409499153,
+          "left_tail": 0.8061666666666667,
+          "right_tail": 0.19616666666666666
+        },
+        {
+          "name": "Tool wear [min]",
+          "original_column": 4,
+          "raw_value": 78.0,
+          "scaled_value": -0.4709020956984578,
+          "contribution": 0.44785082460460224,
+          "left_tail": 0.3645,
+          "right_tail": 0.639
+        }
+      ],
+      "score_recomputed_matches": true,
+      "split_sha256": "b35af4733982e521c295712cabfea5bfcc6a2fcf5df8ffd1f063e3429a9eb0d8",
+      "artifact": "results\\week1-validation-raw\\ai4i\\seed_0\\ecod-paper\\run.json"
+    }
+  ],
+  "input_sha256": {
+    "results\\week1-validation-raw\\breastw\\seed_0\\ecod-paper\\run.json": "9df67e0d5884e6645899290a0557155c1386731d0c47f9397e523dec520f88a4",
+    "results\\week1-validation-raw\\breastw\\seed_0\\ecod-paper\\validation_scores.npz": "4ad27da8044ad7938c5769c98baa97c62e46e2ce07f2c57e699e079495144ead",
+    "data\\splits\\breastw\\seed_0.npz": "52a126d746e935d328e7b2502ab925d9ffe334c5de3b86b8d2834394bfee6332",
+    "results\\week1-validation-raw\\cardio\\seed_0\\ecod-paper\\run.json": "e8eb6ce4427c4d65a26c2b5762cd9b4205b3029fc7738ad91f169ef466e26bee",
+    "results\\week1-validation-raw\\cardio\\seed_0\\ecod-paper\\validation_scores.npz": "260111e76553a9f85bd2ee4dbcc5e61c75e0fd4b3593e93119879377f42aef11",
+    "data\\splits\\cardio\\seed_0.npz": "c4de10c9ed4ebe4bc370a9cc87e7eec170a447cfa301421339b05813395cdd5d",
+    "results\\week1-validation-raw\\mammography\\seed_0\\ecod-paper\\run.json": "63e9a5c3b6d6d22e6e99bdb7458befd2e7eb3939c5b46698dc0e76c366997429",
+    "results\\week1-validation-raw\\mammography\\seed_0\\ecod-paper\\validation_scores.npz": "aff942f5f8e3975867ed176962adbcbbec620f50cb8f90d7eb495a8c01ea0bc8",
+    "data\\splits\\mammography\\seed_0.npz": "f6687993295e98009111fee0089c22fc5749b64a8c8d5a803518d6aa6eb6bfcb",
+    "results\\week1-validation-raw\\satimage-2\\seed_0\\ecod-paper\\run.json": "6c4b8cb004f4177c925e9c8f72e3e96bbc8b243d11266e6086720dc752059435",
+    "results\\week1-validation-raw\\satimage-2\\seed_0\\ecod-paper\\validation_scores.npz": "a0dc9df015a49d4297c797a325adc38c2416cf043f6fce38e3df85f7e513b48e",
+    "data\\splits\\satimage-2\\seed_0.npz": "c3d2b2bd1b6dcf53567aba6b61118d054e7942edde1705129b35e94980f83ae1",
+    "results\\week1-validation-raw\\ionosphere\\seed_0\\ecod-paper\\run.json": "ea6b6944b6dbf3c91249aec65ca4c6c83b4c4494d23164985a1203fff6543924",
+    "results\\week1-validation-raw\\ionosphere\\seed_0\\ecod-paper\\validation_scores.npz": "50c009e78d147f82bfaf04ce41644ef0dd6866ffc129db9f7d9e9440c428dc98",
+    "data\\splits\\ionosphere\\seed_0.npz": "1c2271739c3b4d6a902475aa9da6ed2e6ff07d2885dd6aa0919b7bc6691478d5",
+    "results\\week1-validation-raw\\ai4i\\seed_0\\ecod-paper\\run.json": "71637a8f0d5d4a534c631a1f513454f5dd95657e90811211cded091e8e12d0c7",
+    "results\\week1-validation-raw\\ai4i\\seed_0\\ecod-paper\\validation_scores.npz": "246514dcd73e852b627ca9b717c12be036c07f12b4b4c910bf842289687537f4",
+    "data\\splits\\ai4i\\seed_0.npz": "b35af4733982e521c295712cabfea5bfcc6a2fcf5df8ffd1f063e3429a9eb0d8"
+  }
+}
