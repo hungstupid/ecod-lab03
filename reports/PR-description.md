@@ -21,3 +21,9 @@ dùng NumPy; bảng tương đương Khang Hy báo dùng PyOD, không gộp hai 
 
 Chưa chấm final test/cải tiến. Còn chờ Hưng rà bảng/thiết lập/PDF và cả nhóm
 xác nhận trước khi chốt issue #4. Không tự merge PR #6/#9 hoặc đóng issue.
+
+Chốt thêm theo review cuối của Hưng:
+
+- README ghi phân công/issue/reviewer và hạn bàn giao thực tế.
+- IEEE có tên đầy đủ bốn tác giả và đơn vị HCMUS theo người dùng xác nhận.
+- Đồng bộ nguồn PR #9 HEAD 948fc78; 25 mean/SD/trial counts không đổi. Nguồn mới báo cáo kiểm 250 raw files, nhưng Phúc chưa nhận raw artifacts để kiểm chứng độc lập; giữ rõ giới hạn trong PDF/provenance.

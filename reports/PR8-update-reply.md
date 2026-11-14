@@ -1,20 +1,19 @@
-@hungstupid Mình đã kiểm chứng lại integration với HEAD PR #6 `e651dea`:
+@hungstupid Mình đã xử lý ba điểm review cuối:
 
-- Native runner đủ 120/120 lượt, verifier kiểm source/hash/split IDs/nhãn/
-  X validation/preprocessing/backend/timing và saved metrics đều PASS.
-- 120 vector điểm và AP/ROC-AUC khớp lần trước, max score delta = 0.0.
-  Cả 30 portable split-content hashes khớp proof Hưng đã công bố.
-- Đã tạo lại bảng 24 nhóm, biểu đồ và ví dụ; runtime lấy từ phép đo mới,
-  đối chiếu từng ô mean/SD với fit + score_validation, không giả định thời
-  gian Windows bằng lượt cũ hoặc macOS.
-- Đồng bộ config `experiments/validation.json`, bỏ patch/config cũ. Reader
-  giữ effective params, backend, tên cột và split content hash; kiểm metrics.json.
-- Đã nhận PR #9 của Khang Hy và ghép bảng tương đương vào IEEE ở mục riêng.
-  Số liệu này theo bản Khang Hy báo cáo (3 chữ số), chưa có raw trials để
-  mình kiểm chứng độc lập; không gộp với 120 lượt fixed-train validation.
+1. README đã đổi sang phân công tuần 1 thực tế, có assignee/reviewer,
+   issue #1–#4 và hạn bàn giao; đã bỏ câu issue/hạn sẽ tạo sau.
+2. IEEE đã thay tên gọi ngắn bằng họ tên đầy đủ bốn tác giả, đối chiếu Git/profile.
+   Đơn vị theo xác nhận của người dùng: Faculty of Information Technology,
+   University of Science, VNU-HCM, Ho Chi Minh City, Vietnam.
+3. Đã đối chiếu HEAD PR #9 mới nhất `948fc78`, cập nhật nguồn/citation/provenance.
+   Cả 25 mean/SD/reference values và trial counts không đổi; script thực nghiệm
+   cũng không đổi so với bản trước.
 
-Đã cập nhật phần nguồn/contribution, giới hạn dữ liệu lặp và các mục pending.
-37 tests checkout Phúc và 56 tests tích hợp PASS. Proof ở
-`docs/integration-check-hung-head.json`; bảng mới ở `reports/week1-validation/`.
-Nhờ Hưng rà lại bảng, preprocessing/thiết lập và PDF mới để xác nhận trước
-khi chốt issue #4. Final test vẫn chưa chấm; chưa có thay đổi cải tiến.
+Nguồn mới báo cáo phía bàn giao đã kiểm 250 raw score files, AUC delta lớn nhất
+bằng 0 và không có vấn đề. Mình đã giữ rõ đây là claim từ phía bàn giao;
+Phúc chưa nhận raw artifacts để tự kiểm chứng độc lập. Giới hạn này có trong
+PDF, caption bảng, phần phân tích và provenance (`raw_trials_verified_by_phuc=false`).
+
+Bảng validation 120 lượt, split hashes và runtime đã kiểm ở cập nhật trước
+được giữ nguyên. Nhờ Hưng rà PDF/bảng lần cuối để quyết định Approve PR #8;
+mình chưa tự đóng issue #4 hoặc mở final test.

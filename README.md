@@ -87,16 +87,20 @@ Xem `reports/validation/summary.md` để đọc bảng AP/AUC/thời gian, bi�
 khai báo khoảng phiên bản tương thích, chưa phải lockfile. Metadata từng lượt
 lưu phiên bản thực tế; môi trường đã kiểm tra của Người 4 nằm trong tài liệu bàn giao.
 
-## Phân công dự kiến
+## Phân công tuần 1 và issue bàn giao
 
-| Thành viên | Phần phụ trách |
-| --- | --- |
-| Người 1 | Lý thuyết, ECOD theo paper và ví dụ tính tay |
-| Người 2 | Tái hiện/tương đương, đối chiếu PyOD và tích hợp Isolation Forest, LOF, HBOS |
-| Người 3 | Dữ liệu, xử lý/chia tập và chương trình chạy chung |
-| Người 4 | Chỉ số, bảng/biểu đồ, phân tích và ghép báo cáo |
+| Thành viên | Issue | Phần phụ trách | Kiểm tra chéo |
+| --- | --- | --- | --- |
+| Khiêm (`@TTKhiem`) | [#1](https://github.com/hungstupid/ecod-lab03/issues/1) | Lý thuyết, ECOD theo paper và ví dụ tính tay | Khang Hy |
+| Khang Hy (`@nguyenkhanghy`) | [#2](https://github.com/hungstupid/ecod-lab03/issues/2) | Tái hiện/tương đương, PyOD và Isolation Forest/LOF/HBOS | Khiêm |
+| Hưng (`@hungstupid`) | [#3](https://github.com/hungstupid/ecod-lab03/issues/3) | Dữ liệu, xử lý/chia tập và chương trình chạy chung | Phúc |
+| Phúc (`@phuctran33`) | [#4](https://github.com/hungstupid/ecod-lab03/issues/4) | Chỉ số, bảng/biểu đồ, phân tích và ghép báo cáo | Hưng |
 
-Mỗi người viết phần báo cáo mình phụ trách. Issue và hạn bàn giao sẽ được tạo sau; bảng trên chưa gán tài khoản GitHub cụ thể.
+Tuần 1 là **09–15/11/2026**, mọi hạn theo giờ Việt Nam (UTC+7). Hạn từng sản
+phẩm được ghi trong các issue đã tạo ở trên; phần Phúc bàn giao bản nháp đầy
+đủ trước **15/11/2026, 20:00**. Mỗi người viết phần mình phụ trách; Phúc ghép
+và rà, nhóm kiểm tra chéo trước khi chốt. Không tự xem issue là hoàn thành
+chỉ vì đã có code hoặc commit.
 
 Tuần 1 làm ECOD gốc và đối chứng. Nghiên cứu, code và đánh giá cải tiến bắt đầu từ tuần 2.
 

@@ -1,6 +1,6 @@
 {
-  "source_revision": "4e6739995481c80744efcd82282230af99018265",
-  "source_sha256": "6227196aa794f35f0528c6ac5dbb706ff8d0bc5223dd8c1be9597b5b0234a1d2",
+  "source_revision": "948fc7877df5acf1093c68717d1c6a3ea3957f97",
+  "source_sha256": "e4e25c84b969564f947c0e119a67a57ba91d4b83f11a2fb0e5479520f6a2e7e9",
   "source_path": "reports\\sources\\reproduction-table4-khanghy.md",
   "reported_trials": 250,
   "reported_rows": 25,
@@ -8,5 +8,12 @@
   "raw_trials_verified_by_phuc": false,
   "source_pr": "https://github.com/hungstupid/ecod-lab03/pull/9",
   "protocol": "48% train / 32% evaluation / 20% locked test; 10 trials on 80% pool",
-  "hbos_backend_reported_by_author": "pyod"
+  "hbos_backend_reported_by_author": "pyod",
+  "author_reported_raw_check": {
+    "reported_trials": 250,
+    "reported_max_auc_difference": 0.0,
+    "reported_issues": 0,
+    "claim_source": "PR #9 source document, section 7",
+    "independently_verified_by_phuc": false
+  }
 }

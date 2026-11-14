@@ -12,7 +12,7 @@ Branch của Phúc: `feat/week1-evaluation-report`; [PR #8](https://github.com/h
 | Schema, metric, split và bảng vẫn khớp | 120 lượt complete; 120 vector điểm/AP/AUC khớp lần trước, max delta=0; 30 portable split IDs khớp proof của Hưng |
 | Đối chiếu AP/AUC/runtime | 24 nhóm × 5 seed, từng ô mean/SD metric và thời gian khớp raw runs mới; thời gian đo mới không nhận là bằng lượt cũ/macOS |
 | Đồng bộ config/docs | `experiments/validation.json` cùng nội dung với Hưng; bỏ config trùng và patch cũ, cập nhật lệnh chạy và trạng thái |
-| Ghép bàn giao Khang Hy | Đã nhận PR #9 `4e6739995481c80744efcd82282230af99018265`; nhập 25 dòng bảng ba chữ số, protocol/backend riêng; chưa có raw trials để kiểm chứng độc lập |
+| Ghép bàn giao Khang Hy | Đã đối chiếu HEAD PR #9 `948fc7877df5acf1093c68717d1c6a3ea3957f97`; 25 mean/SD/trial counts không đổi; claim kiểm raw của tác giả được giữ riêng, Phúc chưa kiểm chứng độc lập |
 | Rà IEEE/contribution/pending | Ghép rõ nguồn cả bốn người, thêm bảng tương đương và giới hạn dữ liệu lặp; không còn ghi phần tái hiện chưa bàn giao |
 
 Reader giữ requested/effective parameters, backend thực, portable content hash,
@@ -55,6 +55,18 @@ nhận là lượt chạy hay kiểm chứng độc lập của Phúc.
 - Nhận `trials.csv`/score artifacts của Khang Hy nếu cần kiểm chứng lại 250 trials;
   hiện báo cáo chỉ dùng số liệu bàn giao với giới hạn precision và provenance rõ.
 - Cả nhóm rà tên/đơn vị, trích dẫn và nội dung ghép cuối trước khi chốt tuần.
+
+## Chốt phản hồi tiếp theo của Hưng
+
+- README đổi thành phân công tuần 1 thực tế, có issue #1–#4, assignee/reviewer
+  và hạn bàn giao; đã bỏ câu thông tin issue sẽ tạo sau.
+- IEEE có họ tên đầy đủ không dấu của cả bốn người theo Git/profile; đơn vị
+  Faculty of Information Technology, University of Science, VNU-HCM,
+  Ho Chi Minh City, Vietnam theo người dùng xác nhận. Xem `ieee/authors.md`.
+- Nguồn reproduction/citation/provenance được ghim HEAD PR #9 `948fc78`.
+  Source mới có báo cáo kiểm 250 raw files; không nhận claim đó là Phúc tự
+  kiểm. Raw artifacts vẫn chưa được bàn giao tại checkout này.
+- Còn chờ Hưng rà PDF/bảng lần cuối để quyết định Approve PR #8; chưa tự đóng issue.
 
 Không tự approve/merge PR của người khác, đóng issue #3/#4, thử cải tiến tuần 2,
 quay video hoặc mở final test trong lần cập nhật này.

@@ -16,8 +16,10 @@
 \IfFileExists{reproduction-table4/reported-comparison.tex}{\renewcommand{\repropath}{reproduction-table4}}{}
 
 \title{Understanding and Evaluating ECOD for Unsupervised Outlier Detection}
-\author{\IEEEauthorblockN{Khiem, Khang Hy, Hung, Phuc}
-\IEEEauthorblockA{Machine Learning Lab 03\\Week 1 research draft}}
+\author{\IEEEauthorblockN{Tiet Trong Khiem, Nguyen Khang Hy, Nguyen Duc Hung, Tran Thien Phuc}
+\IEEEauthorblockA{\textit{Faculty of Information Technology}\\
+\textit{University of Science, VNU-HCM}\\
+Ho Chi Minh City, Vietnam}}
 
 \begin{document}
 \maketitle
@@ -248,7 +250,7 @@ all seeds, including the large LOF runtime variation on Cardio.
 
 \subsection{Separate Comparable Evaluation}
 Member 2 supplied a comparable evaluation in PR 9 at revision
-\texttt{4e67399}~\cite{khanghyhandoff}.
+\texttt{948fc78}~\cite{khanghyhandoff}.
 The author reports 250 successful trials: five benchmark datasets, five
 implementations and ten splits. The locked final test is excluded; a 60/40
 split of the remaining 80\% pool corresponds to approximately 48\% training
@@ -261,6 +263,11 @@ handoff, so we have not independently recomputed those 250 trials or recovered
 unrounded values. Only ROC-AUC is supplied; no AP or runtime is inferred.
 HBOS uses PyOD in that study, whereas our primary validation fixes NumPy HBOS.
 The library ECOD and ECODPaper rows are separate implementations.
+The updated handoff reports a separate author-side check of 250 raw score
+files against the trial CSV with zero AUC discrepancies. Those raw artifacts
+have not been supplied here, so this remains an author-reported check rather
+than an independent verification by Phuc. The paper's ECOD reference is
+repeated on the two implementation rows for comparison; it is one paper result.
 
 \IfFileExists{\repropath/reported-comparison.tex}{
 \begin{table*}[t]
@@ -330,13 +337,13 @@ and teammate review are pending. No model improvement has been implemented
 or claimed, and the final test remains unscored.
 
 \section*{Contribution and Handoff}
-Khiem supplied the ECOD equations, implementation and verification notes.
-Khang Hy supplied the baselines and the comparable evaluation in PR 9.
-Hung supplied the data,
-splitting and experimental-setup text from issue 3. Phuc integrated the current
+Tiet Trong Khiem supplied the ECOD equations, implementation and verification notes.
+Nguyen Khang Hy supplied the baselines and the comparable evaluation in PR 9.
+Nguyen Duc Hung supplied the data,
+splitting and experimental-setup text from issue 3. Tran Thien Phuc integrated the current
 validation run, metrics, tables, feature-level error analysis and report draft.
 Source documents are retained with attribution. This draft still requires
-Hung's cross-check and the team's review; it does not certify their approval.
+Nguyen Duc Hung's cross-check and the team's review; it does not certify their approval.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

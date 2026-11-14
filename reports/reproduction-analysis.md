@@ -1,7 +1,8 @@
 # Đánh giá tương đương Bảng 4 — bàn giao Khang Hy, PR #9
 
 Đã nhận [PR #9](https://github.com/hungstupid/ecod-lab03/pull/9), commit
-`4e6739995481c80744efcd82282230af99018265`. Phần viết của tác giả được giữ
+`948fc7877df5acf1093c68717d1c6a3ea3957f97` (HEAD được kiểm tra ngày 14/11/2026).
+Phần viết của tác giả được giữ
 trong [bản nguồn](sources/reproduction-table4-khanghy.md). Bảng
 [`reported-comparison.csv`](reproduction-table4/reported-comparison.csv) và
 LaTeX được nhập tự động từ 25 dòng của tài liệu đó, không gõ lại số.
@@ -12,6 +13,19 @@ nên Phúc chưa kiểm chứng độc lập từng trial hoặc khôi phục s�
 [Provenance](reproduction-table4/provenance.json) ghi revision, SHA-256 nguồn,
 độ chính xác được bàn giao và giới hạn này. Không bịa AP hoặc runtime khi
 tài liệu chỉ bàn giao ROC-AUC.
+
+HEAD mới bổ sung script `verify_reproduction_scores.py` và tác giả báo cáo
+đã tính lại AUC từ 250 file NPZ, sai lệch lớn nhất `0.00e+00`, không phát hiện
+vấn đề. Đây là **kết quả kiểm tra do phía bàn giao báo cáo**; Phúc chưa nhận
+raw artifacts để tự chạy kiểm chứng đó. Provenance giữ riêng claim này với
+`independently_verified_by_phuc=false`. Đã đối chiếu cả 25 mean/SD/reference
+và trial counts: không đổi so với nguồn đã ghép trước đó. Script thực nghiệm
+`reproduce_table4.py` cũng không đổi giữa hai revision.
+
+Hai dòng ECODPaper/ECOD PyOD lặp lại cùng một giá trị ECOD của paper để đối
+chiếu, không phải hai kết quả ECOD khác nhau mà paper công bố. Metadata test
+chỉ dùng kiểm giao tập; nhãn `test_scored=false` trong run.json tự nó không
+phải bằng chứng kiểm chứng độc lập việc không chấm test.
 
 ## Tách khỏi 120 lượt validation chính
 

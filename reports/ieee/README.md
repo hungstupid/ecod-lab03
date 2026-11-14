@@ -12,7 +12,10 @@ chạy với pdfLaTeX và template gốc.
 2. Thay nội dung file `.tex` chính bằng `main.tex` tại thư mục này; tải
    `references.bib` lên cùng thư mục. Đặt `main.tex` làm Main document nếu cần.
 3. Chọn compiler **pdfLaTeX**, Recompile. Overleaf xử lý BibTeX tự động.
-4. Thay tên 4 thành viên, lớp/đơn vị. Không thêm email hoặc danh tính giả.
+4. Bốn tên đầy đủ và đơn vị đã được điền: Faculty of Information Technology,
+   University of Science, VNU-HCM, Ho Chi Minh City, Vietnam. Xem
+   [đối chiếu tác giả](authors.md); tên tiếng Anh dùng dạng không dấu từ Git/profile,
+   đơn vị theo người dùng xác nhận. Không tự thêm MSSV hoặc email.
 5. Tải `reports/week1-validation/summary.tex` và `dataset-04.png` vào thư mục
    `week1-validation/` của project. Bản nháp tự chèn bảng thật 120 lượt và hình
    Mammography. Các hình khác và toàn bộ metadata nằm trong cùng thư mục repo.
@@ -44,7 +47,7 @@ không có overfull box hoặc tham chiếu/citation chưa giải quyết trong 
 | Metric, tổng hợp, phân tích lỗi và giới hạn | Phần Người 4, khớp code mới |
 | Dataset và protocol | Ghép phần viết Hưng tại HEAD `e651dea`, có giới hạn vector X lặp và row-based split |
 | 120 lượt validation, thông số dữ liệu, cấu hình thực tế | Đã chạy lại native runner e651dea; 120 vector điểm không đổi, runtime đã cập nhật, 30 content hashes khớp |
-| Tái hiện/tương đương so paper | Đã nhận PR #9 của Khang Hy, nhập tự động 25 dòng ROC-AUC, giữ protocol và backend riêng |
+| Tái hiện/tương đương so paper | Đã đối chiếu HEAD PR #9 `948fc78`, nhập 25 dòng ROC-AUC, số liệu không đổi, giữ protocol/backend và giới hạn raw riêng |
 | Hai TP và hai lỗi | 24 ví dụ thật, có đóng góp từng cột và đối chiếu điểm nguồn; phân tích AI4I trong báo cáo |
 | Mục cải tiến, video, test cuối | Ngoài phạm vi tuần 1 |
 
@@ -54,3 +57,7 @@ không đổi năm bài nghiên cứu người dùng chọn. Cần Người 1 ki
 lý thuyết/thư mục và các tác giả xác nhận bản ghép trước khi chốt. Phần bảng
 250 trials chỉ là số Khang Hy báo cáo ở precision 3 chữ số, chưa có raw trials
 để Phúc kiểm chứng độc lập. Còn chờ Hưng rà bảng/thiết lập trong PDF mới.
+Nguồn mới báo cáo phía Khang Hy đã kiểm lại 250 raw files với AUC delta=0;
+đây không phải kiểm chứng độc lập của Phúc. PDF, caption và provenance đều
+giữ rõ ranh giới này. Đơn vị tác giả đã được người dùng xác nhận; không còn
+placeholder tên ngắn trong author block.

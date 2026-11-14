@@ -3,7 +3,7 @@ breastw,ecod-paper,0.994,0.988,0.006,-0.006,10,3,equivalent_to_paper_table4_pool
 breastw,ecod-pyod,0.994,0.991,0.004,-0.003,10,3,equivalent_to_paper_table4_pool_only,False
 breastw,hbos,0.983,0.981,0.009,-0.002,10,3,equivalent_to_paper_table4_pool_only,False
 breastw,isolation-forest,0.987,0.989,0.007,0.002,10,3,equivalent_to_paper_table4_pool_only,False
-breastw,lof,0.47,0.47,0.048,-0.0,10,3,equivalent_to_paper_table4_pool_only,False
+breastw,lof,0.47,0.47,0.048,0.0,10,3,equivalent_to_paper_table4_pool_only,False
 cardio,ecod-paper,0.897,0.874,0.016,-0.023,10,3,equivalent_to_paper_table4_pool_only,False
 cardio,ecod-pyod,0.897,0.928,0.01,0.031,10,3,equivalent_to_paper_table4_pool_only,False
 cardio,hbos,0.835,0.823,0.03,-0.012,10,3,equivalent_to_paper_table4_pool_only,False
