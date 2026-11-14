@@ -1,6 +1,6 @@
 # Đánh giá tương đương Bảng 4 của paper ECOD (Issue #2)
 
-Trạng thái: đã hoàn thành đánh giá tương đương; kết quả thực nghiệm và giới hạn được trình bày tại mục 3–5.
+Trạng thái: đã hoàn thành 250 lượt đánh giá tương đương. Kết quả, protocol, cấu hình và giới hạn được trình bày tại mục 1–7; tài liệu chờ kiểm tra chéo và tích hợp vào báo cáo chung.
 
 ## 1. Kết quả được chọn từ paper
 
@@ -34,7 +34,7 @@ Lưu ý khi dẫn paper: Bảng 1 ghi Breastw 683 mẫu nhưng mục 3.3.1 ghi 3
 | Tham số | không nêu trong phần đã đọc | mặc định, không chọn theo kết quả |
 | Phiên bản ECOD | PyOD (theo paper) | `ecod-paper` (bản theo paper) và `ecod-pyod` (PyOD nguyên bản) |
 
-Script không đọc và không chấm test cố định; nó dừng nếu phần dữ liệu dùng giao với test.
+Script có đọc metadata chỉ số dòng của tập test cố định để kiểm tra rằng pool không giao với test. Tuy nhiên, các mẫu thuộc test cố định không được sử dụng để fit preprocessing, huấn luyện mô hình hoặc tính ROC-AUC trong thực nghiệm này. Trường `test_scored=false` trong `run.json` là thông tin cấu hình của lần chạy, không phải phép đo độc lập; việc không sử dụng test được xác định từ protocol và cách triển khai script.
 
 ## 3. Kết quả của nhóm
 
@@ -57,7 +57,7 @@ Bảng dưới đây đối chiếu kết quả paper và kết quả thực ngh
 | breastw | ecod-pyod | 0.994 | 0.991 ± 0.004 | -0.003 | 10 |
 | breastw | hbos | 0.983 | 0.981 ± 0.009 | -0.002 | 10 |
 | breastw | isolation-forest | 0.987 | 0.989 ± 0.007 | +0.002 | 10 |
-| breastw | lof | 0.470 | 0.470 ± 0.048 | -0.000 | 10 |
+| breastw | lof | 0.470 | 0.470 ± 0.048 | 0.000 | 10 |
 | cardio | ecod-paper | 0.897 | 0.874 ± 0.016 | -0.023 | 10 |
 | cardio | ecod-pyod | 0.897 | 0.928 ± 0.010 | +0.031 | 10 |
 | cardio | hbos | 0.835 | 0.823 ± 0.030 | -0.012 | 10 |
@@ -78,6 +78,8 @@ Bảng dưới đây đối chiếu kết quả paper và kết quả thực ngh
 | satimage-2 | hbos | 0.980 | 0.976 ± 0.017 | -0.004 | 10 |
 | satimage-2 | isolation-forest | 0.995 | 0.994 ± 0.006 | -0.001 | 10 |
 | satimage-2 | lof | 0.458 | 0.410 ± 0.071 | -0.048 | 10 |
+
+Lưu ý: Giá trị Paper trên hai dòng `ecod-paper` và `ecod-pyod` là cùng một giá trị tham chiếu ECOD từ Table IV, được lặp lại để thuận tiện đối chiếu; không phải hai kết quả ECOD riêng biệt được paper báo cáo.
 
 ### 3.2. Nhận xét kết quả
 
@@ -150,6 +152,10 @@ python experiments/reproduce_table4.py \
   --output ~/Documents/ecod-lab03-validation-evidence/repro-001
 ```
 
+Trong đó:
+- --data-dir: đường dẫn đến thư mục chứa dữ liệu đầu vào.
+- --trials 10: chạy 10 lần chia dữ liệu cho mỗi cặp dataset–mô hình.
+- --output: thư mục lưu kết quả thực nghiệm và raw score artifacts.
 Thư mục output phải là thư mục mới, chưa tồn tại.
 
 Artifact kết quả của lần chạy:
@@ -206,3 +212,22 @@ ECOD (Empirical Cumulative Distribution-based Outlier Detection) là phương ph
 Nhóm thực hiện đánh giá tương đương với Table IV của paper ECOD trên năm bộ dữ liệu Breastw, Cardio, Ionosphere, Mammography và Satimage-2, sử dụng ROC-AUC làm chỉ số đánh giá. Mỗi mô hình được chạy trên mười lần chia dữ liệu phân tầng. Để bảo đảm tập test cố định không bị sử dụng trong quá trình đánh giá này, nhóm chỉ chia lại phần dữ liệu ngoài test thành tập train và tập đánh giá. Tiền xử lý gồm điền giá trị thiếu bằng median, loại bỏ đặc trưng có phương sai bằng không và chuẩn hóa StandardScaler; các bước tiền xử lý được fit trên tập train của từng lần chạy.
 
 Kết quả cho thấy mức độ phù hợp với số liệu trong paper thay đổi theo bộ dữ liệu. ECOD theo paper đạt kết quả gần giá trị tham chiếu trên Breastw và Mammography, nhưng có chênh lệch lớn hơn trên Ionosphere và Satimage-2. ECOD nguyên bản của PyOD cũng cho kết quả khác với triển khai theo paper trên một số bộ dữ liệu. Ba mô hình đối chứng cung cấp các mức hiệu năng khác nhau tùy đặc điểm dữ liệu. Do khác biệt về protocol chia dữ liệu và tiền xử lý, kết quả này được xem là đánh giá tương đương thay vì tái hiện chính xác thực nghiệm gốc. Các số liệu được báo cáo nhằm cung cấp đối chiếu thực nghiệm và không được diễn giải như kiểm định thống kê giữa kết quả nhóm và paper.
+
+## 7. Kiểm chứng raw score artifacts
+
+Sau khi hoàn thành 250 lượt thực nghiệm, các score và nhãn đánh giá được lưu thành 250 file `.npz`. Một bước kiểm chứng độc lập đã đọc trực tiếp các file này, tính lại ROC-AUC bằng `sklearn.metrics.roc_auc_score` và đối chiếu với `trials.csv`.
+
+Có thể chạy lại bước kiểm chứng bằng lệnh:
+
+```bash
+python experiments/verify_reproduction_scores.py \
+  ~/Documents/ecod-lab03-validation-evidence/repro-001
+```
+
+Kết quả kiểm chứng:
+
+- Số lượt được kiểm tra: 250.
+- Sai lệch ROC-AUC lớn nhất giữa kết quả tính lại từ raw score và `trials.csv`: `0.00e+00`.
+- Số vấn đề phát hiện: 0.
+
+Như vậy, cả 250 kết quả ROC-AUC trong `trials.csv` đều khớp với kết quả tính lại độc lập từ raw score artifacts.
