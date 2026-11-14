@@ -3,27 +3,10 @@
   "protocol": "fixed_train_validation_only",
   "seeds": [0, 1, 2, 3, 4],
   "models": [
-    {
-      "name": "ecod-paper",
-      "factory": "ecod_lab.models:ECODPaper",
-      "parameters": {},
-      "score_direction": "higher"
-    },
-    {
-      "name": "isolation-forest",
-      "factory": null,
-      "blocked_reason": "Await teammate baseline factory and fixed-reference API"
-    },
-    {
-      "name": "lof",
-      "factory": null,
-      "blocked_reason": "Await teammate baseline factory supporting out-of-sample queries"
-    },
-    {
-      "name": "hbos",
-      "factory": null,
-      "blocked_reason": "Await teammate baseline factory and fixed-reference API"
-    }
+    {"name": "ecod-paper", "factory": "ecod_lab.models:ECODPaper", "parameters": {}, "score_direction": "higher"},
+    {"name": "isolation-forest", "factory": "ecod_lab.models.baselines:IForestBaseline", "parameters": {"n_estimators": 100, "max_samples": "auto"}, "seed_parameter": "random_state", "score_direction": "higher"},
+    {"name": "lof", "factory": "ecod_lab.models.baselines:LOFBaseline", "parameters": {"n_neighbors": 20}, "score_direction": "higher"},
+    {"name": "hbos", "factory": "ecod_lab.models.baselines:HBOSBaseline", "parameters": {"n_bins": 10, "alpha": 0.1, "tol": 0.5, "use_pyod": false}, "score_direction": "higher"}
   ],
-  "metrics": null
+  "metrics": "ecod_lab.evaluation:ranking_metrics"
 }

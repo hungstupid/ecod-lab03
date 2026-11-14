@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+import zipfile
 
 import numpy as np
 
@@ -10,7 +12,7 @@ from ecod_lab.data.datasets import (
     AI4I_FEATURES, Dataset, SOURCES, download_dataset, read_ai4i_csv, sha256_file,
 )
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
-from ecod_lab.data.splits import load_split, make_splits, save_splits, validate_split
+from ecod_lab.data.splits import load_split, make_splits, save_splits, validate_split, split_content_sha256
 from experiments.run_validation import run_one, validate_config, validate_scores
 
 
@@ -102,6 +104,21 @@ class SplitTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "existing split differs"):
                 save_splits(self.dataset, tmp)
 
+    def test_npz_header_changes_do_not_change_logical_split_fingerprint(self):
+        split = make_splits(self.y)[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            first, second = Path(tmp) / "first.npz", Path(tmp) / "repacked.npz"
+            np.savez_compressed(first, **split)
+            with zipfile.ZipFile(first) as source, zipfile.ZipFile(second, "w") as target:
+                for name in source.namelist():
+                    header = zipfile.ZipInfo(name, date_time=(2026, 11, 14, 12, 0, 0))
+                    target.writestr(header, source.read(name))
+            self.assertNotEqual(sha256_file(first), sha256_file(second))
+            with np.load(second, allow_pickle=False) as repacked:
+                self.assertEqual(split_content_sha256(split), split_content_sha256(repacked))
+                for key in split:
+                    np.testing.assert_array_equal(split[key], repacked[key])
+
 
 class TrainOnlyPreprocessingTests(unittest.TestCase):
     def test_median_and_scaling_learn_from_train_and_do_not_change_on_validation(self):
@@ -162,6 +179,56 @@ class RunnerContractTests(unittest.TestCase):
             self.assertEqual(record["status"], "blocked")
             self.assertIn("dependency unavailable", record["blocked_reason"])
             self.assertEqual({p.name for p in directory.iterdir()}, {"run.json"})
+
+    def test_real_factories_log_fitted_backend_parameters_and_separate_timings(self):
+        train = np.array([[0, 0], [1, 2], [2, 1], [3, 4], [4, 3]], dtype=float)
+        query = np.array([[1, 1], [100, 100]], dtype=float)
+        with tempfile.TemporaryDirectory() as tmp:
+            for model_config in self.config["models"]:
+                name = model_config["name"]
+                with self.subTest(model=name):
+                    directory = Path(tmp) / name
+                    record = run_one(model_config, train, query, np.array([0, 1]),
+                                     np.array([5, 6]), 3, directory, {}, None)
+                    self.assertEqual(record["status"], "scores_only")
+                    self.assertEqual(record["model_backend"],
+                                     "numpy" if name in ("ecod-paper", "hbos") else "sklearn")
+                    timing = record["timings_seconds"]
+                    self.assertEqual(timing["fit_plus_score"], timing["fit"] + timing["score_validation"])
+                    self.assertGreaterEqual(timing["run_total"], timing["fit_plus_score"])
+                    if name == "isolation-forest":
+                        self.assertEqual(record["effective_parameters"]["random_state"], 3)
+                        self.assertEqual(record["effective_parameters"]["max_samples_used"], 5)
+                    if name == "lof":
+                        self.assertEqual(record["effective_parameters"]["n_neighbors_used"], 4)
+                        self.assertIs(record["effective_parameters"]["novelty"], True)
+                    if name == "ecod-paper":
+                        self.assertEqual(record["threshold_source"], "train")
+                    with np.load(directory / "validation_scores.npz", allow_pickle=False) as arrays:
+                        np.testing.assert_array_equal(arrays["X_validation"], query)
+                        np.testing.assert_array_equal(arrays["row_indices"], [5, 6])
+
+    def test_hbos_logs_numpy_after_real_optional_dependency_fallback(self):
+        model_config = {"name": "hbos", "factory": "ecod_lab.models.baselines:HBOSBaseline",
+                        "parameters": {"use_pyod": True}, "score_direction": "higher"}
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(
+                "sys.modules", {"pyod": None, "pyod.models.hbos": None}):
+            record = run_one(model_config, np.array([[0], [1], [2], [3]]), np.array([[1], [99]]),
+                             np.array([0, 1]), np.array([4, 5]), 0, Path(tmp) / "run", {}, None)
+            self.assertEqual(record["status"], "scores_only")
+            self.assertIs(record["requested_parameters"]["use_pyod"], True)
+            self.assertEqual(record["model_backend"], "numpy")
+
+    def test_missing_metric_dependency_keeps_real_scores_without_claiming_complete(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / "run"
+            record = run_one(self.config["models"][0], np.array([[0], [1], [2]]),
+                             np.array([[1], [99]]), np.array([0, 1]), np.array([3, 4]),
+                             0, directory, {}, "ecod_lab.not_delivered:ranking_metrics")
+            self.assertEqual(record["status"], "scores_only")
+            self.assertIn("unavailable", record["metrics_blocked_reason"])
+            self.assertTrue((directory / "validation_scores.npz").exists())
+            self.assertFalse((directory / "metrics.json").exists())
 
 
 if __name__ == "__main__":

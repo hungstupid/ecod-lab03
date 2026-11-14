@@ -19,7 +19,8 @@ import numpy as np
 
 from ecod_lab.data.datasets import SOURCES, load_dataset, sha256_file
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
-from ecod_lab.data.splits import SPLIT_SEEDS, load_split
+from ecod_lab.data.splits import SPLIT_SEEDS, load_split, split_content_sha256
+from ecod_lab.models import ECODPaper
 
 
 def write_json(path, value):
@@ -62,6 +63,29 @@ def validate_scores(raw_scores, n_rows):
     if scores.shape != (n_rows,) or not np.isfinite(scores).all():
         raise ValueError("decision_function must return one finite score per validation row")
     return scores
+
+
+def fitted_model_metadata(model, parameters):
+    """Observe fitted backend and parameters; do not infer HBOS from use_pyod."""
+    backend = getattr(model, "backend_", None)
+    wrapped = getattr(model, "model_", None)
+    if backend is None:
+        if isinstance(model, ECODPaper):
+            backend = "numpy"
+        elif wrapped is not None and type(wrapped).__module__.startswith("sklearn."):
+            backend = "sklearn"
+        else:
+            raise ValueError("Cannot identify fitted backend; factory must expose backend_")
+    if not isinstance(backend, str) or not backend.strip():
+        raise ValueError("Fitted backend must be a nonempty string")
+    effective = {**parameters, **getattr(model, "params", {})}
+    if hasattr(model, "n_neighbors_used_"):
+        effective["n_neighbors_used"] = int(model.n_neighbors_used_)
+    if hasattr(wrapped, "max_samples_"):
+        effective["max_samples_used"] = int(wrapped.max_samples_)
+    if hasattr(wrapped, "estimators_"):
+        effective["n_estimators_used"] = len(wrapped.estimators_)
+    return backend, effective
 
 
 def code_provenance():
@@ -111,18 +135,28 @@ def run_one(model_config, X_train, X_validation, y_validation, row_indices,
         parameters = dict(model_config.get("parameters", {}))
         if model_config.get("seed_parameter"):
             parameters[model_config["seed_parameter"]] = seed
-        metadata["effective_parameters"] = parameters
+        metadata["requested_parameters"] = parameters.copy()
         model = factory(**parameters)
         fit_start = time.perf_counter()
         model.fit(X_train)  # No labels, validation rows or test rows enter fit.
         metadata["timings_seconds"]["fit"] = time.perf_counter() - fit_start
+        metadata["model_backend"], metadata["effective_parameters"] = fitted_model_metadata(model, parameters)
         score_start = time.perf_counter()
         raw_scores = validate_scores(model.decision_function(X_validation), len(row_indices))
         metadata["timings_seconds"]["score_validation"] = time.perf_counter() - score_start
+        metadata["timings_seconds"]["fit_plus_score"] = (
+            metadata["timings_seconds"]["fit"] + metadata["timings_seconds"]["score_validation"])
         scores = raw_scores if model_config["score_direction"] == "higher" else -raw_scores
+        if isinstance(model, ECODPaper):
+            threshold_start = time.perf_counter()
+            train_scores = validate_scores(model.decision_function(X_train), len(X_train))
+            metadata["threshold"] = float(np.quantile(train_scores, 0.95))
+            metadata["threshold_source"] = "train"
+            metadata["threshold_rule"] = "quantile(train_scores, 0.95); score >= threshold"
+            metadata["timings_seconds"]["analysis_threshold"] = time.perf_counter() - threshold_start
         score_path = directory / "validation_scores.npz"
         np.savez_compressed(score_path, scores=scores, raw_scores=raw_scores,
-                            y_true=y_validation, row_indices=row_indices)
+                            y_true=y_validation, row_indices=row_indices, X_validation=X_validation)
         metadata["scores_sha256"] = sha256_file(score_path)
         metadata["score_convention"] = "higher_is_more_anomalous"
         metadata["status"] = "scores_only"
@@ -195,10 +229,14 @@ def main(argv=None):
                     "schema_version": 1, "dataset": name,
                     "protocol": config["protocol"], "test_scored": False,
                     "source_sha256": dataset.source_sha256, "split_sha256": split_hash,
+                    "split_content_sha256": split_content_sha256(split),
                     "split_file": str(args.data_dir / "splits" / name / f"seed_{seed}.npz"),
                     "test_seed": 2026, "config_sha256": sha256_file(args.config),
                     "n_train": len(split["train"]), "n_validation": len(split["validation"]),
                     "preprocessing": preprocessing_state(preprocess),
+                    "feature_names": list(dataset.feature_names),
+                    "retained_feature_names": [dataset.feature_names[j] for j in
+                                               preprocess["nonconstant"].get_support(indices=True)],
                     "preprocessing_seconds": prep_seconds, "code": provenance, "environment": env,
                 }
                 for model_config in model_configs:

@@ -1,6 +1,7 @@
 """One locked test set, five stratified train/validation partitions."""
 
 import json
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +12,19 @@ from .datasets import sha256_file
 
 TEST_SEED = 2026
 SPLIT_SEEDS = tuple(range(5))
+
+
+def split_content_sha256(split):
+    """Portable digest of the indices, independent of NPZ ZIP headers/packing."""
+    digest = hashlib.sha256()
+    for key in ("train", "validation", "test"):
+        values = np.asarray(split[key])
+        if values.ndim != 1 or not np.issubdtype(values.dtype, np.integer):
+            raise ValueError("Split content hash requires integer index vectors")
+        digest.update(key.encode("ascii") + b"\0")
+        digest.update(len(values).to_bytes(8, "little"))
+        digest.update(np.asarray(values, dtype="<i8").tobytes())
+    return digest.hexdigest()
 
 
 def validate_split(split, n_rows):
