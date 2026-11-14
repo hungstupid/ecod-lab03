@@ -1,4 +1,4 @@
-> Nguồn: @hungstupid, branch feat/hung-data-experiments, commit dbd9a84473d74dc5d799968c8398f114fa318294. Bản gốc được giữ để ghép báo cáo; các mô tả trạng thái dưới đây là trạng thái tại commit nguồn, không phải kết quả tích hợp mới của Phúc.
+> Source: @hungstupid, PR #6, commit e651deaa9d041e01d7760036e571696657ed4c19. Snapshot for report integration; historical status statements belong to the source author.
 
 # Dữ liệu — phần Hưng, issue #3
 
@@ -54,9 +54,28 @@
   nguồn tải, không phân phối lại dữ liệu.
 
 URL tải và SHA-256 đầy đủ nằm trong
-[`SOURCES`](https://github.com/hungstupid/ecod-lab03/blob/dbd9a84473d74dc5d799968c8398f114fa318294/src/ecod_lab/data/datasets.py); sai hash thì dừng, không ghi đè.
-[Audit nhỏ](https://github.com/hungstupid/ecod-lab03/blob/dbd9a84473d74dc5d799968c8398f114fa318294/docs/data-audit.json) ghi số đo thật, nguồn, phiên bản môi trường
+[`SOURCES`](https://github.com/hungstupid/ecod-lab03/blob/e651deaa9d041e01d7760036e571696657ed4c19/src/ecod_lab/data/datasets.py); sai hash thì dừng, không ghi đè.
+[Audit nhỏ](https://github.com/hungstupid/ecod-lab03/blob/e651deaa9d041e01d7760036e571696657ed4c19/docs/data-audit.json) ghi số đo thật, nguồn, phiên bản môi trường
 và mô tả các lần chia; dữ liệu và vector chỉ số lưu cục bộ.
+
+## Chất lượng nguồn kiểm tra bổ sung ngày 14/11/2026
+
+| Bộ | Hàng dư do vector X trùng | Vector X có cả hai nhãn |
+| --- | ---: | ---: |
+| Breastw | 234 | 0 |
+| Cardio | 9 | 0 |
+| Mammography | 3335 | 1 |
+| Satimage-2 | 2 | 0 |
+| Ionosphere | 1 | 0 |
+| AI4I | 0 | 0 |
+
+Số hàng dư = số hàng đầy đủ đặc trưng trừ số vector X phân biệt; đây là
+kiểm kê, không phải bước loại mẫu. Không có giá trị thiếu trong sáu bản này.
+Trùng vector có thể do độ phân giải đặc trưng hoặc lặp nguồn; chưa có căn cứ
+coi chúng là cùng đối tượng. Một nhóm Mammography có nhãn mâu thuẫn nên cùng
+X không thể luôn cho dự đoán đúng cả hai nhãn. Giữ nguyên dữ liệu/nhãn và
+protocol đã thống nhất; chia theo hàng chưa loại mọi phụ thuộc giữa các mẫu.
+Nguồn số và kiểm tra loader/splits/output ở [validation-check.json](https://github.com/hungstupid/ecod-lab03/blob/e651deaa9d041e01d7760036e571696657ed4c19/docs/validation-check.json).
 
 ## Bộ mới so với paper
 
@@ -69,7 +88,7 @@ paper. Đây là mở rộng lựa chọn dữ liệu, không phải cải tiế
 
 ## Tải và lưu chỉ số dòng
 
-Xem [cài/chạy](https://github.com/hungstupid/ecod-lab03/blob/dbd9a84473d74dc5d799968c8398f114fa318294/experiments/README.md). Lệnh chuẩn bị:
+Xem [cài/chạy](https://github.com/hungstupid/ecod-lab03/blob/e651deaa9d041e01d7760036e571696657ed4c19/experiments/README.md). Lệnh chuẩn bị:
 
 ```bash
 PYTHONPATH=src python3 -m ecod_lab.data.prepare --download
@@ -88,3 +107,8 @@ Test 20% cố định, stratified, seed 2026. Mỗi seed 0–4 chia phần 80% c
 thành train/validation 3:1, stratified. Kiểm tra hợp đủ hàng và không giao
 chỉ số; năm lần chia **không phải năm bộ test độc lập**. Làm tròn theo
 `train_test_split`, nên tỷ lệ xấp xỉ 60/20/20.
+
+Hash byte của NPZ bảo vệ toàn vẹn file, nhưng có thể đổi do header ZIP.
+Runner còn ghi `split_content_sha256` từ tên tập, độ dài và vector int64
+little-endian, giữ nguyên thứ tự hàng. Dùng hash này để đối chiếu nội dung
+qua cách đóng gói khác nhau; không thay thuật toán chia hoặc ghi đè manifest.

@@ -1,60 +1,60 @@
-# Bàn giao Phúc — issue #4, ECOD 2022, tuần 1
+# Bàn giao Phúc — cập nhật 14/11/2026 cho phản hồi PR #8
 
-Branch `feat/week1-evaluation-report`;
-[issue #4](https://github.com/hungstupid/ecod-lab03/issues/4), assignee
-`@phuctran33`, reviewer/kiểm tra chéo `@hungstupid`.
-Hạn bản nháp đầy đủ: **15/11/2026, 20:00 giờ Việt Nam**. Phần Người 3 dùng đúng
-commit `dbd9a84473d74dc5d799968c8398f114fa318294`; không tự chia lại dữ liệu.
+Branch của Phúc: `feat/week1-evaluation-report`; [PR #8](https://github.com/hungstupid/ecod-lab03/pull/8),
+[issue #4](https://github.com/hungstupid/ecod-lab03/issues/4). Reviewer Hưng
+`@hungstupid`; hạn nghiệm thu 15/11/2026, 20:00 Việt Nam.
 
-## Đã bàn giao
+## Đã xử lý phản hồi Hưng
 
-- AP/ROC-AUC tính bằng thư viện, có giải thích, kiểm tay, xử lý nhãn một lớp/
-  NaN/Inf và khai báo chiều điểm; không tự đảo dấu sau khi thấy AUC thấp.
-- Đọc trực tiếp schema NPZ Hưng đã đề xuất; kiểm hash, chiều điểm, ID/nhãn,
-  trạng thái tiền xử lý, backend và cấu hình. API metrics để Hưng nối là
-  `ecod_lab.evaluation:ranking_metrics`.
-- **120/120 lượt validation thật hoàn tất**, không chấm test; bảng đủ 24 nhóm
-  gồm trung bình/SD mẫu của AP/AUC và fit/score/total qua seed 0–4, cùng PR/ROC
-  và biểu đồ. [Xem bảng](week1-validation/summary.md).
-- **24 ví dụ thật** từ sáu dataset seed0, mỗi dataset có 2 TP và 2 lỗi, với
-  ID nguồn, giá trị đặc trưng gốc, xác suất đuôi và đóng góp theo nhánh thắng.
-  Có đối chiếu lại toàn bộ điểm validation của sáu lượt này với nguồn.
-  [Xem ví dụ](week1-cases/cases.md) và [phân tích](validation-analysis.md).
-- Bản nháp IEEE theo đúng link Moodle, ghép tài liệu Khiêm/Khang Hy/Hưng và
-  phần Phúc; bảng nhập trực tiếp từ LaTeX tự sinh. Nguồn Hưng lưu riêng để
-  không nhận là Phúc viết thay phần dữ liệu. Đã build PDF bằng Tectonic 0.15.0.
-  [Mở PDF](ieee/main.pdf), [source/cách dùng Overleaf](ieee/README.md).
-- README và một `requirements.txt` chung; [hướng dẫn chạy tích hợp](../docs/hung-integration.md),
-  cấu hình model/metric cụ thể và patch nhỏ để log backend/ngưỡng/đặc trưng.
+| Yêu cầu | Kết quả và bằng chứng |
+|---|---|
+| Kiểm lại HEAD mới PR #6 | Dùng native runner `e651deaa9d041e01d7760036e571696657ed4c19` trong worktree tạm ngoài workspace; không sửa nhánh Hưng |
+| Schema, metric, split và bảng vẫn khớp | 120 lượt complete; 120 vector điểm/AP/AUC khớp lần trước, max delta=0; 30 portable split IDs khớp proof của Hưng |
+| Đối chiếu AP/AUC/runtime | 24 nhóm × 5 seed, từng ô mean/SD metric và thời gian khớp raw runs mới; thời gian đo mới không nhận là bằng lượt cũ/macOS |
+| Đồng bộ config/docs | `experiments/validation.json` cùng nội dung với Hưng; bỏ config trùng và patch cũ, cập nhật lệnh chạy và trạng thái |
+| Ghép bàn giao Khang Hy | Đã nhận PR #9 `4e6739995481c80744efcd82282230af99018265`; nhập 25 dòng bảng ba chữ số, protocol/backend riêng; chưa có raw trials để kiểm chứng độc lập |
+| Rà IEEE/contribution/pending | Ghép rõ nguồn cả bốn người, thêm bảng tương đương và giới hạn dữ liệu lặp; không còn ghi phần tái hiện chưa bàn giao |
 
-## Xác minh đã thực hiện
+Reader giữ requested/effective parameters, backend thực, portable content hash,
+tên/thứ tự đặc trưng; kiểm `metrics.json` và `fit_plus_score`. Complete run thiếu
+metric hoặc số đo không khớp bị từ chối. Ngưỡng train95 chỉ dùng phân tích lỗi.
 
-**31 test của repo PASS**, gồm 14 test ECOD/baseline đã có và 17 test phần đánh
-giá. **15 test dữ liệu/runner của Hưng PASS** trong snapshot tích hợp cục bộ.
-`compileall` và kiểm tra whitespace được chạy trước commit.
-Kiểm độ phủ thật với `--require-complete` cho 120 lượt thành công.
-Các 120 fixture trong unittest là dữ liệu tạm riêng, không dùng làm kết quả thật.
+## Sản phẩm
 
-Môi trường thực tế: CPython **3.11.7**, NumPy **2.3.5**, SciPy **1.17.1**,
-scikit-learn **1.8.0**, Matplotlib **3.10.8**, Windows x64.
-`python` mặc định trỏ MSYS thiếu pip; phiên này dùng CPython tại
-`C:\Users\Phuc Tran\AppData\Local\Programs\Python\Python311\python.exe`.
-HBOS cố định **NumPy**; không giả vờ là backend PyOD.
+- [Bảng/hình validation cập nhật](week1-validation/summary.md),
+  [phân tích](validation-analysis.md), [24 ví dụ thật](week1-cases/cases.md).
+- [Proof integration](../docs/integration-check-hung-head.json),
+  [runtime cũ/mới](runtime-update.csv), [cách tái lập](../docs/hung-integration.md).
+- [Phần Khang Hy đã ghép](reproduction-analysis.md),
+  [nguồn có attribution](sources/README.md),
+  [bảng tương đương tự nhập](reproduction-table4/reported-comparison.csv).
+- [PDF IEEE](ieee/main.pdf), [source/Overleaf](ieee/README.md).
 
-Dữ liệu gốc/checksum/split ở `data/`, điểm NPZ và mã tích hợp ở `results/`, đều
-bị Git bỏ qua. Chỉ lưu báo cáo và hình đã chọn trong Git. Provenance có hash
-input, metadata gốc từng lượt, hash code nguồn và dirty flag đúng thực tế;
-chạy tích hợp trước commit nên không nhận là sinh từ một commit sạch.
-Thời gian đo một lần mỗi split có nhiễu/khởi tạo; không loại lượt chậm.
+## Xác minh và môi trường
 
-## Còn cần người khác xác nhận trước khi chốt issue
+37 tests trên checkout Phúc và 56 tests trong checkout tích hợp PASS ở lần
+kiểm tra cập nhật. Verifier Hưng đã kiểm đủ nguồn/hash/ID/nhãn/X validation,
+preprocessing, backend, timing và metric của 120 NPZ; final test không được
+transform hoặc chấm. Test canonical split/content bảo vệ việc đối chiếu khác OS.
 
-- Hưng đọc giao diện/patch và đối chiếu ít nhất một bảng với điểm gốc.
-  Bộ file cụ thể đã sẵn sàng; đây chưa phải xác nhận của Hưng.
-- Khang Hy bàn giao phần tái hiện/tương đương riêng để ghép; bảng hiện tại là
-  **validation fixed-train**, không thay cho tái hiện Table 4 của paper.
-- Cả nhóm rà nội dung bốn phần, tên/đơn vị thành viên và bản PDF trên template.
-- Khi mở PR, Phúc yêu cầu review từ `@hungstupid`. Không dùng `Closes #4` để
-  tự chốt issue khi các điều kiện kiểm tra chéo chưa xong.
+Môi trường thực tế: CPython 3.11.7, NumPy 2.3.5, SciPy 1.17.1,
+scikit-learn 1.8.0, Matplotlib 3.10.8, Windows x64; HBOS NumPy.
+Metadata ghi HEAD e651dea + dirty flag đúng vì evaluation Phúc chỉ ghép trong
+worktree thử; metric source có hash được đối chiếu với commit a119ef5.
+Peer raw outputs macOS của Hưng không có tại máy này, nên không nhận là đã
+so trực tiếp vector/timing macOS. Đối chiếu cross-platform dùng proof 30 content hashes.
 
-Chưa triển khai cải tiến tuần 2, chưa quay video và chưa chấm test cuối.
+Raw outputs mới ở `results/week1-e651dea-raw`, dữ liệu/split ở `data/`, đều
+không commit. Chỉ bảng/hình/proof và phần viết đã chọn được đưa vào Git.
+37/56 là kiểm tra code; 250 reproduction trials là số Khang Hy báo cáo, không
+nhận là lượt chạy hay kiểm chứng độc lập của Phúc.
+
+## Còn chờ để nghiệm thu cả nhóm
+
+- Hưng review bảng, preprocessing/thiết lập và PDF đã cập nhật để xác nhận.
+- Nhận `trials.csv`/score artifacts của Khang Hy nếu cần kiểm chứng lại 250 trials;
+  hiện báo cáo chỉ dùng số liệu bàn giao với giới hạn precision và provenance rõ.
+- Cả nhóm rà tên/đơn vị, trích dẫn và nội dung ghép cuối trước khi chốt tuần.
+
+Không tự approve/merge PR của người khác, đóng issue #3/#4, thử cải tiến tuần 2,
+quay video hoặc mở final test trong lần cập nhật này.

@@ -139,6 +139,9 @@ class ArtifactReportingTest(unittest.TestCase):
                   "scores_sha256": file_sha256(score_path)}
         path = directory / "run.json"
         path.write_text(json.dumps(record), encoding="utf-8")
+        if status == "complete":
+            path.with_name("metrics.json").write_text(
+                json.dumps(ranking_metrics([1, 1, 0, 1], [0.9, 0.8, 0.7, 0.1])), encoding="utf-8")
         return path
 
     def test_hung_npz_contract_and_checksum(self):
@@ -174,6 +177,44 @@ class ArtifactReportingTest(unittest.TestCase):
         self.assertEqual(run["meta"]["threshold"], 0.5)
         examples, _ = select_examples(run)
         self.assertEqual([e["category"] for e in examples], ["TP", "TP", "FP", "FN"])
+
+    def test_native_saved_metrics_must_match_scores(self):
+        path = self.write_hung()
+        path.with_name("metrics.json").write_text('{"ap": 0, "roc_auc": 0}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "disagrees with scores"):
+            load_runs(self.root / "hung")
+
+    def test_complete_native_run_requires_metrics_file(self):
+        path = self.write_hung()
+        path.with_name("metrics.json").unlink()
+        with self.assertRaisesRegex(ValueError, "missing metrics.json"):
+            load_runs(self.root / "hung")
+
+    def test_current_runner_timing_and_named_features(self):
+        path = self.write_hung()
+        record = json.loads(path.read_text())
+        record["timings_seconds"]["fit_plus_score"] = 1.5
+        record["split_content_sha256"] = "a" * 64
+        record["retained_feature_names"] = ["Torque [Nm]"]
+        score_path = path.with_name("validation_scores.npz")
+        np.savez_compressed(score_path, row_indices=[4, 7, 9, 11], y_true=[1, 1, 0, 1],
+                            scores=[0.9, 0.8, 0.7, 0.1], raw_scores=[0.9, 0.8, 0.7, 0.1],
+                            X_validation=[[1], [2], [3], [4]])
+        record["scores_sha256"] = file_sha256(score_path)
+        path.write_text(json.dumps(record), encoding="utf-8")
+        run = load_runs(self.root / "hung")[0]
+        self.assertEqual(run["meta"]["split_content_sha256"], "a" * 64)
+        self.assertTrue(run["meta"]["saved_metrics_verified"])
+        self.assertEqual(run["rows"][0]["x__Torque [Nm]"], "1")
+        record["timings_seconds"]["fit_plus_score"] = 9
+        path.write_text(json.dumps(record), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "fit_plus_score"):
+            load_runs(self.root / "hung")
+
+    def test_portable_split_identity_allows_different_zip_headers(self):
+        self.write(split_content_sha256="a" * 64)
+        self.write("raw/lof", model="lof", split_id="different-file-hash", split_content_sha256="a" * 64)
+        self.assertEqual(len(load_runs(self.root / "raw")), 2)
 
     def test_winning_branch_explanation_matches_score(self):
         reference = np.array([[0, -100], [1, 0], [2, 1], [3, 2], [4, 3], [5, 4], [6, 5], [100, 6]])

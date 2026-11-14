@@ -75,7 +75,7 @@ def write_csv(path, rows):
         return
     fields = list(dict.fromkeys(k for row in rows for k in row))
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -179,6 +179,8 @@ def generate_report(root, output, *, require_complete=False, make_plots=True):
         m = run["meta"]
         hashes.update(run["input_hashes"])
         per_run.append({**{k: m[k] for k in ("dataset", "model", "protocol", "backend", "seed", "split_id", "fit_seconds", "score_seconds")},
+                        "split_content_sha256": m.get("split_content_sha256", ""),
+                        "saved_metrics_verified": m.get("saved_metrics_verified", "not supplied"),
                         **run["metrics"], "n_validation": len(run["y"]), "n_anomalies": int(run["y"].sum()),
                         "prevalence": float(np.mean(run["y"])), "artifact": str(run["path"])})
         if m["model"] != "ecod":
@@ -199,14 +201,14 @@ def generate_report(root, output, *, require_complete=False, make_plots=True):
             lines += [f"![{path.stem}]({path.name})", ""]
     write_csv(output / "summary.csv", summaries)
     write_csv(output / "per_run.csv", per_run)
-    (output / "examples.json").write_text(json.dumps(examples, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (output / "summary.tex").write_text("\n".join(latex) + "\n", encoding="utf-8")
-    (output / "summary.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    (output / "examples.json").write_text(json.dumps(examples, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (output / "summary.tex").write_text("\n".join(latex) + "\n", encoding="utf-8", newline="\n")
+    (output / "summary.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8", newline="\n")
     provenance = {"generated_at_utc": datetime.now(timezone.utc).isoformat(), "is_demo": demo,
                   "complete_week1_required": require_complete, "n_runs": len(runs),
                   "unavailable_runs": unavailable,
                   "input_sha256": hashes, "runs": [r["meta"] for r in runs]}
-    (output / "provenance.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output / "provenance.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return summaries
 
 

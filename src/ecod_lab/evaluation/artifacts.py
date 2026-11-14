@@ -6,6 +6,7 @@ One run.json and predictions.csv per dataset/model/seed. Never read test scores.
 import csv
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -41,6 +42,8 @@ def validate_metadata(meta):
             raise ValueError(f"{key} must be an object.")
     if not meta["versions"]:
         raise ValueError("Record library versions.")
+    if "split_content_sha256" in meta and not re.fullmatch("[0-9a-f]{64}", str(meta["split_content_sha256"])):
+        raise ValueError("split_content_sha256 must be a SHA-256 hex digest.")
     for key in ("fit_seconds", "score_seconds"):
         value = meta.get(key)
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not np.isfinite(value) or value < 0:
@@ -96,8 +99,9 @@ def load_runs(root, *, require_complete=False):
             raise ValueError(f"Duplicate run: {key}")
         seen.add(key)
         split_key = (m["dataset"], m["seed"])
-        signature = (m["split_id"], m["dataset_source"], m["preprocessing"],
+        signature = (m.get("split_content_sha256", m["split_id"]), m["dataset_source"], m["preprocessing"],
                      json.dumps(m.get("preprocessing_state"), sort_keys=True),
+                     json.dumps(m.get("retained_feature_names")),
                      sorted(zip((row["row_id"] for row in run["rows"]), run["y"].tolist())))
         if split_key in splits and splits[split_key] != signature:
             raise ValueError(f"Models must share row IDs, labels and preprocessing: {split_key}")

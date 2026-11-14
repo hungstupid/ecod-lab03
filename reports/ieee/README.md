@@ -16,6 +16,8 @@ chạy với pdfLaTeX và template gốc.
 5. Tải `reports/week1-validation/summary.tex` và `dataset-04.png` vào thư mục
    `week1-validation/` của project. Bản nháp tự chèn bảng thật 120 lượt và hình
    Mammography. Các hình khác và toàn bộ metadata nằm trong cùng thư mục repo.
+   Tải thêm `reports/reproduction-table4/reported-comparison.tex` vào thư mục
+   `reproduction-table4/` của project để có bảng tương đương Khang Hy đã bàn giao.
 
 Với TeX Live/MiKTeX có IEEEtran, chạy tại thư mục `reports/ieee`:
 
@@ -40,13 +42,15 @@ không có overfull box hoặc tham chiếu/citation chưa giải quyết trong 
 | Introduction, ECDF, skewness, công thức, kiểm tay, khác biệt PyOD | Ghép từ `docs/ecod-paper.md`, Người 1 |
 | Baseline, API, chiều điểm, backend | Ghép từ `docs/baselines.md`, Người 2 |
 | Metric, tổng hợp, phân tích lỗi và giới hạn | Phần Người 4, khớp code mới |
-| Dataset và protocol | Ghép phần viết Hưng tại commit `dbd9a84`, lưu nguồn trong `reports/sources/` |
-| 120 lượt validation, thông số dữ liệu, cấu hình thực tế | Đã chạy thật, bảng tự sinh từ NPZ; chưa nhận là Hưng review |
-| Tái hiện/tương đương so paper | Chờ bảng và điều kiện chạy Người 2 |
+| Dataset và protocol | Ghép phần viết Hưng tại HEAD `e651dea`, có giới hạn vector X lặp và row-based split |
+| 120 lượt validation, thông số dữ liệu, cấu hình thực tế | Đã chạy lại native runner e651dea; 120 vector điểm không đổi, runtime đã cập nhật, 30 content hashes khớp |
+| Tái hiện/tương đương so paper | Đã nhận PR #9 của Khang Hy, nhập tự động 25 dòng ROC-AUC, giữ protocol và backend riêng |
 | Hai TP và hai lỗi | 24 ví dụ thật, có đóng góp từng cột và đối chiếu điểm nguồn; phân tích AI4I trong báo cáo |
 | Mục cải tiến, video, test cuối | Ngoài phạm vi tuần 1 |
 
 Bám paper **ECOD 2022**, trích preprint 2022 làm tài liệu nghiên cứu chính.
 Trích dẫn journal giữ năm ấn bản 2023 riêng để khớp thông tin thư mục Người 1;
 không đổi năm bài nghiên cứu người dùng chọn. Cần Người 1 kiểm tra lại phần
-lý thuyết/thư mục và Người 2 xác nhận phần đối chứng trước bản nộp.
+lý thuyết/thư mục và các tác giả xác nhận bản ghép trước khi chốt. Phần bảng
+250 trials chỉ là số Khang Hy báo cáo ở precision 3 chữ số, chưa có raw trials
+để Phúc kiểm chứng độc lập. Còn chờ Hưng rà bảng/thiết lập trong PDF mới.

@@ -6,6 +6,10 @@ Phần Người 4:
 - [So sánh ECOD với đối chứng và phân tích lỗi](validation-analysis.md).
 - [24 ví dụ thật với đóng góp từng đặc trưng](week1-cases/cases.md).
 - [Tích hợp schema NPZ/runner của Hưng](../docs/hung-integration.md).
+- [Đánh giá tương đương Bảng 4 của Khang Hy, PR #9](reproduction-analysis.md),
+  tách riêng khỏi validation; số làm tròn được nhập tự động từ bản bàn giao.
+- [Đối chiếu runtime cũ/mới](runtime-update.csv) và
+  [kiểm chứng HEAD e651dea](../docs/integration-check-hung-head.json).
 
 - [Bảng/biểu đồ minh họa tự sinh](demo-validation/summary.md) — dữ liệu tổng hợp,
   không thay 120 lượt validation thật.

@@ -2,10 +2,18 @@
 
 Nguồn số duy nhất là [bảng tự sinh](week1-validation/summary.md) và
 [`per_run.csv`](week1-validation/per_run.csv), đủ **120 lượt** = 6 dataset × 4
-phương pháp × 5 lần chia. Tham số trong `experiments/validation-with-metrics.json`.
+phương pháp × 5 lần chia. Tham số trong `experiments/validation.json`.
 Đây là lần chạy tích hợp của Phúc trên mã dữ liệu/chia tập của Hưng tại commit
-`dbd9a84473d74dc5d799968c8398f114fa318294`; không nhận là artifact Hưng tự bàn giao
+`e651deaa9d041e01d7760036e571696657ed4c19`; không nhận là artifact Hưng tự bàn giao
 hoặc tái hiện đúng thiết lập paper. Test cuối không được transform/chấm.
+
+Kiểm chứng ngày 14/11: toàn bộ 120 vector điểm, nhãn và AP/AUC khớp lần tích
+hợp trước với sai khác điểm lớn nhất **0.0**. 30 content hash split trùng
+`docs/validation-check.json` của Hưng; file SHA vẫn dùng để bảo vệ NPZ. Bảng
+và hình đã tạo lại từ native runner mới; thời gian là phép đo mới trên Windows,
+không giả định bằng lượt cũ hoặc thời gian trên macOS. Xem
+[`runtime-update.csv`](runtime-update.csv) và
+[proof](../docs/integration-check-hung-head.json).
 
 ## ECOD tốt và kém ở đâu?
 
@@ -82,5 +90,11 @@ so trực tiếp những con số này với Table 4 của paper như một phé
 
 Tuần 2 có thể nghiên cứu hạn chế liên quan đuôi biên, quan hệ đặc trưng và độ
 nhạy ngưỡng, sau khi nhóm kiểm tra lại các bằng chứng. Tuần này chưa cài hoặc
-thử cải tiến và chưa sử dụng test cuối. Khang Hy vẫn cần cung cấp phần tái hiện
-riêng; Hưng/nhóm cần rà kết quả trước khi đóng issue #4.
+thử cải tiến và chưa sử dụng test cuối. Đã ghép phần đánh giá tương đương riêng
+Khang Hy bàn giao tại PR #9; Hưng/nhóm vẫn cần rà báo cáo trước khi đóng issue #4.
+
+Nguồn có các vector X lặp: Breastw 234, Cardio 9, Mammography 3335,
+Satimage-2 2, Ionosphere 1, AI4I 0 hàng lặp sau lần xuất hiện đầu. Mammography
+có một vector xuất hiện với cả hai nhãn. Các hàng khác ID vẫn có thể trùng X
+qua train/validation; protocol chia theo hàng không bảo đảm độc lập theo đối
+tượng. Giữ nguyên nguồn/nhãn và ghi giới hạn, không tự deduplicate để đổi kết quả.

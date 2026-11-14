@@ -2,11 +2,13 @@
 
 Đồ án Machine Learning Lab 03 về **ECOD 2022**. Đã có ECOD theo công thức paper,
 Isolation Forest/LOF/HBOS và công cụ đánh giá validation. Đã chạy đủ **120 lượt
-validation thật**, dùng mã dữ liệu/chia tập từ branch Hưng tại commit `dbd9a84`.
+validation thật**, đã kiểm chứng lại với HEAD Hưng `e651dea` ngày 14/11/2026.
 Đọc [bảng/biểu đồ thật](reports/week1-validation/summary.md),
 [phân tích kết quả và lỗi](reports/validation-analysis.md),
 [24 ví dụ có đóng góp từng cột](reports/week1-cases/cases.md).
 Kết quả ở `reports/demo-validation` là minh họa tổng hợp riêng; test cuối chưa chấm.
+Đã ghép [đánh giá tương đương Bảng 4 của Khang Hy](reports/reproduction-analysis.md)
+thành mục riêng, giữ rõ khác biệt protocol và nguồn của số liệu.
 
 ## Tài liệu tham khảo
 
@@ -44,17 +46,18 @@ Người 3 chuẩn bị Breastw, Cardio, Mammography, Satimage-2, Ionosphere và
 ghi nguồn/checksum và danh sách ID chia tập. Test 20% cố định seed 2026;
 80% còn lại chia train/validation 3:1 với seed 0–4; tiền xử lý chỉ học từ train.
 AI4I dùng 5 thông số vận hành, nhãn Machine failure, bỏ ID/cột nguyên nhân hỏng.
-Loader/runner ở nhánh `feat/hung-data-experiments`, chưa merge vào main tại thời
-điểm làm phần này. Đã dùng đúng snapshot Hưng trong `results/hung-integration`
-cục bộ để tải dữ liệu/checksum, tạo split và chạy thật. Mã phần Hưng không được
-chép vào commit Người 4; xem [cách tái lập tích hợp](docs/hung-integration.md).
+Loader/runner ở PR #6, HEAD `e651dea`, chưa merge vào main tại thời điểm cập nhật.
+Lần kiểm chứng mới dùng detached worktree ngoài workspace; nhánh Hưng không bị
+sửa. Native runner đã có backend thực, effective parameters, train95 và feature
+names; không còn cần patch. `experiments/validation.json` là cấu hình chung,
+có cùng nội dung với HEAD Hưng. Xem [cách tái lập tích hợp](docs/hung-integration.md).
 
 Reporter nhận trực tiếp `run.json` + `validation_scores.npz` của Hưng và cả
 định dạng CSV nhỏ cho demo. Tạo bảng từ bộ điểm thật đang lưu cục bộ bằng:
 
 ```powershell
 $env:PYTHONPATH = "src"
-.venv\Scripts\python.exe -m ecod_lab.evaluation.report --input results/week1-validation-raw --output reports/validation --require-complete
+.venv\Scripts\python.exe -m ecod_lab.evaluation.report --input results/week1-e651dea-raw --output reports/validation --require-complete
 ```
 
 Xem `reports/validation/summary.md` để đọc bảng AP/AUC/thời gian, biểu đồ và ví dụ;
@@ -112,6 +115,7 @@ Tuần 1 làm ECOD gốc và đối chứng. Nghiên cứu, code và đánh giá
 Xem [CONTRIBUTING.md](CONTRIBUTING.md) để tạo nhánh, mở PR và kiểm tra chéo.
 
 Phần Phúc thuộc [issue #4](https://github.com/hungstupid/ecod-lab03/issues/4),
-reviewer Hưng (`@hungstupid`). Còn chờ bảng tái hiện riêng của Khang Hy và rà
-chéo bảng thật của Hưng/nhóm trước khi chốt issue. Chưa có tuyên bố hiệu quả
-cải tiến; tuần này chưa mở tập test cuối.
+reviewer Hưng (`@hungstupid`). Bản cập nhật đã nhận phần đánh giá tương đương
+PR #9 của Khang Hy; còn chờ Hưng/nhóm rà bản báo cáo tích hợp và raw trials nếu
+cần kiểm chứng độc lập bảng đó. Chưa có tuyên bố hiệu quả cải tiến; tuần này
+chưa mở tập test cuối và chưa tự đóng issue #4.

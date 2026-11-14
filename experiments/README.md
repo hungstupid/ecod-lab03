@@ -2,9 +2,15 @@
 
 Phần Người 4 đã chạy đủ 120 lượt thật bằng snapshot runner của Hưng; xem
 [hướng dẫn tích hợp](../docs/hung-integration.md),
-[config factory/metrics chung](validation-with-metrics.json) và
+[config factory/metrics chung](validation.json) và
 [bảng thật](../reports/week1-validation/summary.md). `explain_validation.py`
 đối chiếu điểm nguồn và sinh 24 ví dụ có đóng góp từng cột.
+
+Đã kiểm chứng lại bằng native runner PR #6 HEAD `e651dea`; không áp dụng patch
+cũ. `check_validation_update.py` so với bộ điểm trước, đối chiếu portable split
+hash của Hưng và kiểm bảng metric/runtime được sinh đúng từ lượt chạy mới.
+`ecod_lab.evaluation.reproduction_handoff` nhập bảng Khang Hy đã báo cáo;
+không trộn số liệu 250 trials với fixed-train validation.
 
 `demo_evaluation.py` tạo 20 lượt chạy **minh họa tổng hợp** (4 phương pháp × 5 seed)
 để kiểm chứng giao diện của Người 4 mà không chờ dữ liệu thật. Không phải benchmark

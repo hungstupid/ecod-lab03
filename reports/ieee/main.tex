@@ -12,6 +12,8 @@
 \usepackage{url}
 \newcommand{\resultpath}{../week1-validation}
 \IfFileExists{week1-validation/summary.tex}{\renewcommand{\resultpath}{week1-validation}}{}
+\newcommand{\repropath}{../reproduction-table4}
+\IfFileExists{reproduction-table4/reported-comparison.tex}{\renewcommand{\repropath}{reproduction-table4}}{}
 
 \title{Understanding and Evaluating ECOD for Unsupervised Outlier Detection}
 \author{\IEEEauthorblockN{Khiem, Khang Hy, Hung, Phuc}
@@ -32,7 +34,8 @@ the highest mean average precision among the four methods on two datasets,
 while its results are weaker on several others. Feature contributions explain
 selected correct detections and errors. This fixed-reference evaluation is
 distinct from an exact reproduction; no model improvement or final test result
-is claimed.
+is claimed. A separately attributed comparable evaluation supplied by a
+teammate is discussed under its own protocol and evidence limits.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -116,7 +119,7 @@ queries; its cost should not be inferred solely from the paper's complexity clai
 \subsection{Planned Data and Splits}
 The agreed scope is Breastw, Cardio, Mammography, Satimage-2, Ionosphere and AI4I.
 Member 3's data code is used at commit
-\texttt{dbd9a84473d74dc5d799968c8398f114fa318294}. It pins the source URLs and
+\texttt{e651deaa9d041e01d7760036e571696657ed4c19}. It pins the source URLs and
 SHA-256 checksums and validates dimensions and anomaly counts. The first five
 datasets occur in the 2022 paper; AI4I is the additional dataset in the handoff.
 The registered artifacts come from ADBench, PyOD's data repository and
@@ -142,6 +145,10 @@ The source artifacts have no missing values or constant columns according to
 the supplied audit. The pipeline still fits median imputation, constant-column
 filtering and standard scaling on train for each seed. Dataset URLs, hashes
 and the original data author's setup text accompany the repository report.
+Source feature vectors include duplicates; Mammography has 3335 repeated
+rows beyond the first occurrence and one feature vector with both labels.
+Disjoint row IDs do not ensure independence by object or unique feature vector.
+The agreed row-based protocol is retained and this limitation is reported.
 
 A stratified 20\% final test set is held fixed with seed 2026. From the remaining
 80\%, train and validation are split 3:1 for seeds 0--4, giving approximately
@@ -154,8 +161,10 @@ The primary protocol fits ECOD on train and scores validation with the same
 fixed reference. Three baseline adapters follow the same fit/score interface.
 This gives $6\times4\times5=120$ main validation evaluations. A paper-matching
 or explicitly comparable reproduction study is tracked separately by member 2.
-Model parameters, actual backend, preprocessing, software versions, hardware,
-seeds, split identifier and source commit are retained in each run artifact.
+Requested and effective model parameters, actual backend, preprocessing,
+software versions, hardware, seeds, split identifiers and source commit are
+retained in each run artifact. Portable split-content hashes encode the index
+vectors independently of ZIP headers; file hashes still protect each artifact.
 
 Fit and scoring times are measured separately with a monotonic timer. Their
 sum excludes data loading, preprocessing, metric computation, error-analysis
@@ -197,7 +206,13 @@ Table~\ref{tab:validation} is included directly from generated LaTeX.
 This run combines member 3's data code with the already merged model adapters
 and member 4's reporting tools. It is not a claim that member 3 authored or
 reviewed the resulting analysis. The separate paper-reproduction study remains
-pending from member 2. No final test result is reported.
+distinct from these validation results. No final test result is reported.
+The updated runner's 120 score vectors and AP/AUC values match the previous
+integration exactly in this environment. All 30 portable split hashes match
+member 3's published proof. Saved metric files and all 24 summary rows,
+including runtime means and SDs, are checked against the new run artifacts.
+Runtime values are fresh Windows measurements; equality with earlier timings
+or the data author's macOS run is not assumed.
 
 % Upload reports/validation/summary.tex as validation/summary.tex to include
 % real results. The selected run below lives at reports/week1-validation.
@@ -230,6 +245,39 @@ ECOD's mean fit-plus-score time is lower than Isolation Forest and LOF on
 these six datasets, while NumPy HBOS is faster on three. Runtime is measured
 once per split and includes system noise and library initialization. We keep
 all seeds, including the large LOF runtime variation on Cardio.
+
+\subsection{Separate Comparable Evaluation}
+Member 2 supplied a comparable evaluation in PR 9 at revision
+\texttt{4e67399}~\cite{khanghyhandoff}.
+The author reports 250 successful trials: five benchmark datasets, five
+implementations and ten splits. The locked final test is excluded; a 60/40
+split of the remaining 80\% pool corresponds to approximately 48\% training
+and 32\% evaluation over all rows. This differs from both the primary
+60/20/20 protocol and the paper's reported 40\% test setup.
+
+Table~\ref{tab:comparable} imports the author's three-decimal table directly
+from the source document. Raw per-trial scores were not included in that
+handoff, so we have not independently recomputed those 250 trials or recovered
+unrounded values. Only ROC-AUC is supplied; no AP or runtime is inferred.
+HBOS uses PyOD in that study, whereas our primary validation fixes NumPy HBOS.
+The library ECOD and ECODPaper rows are separate implementations.
+
+\IfFileExists{\repropath/reported-comparison.tex}{
+\begin{table*}[t]
+\caption{Comparable evaluation reported by Khang Hy: rounded ROC-AUC means
+and sample SD over ten trials. Raw trial scores are not independently
+verified here; conditions differ from Table~\ref{tab:validation}.}
+\label{tab:comparable}\centering
+\input{\repropath/reported-comparison.tex}
+\end{table*}
+}{}
+
+In the reported comparable study, ECODPaper is close to the paper reference
+on Breastw and Mammography but lower on Ionosphere and Satimage-2. On
+Satimage-2 the reported ECODPaper and PyOD ECOD means are 0.883 and 0.964,
+respectively, compared with the paper reference 0.985. The differences may
+involve implementation, preprocessing or sampling; these experiments do not
+isolate the causal factor or establish statistical significance.
 
 \subsection{Real-Data Error Analysis}
 Seed 0 is selected in advance for detailed inspection. At a threshold equal
@@ -267,8 +315,8 @@ protocols should not be presented as identical. Marginal tail scores can miss
 anomalies expressed through feature dependence or central values; however,
 these hypotheses require real-data evidence before motivating an improvement.
 Runtime measurements also depend on environment and backend. Next steps are
-to obtain the separate reproduction study, investigate the observed weak
-datasets without tuning on final test, and obtain a teammate's cross-check
+to obtain raw trials for an independent audit of the comparable study,
+investigate weak datasets without tuning on final test, and obtain a teammate's cross-check
 of one table against the original scores.
 
 \section{Conclusion}
@@ -276,13 +324,15 @@ The week-1 draft explains the original ECOD scoring rule and provides an
 auditable validation reporting workflow. Controlled checks, 120 real validation
 runs and selected feature-level examples support the analysis. Results vary
 substantially by dataset; the fixed-reference protocol and NumPy HBOS backend
-limit direct comparisons with other implementations. The separate reproduction
-study and teammate review are pending. No model improvement has been implemented
+limit direct comparisons with other implementations. The separately reported
+comparable study is included with explicit provenance; its raw-trial audit
+and teammate review are pending. No model improvement has been implemented
 or claimed, and the final test remains unscored.
 
 \section*{Contribution and Handoff}
 Khiem supplied the ECOD equations, implementation and verification notes.
-Khang Hy supplied the baseline integration and notes. Hung supplied the data,
+Khang Hy supplied the baselines and the comparable evaluation in PR 9.
+Hung supplied the data,
 splitting and experimental-setup text from issue 3. Phuc integrated the current
 validation run, metrics, tables, feature-level error analysis and report draft.
 Source documents are retained with attribution. This draft still requires

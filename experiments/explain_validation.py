@@ -23,7 +23,7 @@ def main():
     args = parser.parse_args()
     from ecod_lab.data.datasets import load_dataset
     from ecod_lab.data.preprocessing import make_preprocessor
-    from ecod_lab.data.splits import load_split
+    from ecod_lab.data.splits import load_split, split_content_sha256
 
     if args.output.exists() and any(args.output.iterdir()):
         parser.error("Use an empty output directory.")
@@ -40,6 +40,10 @@ def main():
         split, split_hash = load_split(dataset, args.data_dir / "splits", 0)
         if split_hash != run["meta"]["split_id"]:
             raise ValueError(f"{name}: split hash differs.")
+        content_hash = split_content_sha256(split)
+        recorded_content_hash = run["meta"].get("split_content_sha256")
+        if recorded_content_hash is not None and recorded_content_hash != content_hash:
+            raise ValueError(f"{name}: split content hash differs.")
         ids = np.array([int(row["row_id"]) for row in run["rows"]])
         if not np.array_equal(ids, split["validation"]) or not np.array_equal(run["y"], dataset.y[ids]):
             raise ValueError(f"{name}: source row IDs or labels differ.")
@@ -75,14 +79,15 @@ def main():
             lines.append(f"| {case['category']} | {row_id} | {case['y_true']} | {case['anomaly_score']:.6f} | {branch} | {top_text} |")
             records.append({**case, "branch": branch, "feature_explanation": feature_records,
                             "score_recomputed_matches": True, "split_sha256": split_hash,
+                            "split_content_sha256": content_hash,
                             "artifact": str(run["path"])})
         hashes.update(run["input_hashes"])
         split_path = args.data_dir / "splits" / name / "seed_0.npz"
         hashes[str(split_path)] = file_sha256(split_path)
         lines.append("")
     args.output.mkdir(parents=True, exist_ok=True)
-    (args.output / "cases.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
-    (args.output / "cases.json").write_text(json.dumps({"cases": records, "input_sha256": hashes}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (args.output / "cases.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8", newline="\n")
+    (args.output / "cases.json").write_text(json.dumps({"cases": records, "input_sha256": hashes}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Explained {len(records)} real validation cases; source labels, split hashes and scores verified.")
 
 

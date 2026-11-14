@@ -42,6 +42,12 @@ Không cần Hưng đổi NPZ sang CSV. Phần CSV dưới đây là định d�
 demo hoặc runner khác. Kết quả 120 lượt thật hiện có ở
 [`reports/week1-validation`](../reports/week1-validation/summary.md).
 
+Reader hiện đã đối chiếu HEAD `e651dea`: kiểm `metrics.json` với điểm tính lại
+ở tolerance `1e-12`, từ chối status complete thiếu file metrics hoặc tổng
+`fit_plus_score` sai. Lưu requested/effective parameters, tên cột giữ lại,
+backend thực và `split_content_sha256`. Dùng content hash để so split qua hệ
+điều hành; vẫn kiểm file SHA-256 cho toàn vẹn artifact và ID/nhãn thực tế.
+
 Mỗi lượt chạy là một thư mục có `run.json` và `predictions.csv`. Dùng hàm
 `write_run` để ghi đúng định dạng; đây là giao diện mới cho runner, không phải
 khẳng định runner của Người 3 đã tích hợp.
@@ -147,6 +153,11 @@ giữa mô hình trong cùng dataset+seed, hoặc backend/tham số/môi trườ
 Reporter từ chối mọi artifact có `split="test"`. Người 3 vẫn chịu trách nhiệm
 kiểm tra train/validation/test không trùng nhau và tiền xử lý chỉ fit train;
 reporter không có dữ liệu train/test để kiểm chứng lại các điều kiện đó.
+
+Trong lần nghiệm thu mới, verifier của Hưng được chạy trong checkout tích hợp
+với raw data/split để kiểm thêm những điều kiện này: đủ 120 NPZ, 30 split,
+test cố định không giao validation, preprocessing và feature mapping đúng.
+Bằng chứng nhỏ ở [`integration-check-hung-head.json`](integration-check-hung-head.json).
 
 Đầu ra:
 

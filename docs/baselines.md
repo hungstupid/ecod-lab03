@@ -72,7 +72,11 @@ Implementation ưu tiên `pyod.models.hbos.HBOS`. Nếu không import được P
 
 Hai backend có cách triển khai riêng; không giả định kết quả giống nhau tuyệt đối. Sau khi fit, model có thuộc tính `backend_` (`"pyod"` hoặc `"numpy"`) để nhận biết backend thực tế.
 
-Lưu ý: runner hiện tại chưa ghi `backend_` vào artifact `run.json`. Vì vậy, không được giả định artifact của mỗi lượt chạy đã lưu backend thực tế. Khi cần xác nhận backend, phải kiểm tra trực tiếp thuộc tính trên model hoặc bổ sung việc ghi nhận vào runner trong một thay đổi riêng.
+Native runner PR #6 tại HEAD `e651dea` đã ghi backend thực sau fit vào
+`model_backend` trong `run.json`, cùng requested/effective parameters. Reader
+Phúc đối chiếu trường này khi tổng hợp; HBOS của mốc validation hiện tại cố
+định NumPy (`use_pyod=false`). Bảng tương đương PR #9 của Khang Hy báo backend
+PyOD riêng, không gộp vào cùng kết quả. Xem `docs/hung-integration.md`.
 
 `use_pyod` điều khiển lựa chọn backend, không phải tham số thuật toán được lưu trong `params`.
 
