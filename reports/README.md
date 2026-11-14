@@ -4,13 +4,15 @@ Mỗi thành viên viết phần mình phụ trách; người 4 tổng hợp và
 
 - [Experimental Setup — Hưng](experimental-setup.md): nguồn dữ liệu, chia tập,
   tiền xử lý học từ train, runner validation và dependency còn chờ (Refs #3).
-- Chưa có bảng so sánh hiệu năng đầy đủ hoặc kết quả test cuối. Phần metrics,
-  bảng/biểu đồ và xác nhận artifact chờ Phúc; không tự đánh dấu phối hợp hoàn thành.
+- [Bằng chứng kiểm tra 120 lượt thật của Hưng](../docs/validation-check.json):
+  đủ backend/tham số/timing và reader Phúc đọc được 24 nhóm, chưa chấm test.
+- Metrics PR #8 vẫn chưa merge. Phúc phụ trách phân tích/bảng/IEEE và review
+  bản cập nhật; không tự đánh dấu phối hợp hoàn thành.
 
 Phần lý thuyết ECOD, trích dẫn xuất bản, công thức, ví dụ tính tay và đối chiếu
 PyOD được chuẩn bị tại [`docs/ecod-paper.md`](../docs/ecod-paper.md), phù hợp
-đưa vào báo cáo tuần 1. Tài liệu chưa đưa ra kết luận hiệu năng vì chưa đánh
-giá trên dữ liệu thực nghiệm của nhóm.
+đưa vào báo cáo tuần 1. Phần lý thuyết đó tách khỏi lượt validation mới của Hưng
+và phần phân tích do Phúc phụ trách.
 
 Khi tổng hợp kết quả, ghi rõ mỗi bảng dùng PyOD, quy trình tái hiện theo lô
 dữ liệu hay dùng tập huấn luyện làm tham chiếu cố định; nêu cách chia và chỉ số đánh giá.

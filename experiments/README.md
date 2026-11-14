@@ -1,91 +1,110 @@
-# Cài và chạy phần Hưng
+# Cài và chạy phần Hưng — issue #3
 
-Chạy từ gốc repository. Cần Python và dependency trong `requirements.txt`.
-Đã kiểm tra trên macOS, Python **3.14.0**, NumPy **2.3.5**, SciPy **1.18.1**,
-scikit-learn **1.9.1**; ghi lại phiên bản thực tế trong mỗi lần chạy, chưa khóa
-dependency. Không cần cài PyOD để chuẩn bị dữ liệu hoặc chạy ECOD của Khiêm.
+Nhánh `feat/hung-data-experiments` đã đồng bộ `main` chứa ECOD và ba baseline.
+Cấu hình `validation.json` nối đủ factory và API metrics của Phúc.
+Ngày 14/11/2026 đã chạy 120/120 lượt validation thật trong worktree tích hợp;
+[bằng chứng kiểm tra](../docs/validation-check.json). PR #8 chứa metrics vẫn chưa
+merge; checkout Hưng riêng sẽ lưu scores thật với trạng thái `scores_only` khi
+chưa import được metrics. Đây không phải kết quả hoàn chỉnh có metrics.
 
-Bash/zsh:
+## Môi trường và chuẩn bị
+
+Đã kiểm tra: macOS, Python 3.14.0, NumPy 2.3.5, SciPy 1.18.1,
+scikit-learn 1.9.1. `requirements.txt` thống nhất với danh sách của Phúc ở
+commit `a119ef5`; đây là khoảng phiên bản tương thích, không phải lockfile.
+Mỗi lượt lưu phiên bản thực tế. PyOD không cần cho mốc so sánh dùng HBOS NumPy.
+
+Bash/zsh, từ gốc repository:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 PYTHONPATH=src python3 -m ecod_lab.data.prepare --download
-PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_data_experiments.py' -v
-python3 -m compileall -q src/ecod_lab/data experiments tests/test_data_experiments.py
-PYTHONPATH=src python3 experiments/run_validation.py --output results/validation-01
+PYTHONPATH=src python3 -m unittest discover -s tests -q
+python3 -m compileall -q src experiments tests
 ```
 
-PowerShell (cung cấp hướng dẫn, chưa kiểm tra trên Windows):
+PowerShell (hướng dẫn chưa được chạy trên Windows trong lần kiểm tra này):
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+$py = "$PWD\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements.txt
 $env:PYTHONPATH = "src"
-python -m ecod_lab.data.prepare --download
-python -m unittest discover -s tests -p test_data_experiments.py -v
-python -m compileall -q src/ecod_lab/data experiments tests/test_data_experiments.py
-python experiments/run_validation.py --output results/validation-01
+& $py -m ecod_lab.data.prepare --download
+& $py -m unittest discover -s tests -q
+& $py -m compileall -q src experiments tests
 ```
 
-Có thể chuẩn bị/chạy một phần bằng `--datasets ai4i breastw`;
-runner nhận `--models ecod-paper` để chọn tập con phương pháp cấu hình.
-Không có chế độ chấm test. Mỗi `--output` phải là thư mục mới; không ghi đè
-lượt chạy cũ. `prepare` dùng cache chỉ khi SHA-256 đúng. Nếu Python macOS báo
-lỗi chứng chỉ, cấu hình CA tin cậy qua `SSL_CERT_FILE`; môi trường kiểm tra
-dùng `SSL_CERT_FILE=/etc/ssl/cert.pem` khi tải, không tắt xác minh TLS.
+`prepare` kiểm SHA-256 kể cả khi dùng cache, kiểm kê dữ liệu và lưu 30 file
+chia tập. `--datasets ai4i breastw` chọn một phần dữ liệu; `--data-dir` chọn
+cache khác. Nếu Python macOS báo lỗi chứng chỉ, cấu hình CA tin cậy bằng
+`SSL_CERT_FILE`; môi trường đã dùng `/etc/ssl/cert.pem`, không tắt xác minh TLS.
 
-## Dependency mô hình và metrics
+## Chạy chung khi metrics chưa merge
 
-[`validation.json`](validation.json) có ECOD factory thực:
-`ecod_lab.models:ECODPaper`, API `fit(X_train)` / `decision_function(X_validation)`.
-Ba baseline chờ factory đồng đội; `factory: null` là trạng thái bị chặn,
-không phải detector giả. Mỗi chỗ thiếu chỉ ghi `run.json` với lý do, không tạo scores.
-Trên `main` hiện tại, ECOD cũng chưa merge nên import sẽ được ghi nhận bị chặn.
+Chỉ thêm dependency đã commit của Phúc vào **worktree tạm của Hưng**; không
+merge PR #8 và không chép implementation evaluation vào PR #6. Cấu hình hiện
+có cùng factory/tham số với `validation-with-metrics.json` ở PR #8 `a119ef5`.
+Các trường của patch tích hợp PR #8 đã được đưa vào runner; bỏ bước `git apply`.
 
-Sau khi đồng đội bàn giao, điền `factory: "module:callable"`, `parameters`
-và `score_direction: "higher"` hoặc `"lower"`. Nếu factory nhận seed, khai báo
-`seed_parameter`, ví dụ `random_state`, để runner truyền seed 0–4. Factory
-phải tạo đối tượng mới, không fit lại trên validation hoặc nối validation vào train.
-LOF cần API chấm mẫu mới, không dùng kết quả fit chung cả hai tập.
-
-`metrics: null` hiện ghi `scores_only`, không sinh số đo giả. Khi Phúc xác nhận
-API, đặt `metrics: "module:function"`; callable nhận `(y_true, scores)` với
-điểm lớn là bất thường, trả dict JSON không rỗng. Runner chỉ gọi metrics có
-sẵn, không tự viết công thức. Hợp đồng này còn chờ đồng đội xác nhận; nếu API
-khác, nối adapter nhỏ sau khi nhận bàn giao, không sửa API mô hình của họ.
-
-Exit code: **0** khi mọi lượt được chọn có scores và metrics thật;
-**2** khi còn blocked/scores_only/error hoặc lỗi dữ liệu. Xem `summary.json`
-và từng `run.json`; không diễn giải mã 2 thành thành công đầy đủ.
-
-## Tích hợp tạm khi dependency chưa merge
-
-Đã kiểm thử tại detached worktree của ECOD commit
-`a4b02f0c0cd6919f550227ef2a7aaeac728adcee`, chép phần Hưng vào đó, không merge
-nhánh đồng đội và không đưa code của họ vào PR này. Tái lập sau khi checkout
-nhánh Hưng (bash/zsh; thư mục tạm phải chưa tồn tại):
+Bash/zsh sau bước tạo venv, dùng thư mục worktree và đầu ra mới:
 
 ```bash
-git worktree add --detach /tmp/ecod-hung-check a4b02f0c0cd6919f550227ef2a7aaeac728adcee
-cp -R src/ecod_lab/data/. /tmp/ecod-hung-check/src/ecod_lab/data/
-cp -R experiments/. /tmp/ecod-hung-check/experiments/
-cp tests/test_data_experiments.py /tmp/ecod-hung-check/tests/
-DATA_DIR="$PWD/data"
-RUN_OUTPUT="$PWD/results/integration-rerun"
-(cd /tmp/ecod-hung-check && PYTHONPATH=src python3 -m unittest discover -s tests -q)
-(cd /tmp/ecod-hung-check && PYTHONPATH=src python3 experiments/run_validation.py --data-dir "$DATA_DIR" --output "$RUN_OUTPUT")
+git fetch origin
+git worktree add --detach ../ecod-hung-metrics-check HEAD
+git archive a119ef516e7a0f355f938816d70021a320f2c1c8 -- src/ecod_lab/evaluation tests/test_evaluation.py | tar -x -C ../ecod-hung-metrics-check
+HUNG_INTEGRATION="$PWD/../ecod-hung-metrics-check"
+HUNG_PYTHON="$PWD/.venv/bin/python"
+(cd "$HUNG_INTEGRATION" && PYTHONPATH=src "$HUNG_PYTHON" -m unittest discover -s tests -q)
+PYTHONPATH="$HUNG_INTEGRATION/src" "$HUNG_PYTHON" "$HUNG_INTEGRATION/experiments/run_validation.py" --data-dir data --output results/validation-rerun
+PYTHONPATH="$HUNG_INTEGRATION/src" "$HUNG_PYTHON" experiments/verify_validation.py --input results/validation-rerun --data-dir data --output results/validation-proof.json --report-output results/phuc-reader-rerun
 ```
 
-Worktree cố ý có file Hưng chưa commit; metadata ghi đúng HEAD dependency,
-`worktree_dirty: true`, hash từng file runner/data và hash nguồn factory.
-Lượt chạy thực tế cho **30 bộ scores validation** (6 bộ × ECOD × 5 seeds),
-**90 lượt baseline bị chặn**, toàn bộ metrics còn chờ. Không chấm test.
-23 tests kết hợp và compileall đã đạt. Worktree kiểm thử đã được dọn sau khi
-đối chiếu đầu ra; không dùng hoặc khôi phục commit `5698aaa`.
+PowerShell, sau bước dựng môi trường:
 
-Định dạng bàn giao ở [results/README.md](../results/README.md), phương pháp ở
-[Experimental Setup](../reports/experimental-setup.md). Phúc chưa xác nhận
-đọc artifact; chưa coi phần phối hợp hoặc toàn bộ issue #3 hoàn thành.
+```powershell
+git fetch origin
+git worktree add --detach ../ecod-hung-metrics-check HEAD
+$metricsArchive = Join-Path $env:TEMP ("ecod-metrics-" + [guid]::NewGuid() + ".tar")
+git archive --format=tar --output=$metricsArchive a119ef516e7a0f355f938816d70021a320f2c1c8 -- src/ecod_lab/evaluation tests/test_evaluation.py
+tar -xf $metricsArchive -C ../ecod-hung-metrics-check
+Remove-Item $metricsArchive
+$env:PYTHONPATH = "$PWD\..\ecod-hung-metrics-check\src"
+& $py ../ecod-hung-metrics-check/experiments/run_validation.py --data-dir data --output results/validation-rerun
+& $py experiments/verify_validation.py --input results/validation-rerun --data-dir data --output results/validation-proof.json --report-output results/phuc-reader-rerun
+```
+
+Khi metrics có trong checkout tích hợp đã được nhóm chốt, chạy trực tiếp:
+
+```bash
+PYTHONPATH=src python3 experiments/run_validation.py --output results/validation-rerun
+PYTHONPATH=src python3 experiments/verify_validation.py --input results/validation-rerun --output results/validation-proof.json --report-output results/phuc-reader-rerun
+```
+
+Verifier gọi reader và metrics của Phúc, kiểm đúng 120 lượt/24 nhóm, nhãn,
+row IDs, nguồn/hash, preprocessing từ train, backend sau fit, tham số thực tế
+và timing. Nó không viết lại metrics hoặc diễn giải kết quả thay Phúc.
+Nếu dùng revision metrics khác, khai báo `--metrics-revision <SHA>`; mã nguồn
+callable phải khớp revision đó. Mỗi output phải mới, không ghi đè lượt chạy cũ.
+
+## Cấu hình và bàn giao
+
+- `fit(X_train)` / `decision_function(X_validation)`, không truyền nhãn.
+- IF: 100 trees, `max_samples=auto`, `random_state=seed`; LOF: 20 neighbors,
+  novelty mode; HBOS: 10 bins, alpha 0.1, tol 0.5, **`use_pyod=false`**.
+- `model_backend` quan sát sau fit; không suy backend HBOS từ `use_pyod`.
+  Lưu cả tham số yêu cầu và tham số thực tế (neighbors, samples/tree count).
+- ECOD train95 và `X_validation` được lưu để Phúc giải thích ví dụ. Thời gian
+  tính ngưỡng tách khỏi `fit_plus_score`, không dùng nhãn validation để chọn ngưỡng.
+- Exit 0 khi mọi lượt được chọn có scores/metrics thật; exit 2 khi còn
+  `scores_only`, `blocked`, `error` hoặc lỗi cấp dataset. Không thay số lỗi bằng 0.
+- Có thể dùng `--models ecod-paper` để kiểm một phần. Runner không có chế độ chấm test.
+
+Đầu ra thực tế ở `results/validation-20261114/`, reader check ở
+`results/phuc-reader-check/`, đều được Git bỏ qua. Worktree audit chỉ ghép
+metrics snapshot; metadata ghi đúng HEAD runner, dirty flag và hash mã nguồn.
+Xem [schema](../results/README.md), [nguồn dữ liệu](../data/README.md),
+[Experimental Setup](../reports/experimental-setup.md). Phúc vẫn cần review
+artifact mới của Hưng; chạy qua reader không thay cho xác nhận con người.

@@ -29,10 +29,26 @@ results/<run-id>/
   cấp dataset nếu có. Từ một điểm luôn truy ngược được về cấu hình, split và
   hàng trong artifact nguồn bằng hash; không suy số thứ tự từ dataframe đã sắp xếp lại.
 
-Đã kiểm tra cục bộ tại `results/integration-ecod-a4b02f0/`: 30 NPZ validation
-thật, 90 trạng thái baseline thiếu dependency, chưa có metrics. Chỉ số/nhãn
-đã đối chiếu với cả 30 file chia; không có dòng test trong scores.
-Không tạo bảng/biểu đồ hoặc khẳng định hiệu năng từ các file này.
+Đã kiểm tra mới tại `results/validation-20261114/`: **120 NPZ validation thật**,
+đủ metrics từ callable của Phúc trong worktree tích hợp. Reader Phúc kiểm được
+120 lượt và tạo 24 nhóm trong `results/phuc-reader-check/`. Chỉ số/nhãn/X
+validation được đối chiếu với cả 30 file chia và preprocessing từ train;
+không có dòng test trong scores. [Bằng chứng nhỏ](../docs/validation-check.json)
+được commit, còn raw outputs được Git bỏ qua. Phúc phụ trách tổng hợp/diễn giải.
 
-**Còn chờ Phúc (`phuctran33`) xác nhận** schema artifact và callable metrics.
+Trường bổ sung của runner Hưng:
+
+- `model_backend`: backend sau fit; không suy từ lựa chọn `use_pyod`.
+- `requested_parameters`, `effective_parameters`: giữ cả yêu cầu và trạng thái
+  thật, gồm neighbors thực tế, novelty và samples/trees của IF.
+- `split_content_sha256`: hash vector chỉ số chuẩn hóa, độc lập header ZIP;
+  `split_sha256` tiếp tục bảo vệ file vật lý.
+- `feature_names`, `retained_feature_names`: ánh xạ về cột/đơn vị nguồn;
+  `X_validation` trong NPZ là ma trận sau xử lý train, hỗ trợ Phúc giải thích.
+- `fit_plus_score` = fit + score_validation, không gồm tiền xử lý/metrics/I/O;
+  `run_total` là thời gian toàn lượt, `analysis_threshold` riêng cho train95.
+  Ngưỡng ECOD chỉ học từ điểm train, không chọn theo nhãn validation.
+
+Phúc đã xác nhận schema/callable cũ trong review PR #6 ngày 13/11.
+**Bản cập nhật vẫn chờ Phúc (`phuctran33`) review lại** backend/config/artifact.
 Không đánh dấu điều kiện phối hợp của issue #3 hoàn thành trước xác nhận đó.

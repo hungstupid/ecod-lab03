@@ -56,6 +56,25 @@ URL tải và SHA-256 đầy đủ nằm trong
 [Audit nhỏ](../docs/data-audit.json) ghi số đo thật, nguồn, phiên bản môi trường
 và mô tả các lần chia; dữ liệu và vector chỉ số lưu cục bộ.
 
+## Chất lượng nguồn kiểm tra bổ sung ngày 14/11/2026
+
+| Bộ | Hàng dư do vector X trùng | Vector X có cả hai nhãn |
+| --- | ---: | ---: |
+| Breastw | 234 | 0 |
+| Cardio | 9 | 0 |
+| Mammography | 3335 | 1 |
+| Satimage-2 | 2 | 0 |
+| Ionosphere | 1 | 0 |
+| AI4I | 0 | 0 |
+
+Số hàng dư = số hàng đầy đủ đặc trưng trừ số vector X phân biệt; đây là
+kiểm kê, không phải bước loại mẫu. Không có giá trị thiếu trong sáu bản này.
+Trùng vector có thể do độ phân giải đặc trưng hoặc lặp nguồn; chưa có căn cứ
+coi chúng là cùng đối tượng. Một nhóm Mammography có nhãn mâu thuẫn nên cùng
+X không thể luôn cho dự đoán đúng cả hai nhãn. Giữ nguyên dữ liệu/nhãn và
+protocol đã thống nhất; chia theo hàng chưa loại mọi phụ thuộc giữa các mẫu.
+Nguồn số và kiểm tra loader/splits/output ở [validation-check.json](../docs/validation-check.json).
+
 ## Bộ mới so với paper
 
 Đối chiếu **Bảng I, 30 datasets** của
@@ -86,3 +105,8 @@ Test 20% cố định, stratified, seed 2026. Mỗi seed 0–4 chia phần 80% c
 thành train/validation 3:1, stratified. Kiểm tra hợp đủ hàng và không giao
 chỉ số; năm lần chia **không phải năm bộ test độc lập**. Làm tròn theo
 `train_test_split`, nên tỷ lệ xấp xỉ 60/20/20.
+
+Hash byte của NPZ bảo vệ toàn vẹn file, nhưng có thể đổi do header ZIP.
+Runner còn ghi `split_content_sha256` từ tên tập, độ dài và vector int64
+little-endian, giữ nguyên thứ tự hàng. Dùng hash này để đối chiếu nội dung
+qua cách đóng gói khác nhau; không thay thuật toán chia hoặc ghi đè manifest.
