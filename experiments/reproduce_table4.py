@@ -192,18 +192,19 @@ def main(argv=None):
                                args.train_fraction,
                                make_preprocessor if args.preprocess == "repo" else None,
                                args.output)
-    with open(args.output / "trials.csv", "w", newline="") as handle:
+    with open(args.output / "trials.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS)
         writer.writeheader()
         writer.writerows(records)
     summary = summarise(records)
     (args.output / "comparison.md").write_text(
-        comparison_markdown(summary, args.trials, args.train_fraction))
+        comparison_markdown(summary, args.trials, args.train_fraction), encoding="utf-8")
     root = Path(__file__).resolve().parents[1]
     (args.output / "run.json").write_text(json.dumps({
         "protocol": "equivalent_to_paper_table4_pool_only", "test_scored": False,
         "args": {k: str(v) for k, v in vars(args).items()}, "pool_sizes": pools,
-        "models": models, "environment": versions(), "code": git_state(root)}, indent=2) + "\n")
+        "models": models, "environment": versions(), "code": git_state(root)}, indent=2) + "\n",
+        encoding="utf-8")
     errors = [r for r in records if r["status"] != "ok"]
     print(json.dumps({"output": str(args.output), "runs": len(records), "errors": len(errors),
                       "test_scored": False}))

@@ -139,6 +139,8 @@ Backend HBOS thực tế được xác nhận là **PyOD** qua cột `backend` t
 
 Do đó, commit nguồn và hash script cần được lưu cùng nhau để nhận diện chính xác phiên bản đã chạy.
 
+Lưu ý: sau lần chạy bàn giao, script chỉ được sửa để chỉ định `encoding="utf-8"` khi ghi các file văn bản (`trials.csv`, `comparison.md`, `run.json`); logic chạy thực nghiệm không thay đổi. Hash SHA-256 ở trên là của phiên bản script đã dùng để chạy 250 lượt, nên khác hash của phiên bản đã sửa.
+
 ### 4.5. Lệnh chạy lại
 
 Từ thư mục repository, với môi trường Python đã cài các dependency:
@@ -204,6 +206,20 @@ Các khác biệt này có thể liên quan đến triển khai, tiền xử lý
 - Các số liệu paper được dùng làm giá trị tham chiếu, không phải kết quả chạy lại từ mã nguồn gốc của tác giả.
 
 Vì vậy, kết luận phù hợp là nhóm đã hoàn thành một đánh giá tương đương có thể chạy lại và đối chiếu với Table IV, không khẳng định tái hiện chính xác toàn bộ kết quả paper.
+
+### 5.4. Giới hạn tái lập: LOF trên Breastw
+
+Khi kiểm tra chéo, người review chạy lại toàn bộ 250 lượt trên Windows 11 (Python 3.12.6 và các phiên bản thư viện ở mục 4.1). Không có lỗi, checker tính lại ROC-AUC từ raw score khớp với CSV của lần chạy lại, và bảng trung bình ± độ lệch chuẩn ở mục 3.1 cũng khớp với CSV bàn giao. Riêng LOF trên Breastw có **9/10 trial cho ROC-AUC khác `trials.csv` bàn giao**, chênh lệch lớn nhất khoảng **0.00375** ROC-AUC. Một trial LOF/Breastw còn lại và 240 lượt chạy thuộc các cặp dataset–mô hình khác khớp với kết quả bàn giao. Ví dụ trial 1: bàn giao 0.4787817816, chạy lại trên Windows 0.4750320102. Mức chênh này nhỏ hơn độ lệch chuẩn giữa các trial của cặp này (0.048).
+
+Những điểm đã được đối chiếu và xác nhận giống nhau giữa hai môi trường cho trial 1:
+
+- nội dung 5 file mã nguồn trên đường chạy (cùng kết quả `git hash-object`);
+- `row_indices`, `y_true`, `Xtrain` và `Xeval` (cùng SHA-256);
+- cấu hình `LOFBaseline` (`n_neighbors=20`, `novelty=True`, các tham số khác là mặc định của scikit-learn).
+
+Dù vậy, điểm anomaly thô của trial 1 vẫn khác nhau (|Δ| lớn nhất 0.04235875, 22 dòng đổi thứ hạng), và chạy LOF trên macOS với đúng `Xtrain`/`Xeval` lấy từ Windows vẫn cho AUC 0.4787817816, trong khi Windows cho 0.4750320102.
+
+**Nguyên nhân sai khác chưa được xác định.** Hiện chưa có bằng chứng đây là lỗi thuật toán hay lỗi thiếu dependency. Đây được ghi nhận là một giới hạn tái lập của bản bàn giao và sẽ tiếp tục được theo dõi sau bàn giao. Khi dùng kết quả LOF trên Breastw, cần lưu ý sai lệch này giữa các môi trường chạy. Kết quả bàn giao (`trials.csv`, `scores/`) được giữ nguyên, không chạy lại 250 lượt.
 
 ## 6. Đoạn cho báo cáo IEEE
 
