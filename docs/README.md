@@ -4,7 +4,12 @@
   ví dụ tính tay, khác biệt với PyOD và hướng dẫn tái hiện theo lô hoặc dùng
   tập huấn luyện làm tham chiếu cố định.
 
-Hai quy trình dùng cùng công thức nhưng tập tham chiếu ECDF/độ lệch khác nhau.
+- [`ecod-background.md`](ecod-background.md): phương pháp hiệu chỉnh nền hai
+  đuôi, nguồn công thức, API tích hợp, trường hợp đặc biệt và độ phức tạp.
+- [`ecod-background-example.md`](ecod-background-example.md): ví dụ 10 × 2 không
+  đơn điệu, tính từng bước từ skewness/số đếm đến A/N, trọng số và điểm cuối.
+
+Hai quy trình của `ECODPaper` dùng cùng công thức nhưng tập tham chiếu ECDF/độ lệch khác nhau.
 Không gộp điểm của chúng. Trong mọi thực nghiệm, mô hình chỉ nhận đặc trưng;
 nhãn được giữ riêng để đánh giá. Chỉ khớp bước tiền xử lý trên tập huấn luyện;
 không dùng tập kiểm tra để chọn ngưỡng hoặc tham số.
