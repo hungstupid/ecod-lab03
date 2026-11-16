@@ -1,0 +1,760 @@
+{
+  "status": "PASS",
+  "protocol": "fixed_train_validation_only",
+  "runs_verified": 120,
+  "test_scored": false,
+  "backend_counts": {
+    "ecod-paper:numpy": 30,
+    "hbos:numpy": 30,
+    "isolation-forest:sklearn": 30,
+    "lof:sklearn": 30
+  },
+  "metrics_dependency_revision": "a119ef516e7a0f355f938816d70021a320f2c1c8",
+  "metrics_source_sha256": "6ea6a0b7e116544254508cb98a0d3a0bc4d29fdbb03d73bfa12aa033840eb964",
+  "runner_code": {
+    "git_commit": "e5aca42e8690c4d43f9841ee27bc9fe7b4b18908",
+    "worktree_dirty": true,
+    "source_sha256": {
+      "experiments/run_validation.py": "5c3c2040097a6ea0c040ef87a75537de5a47e2b7f882b59b3e99ee465a68b709",
+      "src/ecod_lab/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/ecod_lab/data/datasets.py": "a045b64a99fc22f55ef98c63f19ba3212a53e30ddd8e2c040589c7c142ed5d9f",
+      "src/ecod_lab/data/prepare.py": "10c97770f2f9be6c962f01ab178283168f75d330454cdc1e75a94a56664fede8",
+      "src/ecod_lab/data/preprocessing.py": "4b610696fd82936292c095d568a40a860fe0fa53aca5c05973fbdba26ecb5d22",
+      "src/ecod_lab/data/splits.py": "fd6ea900079901f042b178a9920d3ddce347b1f2a6d27aa2ed9e7590156fdc7f"
+    }
+  },
+  "environment": {
+    "python": "3.14.0",
+    "platform": "macOS-14.6.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pyod": null
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "verification_script_sha256": "5cb954621f87d90652f57b96ae50ba4faa1ad7ec837c245ddc34589b52780f56",
+  "dataset_quality": {
+    "breastw": {
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "shape": [
+        683,
+        9
+      ],
+      "anomalies": 239,
+      "anomaly_fraction": 0.34992679355783307,
+      "missing_values": 0,
+      "constant_feature_indices": [],
+      "duplicate_complete_feature_rows": 234,
+      "complete_feature_vectors_with_both_labels": 0
+    },
+    "cardio": {
+      "source_sha256": "5e568b6a73711012c481fa6cc984ab9c68e9a4fa44d6aeb3b43efa381c3f695b",
+      "shape": [
+        1831,
+        21
+      ],
+      "anomalies": 176,
+      "anomaly_fraction": 0.0961223375204806,
+      "missing_values": 0,
+      "constant_feature_indices": [],
+      "duplicate_complete_feature_rows": 9,
+      "complete_feature_vectors_with_both_labels": 0
+    },
+    "mammography": {
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "shape": [
+        11183,
+        6
+      ],
+      "anomalies": 260,
+      "anomaly_fraction": 0.023249575248144506,
+      "missing_values": 0,
+      "constant_feature_indices": [],
+      "duplicate_complete_feature_rows": 3335,
+      "complete_feature_vectors_with_both_labels": 1
+    },
+    "satimage-2": {
+      "source_sha256": "95c37a07cea2cb201f6900d14f521510e10b6b2f0074c06ac46d3157440ec67b",
+      "shape": [
+        5803,
+        36
+      ],
+      "anomalies": 71,
+      "anomaly_fraction": 0.0122350508357746,
+      "missing_values": 0,
+      "constant_feature_indices": [],
+      "duplicate_complete_feature_rows": 2,
+      "complete_feature_vectors_with_both_labels": 0
+    },
+    "ionosphere": {
+      "source_sha256": "8ac5dfa6f47db4acdfe10615489b7f7dd015d79d5b381ce641e72baca3cfefb0",
+      "shape": [
+        351,
+        33
+      ],
+      "anomalies": 126,
+      "anomaly_fraction": 0.358974358974359,
+      "missing_values": 0,
+      "constant_feature_indices": [],
+      "duplicate_complete_feature_rows": 1,
+      "complete_feature_vectors_with_both_labels": 0
+    },
+    "ai4i": {
+      "source_sha256": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252",
+      "shape": [
+        10000,
+        5
+      ],
+      "anomalies": 339,
+      "anomaly_fraction": 0.0339,
+      "missing_values": 0,
+      "constant_feature_indices": [],
+      "duplicate_complete_feature_rows": 0,
+      "complete_feature_vectors_with_both_labels": 0
+    }
+  },
+  "split_content_sha256": {
+    "breastw/seed_0": "f3a739f34035b0d9794b16504eb95f61590fbad9495f4226b6670090540ae880",
+    "breastw/seed_1": "8de4dfd636b5db5434d38b75a88331156cd4f34b5c7b55c41b4903404abcd681",
+    "breastw/seed_2": "90a2d8f08803790b855c89773122cd4c857b68ad54ed7bc65ecda6d8f1375de5",
+    "breastw/seed_3": "e5533f937dac602cf356b8544a940dea68b73eddf4791d9662fb326da418ba13",
+    "breastw/seed_4": "919993dcc3eb34c0ef02dfeeca562cd2a79f9e7294d1f54656f4fd5053f9f32e",
+    "cardio/seed_0": "8cde1157e316607d013d8a29a42b7990512150b53e794405b856ff1756630482",
+    "cardio/seed_1": "e3d4bb7ee99c1836fe2b510d21b735f6040306ade0a5b4ed141450a64b059188",
+    "cardio/seed_2": "9f4c2290a39505f5166722ee2f078bbfde4b8b9a08bb6b76f9942eca58af6a33",
+    "cardio/seed_3": "d6fd5526f61407e3a2352a6489ad36af2df4c02d66b4794026cd916827e3cc9f",
+    "cardio/seed_4": "34db7ea721976c9de8c3806556754da9454f84bd8d796cf033a4a86905cb9afa",
+    "mammography/seed_0": "9e0c25765e39569a5c482fdf6833ffe74e32d3beb6de9fad30660696471a7094",
+    "mammography/seed_1": "02b4f992f46478393d190224eb1b62f15bcc8d57505d1249885781cf3afed1ca",
+    "mammography/seed_2": "b1db7ea005d6ac83979c307e6817587d3f765ae24946c3303e8380490d1db452",
+    "mammography/seed_3": "c9d303064d1e823c5597de44b8d7e78f46326273b130f60a03006b423a52b42d",
+    "mammography/seed_4": "09964f853a268c274d743df610ac88fd1d37cd7547d29a8128d94801aed7ffe2",
+    "satimage-2/seed_0": "7066666ba26753f35a5cd95e39ee6afccfe0fcfd0d6d7fc52283ba40f3d47207",
+    "satimage-2/seed_1": "eacb45c3caef9043dc06e38911d51a9985cb1fa8bb676002ed8d23d54c5d1d89",
+    "satimage-2/seed_2": "a4eafae24b03b40d1d702a68a58c97bd2d218477c9f41f81fe4c5f6a1ff59a58",
+    "satimage-2/seed_3": "9ec40930d4436c839c107ff26778f69e1b6d8b4aa38084168f306ab07b9d593b",
+    "satimage-2/seed_4": "f9e65a7b839b673933c6b7db0ec60e404c79a27d6c17682b4d32eee8d31bd342",
+    "ionosphere/seed_0": "77746152aa297331eca61f8e49d609804d2eddb9f6d886d580915d7507db1693",
+    "ionosphere/seed_1": "e775d5fd11b08847a8320b2aa9f580f6806bf498d401dad6a25fbe33ceba4dfd",
+    "ionosphere/seed_2": "5462270b8d425775434c4092dfdcf4af33e339cb8a7117714f863619c63d5a74",
+    "ionosphere/seed_3": "9dc2e76bcecc624c39dc7f720fafb94f6dac3a863f4d66ed7a15de7e2567e16b",
+    "ionosphere/seed_4": "4fdee8c604a504136a48b2ac755200cb4a0ca90c3fae702c090d3a5ca94e79c6",
+    "ai4i/seed_0": "99fd5efef2ef9613316d5d1777d5fd267c3b74f4e3ac249519f876dd9a8f5e4f",
+    "ai4i/seed_1": "1dd1ee51f9fad580e5ba38ca7f0e9bb7af19700e1a2bcb53afb3d00d473b1b1b",
+    "ai4i/seed_2": "e974c803058c7bcbe7f9b54f2d3816fc30315a11290a26f45cc12c4bf5374537",
+    "ai4i/seed_3": "0d0a6bea43cca43366f72a827e15105cb2fd80de9ff848c167f9f64c5f3a31c0",
+    "ai4i/seed_4": "3ac6c4e635d8248172f8d05662c454084dd4dd80a722d9f835f86b35f177a290"
+  },
+  "phuc_reader_120_run_gate": "PASS",
+  "phuc_report_24_groups": true,
+  "cross_platform": "Controlled ZIP repacking test passes; original Windows NPZ files unavailable for direct byte/array comparison here.",
+  "raw_artifacts_committed": false,
+  "verified_run_hashes": [
+    {
+      "run": "ai4i/seed_0/ecod-paper/run.json",
+      "run_sha256": "4505d8ce1ca115388150f3f208113a2edfd52c73d35eadbbe785cda001805c12",
+      "scores_sha256": "893e0ce5606a1b7000f11bafc09a1e6af59913d2575003efeeaa62f3e11f1689"
+    },
+    {
+      "run": "ai4i/seed_0/hbos/run.json",
+      "run_sha256": "0c46477ab034b2da86e8459cf55ed75d4920225a14a070361df8425e004b3022",
+      "scores_sha256": "b014b887d9a99a604d5223299ffd57bc8240c21c71535dc2052482deab7a48e0"
+    },
+    {
+      "run": "ai4i/seed_0/isolation-forest/run.json",
+      "run_sha256": "50e9e7bbfa4df223868f9e8103accdc2948f1c7ae4b8624e0d51ab5e01067e55",
+      "scores_sha256": "9c5940790c9a6494e55d8d1bb19f7cbb9c245c86b72668c610f20c10d0ce0709"
+    },
+    {
+      "run": "ai4i/seed_0/lof/run.json",
+      "run_sha256": "f291f94f6cc505bffc9a386ab87aa7346ef0b8067f3f3c8f105b60878f66fb6d",
+      "scores_sha256": "4bf40c0e589ae111bf0c6023e9d7700702e06f842545570301cbf52c3bd4d46d"
+    },
+    {
+      "run": "ai4i/seed_1/ecod-paper/run.json",
+      "run_sha256": "b665c35bbfafe5c7e21b7855ad307daef6ff623ab7118c5a3606b3ab8bdf379f",
+      "scores_sha256": "3092d74aae7b31548ce62bc47f1609d7e12a3c6a2d76fef5ca16f3aeee792943"
+    },
+    {
+      "run": "ai4i/seed_1/hbos/run.json",
+      "run_sha256": "fd7eee2fb65b7b31a97d88687cfa83aa759f65a211c837b5a6609e5958376de8",
+      "scores_sha256": "ada8ca6d4563ec5a390cc202a123b6e792c9ba9e1bc3f74a037f4b4235709c7e"
+    },
+    {
+      "run": "ai4i/seed_1/isolation-forest/run.json",
+      "run_sha256": "5ebed4bb8d6d6fc29254b7b5741b29086ece7462e5c9770a9bf38d315e0501aa",
+      "scores_sha256": "100bd66e75e8ef7d226b2174796f204b3534cc4f2ad97912c6993e679aa5709a"
+    },
+    {
+      "run": "ai4i/seed_1/lof/run.json",
+      "run_sha256": "07e456edffe33c696a598defe82fb3400618fff0f73b8527711f3b626151d0a1",
+      "scores_sha256": "46ae7304a4922b6f55ff4ae4e29586ae0539ace7b37a794bc432c5df303aa57d"
+    },
+    {
+      "run": "ai4i/seed_2/ecod-paper/run.json",
+      "run_sha256": "1c68c75124643db212e7c15a86ae44d86dfeef26e13fc4e3ada277c3861f2a28",
+      "scores_sha256": "4ebaf15cdd6aad1c1a33c62607dbfa2020821cf8da35d1f8a111220c93244519"
+    },
+    {
+      "run": "ai4i/seed_2/hbos/run.json",
+      "run_sha256": "62e627718ab6b6689b41e0371401fe0f47b74527582730e1e6615890fd865336",
+      "scores_sha256": "eac1fc6931f87bca909b905529cc6173875a7bb87fa8652f63e4385492339397"
+    },
+    {
+      "run": "ai4i/seed_2/isolation-forest/run.json",
+      "run_sha256": "a63a62cf52dbc3aeed696c67749b214ffd6b62ea3c16f8eaa36ecae85f31bc59",
+      "scores_sha256": "998492542ab57a0a2dd0b31708329d438774a9a655df3a4f3d91ffbc62d2f7ef"
+    },
+    {
+      "run": "ai4i/seed_2/lof/run.json",
+      "run_sha256": "6d449cb9eb0d18ee29e59000ab695aef9e767e24a3cda1e39e1e10b7a4f14176",
+      "scores_sha256": "d2e7035065d9c7489e8bb0175b552c001ab774f833a1701f9dd1b3e574fe120d"
+    },
+    {
+      "run": "ai4i/seed_3/ecod-paper/run.json",
+      "run_sha256": "5e159c619a41649af109f975831c9d29318b0e7a6978f424b9281ebb081ba4fe",
+      "scores_sha256": "c32f7c4a12747d24927a56f87ba1f3dcc0264f9fd8b72588d0ab095422ff13bf"
+    },
+    {
+      "run": "ai4i/seed_3/hbos/run.json",
+      "run_sha256": "15d17e8be392d381cd53ccad612f4948d0aa0c88595986303745694343dd9307",
+      "scores_sha256": "2673737f3f1b31605861592576b5c4e65c1e126c75a7292a7fad731b3e67c937"
+    },
+    {
+      "run": "ai4i/seed_3/isolation-forest/run.json",
+      "run_sha256": "8692e30a233e649387bfc5dee987478c1f16ee3df82d5be5af5f5c4dfb87d408",
+      "scores_sha256": "2bb5ad222d97ab79f30f5bd5ce7c84ffa425d8aed6eebb7350fb872d23c8cc75"
+    },
+    {
+      "run": "ai4i/seed_3/lof/run.json",
+      "run_sha256": "eb92c09d7d803d904def7742261c99a1b5c40bd62b0f1aa58697716140cfca6d",
+      "scores_sha256": "a97819be5a5dc0312606e49931e22d3af61981d29158f74aa4dd2a522f5dbc59"
+    },
+    {
+      "run": "ai4i/seed_4/ecod-paper/run.json",
+      "run_sha256": "c409444da66cb97380607193f4477ee62e2795aad602d54c55bd55081e58c28c",
+      "scores_sha256": "e4924d50c4ecb6612b11de4deaef95241d90450f9c26f099741e1c5492dbbd89"
+    },
+    {
+      "run": "ai4i/seed_4/hbos/run.json",
+      "run_sha256": "b6dd7d0f4e476b433d0cac04104f7e9f9b0a54c0495df6ad1b4c54bacbd5dccb",
+      "scores_sha256": "7f109635d92a2898cd33f7634dad22add52d559f9b40dcdafac947f5c82f5f22"
+    },
+    {
+      "run": "ai4i/seed_4/isolation-forest/run.json",
+      "run_sha256": "ad9fbf5c64b860a31c0568ed20040451336a06b0a9bffffd350491f3d17f9f2b",
+      "scores_sha256": "3e36cb2685378b8fb94a256d21de3a9d305fb38a8edffcf8db4e4d9f6f2747af"
+    },
+    {
+      "run": "ai4i/seed_4/lof/run.json",
+      "run_sha256": "d1bfdf0d90a1818d081da5241d262464b9ec31619e19b816b4b9af66c7d2613b",
+      "scores_sha256": "bc5ee4c8035c5eb96fd53515ae7cd5422d937534b306309428f3329e8e5196f1"
+    },
+    {
+      "run": "breastw/seed_0/ecod-paper/run.json",
+      "run_sha256": "17080d6e03d6eaf248c9a8a313fa6fc3feabc776aee6d0cbc858b5de5bfc14aa",
+      "scores_sha256": "1f50f210bb3d9e99fb2e3ffc878988c609ec09c8d6e646d13ef072bbb149b2fd"
+    },
+    {
+      "run": "breastw/seed_0/hbos/run.json",
+      "run_sha256": "3b4a012801a088fb680337ac41840de1b7760668946d1f4549a67df3e527fa8e",
+      "scores_sha256": "c62fd473e06b380356f3bf32680995e9b200e9daa5b8138e6878e0c4c428383b"
+    },
+    {
+      "run": "breastw/seed_0/isolation-forest/run.json",
+      "run_sha256": "ef5ab1b7a57aab713b65d876f8fddf88a3950b044b34f9c55dace70734d89501",
+      "scores_sha256": "02e2a82c533736ac5cfb76aecd2996dee0a22da9fa40c8ab9609b51fb336d3ee"
+    },
+    {
+      "run": "breastw/seed_0/lof/run.json",
+      "run_sha256": "36f1fb48467c5b6596064f83735a2c156a72a12592cf471dba790ea34496a59a",
+      "scores_sha256": "d1098bbbb9b8400b9d3d6104234754af39b652c49b97350d5199793c7045f059"
+    },
+    {
+      "run": "breastw/seed_1/ecod-paper/run.json",
+      "run_sha256": "6c20b0b164247c7196323db8935c1d39ccf2914a3abfa05e648cfc3aeeb5cbef",
+      "scores_sha256": "17e91a6e523e561a57ca1b57e671a7591f0855c6c80957143b1459d0fbbe473f"
+    },
+    {
+      "run": "breastw/seed_1/hbos/run.json",
+      "run_sha256": "a26a9e7749b26c39501b56ffc772315cefae71f957ec91e0646e70bebfeb3a43",
+      "scores_sha256": "97aec492d42d891b812e0b0f80dbb09377565c16075a456b7d1db77b54881b1e"
+    },
+    {
+      "run": "breastw/seed_1/isolation-forest/run.json",
+      "run_sha256": "db8e54cf5b04c57438c5da896d294f93c7ec7a88d078ffffbf9068aabc26584e",
+      "scores_sha256": "8e988f4d46aebfb5b9117199683fb8a9fbfc943302cc833b7c1eda5cfee7b72b"
+    },
+    {
+      "run": "breastw/seed_1/lof/run.json",
+      "run_sha256": "4f8ea55e0514f2a599722f7195000fe3984155d5ebc0f87a451ecf855777c7c0",
+      "scores_sha256": "12f4cc5860e333f15d1a9d2316e0f3d2fc0ec820d8553b3a1fa0880ab6127a67"
+    },
+    {
+      "run": "breastw/seed_2/ecod-paper/run.json",
+      "run_sha256": "39c66ed37bb11824e5578985ca535e63db615c76102f803c525e24b6f8a9f4a9",
+      "scores_sha256": "f99be07005222e2e861da8e7c00a5831af841a55f1088503415aec9edad8fea1"
+    },
+    {
+      "run": "breastw/seed_2/hbos/run.json",
+      "run_sha256": "02663d35e3c557b28734a3d1df802d996e29b052f28a724af754735877ebae70",
+      "scores_sha256": "3fff7ae566f77564b0962b30d756f9fa955bd494bb914f21d77cee2ba756ebd9"
+    },
+    {
+      "run": "breastw/seed_2/isolation-forest/run.json",
+      "run_sha256": "c15950b0ff7baa6e61f4fc5d0da4d326c12e417d39556630e8a2e7652133382f",
+      "scores_sha256": "8f13a94ec239f0f3e53bd82f400ec1b169f1773887177c541781463a7992cb17"
+    },
+    {
+      "run": "breastw/seed_2/lof/run.json",
+      "run_sha256": "bf2767fbe92296deca0d67f93d05764838f8820c4ad5800df8f9b885c92866fa",
+      "scores_sha256": "1b61792f06cac15186ab66f8dfa042461593d137fd58e4069d8bbf2704b2aae5"
+    },
+    {
+      "run": "breastw/seed_3/ecod-paper/run.json",
+      "run_sha256": "5a642597371dfdcadc98bf15b2a3d6fb3feb1471c1bc89c03de4a527e340d817",
+      "scores_sha256": "01b5c47d385edab074388d1b97f9ca7646c30f4558109fc78a8c8e69fdfd985b"
+    },
+    {
+      "run": "breastw/seed_3/hbos/run.json",
+      "run_sha256": "fdf53b878947a708384cfe766472d375464527d3bdcda1bf2ac312279fa9caf0",
+      "scores_sha256": "f9b899589ef2edc093f739d57005e369079fc33a87a5fbe51e335733555f184d"
+    },
+    {
+      "run": "breastw/seed_3/isolation-forest/run.json",
+      "run_sha256": "0a938f69a1b859033c5a5925024ffcb1872378b5ccc81de4bd24acee49a644ea",
+      "scores_sha256": "9382016770a6f48bef3245ae920abacc9c99be49c64a3f32ee202cb0533dff19"
+    },
+    {
+      "run": "breastw/seed_3/lof/run.json",
+      "run_sha256": "5cb64c010387d0c7fe110768fe734f86963c14ae86c288b934aea5b054d5697c",
+      "scores_sha256": "60cc2774ffea74a5f062e0806997ca828441f3e61b85bb30b52ed38c63bdf7b6"
+    },
+    {
+      "run": "breastw/seed_4/ecod-paper/run.json",
+      "run_sha256": "cfc1dc0e667a2418e028597c36b70b99c4104e5aac776ba887ae05580c65aa54",
+      "scores_sha256": "5163e500c64c189683ffd0b4e180b96e757c94498b41b504ea1630a56d986788"
+    },
+    {
+      "run": "breastw/seed_4/hbos/run.json",
+      "run_sha256": "80527963d70edb9715513e3c0fbff8ec470313e52f05cfbe7ea2932989b829dd",
+      "scores_sha256": "d69d17916ab10dbe2e990efacb97a970410b35a69709f8230509c611ad0fd0a8"
+    },
+    {
+      "run": "breastw/seed_4/isolation-forest/run.json",
+      "run_sha256": "2e8c769587698bac5f1348b1a1dc03c0f6865c9e48bc007f524241e84c94b9b9",
+      "scores_sha256": "ca6103b980fb9add70823fcc9584ec13e0608d492eea6c534f24d5e94c5d542f"
+    },
+    {
+      "run": "breastw/seed_4/lof/run.json",
+      "run_sha256": "40dedd121e5fb54c0290af7a8e29d2d28418805d5d218a68ccddf2ce364f05fb",
+      "scores_sha256": "03245282bca26f70934500e2a89caeb55c9b372390662e2e3fcb847edb42ca72"
+    },
+    {
+      "run": "cardio/seed_0/ecod-paper/run.json",
+      "run_sha256": "9fe9fc214c23663f59e5d1b14af56700082795bf8c53f5ea7763915c6201883d",
+      "scores_sha256": "05e3d7d96b78c078edc573c3bad3e59ff001c230ac21cb0b17748dd40c642a98"
+    },
+    {
+      "run": "cardio/seed_0/hbos/run.json",
+      "run_sha256": "f795d046782fd4da1372e281d41a87ebfec4b981fd2a19d02346f811cf30d2ec",
+      "scores_sha256": "6ed2d72ec5f2d34e042579091e884a5f894e59c16f43d9ba3bebbdcd24dc3da0"
+    },
+    {
+      "run": "cardio/seed_0/isolation-forest/run.json",
+      "run_sha256": "1afc4dafcdd89e07444506151dd35d12a2ff2014a348caf72880b668ba1eaa7e",
+      "scores_sha256": "64fa7df68ed607057390d9256f97c7c83b013b7aa624242ad7f96473a45800b7"
+    },
+    {
+      "run": "cardio/seed_0/lof/run.json",
+      "run_sha256": "ad0b9abc892bf6220d23fde0898d7f5f21fafaea4bc59444315d966c80351c06",
+      "scores_sha256": "88916a3d58d0ec73db124e28ca9cc4e1d63aadd5ee51b228e57ad58efc2ad0a0"
+    },
+    {
+      "run": "cardio/seed_1/ecod-paper/run.json",
+      "run_sha256": "ac6a0b7e4abf9f446c2671ebe5ec5c3762fa03f10dee0bb3ede7a0f6301a469a",
+      "scores_sha256": "41bc82e3eb057ecf096c88e07af0d93d84bb444bdfd352886ceaffe8cbcb4a7d"
+    },
+    {
+      "run": "cardio/seed_1/hbos/run.json",
+      "run_sha256": "75430664a243e0a0c81310447ff4cc7a03c0cfcd0b5d9df141f75da550042c77",
+      "scores_sha256": "9da4c5fe843b0dfef0f92520294656bbe2e5f026bc3b05a93e3283a36f7656af"
+    },
+    {
+      "run": "cardio/seed_1/isolation-forest/run.json",
+      "run_sha256": "4be129154010bddb82da72dead41d16edd0918a1c281e901af5c499bea901160",
+      "scores_sha256": "246021a0296babb8a30bdc1cda10663b1c6c14dbaabdc58907c05dd338f96615"
+    },
+    {
+      "run": "cardio/seed_1/lof/run.json",
+      "run_sha256": "1660441a9296cf7ff6c4429ed686cd3d7ea9864ab3379a8cb5976a4710c48699",
+      "scores_sha256": "c93da9d1d8e832e86bcf064a9c54a3890ab8f965f82fc03b320a47706c2f1bee"
+    },
+    {
+      "run": "cardio/seed_2/ecod-paper/run.json",
+      "run_sha256": "8d19c7754e468665c99c4355df3d943aefe9c00f5d39a794c058577c4f722908",
+      "scores_sha256": "d06ddb4cad4a8e64afc1786e6a4f6b4955f2e80b5bf7897da53bbd00fceab63b"
+    },
+    {
+      "run": "cardio/seed_2/hbos/run.json",
+      "run_sha256": "7e8799ba556706482ede3a66afff54321b8b64e19ad7e473feef150d77115c29",
+      "scores_sha256": "8700de1f5616b535faf8751fe5a7ec66f93a832a18dca69f293f3dbe765433e2"
+    },
+    {
+      "run": "cardio/seed_2/isolation-forest/run.json",
+      "run_sha256": "134c31cc9e53bfabe3bf60dee7f30b7ba61bd4956765a77473bfa3e246c8e604",
+      "scores_sha256": "7714128256ff9287f3a569379d38e80133a9f18dff66c76db94cd1136f02757f"
+    },
+    {
+      "run": "cardio/seed_2/lof/run.json",
+      "run_sha256": "ede578e9637d2537a11e4e7003dd1fc21453cd86dac9427cfe6e692cb2a16a1a",
+      "scores_sha256": "b966a9ff8f524c6ff8ca68c4eb31f183c6ed46e7fccf88e2d4a73636f4ff74c2"
+    },
+    {
+      "run": "cardio/seed_3/ecod-paper/run.json",
+      "run_sha256": "6dce5419f1d99b11ed36aa589f78bb362979e74266edc6e798b10921b9ce2186",
+      "scores_sha256": "191be1d05384f5d11980a28d4a9db900a543abf38a7ec0891f94ab3645006c42"
+    },
+    {
+      "run": "cardio/seed_3/hbos/run.json",
+      "run_sha256": "c7cfd41968b2bf67d3949da0704a5d141b736ad728022b856103d99d699dba70",
+      "scores_sha256": "0cf1b1e66d3fd75196b49e25d2761c416faeb0f30b5570787f58084dfc482e0c"
+    },
+    {
+      "run": "cardio/seed_3/isolation-forest/run.json",
+      "run_sha256": "feb517d774eea13ea94b2ce3a8541e44c5beff0ddf640a21beb5eb916f7b2950",
+      "scores_sha256": "e4d9de28be9b5726f08555e9fb8a07e7174dc11b5a588ab6b42f5331379f780b"
+    },
+    {
+      "run": "cardio/seed_3/lof/run.json",
+      "run_sha256": "73965c2c5fe6f5c206d0f6902a25fb512ef5b7b66fe1c7395020022e6f64d0c4",
+      "scores_sha256": "f9912138f9ecf497edc0b1999db96b9aa12cdd6306dd268b5ceefcbb3b8fe495"
+    },
+    {
+      "run": "cardio/seed_4/ecod-paper/run.json",
+      "run_sha256": "fb065b8b9e192ca1ca1819319314f63f1790ae99ae9bdc98d0bb21f85c2373bc",
+      "scores_sha256": "2e745e6f9a243c4618c63e5d49bc3fbc84694f1be925596c1b9affad3d0d86c6"
+    },
+    {
+      "run": "cardio/seed_4/hbos/run.json",
+      "run_sha256": "7e26079f49acb3d7b8ba4a99fbada5c837730e9c10490f5faf7802f8efba1916",
+      "scores_sha256": "659370bf3b8266a46a64669f60e86f12e66d3de9cca4b4bbc8ba8fde9541f7f9"
+    },
+    {
+      "run": "cardio/seed_4/isolation-forest/run.json",
+      "run_sha256": "d2a7bfaba12def89ba6c609dc5234fcea00a3d0974279c55d3446b258b98ca9c",
+      "scores_sha256": "43d5dc5f174327b879579affda59b7e246537fc79bbc2fa049e25bb658c7cc66"
+    },
+    {
+      "run": "cardio/seed_4/lof/run.json",
+      "run_sha256": "84a18090db464015d1275b347d02098a75e78707565f5f7400fc10ce21b1863e",
+      "scores_sha256": "72b1fa29414c74b84c64615643ba812d45d6a989e56175327287dd294a0867c0"
+    },
+    {
+      "run": "ionosphere/seed_0/ecod-paper/run.json",
+      "run_sha256": "104f8e9f4fd886762a0ff4f9dcb71ede78e3475baab89def676edb0c7fb8e083",
+      "scores_sha256": "51d4a19bb43efc58c8d4b73344533dc4f6a5217a7cc69b9fd949c40af0cb219a"
+    },
+    {
+      "run": "ionosphere/seed_0/hbos/run.json",
+      "run_sha256": "9af3e913addb153082856aa6e40ee4bf0b910a909ef6516710fae61f55b64e5c",
+      "scores_sha256": "ed7a2284ec76ca139b4073ac136d3ae49cf3a755d262f21d0589a520ea480fab"
+    },
+    {
+      "run": "ionosphere/seed_0/isolation-forest/run.json",
+      "run_sha256": "506d847f2642f79d3adbe83abc9b848713c307c14a9b99f316a08373d14fd167",
+      "scores_sha256": "f65f1998ae0c468028aa3c3914a89f9ccc767f094575b0da481cf10d77ac18e4"
+    },
+    {
+      "run": "ionosphere/seed_0/lof/run.json",
+      "run_sha256": "05ee348c9796bcb351e16476daac28b4c522a90d86a5e5f6875bdd82d7375ef3",
+      "scores_sha256": "709c8abff9d34c4aa0282f74cf703e8673bfcc4bd1006f7425c254b80e5bf72d"
+    },
+    {
+      "run": "ionosphere/seed_1/ecod-paper/run.json",
+      "run_sha256": "3ca2ff82cabccf7c568ae76c4ecac4d904890f892a31a3490efb4df828806c24",
+      "scores_sha256": "93b2ebb9f96a953637e9e83a150605315bb37060258bfca4492a7cca6ceec1d0"
+    },
+    {
+      "run": "ionosphere/seed_1/hbos/run.json",
+      "run_sha256": "889e8d89530430799caca0ea24f879971c58f715d4a603fb65a6d5da319c4269",
+      "scores_sha256": "154d5ae78cd38cd295d1669ae80cae26256e0fde5f93627dacfb5678eed42cde"
+    },
+    {
+      "run": "ionosphere/seed_1/isolation-forest/run.json",
+      "run_sha256": "2d0e0a4cceb0aa4adb1b9d9ad2397dd67723cf56e0812de61c159d1ce87ec0f9",
+      "scores_sha256": "efca94f6f41dec67f9431c917dc11ad87de436e6583da0e705c34486ab14c69a"
+    },
+    {
+      "run": "ionosphere/seed_1/lof/run.json",
+      "run_sha256": "0946b94b7526a8621e4f9379432c4e0101b10b791bbaab3ff77a6cfb2b255105",
+      "scores_sha256": "f70b6535fe7428d936349a4c6f2f37c64cd7efe24666b4d4bd98b5171d471026"
+    },
+    {
+      "run": "ionosphere/seed_2/ecod-paper/run.json",
+      "run_sha256": "2ecf6d426d66ca0f0c26a7f93e57b75e0adb40501fc5da4c547e871ce3a651c6",
+      "scores_sha256": "8dae9a29d63e33b8b38fc39a98226a514e33aa78da6a2473f89bb06a001c4595"
+    },
+    {
+      "run": "ionosphere/seed_2/hbos/run.json",
+      "run_sha256": "04699f53cfac8eb7b77789c811a6a2aed07c90b88413e390fa20f48a69d47fad",
+      "scores_sha256": "294f1565bb7fcb54b59fd4c9a1618505ba366b771604714aa1668a7a53c23c79"
+    },
+    {
+      "run": "ionosphere/seed_2/isolation-forest/run.json",
+      "run_sha256": "72ff97ff674a69db37b27b1b45a62947807a11ee481e7286fc340fadcd8aa608",
+      "scores_sha256": "df532dbd111a344cf0811e04a74c73b2daa0ed7259c17f21a1a771e90988d6f6"
+    },
+    {
+      "run": "ionosphere/seed_2/lof/run.json",
+      "run_sha256": "b36f2885d843c64d90938fac231ce1f1ce2d823611273c1ec3ba1470d8b5e46b",
+      "scores_sha256": "9d6d49136fd2798dd1ad10f96ac9463b41c0a9602b2272143ed9fb0c0ba8efef"
+    },
+    {
+      "run": "ionosphere/seed_3/ecod-paper/run.json",
+      "run_sha256": "58bc6f79f7ca72cb7a6c92c8ab9593d1b4310e5f26e2581d7b80745b59a90253",
+      "scores_sha256": "96f029ee8de0c12852f384d7236476e820379c986f3f3b27e3a5f4e9c5f29d14"
+    },
+    {
+      "run": "ionosphere/seed_3/hbos/run.json",
+      "run_sha256": "7aad22d9d00e65d7379111350f1b3b39debc6b8da64b291ae34daf7315407349",
+      "scores_sha256": "2eb1c7b26de991290259409647ca18260aeb016989814e53c1dbc1dc704df171"
+    },
+    {
+      "run": "ionosphere/seed_3/isolation-forest/run.json",
+      "run_sha256": "074d5ae73a10c49cc7c711d59ec042c56c315df691de3b4358f2953eb2637b34",
+      "scores_sha256": "381e59a4b74a36366c436c4fffcfa2823410865772319f754080cdd6e8b6584f"
+    },
+    {
+      "run": "ionosphere/seed_3/lof/run.json",
+      "run_sha256": "78b6eea8ebc7cd24c64e73d918432f80fe39dda91a5f3348a5d3b0d5e3ad3766",
+      "scores_sha256": "25815229b3c51defde52f613b427413cf30ff6d7ebe0d1f28cbb81105e1e3655"
+    },
+    {
+      "run": "ionosphere/seed_4/ecod-paper/run.json",
+      "run_sha256": "d8db2cd044347d30e7a0e403ae8334b8a79433d5a76b640e90e088eb984fc78b",
+      "scores_sha256": "dd94f0a3e3dbaa5ce6187fae1848489191866f24744bb120f26dd617e42e9131"
+    },
+    {
+      "run": "ionosphere/seed_4/hbos/run.json",
+      "run_sha256": "a0e06cbc4c33ce984d537c5b72a72c8e7dcab55f7e65632b49f2076b279687f8",
+      "scores_sha256": "456b4fc8f681ece5c242296fd51248970bee0c0cbf510785fd8a287ff58ede77"
+    },
+    {
+      "run": "ionosphere/seed_4/isolation-forest/run.json",
+      "run_sha256": "5c8d5ac451bb113edf958dc52580eb89aef9d1c6022634b7c396a302d1fa6d88",
+      "scores_sha256": "71e9c61e08c8e2ba6789d6d9eaf5f8fc2906dd88399e0b86943c474c071e1702"
+    },
+    {
+      "run": "ionosphere/seed_4/lof/run.json",
+      "run_sha256": "1b7aa260509e47ae783c439d0bb2bb9ca62d5d565d745a8384ece86092f7eb35",
+      "scores_sha256": "20e2ee64a4a410cc35b2a8b8eacdba5284f1128cd09195bd25b9f06cc99293d8"
+    },
+    {
+      "run": "mammography/seed_0/ecod-paper/run.json",
+      "run_sha256": "fb716db6b0ca45a9c9fab1551c8a15a0ac3e8b7b3fd54de7a7c4044c6442e805",
+      "scores_sha256": "16bd0ee39aac8cfe58b43d85a6d391a00024d4dab9d90c10be17305d0acb8b8f"
+    },
+    {
+      "run": "mammography/seed_0/hbos/run.json",
+      "run_sha256": "2ef23d9895c93c8f314b9d2ce43e58df31fb4f71f4d10113faf7d911098b4942",
+      "scores_sha256": "bbcdb76e7dc3a8f4a7f416b9732f150a332c297471433b8f9b351c5acd1c37dd"
+    },
+    {
+      "run": "mammography/seed_0/isolation-forest/run.json",
+      "run_sha256": "6645e048a7014f68c14894d6f40fc944cbc6b90dd00cf84496df6e76adb59d2b",
+      "scores_sha256": "4099e07b7d8e3f04886315239da4d5636ef49c1ab681ddd3739c82b39ec6c363"
+    },
+    {
+      "run": "mammography/seed_0/lof/run.json",
+      "run_sha256": "df10abacda9bcba3aa30595aad508f0ef8b0ec01665c36bd9df956cee891cff2",
+      "scores_sha256": "a5898b577a8a3da157fcbaa22621a1f56036293582f971ebb824ddbffb5c6098"
+    },
+    {
+      "run": "mammography/seed_1/ecod-paper/run.json",
+      "run_sha256": "725db3b4979007e743c80ae328b72fa41d7ea5dcc41554706702f7f210fac40d",
+      "scores_sha256": "2dc5c268afa6d8c0db6e3d6c12e062888976ba9a6c316f257ab2f08852cce6f1"
+    },
+    {
+      "run": "mammography/seed_1/hbos/run.json",
+      "run_sha256": "a806efe43b205159e2813bc6aca73414f31b08bca80450ab0db7e05bcdbaac7a",
+      "scores_sha256": "ae86018de57cec72cd012551f779f1ca84b8faa8efea14527e49423e8922beec"
+    },
+    {
+      "run": "mammography/seed_1/isolation-forest/run.json",
+      "run_sha256": "6ac6faa1877df66d13fa166e6e2c642ac36da66463d2270409b0f0ee293c620e",
+      "scores_sha256": "af0555af6287e8a76cc3d61bfc7975e287135dba4d710b5893ba73ac899a64aa"
+    },
+    {
+      "run": "mammography/seed_1/lof/run.json",
+      "run_sha256": "7c4c6cc82f75a55eeb04bfc708229bed6d2419eded51ff08db97c98be043294f",
+      "scores_sha256": "34afcc793f7341d6c0f58599b21dccb417faf15742cb94c052f3a6000b72d5a5"
+    },
+    {
+      "run": "mammography/seed_2/ecod-paper/run.json",
+      "run_sha256": "27a6360b098a896d1a4e7685215b218c009d18df8279daf12b36897c271e44c7",
+      "scores_sha256": "4dd78d2055d2b7347e5b78293ebd8b7a641ba4c6bbac37bee20491a59ad26b57"
+    },
+    {
+      "run": "mammography/seed_2/hbos/run.json",
+      "run_sha256": "25d95adc02d8efd3480a86095c5ca50deb4030f1941d055861092da504f01e3c",
+      "scores_sha256": "620bc417134a3963816c16bb993f8a430000bfc225d3e7677b02653dd0706088"
+    },
+    {
+      "run": "mammography/seed_2/isolation-forest/run.json",
+      "run_sha256": "86615c060e10b8c0219c4fc660382ad527cd73978a563e68fcb92b3471777dd8",
+      "scores_sha256": "e21aec207e0c38aa7347c15c0d4192d34edacf6a7f1b78b537f3a231af5f29e7"
+    },
+    {
+      "run": "mammography/seed_2/lof/run.json",
+      "run_sha256": "c16306069c10acb32e527f7f3535a379015aa5730b3d71c8b881ffbfaa7ac173",
+      "scores_sha256": "60cc95f7319046d34b1910fe8bac52bb744d1db1dff23046fb7f168e18033d64"
+    },
+    {
+      "run": "mammography/seed_3/ecod-paper/run.json",
+      "run_sha256": "8b8958f5fde90ab114397027be6a9b2324d228774d4c6292c44e9ecd123a6343",
+      "scores_sha256": "69a1a92f009e751ef7e55675654f1848445a6a2fe0c7b506c2255f35a32d21cc"
+    },
+    {
+      "run": "mammography/seed_3/hbos/run.json",
+      "run_sha256": "84eb2ec7ca67ab4f297a483b2586475fa10461f1894186a68d369a4abdab454f",
+      "scores_sha256": "d3fe6c120d986c1b199b5973fd3f4245bde2c1d906cd4df94120ca0bf3fc72d4"
+    },
+    {
+      "run": "mammography/seed_3/isolation-forest/run.json",
+      "run_sha256": "c9da91df39b96129ac0a502c14e8c1843487e2dd084aab1128e7836d02004c8e",
+      "scores_sha256": "ce7a0c38a1acad5b589e0205e6e9c999e72024f9c7d82df25af41c08a8f964fe"
+    },
+    {
+      "run": "mammography/seed_3/lof/run.json",
+      "run_sha256": "03794f71e1a230d3f10eaceadb3cd713f39f5a112385de18444347c0d6ace336",
+      "scores_sha256": "c4d1169ad9bf30122b7f1ce40d4cf75aa5bb0868b96cb4d7496e3161fc7b9e3c"
+    },
+    {
+      "run": "mammography/seed_4/ecod-paper/run.json",
+      "run_sha256": "2b61bd0bc1d56d482fe4c75065d73fd0da0dff971ec0649bac6cc66460916073",
+      "scores_sha256": "567ed281e7872ab8eaa2f59464d261096deadb63e420ee3da91a9e13dd66f145"
+    },
+    {
+      "run": "mammography/seed_4/hbos/run.json",
+      "run_sha256": "8f9d0e8bcdc36bc162330c71bf71e4752a0ee31453ddcb6fac3a4342a30937f0",
+      "scores_sha256": "0c44119de36f068a89c0a0de0f86754c4c7b04630028aaa80778aaffe2d003a6"
+    },
+    {
+      "run": "mammography/seed_4/isolation-forest/run.json",
+      "run_sha256": "6fb14bfdcc40226b89ca45b3eb4a6a77aa68c0c1c30af27f7a624b7c450306e1",
+      "scores_sha256": "b9cd6552df2e01e2a314b8286eda8cd1b0f7d17502d42348828240ba6d4e132e"
+    },
+    {
+      "run": "mammography/seed_4/lof/run.json",
+      "run_sha256": "6bb5001dacaa5383a7bfa1fab78eda59d1dc4a16a6fcaf9c631ff164be9ecc63",
+      "scores_sha256": "fd0111cbac9f4a604245e8ed88c58eaae0681792f36db918ccdfe6b10d91c7fc"
+    },
+    {
+      "run": "satimage-2/seed_0/ecod-paper/run.json",
+      "run_sha256": "cbc83e46e572724caec6e6c95d4ea4ce93f699cbe56d61b2ddbda3ea4652d14c",
+      "scores_sha256": "31affe8d564a5e51f2007b3eb8c4a34fabaf67034f4e79ede561ea8e91e5d12f"
+    },
+    {
+      "run": "satimage-2/seed_0/hbos/run.json",
+      "run_sha256": "adf91dd470374a5de867893e802f9c4952b9ebe6944f7f67d0dcfb794101168d",
+      "scores_sha256": "e0d9a98f437dfbeabd60a81616d6192b2c7a87bba867bf62ce00b2114220ca87"
+    },
+    {
+      "run": "satimage-2/seed_0/isolation-forest/run.json",
+      "run_sha256": "6e9e4521d4c1d1075d8c2b13dfeb9277719ed5954a6546786655a0386a83ae83",
+      "scores_sha256": "ab7859b710a532b79a5e2133534422d6bb7d9211ed623c626d91047e19cd701c"
+    },
+    {
+      "run": "satimage-2/seed_0/lof/run.json",
+      "run_sha256": "657cb4c85a1037a9955353981234d5fe4884a813b7f8151de8f420cff523db7b",
+      "scores_sha256": "16345dd2429a4bf0936855b99a968c7dfac089d017aa8804091a7452feb137b6"
+    },
+    {
+      "run": "satimage-2/seed_1/ecod-paper/run.json",
+      "run_sha256": "262b1250c9b7dbe917ebc71fcaf40186c303d7b70679999fff126bdb577f911f",
+      "scores_sha256": "51e38a051b3dc29a2a34eae4d2d008c002d1410e2c0df100338a775ba636e560"
+    },
+    {
+      "run": "satimage-2/seed_1/hbos/run.json",
+      "run_sha256": "ff246bc6ad0205b03b150b0126661be931da69c3e93016c8abae344d007ab765",
+      "scores_sha256": "50b196822eae529cbd17f50e003f13135043c38d39a24887905edaee7e907db6"
+    },
+    {
+      "run": "satimage-2/seed_1/isolation-forest/run.json",
+      "run_sha256": "c6d475f94e60a82863c6217026d8be928c0303d27f4f99a0dcd754b1d72c12bc",
+      "scores_sha256": "bf40c3a974325fdcab55bd094f1e2ba0e3198be8e6c47cb0ba84040f3c0dbfb5"
+    },
+    {
+      "run": "satimage-2/seed_1/lof/run.json",
+      "run_sha256": "e6061f89b8c4657edf6a76c791903a7cd1dade13f24a49820a94672c998770bc",
+      "scores_sha256": "ae92d488f1640f9f848cd761a741142f7925652fdd83d9e65f3127505f97dcc4"
+    },
+    {
+      "run": "satimage-2/seed_2/ecod-paper/run.json",
+      "run_sha256": "fb6944c3ade7399732dfdbaeed1cf0c43a7549ce9933488fa350a3ffa1925f57",
+      "scores_sha256": "98c41ec7b5217f4220aebc6124ca659a593d64983b9a5dea34389d34f3e51cd2"
+    },
+    {
+      "run": "satimage-2/seed_2/hbos/run.json",
+      "run_sha256": "8e0900ef545567344de22ed07890a88aa4a8179c3257d02910dc87c85b8c3bf9",
+      "scores_sha256": "8ddcde67654f39e6b052aded3b1b8ba2ca5a0123e7b09b43904eb5fb2a341c81"
+    },
+    {
+      "run": "satimage-2/seed_2/isolation-forest/run.json",
+      "run_sha256": "955bd49a18e17e681c59d974ca845c9e63c0a2e42eb8f01d0c100339929e35f3",
+      "scores_sha256": "e9677e6e24223e36eb77814c39c20f63b1f07ec2bff51bc14b87c04a0ba59996"
+    },
+    {
+      "run": "satimage-2/seed_2/lof/run.json",
+      "run_sha256": "72a7f5604646e2db3928ecd2bf4730ea44d53dd513c827b0940e6732a13f01ab",
+      "scores_sha256": "2561ddfac8a92182affb1f9b589762a95b253f3561b11568c7c48420fa52bfd3"
+    },
+    {
+      "run": "satimage-2/seed_3/ecod-paper/run.json",
+      "run_sha256": "e7606f24fb7b86c0d71eabb1b23527c847696e587d1cbbaf874a288b3d002949",
+      "scores_sha256": "826c8ba7b7e9c8d6288adbc84fb72e5084710e57282a44460141d2aca4aee302"
+    },
+    {
+      "run": "satimage-2/seed_3/hbos/run.json",
+      "run_sha256": "79a3e194383a2e9648c1016e5131d7c56ad162b454013d679d99f99a50af1c1b",
+      "scores_sha256": "ad1e6b104401728fbb2b3c0225cdfd373008f6559c15540b6b4dd81076b08aa3"
+    },
+    {
+      "run": "satimage-2/seed_3/isolation-forest/run.json",
+      "run_sha256": "42fbb69be6dda57ceb9f1775a051ad76713768c1635524199201b01f0073d85d",
+      "scores_sha256": "38e2d7b38acd14d22c8efb8d29a479d50125f588e4caba552c3cd2400a92e934"
+    },
+    {
+      "run": "satimage-2/seed_3/lof/run.json",
+      "run_sha256": "8c1c53c9729a222516592386f335a9b9a5aed4d75b1ba180eca6f2d457f77ddf",
+      "scores_sha256": "7b40bfade426b9d00396315b159b03a811abb695caead1117060c90975f3cdbd"
+    },
+    {
+      "run": "satimage-2/seed_4/ecod-paper/run.json",
+      "run_sha256": "f7e2b1cc54e25e3c584bc2ffce8a5f60573cbf1e4306c24d10d577714ac69078",
+      "scores_sha256": "7ca5526d2e4471164c0286bdc8f4c65538419694ebbd69c21d0e61bdfbf185bf"
+    },
+    {
+      "run": "satimage-2/seed_4/hbos/run.json",
+      "run_sha256": "5badf2749d75b81f98bbb4cb6fdc03a0f24c37a7d81f23fb6a99525f7db4ef6c",
+      "scores_sha256": "1a9c5122e1dfad445d3b9e5ff3c963e1f4645c9886680ea497f2eba7ab3c2afe"
+    },
+    {
+      "run": "satimage-2/seed_4/isolation-forest/run.json",
+      "run_sha256": "1cacc9bb4fda3bac8b70ee51bd9eaf75a488803dd715a8048b7c14e41185517b",
+      "scores_sha256": "2e1076fa840e5bc51f61068fc49e69f08c52fa00db3d28a0814293aa603259ad"
+    },
+    {
+      "run": "satimage-2/seed_4/lof/run.json",
+      "run_sha256": "0b8dd8c32dcb9e08f5cf698200f830db3af6165bd8308ba8257d97faa89fe2b7",
+      "scores_sha256": "7bb76f41331427b54ad0280e03b04f88682cd4e095aa93d1c5ef1bc62545374e"
+    }
+  ]
+}

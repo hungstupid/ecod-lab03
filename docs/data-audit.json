@@ -1,0 +1,973 @@
+{
+  "schema_version": 1,
+  "kind": "measured dataset inventory and partition manifests; no model performance metrics",
+  "paper_dataset_reference": "https://arxiv.org/html/2201.00382v3#S4.T1",
+  "dataset_absent_from_paper_table_i": "ai4i",
+  "test_scored": false,
+  "datasets": [
+    {
+      "inventory": {
+        "dataset": "breastw",
+        "source": {
+          "url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/4_breastw.npz",
+          "filename": "breastw.npz",
+          "sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+          "shape": [
+            683,
+            9
+          ],
+          "anomalies": 239
+        },
+        "n_rows": 683,
+        "n_features": 9,
+        "feature_names": [
+          "feature_0",
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8"
+        ],
+        "label_counts": {
+          "0": 444,
+          "1": 239
+        },
+        "anomaly_fraction": 0.34992679355783307,
+        "missing_per_feature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "constant_feature_indices": [],
+        "row_index": "zero-based source row order; no sorting, filtering or resampling",
+        "preparation_environment": {
+          "python": "3.14.0",
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "split_manifest": {
+        "schema_version": 1,
+        "dataset": "breastw",
+        "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+        "n_rows": 683,
+        "test_seed": 2026,
+        "test_fraction": 0.2,
+        "validation_fraction_of_remaining": 0.25,
+        "split_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "stratified": true,
+        "row_index": "zero-based source row order",
+        "files": {
+          "0": {
+            "filename": "seed_0.npz",
+            "sha256": "d51dda2f7238b44e76df3427bdc8fb2b619b806593ca0e8c87135cc034f9ec5b",
+            "counts": {
+              "train": 409,
+              "validation": 137,
+              "test": 137
+            },
+            "anomalies": {
+              "train": 143,
+              "validation": 48,
+              "test": 48
+            }
+          },
+          "1": {
+            "filename": "seed_1.npz",
+            "sha256": "15d58d3bcd04267152d6427fab7fa28859fae91f17918c2e9b690e8d4e88f53e",
+            "counts": {
+              "train": 409,
+              "validation": 137,
+              "test": 137
+            },
+            "anomalies": {
+              "train": 143,
+              "validation": 48,
+              "test": 48
+            }
+          },
+          "2": {
+            "filename": "seed_2.npz",
+            "sha256": "a30b77e264ac66a20c27f9d7add141627a585fa0e387aa1223bc1ba3faec9f7d",
+            "counts": {
+              "train": 409,
+              "validation": 137,
+              "test": 137
+            },
+            "anomalies": {
+              "train": 143,
+              "validation": 48,
+              "test": 48
+            }
+          },
+          "3": {
+            "filename": "seed_3.npz",
+            "sha256": "f1add9628771e14a93d129302d984f47bd4381b4dff7208f3189d2971ad3cbf2",
+            "counts": {
+              "train": 409,
+              "validation": 137,
+              "test": 137
+            },
+            "anomalies": {
+              "train": 143,
+              "validation": 48,
+              "test": 48
+            }
+          },
+          "4": {
+            "filename": "seed_4.npz",
+            "sha256": "27ab16ef9377707c7564b19b02f6d6bc32214e967757cfef8bb8c138d70f6495",
+            "counts": {
+              "train": 409,
+              "validation": 137,
+              "test": 137
+            },
+            "anomalies": {
+              "train": 143,
+              "validation": 48,
+              "test": 48
+            }
+          }
+        }
+      }
+    },
+    {
+      "inventory": {
+        "dataset": "cardio",
+        "source": {
+          "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/cardio.mat",
+          "filename": "cardio.mat",
+          "sha256": "5e568b6a73711012c481fa6cc984ab9c68e9a4fa44d6aeb3b43efa381c3f695b",
+          "shape": [
+            1831,
+            21
+          ],
+          "anomalies": 176
+        },
+        "n_rows": 1831,
+        "n_features": 21,
+        "feature_names": [
+          "feature_0",
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8",
+          "feature_9",
+          "feature_10",
+          "feature_11",
+          "feature_12",
+          "feature_13",
+          "feature_14",
+          "feature_15",
+          "feature_16",
+          "feature_17",
+          "feature_18",
+          "feature_19",
+          "feature_20"
+        ],
+        "label_counts": {
+          "0": 1655,
+          "1": 176
+        },
+        "anomaly_fraction": 0.0961223375204806,
+        "missing_per_feature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "constant_feature_indices": [],
+        "row_index": "zero-based source row order; no sorting, filtering or resampling",
+        "preparation_environment": {
+          "python": "3.14.0",
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "split_manifest": {
+        "schema_version": 1,
+        "dataset": "cardio",
+        "source_sha256": "5e568b6a73711012c481fa6cc984ab9c68e9a4fa44d6aeb3b43efa381c3f695b",
+        "n_rows": 1831,
+        "test_seed": 2026,
+        "test_fraction": 0.2,
+        "validation_fraction_of_remaining": 0.25,
+        "split_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "stratified": true,
+        "row_index": "zero-based source row order",
+        "files": {
+          "0": {
+            "filename": "seed_0.npz",
+            "sha256": "0f80dfd6e45cadd46144b75f078cacc4038c598918e6b8c0cd1fec2c19d14100",
+            "counts": {
+              "train": 1098,
+              "validation": 366,
+              "test": 367
+            },
+            "anomalies": {
+              "train": 106,
+              "validation": 35,
+              "test": 35
+            }
+          },
+          "1": {
+            "filename": "seed_1.npz",
+            "sha256": "04e7e0aa37bd9a897d5a3edc13a022007dcb1a59276ae9cf974bdadd02689723",
+            "counts": {
+              "train": 1098,
+              "validation": 366,
+              "test": 367
+            },
+            "anomalies": {
+              "train": 106,
+              "validation": 35,
+              "test": 35
+            }
+          },
+          "2": {
+            "filename": "seed_2.npz",
+            "sha256": "efe21f2308f79d19fb0658286da138dd59fd38889132baa37bc18ec412ee6cb7",
+            "counts": {
+              "train": 1098,
+              "validation": 366,
+              "test": 367
+            },
+            "anomalies": {
+              "train": 106,
+              "validation": 35,
+              "test": 35
+            }
+          },
+          "3": {
+            "filename": "seed_3.npz",
+            "sha256": "13668a4513a31dec3476a9fb0806d0a3b607b860dc920211b93cc91e0120f924",
+            "counts": {
+              "train": 1098,
+              "validation": 366,
+              "test": 367
+            },
+            "anomalies": {
+              "train": 106,
+              "validation": 35,
+              "test": 35
+            }
+          },
+          "4": {
+            "filename": "seed_4.npz",
+            "sha256": "2ab4b4e43dcd44e659b296b0e409b2f73e7e0fe17fdbf1fe0ba60fa401af34e0",
+            "counts": {
+              "train": 1098,
+              "validation": 366,
+              "test": 367
+            },
+            "anomalies": {
+              "train": 106,
+              "validation": 35,
+              "test": 35
+            }
+          }
+        }
+      }
+    },
+    {
+      "inventory": {
+        "dataset": "mammography",
+        "source": {
+          "url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/23_mammography.npz",
+          "filename": "mammography.npz",
+          "sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+          "shape": [
+            11183,
+            6
+          ],
+          "anomalies": 260
+        },
+        "n_rows": 11183,
+        "n_features": 6,
+        "feature_names": [
+          "feature_0",
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5"
+        ],
+        "label_counts": {
+          "0": 10923,
+          "1": 260
+        },
+        "anomaly_fraction": 0.023249575248144506,
+        "missing_per_feature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "constant_feature_indices": [],
+        "row_index": "zero-based source row order; no sorting, filtering or resampling",
+        "preparation_environment": {
+          "python": "3.14.0",
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "split_manifest": {
+        "schema_version": 1,
+        "dataset": "mammography",
+        "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+        "n_rows": 11183,
+        "test_seed": 2026,
+        "test_fraction": 0.2,
+        "validation_fraction_of_remaining": 0.25,
+        "split_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "stratified": true,
+        "row_index": "zero-based source row order",
+        "files": {
+          "0": {
+            "filename": "seed_0.npz",
+            "sha256": "c93d086820f0a38cf6ad23008519122dd6d08ac7d0e33987d677ad5057c25f21",
+            "counts": {
+              "train": 6709,
+              "validation": 2237,
+              "test": 2237
+            },
+            "anomalies": {
+              "train": 156,
+              "validation": 52,
+              "test": 52
+            }
+          },
+          "1": {
+            "filename": "seed_1.npz",
+            "sha256": "55195cd8292ec46ff2b14fe9b58887381936c744d5c8c8d482db6a9e4cb73a96",
+            "counts": {
+              "train": 6709,
+              "validation": 2237,
+              "test": 2237
+            },
+            "anomalies": {
+              "train": 156,
+              "validation": 52,
+              "test": 52
+            }
+          },
+          "2": {
+            "filename": "seed_2.npz",
+            "sha256": "6a7544d832b64476eaca87824e3b4d067cbf4b92216e71c393e0f6ea189b5380",
+            "counts": {
+              "train": 6709,
+              "validation": 2237,
+              "test": 2237
+            },
+            "anomalies": {
+              "train": 156,
+              "validation": 52,
+              "test": 52
+            }
+          },
+          "3": {
+            "filename": "seed_3.npz",
+            "sha256": "cf7d871c1b49df4431ddd4e2dbf863b7e059dd77fe3d4c08c310d44c04e4624a",
+            "counts": {
+              "train": 6709,
+              "validation": 2237,
+              "test": 2237
+            },
+            "anomalies": {
+              "train": 156,
+              "validation": 52,
+              "test": 52
+            }
+          },
+          "4": {
+            "filename": "seed_4.npz",
+            "sha256": "65ea69ce45d67060fcb6b73ac01cddebdf75fad9ec704ec872c6ff0eb558417f",
+            "counts": {
+              "train": 6709,
+              "validation": 2237,
+              "test": 2237
+            },
+            "anomalies": {
+              "train": 156,
+              "validation": 52,
+              "test": 52
+            }
+          }
+        }
+      }
+    },
+    {
+      "inventory": {
+        "dataset": "satimage-2",
+        "source": {
+          "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/satimage-2.mat",
+          "filename": "satimage-2.mat",
+          "sha256": "95c37a07cea2cb201f6900d14f521510e10b6b2f0074c06ac46d3157440ec67b",
+          "shape": [
+            5803,
+            36
+          ],
+          "anomalies": 71
+        },
+        "n_rows": 5803,
+        "n_features": 36,
+        "feature_names": [
+          "feature_0",
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8",
+          "feature_9",
+          "feature_10",
+          "feature_11",
+          "feature_12",
+          "feature_13",
+          "feature_14",
+          "feature_15",
+          "feature_16",
+          "feature_17",
+          "feature_18",
+          "feature_19",
+          "feature_20",
+          "feature_21",
+          "feature_22",
+          "feature_23",
+          "feature_24",
+          "feature_25",
+          "feature_26",
+          "feature_27",
+          "feature_28",
+          "feature_29",
+          "feature_30",
+          "feature_31",
+          "feature_32",
+          "feature_33",
+          "feature_34",
+          "feature_35"
+        ],
+        "label_counts": {
+          "0": 5732,
+          "1": 71
+        },
+        "anomaly_fraction": 0.0122350508357746,
+        "missing_per_feature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "constant_feature_indices": [],
+        "row_index": "zero-based source row order; no sorting, filtering or resampling",
+        "preparation_environment": {
+          "python": "3.14.0",
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "split_manifest": {
+        "schema_version": 1,
+        "dataset": "satimage-2",
+        "source_sha256": "95c37a07cea2cb201f6900d14f521510e10b6b2f0074c06ac46d3157440ec67b",
+        "n_rows": 5803,
+        "test_seed": 2026,
+        "test_fraction": 0.2,
+        "validation_fraction_of_remaining": 0.25,
+        "split_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "stratified": true,
+        "row_index": "zero-based source row order",
+        "files": {
+          "0": {
+            "filename": "seed_0.npz",
+            "sha256": "0977920d565d8fde5b75d0c43fc7d3c43c4a36b9f5c6fd1e0b44058388782a3a",
+            "counts": {
+              "train": 3481,
+              "validation": 1161,
+              "test": 1161
+            },
+            "anomalies": {
+              "train": 43,
+              "validation": 14,
+              "test": 14
+            }
+          },
+          "1": {
+            "filename": "seed_1.npz",
+            "sha256": "620b8c7f612919ea4126f691b771d3dd0a87be654cc692f8ce9defb96374e870",
+            "counts": {
+              "train": 3481,
+              "validation": 1161,
+              "test": 1161
+            },
+            "anomalies": {
+              "train": 43,
+              "validation": 14,
+              "test": 14
+            }
+          },
+          "2": {
+            "filename": "seed_2.npz",
+            "sha256": "b7a69a2d304f7146bf78ee4f352ab60fcf31a62a12a2f61cce16275d1bd21eb5",
+            "counts": {
+              "train": 3481,
+              "validation": 1161,
+              "test": 1161
+            },
+            "anomalies": {
+              "train": 43,
+              "validation": 14,
+              "test": 14
+            }
+          },
+          "3": {
+            "filename": "seed_3.npz",
+            "sha256": "0db984646cc744377e7811eccbfbb168fa959b9e60cd94a8c81cc89b346a54af",
+            "counts": {
+              "train": 3481,
+              "validation": 1161,
+              "test": 1161
+            },
+            "anomalies": {
+              "train": 43,
+              "validation": 14,
+              "test": 14
+            }
+          },
+          "4": {
+            "filename": "seed_4.npz",
+            "sha256": "d2627ac7660e7b720b3c83c18e3f21be00daa9fe4136cd88989f99a74fc32c99",
+            "counts": {
+              "train": 3481,
+              "validation": 1161,
+              "test": 1161
+            },
+            "anomalies": {
+              "train": 43,
+              "validation": 14,
+              "test": 14
+            }
+          }
+        }
+      }
+    },
+    {
+      "inventory": {
+        "dataset": "ionosphere",
+        "source": {
+          "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/ionosphere.mat",
+          "filename": "ionosphere.mat",
+          "sha256": "8ac5dfa6f47db4acdfe10615489b7f7dd015d79d5b381ce641e72baca3cfefb0",
+          "shape": [
+            351,
+            33
+          ],
+          "anomalies": 126
+        },
+        "n_rows": 351,
+        "n_features": 33,
+        "feature_names": [
+          "feature_0",
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8",
+          "feature_9",
+          "feature_10",
+          "feature_11",
+          "feature_12",
+          "feature_13",
+          "feature_14",
+          "feature_15",
+          "feature_16",
+          "feature_17",
+          "feature_18",
+          "feature_19",
+          "feature_20",
+          "feature_21",
+          "feature_22",
+          "feature_23",
+          "feature_24",
+          "feature_25",
+          "feature_26",
+          "feature_27",
+          "feature_28",
+          "feature_29",
+          "feature_30",
+          "feature_31",
+          "feature_32"
+        ],
+        "label_counts": {
+          "0": 225,
+          "1": 126
+        },
+        "anomaly_fraction": 0.358974358974359,
+        "missing_per_feature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "constant_feature_indices": [],
+        "row_index": "zero-based source row order; no sorting, filtering or resampling",
+        "preparation_environment": {
+          "python": "3.14.0",
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "split_manifest": {
+        "schema_version": 1,
+        "dataset": "ionosphere",
+        "source_sha256": "8ac5dfa6f47db4acdfe10615489b7f7dd015d79d5b381ce641e72baca3cfefb0",
+        "n_rows": 351,
+        "test_seed": 2026,
+        "test_fraction": 0.2,
+        "validation_fraction_of_remaining": 0.25,
+        "split_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "stratified": true,
+        "row_index": "zero-based source row order",
+        "files": {
+          "0": {
+            "filename": "seed_0.npz",
+            "sha256": "edd2fa00425c976eb7e232eecf9d65268bee56bf5a0a9729b24afb760f65dbdc",
+            "counts": {
+              "train": 210,
+              "validation": 70,
+              "test": 71
+            },
+            "anomalies": {
+              "train": 76,
+              "validation": 25,
+              "test": 25
+            }
+          },
+          "1": {
+            "filename": "seed_1.npz",
+            "sha256": "27e3a9ad622e4dcebcfcc99583d5bd6bdbfea89555d46ecafbc5e8cb4cfd86f1",
+            "counts": {
+              "train": 210,
+              "validation": 70,
+              "test": 71
+            },
+            "anomalies": {
+              "train": 76,
+              "validation": 25,
+              "test": 25
+            }
+          },
+          "2": {
+            "filename": "seed_2.npz",
+            "sha256": "f0c7c164d18d2ee867f190cff1052a9b8ed0fbeacd4dd428d5ea923b8da5fb0c",
+            "counts": {
+              "train": 210,
+              "validation": 70,
+              "test": 71
+            },
+            "anomalies": {
+              "train": 76,
+              "validation": 25,
+              "test": 25
+            }
+          },
+          "3": {
+            "filename": "seed_3.npz",
+            "sha256": "31abd2026330ecbfb745751351c30ba0cd1b8535416d35a515c8f7555d7245fd",
+            "counts": {
+              "train": 210,
+              "validation": 70,
+              "test": 71
+            },
+            "anomalies": {
+              "train": 76,
+              "validation": 25,
+              "test": 25
+            }
+          },
+          "4": {
+            "filename": "seed_4.npz",
+            "sha256": "6c116d76fe30af03fc13fbe2159b1e07c1c355e6058de2de0c9c472e70c07514",
+            "counts": {
+              "train": 210,
+              "validation": 70,
+              "test": 71
+            },
+            "anomalies": {
+              "train": 76,
+              "validation": 25,
+              "test": 25
+            }
+          }
+        }
+      }
+    },
+    {
+      "inventory": {
+        "dataset": "ai4i",
+        "source": {
+          "url": "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip",
+          "filename": "ai4i.zip",
+          "sha256": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252",
+          "shape": [
+            10000,
+            5
+          ],
+          "anomalies": 339
+        },
+        "n_rows": 10000,
+        "n_features": 5,
+        "feature_names": [
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "label_counts": {
+          "0": 9661,
+          "1": 339
+        },
+        "anomaly_fraction": 0.0339,
+        "missing_per_feature": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "constant_feature_indices": [],
+        "row_index": "zero-based source row order; no sorting, filtering or resampling",
+        "preparation_environment": {
+          "python": "3.14.0",
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "split_manifest": {
+        "schema_version": 1,
+        "dataset": "ai4i",
+        "source_sha256": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252",
+        "n_rows": 10000,
+        "test_seed": 2026,
+        "test_fraction": 0.2,
+        "validation_fraction_of_remaining": 0.25,
+        "split_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "stratified": true,
+        "row_index": "zero-based source row order",
+        "files": {
+          "0": {
+            "filename": "seed_0.npz",
+            "sha256": "fd0d09d1aa8ffedc41014a649932fbf3abc5ec64768c1909f9ff27a0f9ec1c77",
+            "counts": {
+              "train": 6000,
+              "validation": 2000,
+              "test": 2000
+            },
+            "anomalies": {
+              "train": 203,
+              "validation": 68,
+              "test": 68
+            }
+          },
+          "1": {
+            "filename": "seed_1.npz",
+            "sha256": "7c99eba71ef90f19ccf6f7bbb44ea41ea9f0c2584cd82c523a57bde6317b3775",
+            "counts": {
+              "train": 6000,
+              "validation": 2000,
+              "test": 2000
+            },
+            "anomalies": {
+              "train": 203,
+              "validation": 68,
+              "test": 68
+            }
+          },
+          "2": {
+            "filename": "seed_2.npz",
+            "sha256": "8bee2f7d2c5db65a8d40278be2444c5de47896672e7833a733d1d61fcf87c0b5",
+            "counts": {
+              "train": 6000,
+              "validation": 2000,
+              "test": 2000
+            },
+            "anomalies": {
+              "train": 203,
+              "validation": 68,
+              "test": 68
+            }
+          },
+          "3": {
+            "filename": "seed_3.npz",
+            "sha256": "00b812c1d3ce9d2e61d6493795a10dbce261d70f7da31ecf55f2cabeb91445f5",
+            "counts": {
+              "train": 6000,
+              "validation": 2000,
+              "test": 2000
+            },
+            "anomalies": {
+              "train": 203,
+              "validation": 68,
+              "test": 68
+            }
+          },
+          "4": {
+            "filename": "seed_4.npz",
+            "sha256": "47810e0a7d2d5f9986e020ebbf5f2c27636624fbf2819f863ea1ff59ab9b1401",
+            "counts": {
+              "train": 6000,
+              "validation": 2000,
+              "test": 2000
+            },
+            "anomalies": {
+              "train": 203,
+              "validation": 68,
+              "test": 68
+            }
+          }
+        }
+      }
+    }
+  ]
+}

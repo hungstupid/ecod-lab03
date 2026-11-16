@@ -1,6 +1,6 @@
 # Machine Learning Lab 03 — ECOD
 
-Đồ án Machine Learning Lab 03 về ECOD. Repository hiện chỉ có khung thư mục và tài liệu tổ chức công việc; **chưa có thuật toán hoặc kết quả thực nghiệm**, chưa có chương trình để chạy thực nghiệm.
+Đồ án Machine Learning Lab 03 về ECOD. Phần Hưng gồm **6 bộ dữ liệu, chia tập, tiền xử lý train-only và runner validation chung**. ECOD và ba baseline đã có từ `main`; metrics của Phúc ở PR #8 được ghép trong worktree tạm để chạy **120/120 lượt validation thật**. Xem [bằng chứng kiểm tra](docs/validation-check.json), [cài/chạy](experiments/README.md), [dữ liệu](data/README.md) và [Experimental Setup](reports/experimental-setup.md). Chưa chấm test cuối và chưa có xác nhận nghiệm thu của Phúc cho bản cập nhật.
 
 ## Tài liệu tham khảo
 
@@ -19,9 +19,9 @@
 | [results/](results/README.md) | Hướng dẫn lưu kết quả chạy |
 | [reports/](reports/README.md) | Báo cáo và hình minh họa |
 | [docs/](docs/README.md) | Ghi chú lý thuyết và phương pháp |
-| [tests/](tests/README.md) | Kiểm tra thuật toán sẽ bổ sung sau |
+| [tests/](tests/README.md) | Kiểm tra dữ liệu, chia tập, tiền xử lý và hợp đồng runner |
 
-Các file `__init__.py` chỉ đánh dấu package Python. Chưa chọn thư viện, cài dependency hoặc khóa phiên bản; nhóm sẽ bổ sung khi có implementation cụ thể.
+`requirements.txt` thống nhất với danh sách NumPy/SciPy/scikit-learn/Matplotlib của Phúc. Không sao chép implementation metrics vào PR này. Cấu hình chạy chung dùng HBOS NumPy (`use_pyod=false`) và ghi backend thực tế sau fit; API metric là `ecod_lab.evaluation:ranking_metrics`.
 
 ## Phân công dự kiến
 
@@ -32,7 +32,7 @@ Các file `__init__.py` chỉ đánh dấu package Python. Chưa chọn thư vi�
 | Người 3 | Dữ liệu, xử lý/chia tập và chương trình chạy chung |
 | Người 4 | Chỉ số, bảng/biểu đồ, phân tích và ghép báo cáo |
 
-Mỗi người viết phần báo cáo mình phụ trách. Issue và hạn bàn giao sẽ được tạo sau; bảng trên chưa gán tài khoản GitHub cụ thể.
+Mỗi người viết phần báo cáo mình phụ trách. Công việc và hạn bàn giao cụ thể được theo dõi trong issue; phần Hưng thuộc issue #3, reviewer là `phuctran33`.
 
 Tuần 1 làm ECOD gốc và đối chứng. Nghiên cứu, code và đánh giá cải tiến bắt đầu từ tuần 2.
 
@@ -50,4 +50,4 @@ Tuần 1 làm ECOD gốc và đối chứng. Nghiên cứu, code và đánh giá
 
 Xem [CONTRIBUTING.md](CONTRIBUTING.md) để tạo nhánh, mở PR và kiểm tra chéo.
 
-Nhóm sẽ tạo issue, chốt hạn bàn giao, triển khai thuật toán và đối chứng, chuẩn bị dữ liệu, bổ sung kiểm tra có ý nghĩa, chạy thực nghiệm rồi viết báo cáo. Khung hiện tại không chứa thuật toán, dữ liệu, benchmark, số liệu hay tuyên bố về hiệu quả cải tiến.
+Phần còn chờ: metrics PR #8 có trong checkout chung và Phúc review lại artifact/backend/config mới của Hưng. Khi chưa import được metrics, runner ghi `scores_only` và exit 2, không nhận là lượt hoàn chỉnh. Test giữ cố định, chưa dùng chọn tham số hoặc chấm cuối. Dữ liệu, chỉ số và raw scores lưu cục bộ; chỉ audit nhỏ được đưa lên Git. Chất lượng nguồn có vector X trùng và một nhóm Mammography khác nhãn; giới hạn này được ghi rõ, không tự sửa dữ liệu để làm đẹp kết quả.
