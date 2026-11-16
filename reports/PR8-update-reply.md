@@ -1,19 +1,24 @@
-@hungstupid Mình đã xử lý ba điểm review cuối:
+@hungstupid Mình đã xử lý ba điểm review còn lại:
 
-1. README đã đổi sang phân công tuần 1 thực tế, có assignee/reviewer,
-   issue #1–#4 và hạn bàn giao; đã bỏ câu issue/hạn sẽ tạo sau.
-2. IEEE đã thay tên gọi ngắn bằng họ tên đầy đủ bốn tác giả, đối chiếu Git/profile.
-   Đơn vị theo xác nhận của người dùng: Faculty of Information Technology,
-   University of Science, VNU-HCM, Ho Chi Minh City, Vietnam.
-3. Đã đối chiếu HEAD PR #9 mới nhất `948fc78`, cập nhật nguồn/citation/provenance.
-   Cả 25 mean/SD/reference values và trial counts không đổi; script thực nghiệm
-   cũng không đổi so với bản trước.
+1. Đồng bộ tài liệu, bảng, citation và provenance với PR #9 commit cuối
+   `018abb4` được Khiêm approve. Đã kiểm SHA-256 `trials.csv` và tính lại
+   mean/sample SD/delta từ 250 dòng: cả 25 nhóm khớp bảng Hy ở ba chữ số;
+   CSV sinh giữ cả số chưa làm tròn.
+2. PDF/phân tích/provenance phân biệt rõ: mình đã kiểm **bảng tổng hợp từ CSV**,
+   chưa tự kiểm **ROC-AUC từ raw score vectors**. Kết quả checker raw của Hy/Khiêm
+   được ghi là bằng chứng phía bàn giao/reviewer, không nhận là mình tự làm.
+   Đã ghi giới hạn LOF/Breastw: reproduction khác 9/10 trial, tối đa khoảng
+   0.00375 AUC; validation Hưng chạy lại khác 5/120 lượt. Chưa rõ nguyên nhân,
+   không quy thành lỗi thuật toán hay kết luận bảng sai; giữ nguyên kết quả gốc.
+3. Bổ sung đoạn ngắn trong IEEE về thực nghiệm gốc: 30 dataset, 11 baseline,
+   60% train/40% test, 10 trials, ROC-AUC/AP và phát hiện chính. Làm rõ phạm vi
+   năm benchmark cộng AI4I tổng hợp mới so paper, không nhận là tái hiện đủ 30 bộ.
 
-Nguồn mới báo cáo phía bàn giao đã kiểm 250 raw score files, AUC delta lớn nhất
-bằng 0 và không có vấn đề. Mình đã giữ rõ đây là claim từ phía bàn giao;
-Phúc chưa nhận raw artifacts để tự kiểm chứng độc lập. Giới hạn này có trong
-PDF, caption bảng, phần phân tích và provenance (`raw_trials_verified_by_phuc=false`).
+Source và PDF đã cập nhật. 40 tests checkout mình PASS (thêm kiểm CSV);
+không mở rộng benchmark hoặc chạy lại 120/250 lượt Hưng/Khiêm đã kiểm đạt.
+Phần backend docs giữ bản đã sửa đúng.
 
-Bảng validation 120 lượt, split hashes và runtime đã kiểm ở cập nhật trước
-được giữ nguyên. Nhờ Hưng rà PDF/bảng lần cuối để quyết định Approve PR #8;
-mình chưa tự đóng issue #4 hoặc mở final test.
+Nhờ Hưng rà source/PDF/bảng lần cuối để approve #8.
+@TTKhiem @nguyenkhanghy nhờ hai bạn rà thêm đoạn tóm tắt thực nghiệm gốc và
+phần ghép tương ứng trước khi nhóm chốt báo cáo. Hiện còn chờ xác nhận bản ghép;
+raw-score audit riêng của Phúc vẫn là giới hạn công bố, không còn thiếu trial CSV.

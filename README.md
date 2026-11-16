@@ -120,6 +120,8 @@ Xem [CONTRIBUTING.md](CONTRIBUTING.md) để tạo nhánh, mở PR và kiểm tr
 
 Phần Phúc thuộc [issue #4](https://github.com/hungstupid/ecod-lab03/issues/4),
 reviewer Hưng (`@hungstupid`). Bản cập nhật đã nhận phần đánh giá tương đương
-PR #9 của Khang Hy; còn chờ Hưng/nhóm rà bản báo cáo tích hợp và raw trials nếu
-cần kiểm chứng độc lập bảng đó. Chưa có tuyên bố hiệu quả cải tiến; tuần này
+PR #9 của Khang Hy tại `018abb4`: đã kiểm checksum và tổng hợp 25 nhóm từ
+250 dòng `trials.csv`; chưa tự kiểm AUC từ raw scores. Xem
+[phân tích và giới hạn LOF/Breastw](reports/reproduction-analysis.md).
+Còn chờ Hưng/nhóm rà bản báo cáo tích hợp. Chưa có tuyên bố hiệu quả cải tiến; tuần này
 chưa mở tập test cuối và chưa tự đóng issue #4.

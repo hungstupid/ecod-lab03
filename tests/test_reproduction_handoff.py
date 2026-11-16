@@ -1,7 +1,10 @@
 from pathlib import Path
+import csv
+import io
+import statistics
 import unittest
 
-from ecod_lab.evaluation.reproduction_handoff import parse_author_raw_check, parse_reported_table
+from ecod_lab.evaluation.reproduction_handoff import parse_author_raw_check, parse_reported_table, verify_trial_csv
 
 
 class ReproductionHandoffTest(unittest.TestCase):
@@ -9,6 +12,42 @@ class ReproductionHandoffTest(unittest.TestCase):
     def setUpClass(cls):
         cls.source = (Path(__file__).resolve().parents[1] /
                       "reports/sources/reproduction-table4-khanghy.md").read_text(encoding="utf-8")
+        cls.trials = (Path(__file__).resolve().parents[1] /
+                      "reports/sources/reproduction-table4-trials.csv").read_text(encoding="utf-8")
+
+    def changed_csv(self, mutate):
+        reader = csv.DictReader(io.StringIO(self.trials))
+        rows = list(reader)
+        mutate(rows)
+        stream = io.StringIO()
+        writer = csv.DictWriter(stream, fieldnames=reader.fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+        return stream.getvalue()
+
+    def test_csv_aggregation_matches_handoff_without_claiming_raw_audit(self):
+        rows = verify_trial_csv(self.trials, parse_reported_table(self.source))
+        breastw = next(r for r in rows if (r["dataset"], r["model"]) == ("breastw", "ecod-paper"))
+        values = [float(r["roc_auc"]) for r in csv.DictReader(io.StringIO(self.trials))
+                  if (r["dataset"], r["model"]) == ("breastw", "ecod-paper")]
+        self.assertEqual(breastw["csv_mean"], statistics.mean(values))
+        self.assertEqual(breastw["csv_sample_sd"], statistics.stdev(values))
+        self.assertNotEqual(breastw["csv_mean"], breastw["reported_mean"])
+        self.assertTrue(all(r["table_verified_from_csv_by_phuc"] for r in rows))
+        self.assertFalse(any(r["raw_trials_verified_by_phuc"] for r in rows))
+
+    def test_missing_duplicate_or_failed_trials_cannot_publish(self):
+        for mutate in (lambda rows: rows.pop(), lambda rows: rows.append(rows[0]),
+                       lambda rows: rows[0].update(status="error")):
+            with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+                verify_trial_csv(self.changed_csv(mutate), parse_reported_table(self.source))
+
+    def test_nonfinite_auc_inconsistent_counts_and_changed_summary_fail(self):
+        for mutate in (lambda rows: rows[0].update(roc_auc="nan"),
+                       lambda rows: rows[0].update(n_train="326"),
+                       lambda rows: rows[0].update(roc_auc="0.1")):
+            with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+                verify_trial_csv(self.changed_csv(mutate), parse_reported_table(self.source))
 
     def test_received_table_stays_separate_from_validated_scores(self):
         rows = parse_reported_table(self.source)

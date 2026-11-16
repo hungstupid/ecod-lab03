@@ -76,6 +76,15 @@ hiệu quả sử dụng một ngưỡng cụ thể.
 
 ## Thời gian, độ dao động và giới hạn
 
+Review Hưng tại [PR #8](https://github.com/hungstupid/ecod-lab03/pull/8) ghi nhận
+chạy lại khác môi trường khớp AP/AUC 115/120 lượt; 5 lượt khác đều LOF/Breastw.
+Phần tương đương PR #9 cũng có 9/10 trial LOF/Breastw khác AUC giữa môi trường,
+tối đa khoảng 0.00375 (xem [phân tích riêng](reproduction-analysis.md)).
+Đây là kết quả reviewer báo cáo, khác với kiểm tra cùng môi trường của Phúc
+vốn khớp 120 vector với lần tích hợp trước. Chưa xác định nguyên nhân;
+không xem đây là lỗi thuật toán hoặc kết luận bảng hiện tại sai. Giữ bảng
+validation gốc, không thay chọn lọc 5 lượt; lưu ý giới hạn này khi đọc LOF/Breastw.
+
 Ở lần chạy này ECOD có fit+score trung bình thấp hơn IF và LOF trên cả sáu bộ,
 nhưng HBOS NumPy nhanh hơn ECOD trên AI4I, Mammography và Satimage-2.
 Không tuyên bố ECOD luôn nhanh nhất. Đo mỗi seed một lần trên cùng máy; có

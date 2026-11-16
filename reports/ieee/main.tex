@@ -57,6 +57,25 @@ This week covers the original method and controlled comparisons. Changing an
 implementation to match a paper equation is not an original model improvement.
 Any later improvement must be motivated and evaluated in a separate experiment.
 
+\subsection{Original Empirical Study and Our Scope}
+The original study evaluates 30 public ODDS/DAMI datasets against 11 baselines:
+ABOD, CBLOF, HBOS, IForest, KNN, LODA, LOF, LSCP, OCSVM, PCA and SUOD.
+It uses 60\% training and 40\% testing, averages ROC-AUC and AP over ten
+independent trials, and compares methods using Wilcoxon tests with Holm
+correction. The paper reports the highest average ROC-AUC and AP for ECOD,
+with weaker performance when anomalies mingle with inliers rather than occupy
+marginal tails. Its runtime comparison ranks ECOD third among twelve methods
+on average; this is not a universal runtime guarantee~\cite{ecod2022}.
+
+Our week-1 scope is a selected subset: five Table IV benchmarks (Breastw,
+Cardio, Ionosphere, Mammography and Satimage-2) spanning different sizes,
+dimensions and anomaly rates, plus AI4I. AI4I is a new dataset relative to
+the paper's benchmark, used to examine transfer to synthetic predictive
+maintenance data and explain successes and errors. It is neither a new
+dataset contribution nor evidence for all 30 benchmarks. Three contrasting
+baselines fit the agreed course scope; the original eleven-method comparison
+is not reproduced in full.
+
 \section{Related Work}
 The baseline integration described in the repository provides three contrasting
 mechanisms. Isolation Forest isolates observations using random partitions.
@@ -118,7 +137,7 @@ experiments. The NumPy implementation sorts reference columns to support new
 queries; its cost should not be inferred solely from the paper's complexity claim.
 
 \section{Experimental Setup}
-\subsection{Planned Data and Splits}
+\subsection{Data and Splits}
 The agreed scope is Breastw, Cardio, Mammography, Satimage-2, Ionosphere and AI4I.
 Member 3's data code is used at commit
 \texttt{e651deaa9d041e01d7760036e571696657ed4c19}. It pins the source URLs and
@@ -250,17 +269,21 @@ all seeds, including the large LOF runtime variation on Cardio.
 
 \subsection{Separate Comparable Evaluation}
 Member 2 supplied a comparable evaluation in PR 9 at revision
-\texttt{948fc78}~\cite{khanghyhandoff}.
+\texttt{018abb4}~\cite{khanghyhandoff}.
 The author reports 250 successful trials: five benchmark datasets, five
 implementations and ten splits. The locked final test is excluded; a 60/40
 split of the remaining 80\% pool corresponds to approximately 48\% training
 and 32\% evaluation over all rows. This differs from both the primary
 60/20/20 protocol and the paper's reported 40\% test setup.
 
-Table~\ref{tab:comparable} imports the author's three-decimal table directly
-from the source document. Raw per-trial scores were not included in that
-handoff, so we have not independently recomputed those 250 trials or recovered
-unrounded values. Only ROC-AUC is supplied; no AP or runtime is inferred.
+Table~\ref{tab:comparable} is generated from the final 250-row
+\texttt{trials.csv}, whose SHA-256 matches the handed-off checksum.
+We independently recompute each group's mean and sample SD from the saved
+trial AUCs and confirm all 25 groups agree with the author's three-decimal
+summary. Unrounded aggregates are retained in the generated CSV. This checks
+aggregation, not ROC-AUC from raw scores: those score vectors have not been
+supplied here. The comparison reports ROC-AUC; AP is not inferred and the
+handed-off runtime columns are not pooled with primary validation timings.
 HBOS uses PyOD in that study, whereas our primary validation fixes NumPy HBOS.
 The library ECOD and ECODPaper rows are separate implementations.
 The updated handoff reports a separate author-side check of 250 raw score
@@ -271,9 +294,10 @@ repeated on the two implementation rows for comparison; it is one paper result.
 
 \IfFileExists{\repropath/reported-comparison.tex}{
 \begin{table*}[t]
-\caption{Comparable evaluation reported by Khang Hy: rounded ROC-AUC means
-and sample SD over ten trials. Raw trial scores are not independently
-verified here; conditions differ from Table~\ref{tab:validation}.}
+\caption{Comparable evaluation from Khang Hy's final trial CSV: mean ROC-AUC
+and sample SD over ten trials, displayed to three decimals. All 25 groups
+are checked against the reported table; AUC from raw scores is not independently
+verified by Phuc. Conditions differ from Table~\ref{tab:validation}.}
 \label{tab:comparable}\centering
 \input{\repropath/reported-comparison.tex}
 \end{table*}
@@ -285,6 +309,18 @@ Satimage-2 the reported ECODPaper and PyOD ECOD means are 0.883 and 0.964,
 respectively, compared with the paper reference 0.985. The differences may
 involve implementation, preprocessing or sampling; these experiments do not
 isolate the causal factor or establish statistical significance.
+
+\subsection{Cross-Environment Reproducibility Limit}
+The PR 9 review records differences in nine of ten LOF/Breastw reproduction
+trials between environments, with a maximum absolute ROC-AUC difference of
+approximately 0.00375~\cite{khanghyhandoff}. Separately, Hung reports that his
+validation rerun matches AP/AUC in 115 of 120 runs; the five differing runs
+are all LOF/Breastw~\cite{hungreview}. These are teammate-reported cross-checks,
+distinct from Phuc's same-environment integration check above.
+The cause remains undetermined. These observations neither establish an
+algorithm error nor show that the handed-off table is incorrect. We retain
+the original results and identify the environment limitation when interpreting
+LOF/Breastw, rather than replacing selected runs.
 
 \subsection{Real-Data Error Analysis}
 Seed 0 is selected in advance for detailed inspection. At a threshold equal
@@ -322,9 +358,11 @@ protocols should not be presented as identical. Marginal tail scores can miss
 anomalies expressed through feature dependence or central values; however,
 these hypotheses require real-data evidence before motivating an improvement.
 Runtime measurements also depend on environment and backend. Next steps are
-to obtain raw trials for an independent audit of the comparable study,
-investigate weak datasets without tuning on final test, and obtain a teammate's cross-check
-of one table against the original scores.
+to obtain raw score artifacts if an independent AUC audit of the comparable
+study is needed and investigate weak datasets without tuning on final test.
+Hung has checked the validation CSV summary and AI4I examples; final review
+of this revised PDF and the team's confirmation of the original-study summary
+remain to be obtained.
 
 \section{Conclusion}
 The week-1 draft explains the original ECOD scoring rule and provides an
@@ -332,8 +370,10 @@ auditable validation reporting workflow. Controlled checks, 120 real validation
 runs and selected feature-level examples support the analysis. Results vary
 substantially by dataset; the fixed-reference protocol and NumPy HBOS backend
 limit direct comparisons with other implementations. The separately reported
-comparable study is included with explicit provenance; its raw-trial audit
-and teammate review are pending. No model improvement has been implemented
+comparable study is included with explicit provenance and a verified CSV
+aggregation; its raw-score AUC audit by Phuc and final report review remain
+pending. Cross-environment LOF/Breastw differences have an undetermined cause.
+No model improvement has been implemented
 or claimed, and the final test remains unscored.
 
 \section*{Contribution and Handoff}

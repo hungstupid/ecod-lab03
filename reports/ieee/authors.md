@@ -3,7 +3,7 @@
 | Tên dùng trong PDF tiếng Anh | Tài khoản | Căn cứ tên |
 |---|---|---|
 | Tiet Trong Khiem | `TTKhiem` | Commit ECOD `a4b02f0` ghi `TietTrongKhiem`; tách các từ trong tên, giữ nguyên cách viết không dấu |
-| Nguyen Khang Hy | `nguyenkhanghy` | Author của HEAD PR #9 `948fc78`: `Nguyen Khang Hy` |
+| Nguyen Khang Hy | `nguyenkhanghy` | Author của commit cuối PR #9 `018abb4`: `Nguyen Khang Hy` |
 | Nguyen Duc Hung | `hungstupid` | Author HEAD PR #6 `e651dea`: `Nguyễn Đức Hưng`, chuyển không dấu |
 | Tran Thien Phuc | `phuctran33` | GitHub profile người dùng: `Trần Thiên Phúc`, chuyển không dấu |
 
