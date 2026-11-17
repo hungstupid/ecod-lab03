@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from experiments.week2 import ACTORS, approvals, config, digest, expected, sources
+from experiments.week2 import ACTORS, ROOT, approvals, config, digest, expected, factory_pins, sources
 from experiments.run_validation import capture_fit_state
 from ecod_lab.models.ecod_background import ECODBackground
 
@@ -51,6 +51,15 @@ class WeekTwoPipelineTests(unittest.TestCase):
                 np.testing.assert_array_equal(state['suspect_mask'],~state['background_mask'])
                 np.testing.assert_allclose(state['weights_left']+state['weights_right'],1)
             self.assertTrue(meta['state_row_ids_are_source'])
+
+    def test_factory_source_path_is_canonical_across_symlink_aliases(self):
+        spec={'name':'paper','factory':'ecod_lab.models:ECODPaper'}
+        with tempfile.TemporaryDirectory() as tmp:
+            alias=Path(tmp)/'paper.py'
+            alias.symlink_to(ROOT/'src/ecod_lab/models/ecod_paper.py')
+            with patch('experiments.week2.inspect.getfile',return_value=str(alias)):
+                pin=factory_pins({'models':[spec]})['paper']
+            self.assertEqual(pin['source'],'src/ecod_lab/models/ecod_paper.py')
 
 
 if __name__=='__main__':unittest.main()

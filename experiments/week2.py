@@ -93,7 +93,7 @@ def fold(entry, dataset, ids, seed, data_dir):
 
 def factory_pins(cfg):
     return {m['name']: {'factory': m['factory'],
-                        'source': str(Path(inspect.getfile(load_callable(m['factory']))).relative_to(ROOT)),
+                        'source': str(Path(inspect.getfile(load_callable(m['factory']))).resolve().relative_to(ROOT)),
                         'sha256': sha256_file(inspect.getfile(load_callable(m['factory'])))}
             for m in cfg['models']}
 
