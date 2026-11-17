@@ -7,6 +7,11 @@ import numpy as np
 
 import ecod_lab.models as models
 
+try:
+    from sklearn.base import clone
+except ImportError:  # scikit-learn is optional for the ECOD models.
+    clone = None
+
 
 HAND_X = np.array([
     [0, 3],
@@ -53,6 +58,13 @@ class ECODBackgroundTests(unittest.TestCase):
         self.assertEqual(model.params["epsilon"], 1e-12)
         alternate = self.model_class(reference_mode="train_query")
         self.assertEqual(alternate.get_params(), {"reference_mode": "train_query"})
+
+    @unittest.skipIf(clone is None, "scikit-learn is optional")
+    def test_sklearn_clone_preserves_reference_mode(self):
+        model = clone(self.model_class(reference_mode="train_query"))
+        self.assertIsInstance(model, self.model_class)
+        self.assertEqual(model.get_params(), {"reference_mode": "train_query"})
+        self.assertFalse(hasattr(model, "weights_left_"))
 
     def test_hand_fixture_seed_uses_feature_tails_and_includes_quantile_ties(self):
         model = self.model_class()
@@ -129,6 +141,13 @@ class ECODBackgroundTests(unittest.TestCase):
         np.testing.assert_array_equal(model.weights_left_, [0.5])
         np.testing.assert_array_equal(model.weights_right_, [0.5])
 
+    def test_near_zero_nonzero_skew_still_uses_larger_tail_for_seed(self):
+        model = self.model_class().fit([[-3], [-1], [1], [3.00000001]])
+        self.assertGreater(model.skewness_[0], 0)
+        self.assertLess(abs(model.skewness_[0]), 1e-8)
+        # At z=-1, L=-log(3/5) is larger than R=-log(4/5).
+        self.assertAlmostEqual(model.seed_scores_[1], math.log(5 / 3), places=12)
+
     def test_one_suspect_uses_neutral_weight_fallback(self):
         model = self.model_class().fit([[0], [1], [2], [3], [100], [100]])
         self.assertAlmostEqual(
@@ -155,10 +174,11 @@ class ECODBackgroundTests(unittest.TestCase):
         np.testing.assert_array_equal(model.weights_left_, [0.5, 0.5])
         np.testing.assert_array_equal(model.weights_right_, [0.5, 0.5])
 
-    def test_constant_feature_stays_neutral_when_other_features_learn_weights(self):
-        X = np.column_stack((HAND_X, np.zeros(10)))
+    def test_nonzero_constant_feature_stays_neutral_when_other_features_learn_weights(self):
+        X = np.column_stack((HAND_X, np.full(10, 7.0)))
         model = self.model_class().fit(X)
         self.assertFalse(model.weight_fallback_)
+        self.assertEqual(model.skewness_[-1], 0.0)
         self.assertEqual(model.weights_left_[-1], 0.5)
         self.assertEqual(model.weights_right_[-1], 0.5)
         np.testing.assert_allclose(model.decision_scores_, HAND_SCORES, atol=1e-12)
@@ -193,6 +213,40 @@ class ECODBackgroundTests(unittest.TestCase):
         np.testing.assert_allclose(explanation["left_probabilities"], [[1], [2 / 7]])
         np.testing.assert_allclose(explanation["right_probabilities"], [[2 / 7], [1]])
         np.testing.assert_allclose(explanation["scores"], [0.5 * math.log(7 / 2)] * 2)
+
+    def test_train_query_keeps_non_neutral_weights_learned_from_train(self):
+        fixed = self.model_class(reference_mode="train").fit(HAND_X)
+        combined = self.model_class(reference_mode="train_query").fit(HAND_X)
+        query = np.array([[1000, -1000], [2, -3]], dtype=float)
+        original = {
+            name: getattr(combined, name).copy()
+            for name in (
+                "weights_left_", "weights_right_", "skewness_",
+                "suspect_mask_", "background_mask_", "decision_scores_",
+            )
+        }
+
+        np.testing.assert_allclose(combined.weights_left_, [
+            0.016434082562040896, 0.9830275122482732,
+        ], atol=1e-12)
+        self.assertFalse(np.allclose(combined.weights_left_, [0.5, 0.5]))
+        details = combined.explain(query)
+        self.assertEqual(details["reference_size"], 12)
+        np.testing.assert_allclose(details["left_probabilities"], [
+            [1, 2 / 13], [9 / 13, 7 / 13],
+        ])
+        np.testing.assert_allclose(details["right_probabilities"], [
+            [2 / 13, 1], [8 / 13, 9 / 13],
+        ])
+        np.testing.assert_allclose(details["scores"], [
+            3.6810738627670565, 1.0983459369997095,
+        ], atol=1e-12)
+        self.assertFalse(np.allclose(
+            details["scores"], fixed.decision_function(query), atol=1e-12,
+        ))
+        for name, value in original.items():
+            with self.subTest(attribute=name):
+                np.testing.assert_array_equal(getattr(combined, name), value)
 
     def test_train_query_same_training_query_is_concatenated_without_relearning(self):
         train = np.array([[0], [1], [2], [3]], dtype=float)

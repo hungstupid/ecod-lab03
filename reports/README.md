@@ -36,8 +36,10 @@ tay từng bước ở [`docs/ecod-background-example.md`](../docs/ecod-backgrou
 - [x] Ví dụ 10 × 2 không đơn điệu, có giá trị trùng và hòa ngưỡng; tính cả
       skewness, số đếm, xác suất, điểm mồi, phân vị, A/N, trung bình, alpha,
       trọng số, đóng góp từng cột, điểm cuối và query vượt train.
-- [x] Kiểm chứng độc lập và unit test xử lý cột hằng/đối xứng, nhóm nhỏ/rỗng,
-      mẫu mới ngoài train và sự phụ thuộc batch đúng với từng protocol.
+- [x] Kiểm chứng độc lập và unit test xử lý cột hằng khác 0, skew bằng/gần 0,
+      trọng số phải, nhóm nhỏ/rỗng, điểm hòa ngưỡng nhiều feature và query có
+      trọng số khác 0.5 ở chế độ `train_query`.
+- [x] Kiểm tra sklearn clone khi scikit-learn có sẵn; đây là dependency tùy chọn.
 - [ ] Khang Hy kiểm tra chéo model hiệu chỉnh và ví dụ mới.
 - [ ] Hưng xác nhận API/cấu hình tham chiếu và ghép vào runner chung.
 
@@ -48,7 +50,7 @@ viết. Mỗi bảng thực nghiệm phải ghi rõ model, chế độ ECDF, ngu
 split, cấu hình và metric; không xem chênh lệch protocol là hiệu quả công thức.
 
 Lệnh và đầu ra mong đợi ở [`tests/README.md`](../tests/README.md). Kiểm tra
-cục bộ bằng Python 3.12.6/NumPy 2.5.4: 16 test mới đạt, tổng 24 test
-ECOD và toàn bộ 30 test hiện có đều đạt. Script tính độc lập khớp các giá trị
+cục bộ bằng Python 3.12.6/NumPy 2.5.4/scikit-learn 1.9.1: 19 test mới đạt,
+tổng 27 test ECOD và toàn bộ 33 test hiện có đều đạt. Script tính độc lập khớp các giá trị
 trung gian/điểm cuối ở sai số tuyệt đối `1e-12`; compile/import, các liên kết
 tương đối và `git diff --check` đều đã được kiểm tra.
