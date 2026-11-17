@@ -6,8 +6,9 @@ from unittest.mock import patch
 
 import numpy as np
 
-from experiments.week2 import ACTORS, ROOT, approvals, config, digest, expected, factory_pins, sources
-from experiments.run_validation import capture_fit_state
+from experiments.week2 import (ACTORS, ROOT, approvals, config, digest, expected,
+                               factory_pins, sources, confirm_refit, test_locked)
+from experiments.run_validation import capture_fit_state, sha256_source_file
 from ecod_lab.models.ecod_background import ECODBackground
 
 
@@ -60,6 +61,57 @@ class WeekTwoPipelineTests(unittest.TestCase):
             with patch('experiments.week2.inspect.getfile',return_value=str(alias)):
                 pin=factory_pins({'models':[spec]})['paper']
             self.assertEqual(pin['source'],'src/ecod_lab/models/ecod_paper.py')
+
+    def test_source_and_factory_hash_ignore_only_line_endings(self):
+        from ecod_lab.data.datasets import sha256_file
+        from experiments.verify_issue11_control import sha256_source_file as hy_hash
+        spec={'name':'paper','factory':'ecod_lab.models:ECODPaper'}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve(); path=root/'model.py'
+            lf=b'class Example:\n    pass\n'
+            path.write_bytes(lf); raw_lf=sha256_file(path)
+            with patch('experiments.week2.ROOT',root), patch('experiments.week2.inspect.getfile',return_value=str(path)):
+                original=factory_pins({'models':[spec]})
+                path.write_bytes(lf.replace(b'\n',b'\r\n'))
+                self.assertEqual(factory_pins({'models':[spec]}),original)
+                self.assertEqual(sha256_source_file(path),hy_hash(path))
+                self.assertNotEqual(raw_lf,sha256_file(path))
+                path.write_bytes(path.read_bytes().replace(b'pass',b'raise RuntimeError'))
+                self.assertNotEqual(factory_pins({'models':[spec]}),original)
+
+    def test_no_approvals_blocks_before_loading_data_or_creating_test_output(self):
+        payload=self.payload()
+        with tempfile.TemporaryDirectory() as tmp:
+            output=Path(tmp)/'test'
+            with patch('experiments.week2.subprocess.check_output',return_value='[[]]'), patch('experiments.week2.load_entry') as load:
+                with self.assertRaises(PermissionError):test_locked(payload,output,Path(tmp))
+            load.assert_not_called()
+            self.assertFalse(output.exists())
+
+    def test_refit_matches_validation_and_rejects_changed_right_weights_or_groups(self):
+        X=np.array([[i,i*i] for i in range(20)])
+        model=ECODBackground().fit(X); query=X[:3]
+        scores=model.decision_function(query)
+        with tempfile.TemporaryDirectory() as tmp:
+            prior=Path(tmp)
+            capture_fit_state(model,prior,np.arange(len(X)))
+            np.savez_compressed(prior/'validation_scores.npz',scores=scores)
+            confirm_refit(ECODBackground().fit(X),prior,query)
+            # Hold predictions fixed to prove the state check itself catches drift.
+            with patch.object(model,'decision_function',return_value=scores):
+                model.weights_right_[0]+=0.01
+                with self.assertRaises(AssertionError):confirm_refit(model,prior,query)
+                model.weights_right_[0]-=0.01
+                model.suspect_mask_[0]=~model.suspect_mask_[0]
+                with self.assertRaises(AssertionError):confirm_refit(model,prior,query)
+
+    def test_refit_rejects_changed_validation_predictions(self):
+        X=np.array([[i,i*i] for i in range(20)])
+        model=ECODBackground().fit(X);query=X[:3]
+        with tempfile.TemporaryDirectory() as tmp:
+            prior=Path(tmp)
+            np.savez_compressed(prior/'validation_scores.npz',scores=model.decision_function(query)+1)
+            with self.assertRaises(AssertionError):confirm_refit(model,prior,query)
 
 
 if __name__=='__main__':unittest.main()

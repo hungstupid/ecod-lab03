@@ -20,7 +20,7 @@ from sklearn.model_selection import train_test_split
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiments.run_validation import (run_one, load_callable, code_provenance,
-                                         environment, fitted_model_metadata, validate_scores, capture_fit_state)
+                                         environment, fitted_model_metadata, validate_scores, capture_fit_state, sha256_source_file)
 from ecod_lab.data.benchmark import load_entry, array_hash
 from ecod_lab.data.datasets import sha256_file
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
@@ -40,7 +40,7 @@ def digest(value):
 
 
 def sources():
-    return {str(p.relative_to(ROOT)): sha256_file(p) for folder in ['src', 'experiments']
+    return {str(p.relative_to(ROOT)): sha256_source_file(p) for folder in ['src', 'experiments']
             for p in sorted((ROOT / folder).rglob('*.py'))}
 
 
@@ -94,7 +94,7 @@ def fold(entry, dataset, ids, seed, data_dir):
 def factory_pins(cfg):
     return {m['name']: {'factory': m['factory'],
                         'source': str(Path(inspect.getfile(load_callable(m['factory']))).resolve().relative_to(ROOT)),
-                        'sha256': sha256_file(inspect.getfile(load_callable(m['factory'])))}
+                        'sha256': sha256_source_file(inspect.getfile(load_callable(m['factory'])))}
             for m in cfg['models']}
 
 
@@ -160,7 +160,7 @@ def run(cfg_path, data_dir, output, download=False):
     cfg = config(cfg_path); matrix = expected(cfg)
     output.mkdir(parents=True, exist_ok=False)
     snapshot = dict(config=cfg, code_hashes=sources(), factories=factory_pins(cfg),
-                    environment=environment(), created_utc=datetime.now(timezone.utc).isoformat())
+                    environment=environment(), source_hash_rule='sha256_source_lf_v1', created_utc=datetime.now(timezone.utc).isoformat())
     dump(output/'run_manifest.json', snapshot); dump(output/'expected_matrix.json', matrix)
     for entry in cfg['datasets']:
         try:
@@ -244,6 +244,10 @@ def verify(output, data_dir, *, persist=True):
                     if not np.isfinite(values['scores']).all():raise ValueError('Nonfinite scores')
                     metrics=ranking_metrics(values['y_true'],values['scores'])
                 if metrics != json.loads(path.with_name('metrics.json').read_text()):raise ValueError('Metrics differ from raw scores')
+                requested=dict(model.get('parameters',{}))
+                if model.get('seed_parameter'):requested[model['seed_parameter']]=seed
+                if meta['requested_parameters'] != requested:raise ValueError('Requested parameters differ')
+                if meta['metrics_factory']!=cfg['metrics'] or meta['metrics_source_sha256']!=sha256_source_file(inspect.getfile(load_callable(cfg['metrics']))):raise ValueError('Metric source differs')
                 expected_backend='sklearn' if model['name'] in ['isolation-forest','lof'] else 'numpy'
                 if meta['model_backend'] != expected_backend:raise ValueError('Backend mismatch')
                 if 'model_state_sha256' in meta:
@@ -300,6 +304,19 @@ def approvals(payload):
     if missing:raise PermissionError('Test blocked: missing lock confirmations from '+', '.join(sorted(missing)))
 
 
+def confirm_refit(model, prior, query):
+    """Reproduce validation and the entire learned tail state before test access."""
+    with np.load(prior/'validation_scores.npz',allow_pickle=False) as previous:
+        np.testing.assert_allclose(model.decision_function(query),previous['scores'],rtol=1e-12,atol=1e-12)
+    if hasattr(model,'weights_left_'):
+        with np.load(prior/'model_state.npz',allow_pickle=False) as state:
+            for key in state.files:
+                if key=='train_row_ids':continue
+                actual=getattr(model,key+'_')
+                if state[key].dtype.kind=='b':np.testing.assert_array_equal(actual,state[key])
+                else:np.testing.assert_allclose(actual,state[key],rtol=1e-12,atol=1e-12)
+
+
 def test_locked(payload, output, data_dir):
     approvals(payload)  # Before data loading or any test score computation.
     if payload['environment']!=environment():raise ValueError('Locked runtime environment differs')
@@ -312,6 +329,7 @@ def test_locked(payload, output, data_dir):
         verify(validation,data_dir,persist=False)
         suite_out=output/cfg['suite'];suite_out.mkdir()
         matrix=expected(cfg);dump(suite_out/'expected_matrix.json',matrix)
+        dump(suite_out/'run_manifest.json',dict(phase='test',protocol='locked_fixed_train_test',config=cfg,lock_sha256=payload['lock_sha256'],source_validation_manifest_sha256=suite['manifest_sha256'],code_hashes=sources(),environment=environment(),created_utc=datetime.now(timezone.utc).isoformat()))
         for entry in cfg['datasets']:
             data,ids=load_entry(entry,data_dir)
             for seed in cfg['seeds']:
@@ -326,11 +344,7 @@ def test_locked(payload, output, data_dir):
                     try:
                         model=load_callable(spec['factory'])(**params);start=time.perf_counter();model.fit(train);fit_time=time.perf_counter()-start
                         prior=validation/entry['id']/f'seed_{seed}'/spec['name']
-                        with np.load(prior/'validation_scores.npz',allow_pickle=False) as previous:
-                            np.testing.assert_allclose(model.decision_function(query),previous['scores'],rtol=1e-12,atol=1e-12)
-                        if hasattr(model,'weights_left_'):
-                            with np.load(prior/'model_state.npz',allow_pickle=False) as state:
-                                np.testing.assert_allclose(model.weights_left_,state['weights_left'],rtol=1e-12,atol=1e-12)
+                        confirm_refit(model,prior,query)
                         test_query=prep.transform(data.X[split['test']]);start=time.perf_counter()
                         scores=validate_scores(model.decision_function(test_query),len(test_query));score_time=time.perf_counter()-start
                         meta['test_scored']=True

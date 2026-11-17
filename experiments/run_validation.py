@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import importlib
 from importlib.metadata import PackageNotFoundError, version
 import inspect
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -106,6 +107,12 @@ def capture_fit_state(model, directory, train_row_ids=None):
     return {}
 
 
+def sha256_source_file(path):
+    """Pin source content with LF line endings; binary artifacts stay byte-hashed."""
+    content = Path(path).read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(content).hexdigest()
+
+
 def code_provenance():
     root = Path(__file__).resolve().parents[1]
     head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
@@ -114,7 +121,8 @@ def code_provenance():
     paths = [Path(__file__), *sorted((root / "src/ecod_lab/data").glob("*.py"))]
     return {
         "git_commit": head, "worktree_dirty": dirty,
-        "source_sha256": {str(path.relative_to(root)): sha256_file(path) for path in paths},
+        "source_hash_rule": "sha256_source_lf_v1",
+        "source_sha256": {str(path.resolve().relative_to(root)): sha256_source_file(path) for path in paths},
     }
 
 
@@ -149,7 +157,7 @@ def run_one(model_config, X_train, X_validation, y_validation, row_indices,
             metadata["blocked_reason"] = f"Model dependency unavailable: {exc}"
             return metadata
         source_file = Path(inspect.getfile(factory))
-        metadata["factory_source_sha256"] = sha256_file(source_file)
+        metadata["factory_source_sha256"] = sha256_source_file(source_file)
         parameters = dict(model_config.get("parameters", {}))
         if model_config.get("seed_parameter"):
             parameters[model_config["seed_parameter"]] = seed
@@ -195,7 +203,7 @@ def run_one(model_config, X_train, X_validation, y_validation, row_indices,
                 write_json(directory / "metrics.json", metrics)
                 metadata["timings_seconds"]["metrics"] = time.perf_counter() - metric_start
                 metadata["metrics_factory"] = metrics_spec
-                metadata["metrics_source_sha256"] = sha256_file(inspect.getfile(metric_function))
+                metadata["metrics_source_sha256"] = sha256_source_file(inspect.getfile(metric_function))
                 metadata["status"] = "complete"
         return metadata
     except Exception as exc:

@@ -1,0 +1,7 @@
+# Source/config checkout format, including Git for Windows core.autocrlf=true
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.lock text eol=lf
+*SHA256SUMS text eol=lf

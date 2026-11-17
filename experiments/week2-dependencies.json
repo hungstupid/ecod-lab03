@@ -98,13 +98,15 @@
     },
     {
       "path": "experiments/verify_issue11_control.py",
-      "source_revision": "c0cdfb642e8a26ffa0baf2bd5d97645040bc4b3b",
-      "sha256": "d9100d6a33e03ce2a30400d84a3b0ad176f863a4f2f7e6091fe13ee1acb29a7c"
+      "source_revision": "5ffedd66e9cd8ead3733a4eaeb34189e72caa7a4",
+      "sha256": "fb37be445821d7a663a589b8467ea4ac8229931a51bad9172f20e1586e1fcffb"
     },
     {
       "path": "tests/test_issue11_verifier.py",
-      "source_revision": "c0cdfb642e8a26ffa0baf2bd5d97645040bc4b3b",
-      "sha256": "ce4ecbfed13dfcc911782f12c83de086a7362436d23ce9527d1ebb87fa4c22ab"
+      "source_revision": "5ffedd66e9cd8ead3733a4eaeb34189e72caa7a4",
+      "sha256": "9e030145437fd24870d0d5bf2252f610fcd45d7a54bf65500bd34b170942f841",
+      "upstream_sha256": "302b3394e284654176779be96494a7f0f8213ea338af409a7891ab70aec01af8",
+      "integration_note": "Use upstream canonical source hash in trusted test fixture too, so tests run with physical CRLF source; production verifier is exact upstream blob."
     },
     {
       "path": "src/ecod_lab/models/__init__.py",

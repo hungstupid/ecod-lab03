@@ -1,16 +1,15 @@
-
 import copy
-import hashlib
 import importlib
 import inspect
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "experiments"))
 
-from verify_issue11_control import verify_model_provenance
+from verify_issue11_control import verify_model_provenance, sha256_source_file
 
 
 class TestIssue11ModelProvenance(unittest.TestCase):
@@ -34,7 +33,7 @@ class TestIssue11ModelProvenance(unittest.TestCase):
             "factory": cls.config["factory"],
             "source": str(source.relative_to(ROOT)),
             "snapshot_commit": "0045bfd392ee0d66c705da77e8819ccf5cd45b33",
-            "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            "sha256": sha256_source_file(source),
         }
 
         cls.original = {
@@ -116,6 +115,24 @@ class TestIssue11ModelProvenance(unittest.TestCase):
 
         with self.assertRaises(AssertionError):
             self.verify(original=original, manifest=manifest)
+
+    def test_source_hash_is_stable_across_lf_and_crlf(self):
+        from verify_issue11_control import sha256_source_file
+
+        source = b"class Example:\n    pass\n"
+        crlf_source = source.replace(b"\n", b"\r\n")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            lf_path = Path(temp_dir) / "source_lf.py"
+            crlf_path = Path(temp_dir) / "source_crlf.py"
+
+            lf_path.write_bytes(source)
+            crlf_path.write_bytes(crlf_source)
+
+            self.assertEqual(
+                sha256_source_file(lf_path),
+                sha256_source_file(crlf_path),
+            )
 
 
 if __name__ == "__main__":
