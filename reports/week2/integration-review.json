@@ -186,12 +186,14 @@
     {
       "target": "main",
       "revision": "0045bfd392ee0d66c705da77e8819ccf5cd45b33",
-      "conflicts_after_exact_PR8_attributes_import": []
+      "merge_tree_exit": 0,
+      "conflicts": []
     },
     {
       "target": "PR8",
       "revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
-      "conflicts_after_exact_PR8_attributes_import": [
+      "merge_tree_exit": 1,
+      "conflicts": [
         "CONFLICT (content): Merge conflict in README.md",
         "CONFLICT (content): Merge conflict in experiments/README.md",
         "CONFLICT (content): Merge conflict in reports/README.md",
@@ -201,12 +203,14 @@
     {
       "target": "PR14",
       "revision": "3b7534174d63b7f7efc7647cf0ac3f3ba397b7cc",
-      "conflicts_after_exact_PR8_attributes_import": []
+      "merge_tree_exit": 0,
+      "conflicts": []
     },
     {
       "target": "PR15",
       "revision": "5ffedd66e9cd8ead3733a4eaeb34189e72caa7a4",
-      "conflicts_after_exact_PR8_attributes_import": [
+      "merge_tree_exit": 1,
+      "conflicts": [
         "CONFLICT (add/add): Merge conflict in tests/test_issue11_verifier.py"
       ]
     }
@@ -219,5 +223,6 @@
     "nguyenkhanghy",
     "phuctran33"
   ],
-  "lock_sha256": "326a451fc42ce681a3a9d434297a3f070dcf8b29cb36c30c79d5bf08f2fc1aab"
+  "lock_sha256": "326a451fc42ce681a3a9d434297a3f070dcf8b29cb36c30c79d5bf08f2fc1aab",
+  "merge_checked_commit": "085e06e53517681253ba02eb8294fca744bf3890"
 }
