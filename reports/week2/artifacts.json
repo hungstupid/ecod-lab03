@@ -1,0 +1,22 @@
+{
+  "release_tag": "hung-week2-validation-20261117",
+  "benchmark_code_commit": "9ee5230e6b7b47cbd30e63385b6dae3f4472d5b7",
+  "test_status": "blocked_missing_four_lock_confirmations",
+  "packages": [
+    {
+      "filename": "week2-main6-final.tar.gz",
+      "bytes": 11855687,
+      "sha256": "0cd1b59b6ef37da612fbccbcc5a54dfc3a362fda1db4f325d9b8883554e5147b"
+    },
+    {
+      "filename": "week2-extended30-final.tar.gz",
+      "bytes": 131485281,
+      "sha256": "d476dc1f931ba63b5a306ce5539694d8da7ed76b0eb3fc4c226dca77a27d2bb6"
+    },
+    {
+      "filename": "week2-main6-fresh-final.tar.gz",
+      "bytes": 11859828,
+      "sha256": "30c673a1e4c37c521234c6b0a80afec80cdba7d0f114bcc9d7254f2ba1a29500"
+    }
+  ]
+}

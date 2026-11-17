@@ -1,0 +1,65 @@
+{
+  "expected": 210,
+  "observed": 210,
+  "counts": {
+    "complete": 210
+  },
+  "macro_average_of_dataset_means": {
+    "ecod-background-train": {
+      "n_datasets": 6,
+      "ap": 0.5970027772417055,
+      "roc_auc": 0.8804514741995886
+    },
+    "ecod-neutral": {
+      "n_datasets": 6,
+      "ap": 0.571755352337427,
+      "roc_auc": 0.892244807212986
+    },
+    "ecod-paper": {
+      "n_datasets": 6,
+      "ap": 0.44456047005464105,
+      "roc_auc": 0.8479466682509053
+    },
+    "ecod-ratio-A": {
+      "n_datasets": 6,
+      "ap": 0.5994630116712165,
+      "roc_auc": 0.8863032848667554
+    },
+    "hbos-numpy": {
+      "n_datasets": 6,
+      "ap": 0.45592645109298935,
+      "roc_auc": 0.825174922829945
+    },
+    "isolation-forest": {
+      "n_datasets": 6,
+      "ap": 0.6067908488934193,
+      "roc_auc": 0.9072242283475028
+    },
+    "lof": {
+      "n_datasets": 6,
+      "ap": 0.2834429242790006,
+      "roc_auc": 0.6676795631072983
+    }
+  },
+  "background_minus_control_dataset_counts": {
+    "ecod-ratio-A": {
+      "ap": {
+        "loss": 4,
+        "gain": 2
+      },
+      "roc_auc": {
+        "loss": 5,
+        "gain": 1
+      }
+    },
+    "ecod-paper": {
+      "ap": {
+        "gain": 6
+      },
+      "roc_auc": {
+        "gain": 5,
+        "loss": 1
+      }
+    }
+  }
+}

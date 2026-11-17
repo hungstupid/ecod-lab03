@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "locked_utc": "2026-11-17T12:04:17.270513+00:00",
+  "required_confirmers": [
+    "TTKhiem",
+    "hungstupid",
+    "nguyenkhanghy",
+    "phuctran33"
+  ],
+  "approval_rule": "Each actor posts APPROVE TEST <lock_sha256> in issue #12; live GitHub authorship checked",
+  "code_hashes": {
+    "src/ecod_lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/ecod_lab/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/ecod_lab/data/benchmark.py": "50217ed1e91e2ad24934502e98e814ede3c4e6cc8c32705da7c863c5a1223929",
+    "src/ecod_lab/data/datasets.py": "a045b64a99fc22f55ef98c63f19ba3212a53e30ddd8e2c040589c7c142ed5d9f",
+    "src/ecod_lab/data/prepare.py": "10c97770f2f9be6c962f01ab178283168f75d330454cdc1e75a94a56664fede8",
+    "src/ecod_lab/data/preprocessing.py": "4b610696fd82936292c095d568a40a860fe0fa53aca5c05973fbdba26ecb5d22",
+    "src/ecod_lab/data/splits.py": "fd6ea900079901f042b178a9920d3ddce347b1f2a6d27aa2ed9e7590156fdc7f",
+    "src/ecod_lab/evaluation/__init__.py": "a844b1dc8bd5a7def6786f9e0d5ead18344d39d5028a9aa3fef239c04c8426bf",
+    "src/ecod_lab/evaluation/artifacts.py": "6a5ae80f961b3d00bfa217f9d2f19dc81c63cf37b3abf8149f970723d1c907f4",
+    "src/ecod_lab/evaluation/explanations.py": "d7668435fae3484ca96c086dd5d205e19d0f2521a757cd299c2f01559561aa49",
+    "src/ecod_lab/evaluation/hung_artifacts.py": "286aa3d1a63ccc74ec75c2fae760bfae477a8e4ed04c5be266698921bfd06fba",
+    "src/ecod_lab/evaluation/metrics.py": "6ea6a0b7e116544254508cb98a0d3a0bc4d29fdbb03d73bfa12aa033840eb964",
+    "src/ecod_lab/evaluation/report.py": "62a78bde1991aadde566f16ca30f18d176b0ab980e4500c7ad5c8e6fe8b4030e",
+    "src/ecod_lab/evaluation/reproduction_handoff.py": "b032739e92255a2b9a8a579fa2f87e80bd9e7383bd451733ced713f0a852203b",
+    "src/ecod_lab/models/__init__.py": "ec785d66361e769f395837dca7ebc218d25756d500d9c91c0ff69de1a3065aae",
+    "src/ecod_lab/models/baselines.py": "7eff644384d38a35095f789c750fcb79eb89fa9d86f0ef30bb3b06d212c11389",
+    "src/ecod_lab/models/ecod_background.py": "c73b04405389f4e5a841d1f49a9ef09571cf9df3d810d07042d65486c28996e9",
+    "src/ecod_lab/models/ecod_paper.py": "a501b013cf571d2d13103b4b3de3dce5f0e16da2b0d265ba9374eac77f47d468",
+    "src/ecod_lab/models/ecod_ratio.py": "47a7825fa92cdd1f22efb034950a4d19d892d80257cad11e2035ed4e07f63895",
+    "experiments/reproduce_table4.py": "09450c870d72c84e9447912a4bd0483eb1ac819e0accb19d8289458ef49802a4",
+    "experiments/run_validation.py": "dd4aa667e6578b55a573fee09e6e5e832ff7bbea63d30c056c09286c8b8caeb1",
+    "experiments/verify_issue11_control.py": "d9100d6a33e03ce2a30400d84a3b0ad176f863a4f2f7e6091fe13ee1acb29a7c",
+    "experiments/verify_reproduction_scores.py": "936fbb8a60b08401a28474c51a8a825afc76f748afe99aad9c194adc55af1b5e",
+    "experiments/verify_validation.py": "5cb954621f87d90652f57b96ae50ba4faa1ad7ec837c245ddc34589b52780f56",
+    "experiments/week2.py": "23d6a631485ccce9c93e1e3fcf3e2d9aea98d8b8d3eda972749db4ea0c2c8ae0"
+  },
+  "environment": {
+    "python": "3.14.0",
+    "platform": "macOS-14.6.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pyod": null
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "fit_rule": "Refit each frozen 60% train only; reproduce stored validation predictions/weights before scoring the single fixed test; no train+validation refit",
+  "test_interpretation": "Repeated trained models score the same heldout test; not independent test sets",
+  "suites": [
+    {
+      "output": "results/week2-main6-final",
+      "manifest_sha256": "7215451420eb2816fac3cc8577233e995a25971d8c51fecd5cf8f69287357cd2",
+      "expected_matrix_sha256": "e7ff58f89b08e1a01511314a62f35be505a64c141d0890cb17858664c3fc4e43",
+      "verification_sha256": "846b81482b4c29536d7cbd0ce306dbcc1c773b5f9beb1986e37298169362f086"
+    },
+    {
+      "output": "results/week2-extended30-final",
+      "manifest_sha256": "60dae9cfbb9738fe7a54facafe5a391d8cf10459c0965285deb2900ea9652232",
+      "expected_matrix_sha256": "a346da05c815c5827013a4f1a0fa1db00c1d096dd94c21c95642b273303bd1b8",
+      "verification_sha256": "0e0ded46bdbad2e1a33b95665930afb59deef2ce9f203245d53c370f8a5cf3a2"
+    }
+  ],
+  "lock_sha256": "c21380101d5c9dd64cbfec44eaa852760bc1e4bff1b28f96c3c0b1d9235f11de"
+}

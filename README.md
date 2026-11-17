@@ -1,6 +1,6 @@
 # Machine Learning Lab 03 — ECOD
 
-Đồ án Machine Learning Lab 03 về ECOD. Phần Hưng gồm **6 bộ dữ liệu, chia tập, tiền xử lý train-only và runner validation chung**. ECOD và ba baseline đã có từ `main`; metrics của Phúc ở PR #8 được ghép trong worktree tạm để chạy **120/120 lượt validation thật**. Xem [bằng chứng kiểm tra](docs/validation-check.json), [cài/chạy](experiments/README.md), [dữ liệu](data/README.md) và [Experimental Setup](reports/experimental-setup.md). Chưa chấm test cuối và chưa có xác nhận nghiệm thu của Phúc cho bản cập nhật.
+Đồ án Machine Learning Lab 03 về ECOD. Bản tích hợp tuần 2 của Hưng (issue #12) đã có ECODPaper, đối chứng tỷ lệ A-only, ECODBackground, baseline và validation thật: **210/210 lượt bộ 6, 900/900 lượt bộ 30**, đã kiểm lại từ raw scores. **Chưa chấm test dự trữ**, đang chờ xác nhận lock của nhóm. Xem [cài/chạy và bàn giao tuần 2](docs/week2-handoff.md), [Experimental Setup](reports/week2/experimental-setup.md) và [artifacts](reports/week2/artifacts.md). Tài liệu/kết quả tuần 1 được giữ làm lịch sử.
 
 ## Tài liệu tham khảo
 
@@ -21,7 +21,21 @@
 | [docs/](docs/README.md) | Ghi chú lý thuyết và phương pháp |
 | [tests/](tests/README.md) | Kiểm tra dữ liệu, chia tập, tiền xử lý và hợp đồng runner |
 
-`requirements.txt` thống nhất với danh sách NumPy/SciPy/scikit-learn/Matplotlib của Phúc. Không sao chép implementation metrics vào PR này. Cấu hình chạy chung dùng HBOS NumPy (`use_pyod=false`) và ghi backend thực tế sau fit; API metric là `ecod_lab.evaluation:ranking_metrics`.
+Tuần 2 dùng `requirements-week2.lock`; metrics import đúng commit PR #8 của Phúc, provenance ở `experiments/week2-dependencies.json`. Cấu hình dùng HBOS NumPy (`use_pyod=false`) và ghi backend thực tế sau fit; API metric là `ecod_lab.evaluation:ranking_metrics`.
+
+Cài/chạy nhanh bằng bash/zsh (Python 3.14.0 đã kiểm tra):
+
+```bash
+python3 -m venv .venv-week2
+source .venv-week2/bin/activate
+python -m pip install -r requirements-week2.lock
+export PYTHONPATH=src
+python -m ecod_lab.data.prepare --download
+python experiments/week2.py run --config experiments/week2-main6.json --output results/week2-main6-rerun --download
+python experiments/week2.py verify --input results/week2-main6-rerun
+```
+
+PowerShell, bộ 30, CA trên macOS và đường test đã khóa: [hướng dẫn đầy đủ](docs/week2-handoff.md).
 
 ## Phân công dự kiến
 
@@ -32,7 +46,7 @@
 | Người 3 | Dữ liệu, xử lý/chia tập và chương trình chạy chung |
 | Người 4 | Chỉ số, bảng/biểu đồ, phân tích và ghép báo cáo |
 
-Mỗi người viết phần báo cáo mình phụ trách. Công việc và hạn bàn giao cụ thể được theo dõi trong issue; phần Hưng thuộc issue #3, reviewer là `phuctran33`.
+Mỗi người viết phần báo cáo mình phụ trách. Công việc và hạn bàn giao cụ thể được theo dõi trong issue; phần Hưng tuần 1 thuộc issue #3, tuần 2 thuộc issue #12, reviewer là `phuctran33`.
 
 Tuần 1 làm ECOD gốc và đối chứng. Nghiên cứu, code và đánh giá cải tiến bắt đầu từ tuần 2.
 
@@ -50,4 +64,4 @@ Tuần 1 làm ECOD gốc và đối chứng. Nghiên cứu, code và đánh giá
 
 Xem [CONTRIBUTING.md](CONTRIBUTING.md) để tạo nhánh, mở PR và kiểm tra chéo.
 
-Phần còn chờ: metrics PR #8 có trong checkout chung và Phúc review lại artifact/backend/config mới của Hưng. Khi chưa import được metrics, runner ghi `scores_only` và exit 2, không nhận là lượt hoàn chỉnh. Test giữ cố định, chưa dùng chọn tham số hoặc chấm cuối. Dữ liệu, chỉ số và raw scores lưu cục bộ; chỉ audit nhỏ được đưa lên Git. Chất lượng nguồn có vector X trùng và một nhóm Mammography khác nhãn; giới hạn này được ghi rõ, không tự sửa dữ liệu để làm đẹp kết quả.
+Phần còn chờ tuần 2: nhóm xác nhận đúng lock SHA; sau đó chạy test theo protocol đã khóa, Phúc review/chạy lại và nhóm nghiệm thu. Dữ liệu lớn/raw scores đóng gói riêng, summary/proof nhỏ trong Git. Chất lượng nguồn có vector X trùng và một nhóm Mammography khác nhãn; giới hạn này được giữ rõ. Chưa đánh dấu phối hợp hoặc test hoàn thành.

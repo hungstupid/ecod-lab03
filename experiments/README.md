@@ -108,3 +108,7 @@ metrics snapshot; metadata ghi đúng HEAD runner, dirty flag và hash mã ngu�
 Xem [schema](../results/README.md), [nguồn dữ liệu](../data/README.md),
 [Experimental Setup](../reports/experimental-setup.md). Phúc vẫn cần review
 artifact mới của Hưng; chạy qua reader không thay cho xác nhận con người.
+
+## Tuần 2 — issue #12
+
+Dùng [hướng dẫn tuần 2](../docs/week2-handoff.md) cho dependency lock, hai matrix, download/validation/verification/sinh bảng và test guard. Các lệnh tuần 1 bên trên vẫn là lịch sử và protocol riêng; không dùng reader tuần 1 để đọc seed 5–9 hoặc bỏ guard test.
