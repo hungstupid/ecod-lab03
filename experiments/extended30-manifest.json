@@ -1,0 +1,1096 @@
+{
+  "schema_version": 1,
+  "suite": "extended30",
+  "paper_source": "https://arxiv.org/html/2201.00382v3#S4.T1",
+  "seed_rule": "No prior manifest found in repository/dependency trees; fixed 0..9 before fitting",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "test_seed": 2026,
+  "test_fraction": 0.2,
+  "validation_fraction_of_remaining": 0.25,
+  "datasets": [
+    {
+      "id": "odds-arrhythmia",
+      "paper_name": "arrhythmia (mat)",
+      "format": "mat",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "source": {
+        "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/arrhythmia.mat",
+        "filename": "arrhythmia.mat",
+        "sha256": "e4d47e499591ae31e5d7f0cd983367092353eac240f48e14c9b36457edb3460d"
+      },
+      "shape": [
+        452,
+        274
+      ],
+      "anomalies": 66,
+      "anomaly_fraction": 0.14601769911504425,
+      "content_sha256": "be5b9a1f969e090c34d4dc200ad67c02e28eabf1a79bb2c16bf0b3fe7c3aac79",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        452,
+        274
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        452,
+        274
+      ],
+      "source_anomalies": 66,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-breastw",
+      "paper_name": "breastw (mat)",
+      "format": "week1",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "base_name": "breastw",
+      "shape": [
+        683,
+        9
+      ],
+      "anomalies": 239,
+      "anomaly_fraction": 0.34992679355783307,
+      "content_sha256": "867d520d997561756fd3c3a0b879155e6ad137258804229210410bb3a66b937e",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        683,
+        9
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        683,
+        9
+      ],
+      "source_anomalies": 239,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-cardio",
+      "paper_name": "cardio (mat)",
+      "format": "week1",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "base_name": "cardio",
+      "shape": [
+        1831,
+        21
+      ],
+      "anomalies": 176,
+      "anomaly_fraction": 0.0961223375204806,
+      "content_sha256": "e32de0ef32d3248998237568f1cdd7d2e61a76720dda6b4eeedc941dc157d234",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        1831,
+        21
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        1831,
+        21
+      ],
+      "source_anomalies": 176,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-ionosphere",
+      "paper_name": "ionosphere (mat)",
+      "format": "week1",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "base_name": "ionosphere",
+      "shape": [
+        351,
+        33
+      ],
+      "anomalies": 126,
+      "anomaly_fraction": 0.358974358974359,
+      "content_sha256": "58339a779330690219c29dbd36b4cc1c3104ede81615c8fb3751ceaa88255e27",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        351,
+        33
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        351,
+        33
+      ],
+      "source_anomalies": 126,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-lympho",
+      "paper_name": "lympho (mat)",
+      "format": "mat",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "source": {
+        "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/lympho.mat",
+        "filename": "lympho.mat",
+        "sha256": "031b907ecb50347720b08b38f8139d05635adeca9335a064d89d5569c27a5834"
+      },
+      "shape": [
+        148,
+        18
+      ],
+      "anomalies": 6,
+      "anomaly_fraction": 0.04054054054054054,
+      "content_sha256": "795496aa634911eb8accdbe8814bd2537db0aa60d49699d14d9fb34d0f4729f5",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        148,
+        18
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        148,
+        18
+      ],
+      "source_anomalies": 6,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-mammography",
+      "paper_name": "mammography (mat)",
+      "format": "week1",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "base_name": "mammography",
+      "shape": [
+        11183,
+        6
+      ],
+      "anomalies": 260,
+      "anomaly_fraction": 0.023249575248144506,
+      "content_sha256": "dfc34a7b9d99e70897e14ffb8d0d85d9dbcdc734c163d4b57650d3d2f2cb6137",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        11183,
+        6
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        11183,
+        6
+      ],
+      "source_anomalies": 260,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-optdigits",
+      "paper_name": "optdigits (mat)",
+      "format": "mat",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "source": {
+        "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/optdigits.mat",
+        "filename": "optdigits.mat",
+        "sha256": "30c664cd6f3740a173277a27cd1028d471b06f0835a9902c9712749cec58c1c4"
+      },
+      "shape": [
+        5216,
+        64
+      ],
+      "anomalies": 150,
+      "anomaly_fraction": 0.028757668711656442,
+      "content_sha256": "f5ff486fb70701b6bb5c4ef7d5d49d48821c185567b0a204dde1c2ec296cc916",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        5216,
+        64
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        5216,
+        64
+      ],
+      "source_anomalies": 150,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-pima",
+      "paper_name": "pima (mat)",
+      "format": "mat",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "source": {
+        "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/pima.mat",
+        "filename": "pima.mat",
+        "sha256": "b6a5be8d548b9293d6958beceb1c77055591714d25d40d957eba87808456468f"
+      },
+      "shape": [
+        768,
+        8
+      ],
+      "anomalies": 268,
+      "anomaly_fraction": 0.3489583333333333,
+      "content_sha256": "55928eb2792638bd6f17397b96778513d3187e013f933b8910cd12ef11f49385",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        768,
+        8
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        768,
+        8
+      ],
+      "source_anomalies": 268,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-satellite",
+      "paper_name": "satellite (mat)",
+      "format": "mat",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "source": {
+        "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/satellite.mat",
+        "filename": "satellite.mat",
+        "sha256": "6feac3112b9c14e1c3e60afc437f2f3d29dc1000119c9f950c628078778d6aa0"
+      },
+      "shape": [
+        6435,
+        36
+      ],
+      "anomalies": 2036,
+      "anomaly_fraction": 0.3163947163947164,
+      "content_sha256": "20e428019f7d61f151bbb3b69d6dd8cc3c65bd0a2bb0e1c6519b0f045cea8170",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        6435,
+        36
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        6435,
+        36
+      ],
+      "source_anomalies": 2036,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-satimage-2",
+      "paper_name": "satimage-2 (mat)",
+      "format": "week1",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "base_name": "satimage-2",
+      "shape": [
+        5803,
+        36
+      ],
+      "anomalies": 71,
+      "anomaly_fraction": 0.0122350508357746,
+      "content_sha256": "911ea9ffb3335e6faaf3ced824e9c4bc5c0cd914d67040d3543e494dfaec4dd5",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        5803,
+        36
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        5803,
+        36
+      ],
+      "source_anomalies": 71,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-shuttle",
+      "paper_name": "shuttle (mat)",
+      "format": "mat",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "source": {
+        "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/shuttle.mat",
+        "filename": "shuttle.mat",
+        "sha256": "b6e396c92354d5dcf5036901e36dc58e2913f2d1a5e138c35a2bedf9c69db899"
+      },
+      "sampling": {
+        "max_rows": 10000,
+        "seed": 2026,
+        "method": "uniform source rows without replacement, before splits"
+      },
+      "shape": [
+        10000,
+        9
+      ],
+      "anomalies": 715,
+      "anomaly_fraction": 0.0715,
+      "content_sha256": "22bf964187fd41178714476cb19c8358fdd53d7bc45e27c5a568a89dc2fc83ea",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        10000,
+        9
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        49097,
+        9
+      ],
+      "source_anomalies": 3511,
+      "full_source_used": false
+    },
+    {
+      "id": "odds-speech",
+      "paper_name": "speech (mat)",
+      "format": "npz",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "source": {
+        "url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/36_speech.npz",
+        "filename": "speech.npz",
+        "sha256": "aa647e9e3af9b021fc991bdf091e02ec8724fa8e9d3e8edf5394a8e6fe840190"
+      },
+      "shape": [
+        3686,
+        400
+      ],
+      "anomalies": 61,
+      "anomaly_fraction": 0.016549104720564298,
+      "content_sha256": "516a4eabf863a672166599b08d3735fce9da5eddb66d8caaf954e6755cc69511",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        3686,
+        400
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        3686,
+        400
+      ],
+      "source_anomalies": 61,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-wbc",
+      "paper_name": "wbc (mat)",
+      "format": "mat",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files; SIZE MISMATCH with printed Table I, explicit variant retained under its own name",
+      "source": {
+        "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/wbc.mat",
+        "filename": "wbc.mat",
+        "sha256": "afe6b26953cc196b9a480318c903e0edef22529c2f61bd02082438c6e70630a7"
+      },
+      "shape": [
+        378,
+        30
+      ],
+      "anomalies": 21,
+      "anomaly_fraction": 0.05555555555555555,
+      "content_sha256": "6378d2f2488de9e408bb5615d56b4954c59df2a3b7ea999dae63706a5c6a048a",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        278,
+        30
+      ],
+      "shape_matches_printed": false,
+      "source_shape": [
+        378,
+        30
+      ],
+      "source_anomalies": 21,
+      "full_source_used": true
+    },
+    {
+      "id": "odds-wine",
+      "paper_name": "wine (mat)",
+      "format": "npz",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "ODDS mirror; not asserted byte-identical to author files",
+      "source": {
+        "url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/45_wine.npz",
+        "filename": "wine.npz",
+        "sha256": "d5ad8965d92cc57122fe1e6572bb301adbaf795b3e166d187ae00a704d8f6e20"
+      },
+      "shape": [
+        129,
+        13
+      ],
+      "anomalies": 10,
+      "anomaly_fraction": 0.07751937984496124,
+      "content_sha256": "1c09d665dd056920433fe036b32a43c8ffd860b5837aebcbec2c278e2ceb0071",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        129,
+        13
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        129,
+        13
+      ],
+      "source_anomalies": 10,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-arrhythmia",
+      "paper_name": "Arrhythmia (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/semantic.tar.gz",
+        "filename": "semantic.tar.gz",
+        "sha256": "e77ad3d37baeb1e4025497496e2183d3d00c6ea2d1e603b2d388894b490fa71a"
+      },
+      "member": "semantic/Arrhythmia/Arrhythmia_withoutdupl_norm_46.arff",
+      "member_sha256": "3b84992b01381f80cb7281f5f2dafa27950402ac91e71f62d7ceca413d97fc20",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        450,
+        259
+      ],
+      "anomalies": 206,
+      "anomaly_fraction": 0.4577777777777778,
+      "content_sha256": "867680daed73df051c147d70c3e4a065890c6046de88bec4c94b719f1b4bdcdc",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        450,
+        259
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        450,
+        259
+      ],
+      "source_anomalies": 206,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-cardiotocography",
+      "paper_name": "Cardiotocography (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/semantic.tar.gz",
+        "filename": "semantic.tar.gz",
+        "sha256": "e77ad3d37baeb1e4025497496e2183d3d00c6ea2d1e603b2d388894b490fa71a"
+      },
+      "member": "semantic/Cardiotocography/Cardiotocography_withoutdupl_norm_22.arff",
+      "member_sha256": "3f65ec6effb23752b783a94972b1c5afcf228da77227068b029f27167fba7297",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        2114,
+        21
+      ],
+      "anomalies": 466,
+      "anomaly_fraction": 0.22043519394512773,
+      "content_sha256": "f4afcfce8e7064d552c967542aacdf0cdac7e288302a6bb788ccdb7cbddcea6e",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        2114,
+        21
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        2114,
+        21
+      ],
+      "source_anomalies": 466,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-heartdisease",
+      "paper_name": "HeartDisease (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/semantic.tar.gz",
+        "filename": "semantic.tar.gz",
+        "sha256": "e77ad3d37baeb1e4025497496e2183d3d00c6ea2d1e603b2d388894b490fa71a"
+      },
+      "member": "semantic/HeartDisease/HeartDisease_withoutdupl_norm_44.arff",
+      "member_sha256": "73c768bb62b85399223c9863380ff7b7a19da446cdfb1eee7e50544431cdbd90",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        270,
+        13
+      ],
+      "anomalies": 120,
+      "anomaly_fraction": 0.4444444444444444,
+      "content_sha256": "964cd41ba0ac294603e602104ca34e672a8a9f9bf7f34beac3e818fe2c43b4c8",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        270,
+        13
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        270,
+        13
+      ],
+      "source_anomalies": 120,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-hepatitis",
+      "paper_name": "Hepatitis (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/semantic.tar.gz",
+        "filename": "semantic.tar.gz",
+        "sha256": "e77ad3d37baeb1e4025497496e2183d3d00c6ea2d1e603b2d388894b490fa71a"
+      },
+      "member": "semantic/Hepatitis/Hepatitis_withoutdupl_norm_16.arff",
+      "member_sha256": "740de74649c02923c374829660161f93e3358a00600f0f174bd40403d175ee20",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        80,
+        19
+      ],
+      "anomalies": 13,
+      "anomaly_fraction": 0.1625,
+      "content_sha256": "0de86d92ecede6ca611a1a7a1606e6466b1ac13c47b605818193260fd75d5a5b",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        80,
+        19
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        80,
+        19
+      ],
+      "source_anomalies": 13,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-internetads",
+      "paper_name": "InternetAds (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/semantic.tar.gz",
+        "filename": "semantic.tar.gz",
+        "sha256": "e77ad3d37baeb1e4025497496e2183d3d00c6ea2d1e603b2d388894b490fa71a"
+      },
+      "member": "semantic/InternetAds/InternetAds_withoutdupl_norm_19.arff",
+      "member_sha256": "6edffb37c4ffbfb084ee43b8759f7e65b138624a15b4ccf9d97c0de6275600be",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        1966,
+        1555
+      ],
+      "anomalies": 368,
+      "anomaly_fraction": 0.1871820956256358,
+      "content_sha256": "60d47af1fd4dd328632465dbdc6f22e585715ced3c32662a1ea70bf3893a6b01",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        1966,
+        1555
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        1966,
+        1555
+      ],
+      "source_anomalies": 368,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-pima",
+      "paper_name": "Pima (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/semantic.tar.gz",
+        "filename": "semantic.tar.gz",
+        "sha256": "e77ad3d37baeb1e4025497496e2183d3d00c6ea2d1e603b2d388894b490fa71a"
+      },
+      "member": "semantic/Pima/Pima_withoutdupl_norm_35.arff",
+      "member_sha256": "f80fc94f318ebe7427af36b7c79b9c7a0705639124a49a1d704273454a35b742",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        768,
+        8
+      ],
+      "anomalies": 268,
+      "anomaly_fraction": 0.3489583333333333,
+      "content_sha256": "c929bdefd1497f113c9660f9daec184ec3bbcb4db4f876e2d2222d5ecc5ffc47",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        768,
+        8
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        768,
+        8
+      ],
+      "source_anomalies": 268,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-spambase",
+      "paper_name": "SpamBase (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/semantic.tar.gz",
+        "filename": "semantic.tar.gz",
+        "sha256": "e77ad3d37baeb1e4025497496e2183d3d00c6ea2d1e603b2d388894b490fa71a"
+      },
+      "member": "semantic/SpamBase/SpamBase_withoutdupl_norm_40.arff",
+      "member_sha256": "6a55b86858a2c3ab193fbcb3cf3bc01e386a85e0bbc0759c44fefb35ba0c008e",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        4207,
+        57
+      ],
+      "anomalies": 1679,
+      "anomaly_fraction": 0.39909674352270025,
+      "content_sha256": "d9333fe7c8a085eeda9e970b0843e01f86479ec25105e7ecf89d8e96703ba80c",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        4207,
+        57
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        4207,
+        57
+      ],
+      "source_anomalies": 1679,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-stamps",
+      "paper_name": "Stamps (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/semantic.tar.gz",
+        "filename": "semantic.tar.gz",
+        "sha256": "e77ad3d37baeb1e4025497496e2183d3d00c6ea2d1e603b2d388894b490fa71a"
+      },
+      "member": "semantic/Stamps/Stamps_withoutdupl_norm_09.arff",
+      "member_sha256": "2269a35bd07e71d04d0d6dad537b4917adee26d8e62eed25aeb3404db06b4c38",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        340,
+        9
+      ],
+      "anomalies": 31,
+      "anomaly_fraction": 0.09117647058823529,
+      "content_sha256": "a3c9eea2df16921f17cc05c885c9d35b7e50b99eacff0950c698260f361ab537",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        340,
+        9
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        340,
+        9
+      ],
+      "source_anomalies": 31,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-ionosphere",
+      "paper_name": "Ionosphere (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/literature.tar.gz",
+        "filename": "literature.tar.gz",
+        "sha256": "42a69b719f846bc03e4a6a0e5776969d4cd6b61a17675035c27753e7a6e0e256"
+      },
+      "member": "literature/Ionosphere/Ionosphere_withoutdupl_norm.arff",
+      "member_sha256": "5b7147b67a2df881fd177fbad317c4e8a90bc0b2dd16168f65d203f5534d030d",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction; SIZE MISMATCH with printed Table I, explicit variant retained under its own name",
+      "shape": [
+        351,
+        32
+      ],
+      "anomalies": 126,
+      "anomaly_fraction": 0.358974358974359,
+      "content_sha256": "dc832bf3d1cb3b7eee102e1572a87ec77fb7e0af6306df8645e2f62058e3787a",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        768,
+        8
+      ],
+      "shape_matches_printed": false,
+      "source_shape": [
+        351,
+        32
+      ],
+      "source_anomalies": 126,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-kddcup99",
+      "paper_name": "KDDCup99 (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/literature.tar.gz",
+        "filename": "literature.tar.gz",
+        "sha256": "42a69b719f846bc03e4a6a0e5776969d4cd6b61a17675035c27753e7a6e0e256"
+      },
+      "member": "literature/KDDCup99/KDDCup99_withoutdupl_norm_idf.arff",
+      "member_sha256": "a9322e478f5e5fefd730c5a75862973f7d284a6dfa59f60066194a23c214c298",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction; SIZE MISMATCH with printed Table I, explicit variant retained under its own name",
+      "shape": [
+        48113,
+        40
+      ],
+      "anomalies": 200,
+      "anomaly_fraction": 0.004156880676740174,
+      "content_sha256": "563efc58dd64962f95de3e477a0df4e89445c74316a8f9e4aa97541f00d02afe",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        4207,
+        57
+      ],
+      "shape_matches_printed": false,
+      "source_shape": [
+        48113,
+        40
+      ],
+      "source_anomalies": 200,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-lymphography",
+      "paper_name": "Lymphography (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/literature.tar.gz",
+        "filename": "literature.tar.gz",
+        "sha256": "42a69b719f846bc03e4a6a0e5776969d4cd6b61a17675035c27753e7a6e0e256"
+      },
+      "member": "literature/Lymphography/Lymphography_withoutdupl_norm_idf.arff",
+      "member_sha256": "a92278ca9cf8413a37bd8651bcb5ce3f5bbdcb849595603370d8758815f5e045",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        148,
+        18
+      ],
+      "anomalies": 6,
+      "anomaly_fraction": 0.04054054054054054,
+      "content_sha256": "21a3c26f28abd99d04613f880210744f1705cce4c28b598d58a53f9b8f8ab737",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        148,
+        18
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        148,
+        18
+      ],
+      "source_anomalies": 6,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-shuttle",
+      "paper_name": "Shuttle (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/literature.tar.gz",
+        "filename": "literature.tar.gz",
+        "sha256": "42a69b719f846bc03e4a6a0e5776969d4cd6b61a17675035c27753e7a6e0e256"
+      },
+      "member": "literature/Shuttle/Shuttle_withoutdupl_norm_v01.arff",
+      "member_sha256": "7daa8cfdb8ba96d5fe39a3544634c95e3ec523f19b09d0d3733204a812394fa2",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction; SIZE MISMATCH with printed Table I, explicit variant retained under its own name",
+      "sampling": {
+        "max_rows": 10000,
+        "seed": 2026,
+        "method": "cap only if source exceeds limit; source v01 may be smaller"
+      },
+      "shape": [
+        1013,
+        9
+      ],
+      "anomalies": 13,
+      "anomaly_fraction": 0.012833168805528134,
+      "content_sha256": "cd2e5b93a76e64827e3b5fe49aefb49631b066fbc821982342b70f8a215b97eb",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        10000,
+        41
+      ],
+      "shape_matches_printed": false,
+      "source_shape": [
+        1013,
+        9
+      ],
+      "source_anomalies": 13,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-waveform",
+      "paper_name": "Waveform (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/literature.tar.gz",
+        "filename": "literature.tar.gz",
+        "sha256": "42a69b719f846bc03e4a6a0e5776969d4cd6b61a17675035c27753e7a6e0e256"
+      },
+      "member": "literature/Waveform/Waveform_withoutdupl_norm_v01.arff",
+      "member_sha256": "225abe4b65bf60b6625acbb1dd6096af29ec70b0e0c4983ffee10ff01be1361d",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        3443,
+        21
+      ],
+      "anomalies": 100,
+      "anomaly_fraction": 0.02904443799012489,
+      "content_sha256": "3e2c58ec773fcda8e98a654b958d58f242f07b337726df5ba59bcb9bb7fed243",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        3443,
+        21
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        3443,
+        21
+      ],
+      "source_anomalies": 100,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-wbc",
+      "paper_name": "WBC (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/literature.tar.gz",
+        "filename": "literature.tar.gz",
+        "sha256": "42a69b719f846bc03e4a6a0e5776969d4cd6b61a17675035c27753e7a6e0e256"
+      },
+      "member": "literature/WBC/WBC_withoutdupl_norm_v01.arff",
+      "member_sha256": "94657fca6329d6b616c2866a2bb1bf542acf594997ebab9e477bc6e987822379",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        223,
+        9
+      ],
+      "anomalies": 10,
+      "anomaly_fraction": 0.04484304932735426,
+      "content_sha256": "d0d3291fb647b8f509ef82167c9e7c0c11eb9a14b510b39800a48bbd6ad05365",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        223,
+        9
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        223,
+        9
+      ],
+      "source_anomalies": 10,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-wdbc",
+      "paper_name": "WDBC (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/literature.tar.gz",
+        "filename": "literature.tar.gz",
+        "sha256": "42a69b719f846bc03e4a6a0e5776969d4cd6b61a17675035c27753e7a6e0e256"
+      },
+      "member": "literature/WDBC/WDBC_withoutdupl_norm_v01.arff",
+      "member_sha256": "0086538e6b3a8d763cfd8947dd58abde4ec3f2fa0a96441b8e41bb76b722b23c",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        367,
+        30
+      ],
+      "anomalies": 10,
+      "anomaly_fraction": 0.027247956403269755,
+      "content_sha256": "5f9f6958cbc7bae487a235e9ecf0859cff5032dcebb1e0c4ea328e8e5fa20717",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        367,
+        30
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        367,
+        30
+      ],
+      "source_anomalies": 10,
+      "full_source_used": true
+    },
+    {
+      "id": "dami-wpbc",
+      "paper_name": "WPBC (arff)",
+      "format": "arff_tar",
+      "source": {
+        "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/literature.tar.gz",
+        "filename": "literature.tar.gz",
+        "sha256": "42a69b719f846bc03e4a6a0e5776969d4cd6b61a17675035c27753e7a6e0e256"
+      },
+      "member": "literature/WPBC/WPBC_withoutdupl_norm.arff",
+      "member_sha256": "34f6184fcb8caaedd8ea0b472f9d18042cc3604208210ec15f5427a302125f0a",
+      "license": "not independently verified for this artifact",
+      "mapping_note": "Published normalized/no-duplicate DAMI version; external normalization precedes this project; not exact paper reproduction",
+      "shape": [
+        198,
+        33
+      ],
+      "anomalies": 47,
+      "anomaly_fraction": 0.23737373737373738,
+      "content_sha256": "ddd5cdba842a73844330d8bf5c55a644db06d338911e8e59123bb3b239cd18aa",
+      "label_semantics": {
+        "0": "source inlier",
+        "1": "source outlier"
+      },
+      "missing_values": 0,
+      "paper_shape_as_printed": [
+        198,
+        33
+      ],
+      "shape_matches_printed": true,
+      "source_shape": [
+        198,
+        33
+      ],
+      "source_anomalies": 47,
+      "full_source_used": true
+    }
+  ],
+  "manifest_fixed_before_benchmark_utc": "2026-11-17T11:49:39.021807+00:00"
+}

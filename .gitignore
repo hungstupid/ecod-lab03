@@ -15,6 +15,7 @@ dist/
 
 # Môi trường ảo
 .venv/
+/.venv-*/
 venv/
 env/
 ENV/

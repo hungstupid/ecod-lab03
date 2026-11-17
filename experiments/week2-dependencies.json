@@ -1,0 +1,145 @@
+{
+  "base_revision": "0045bfd392ee0d66c705da77e8819ccf5cd45b33",
+  "files": [
+    {
+      "path": "docs/evaluation.md",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "51ad7dbbfc9e71c5f977b48271e59fabb4ea126a78c24e34cef3a272db719aeb"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/README.md",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "b201bd4e1a42b371aebb03933ec160977fb0b772b33b664ab56342ebf599e701"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/__init__.py",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "a844b1dc8bd5a7def6786f9e0d5ead18344d39d5028a9aa3fef239c04c8426bf"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/artifacts.py",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "6a5ae80f961b3d00bfa217f9d2f19dc81c63cf37b3abf8149f970723d1c907f4"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/explanations.py",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "d7668435fae3484ca96c086dd5d205e19d0f2521a757cd299c2f01559561aa49"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/hung_artifacts.py",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "286aa3d1a63ccc74ec75c2fae760bfae477a8e4ed04c5be266698921bfd06fba"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/metrics.py",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "6ea6a0b7e116544254508cb98a0d3a0bc4d29fdbb03d73bfa12aa033840eb964"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/report.py",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "62a78bde1991aadde566f16ca30f18d176b0ab980e4500c7ad5c8e6fe8b4030e"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/reproduction_handoff.py",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "b032739e92255a2b9a8a579fa2f87e80bd9e7383bd451733ced713f0a852203b"
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "5c5b2fc5ec7e8a036f65027365ee8d621bfc64a3a2bfe2593c2d11d681409901"
+    },
+    {
+      "path": "tests/test_reproduction_handoff.py",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "0924472141ef658106b9845929f1fee760e88ef6d62a1f42c3fcb50be3796d3c"
+    },
+    {
+      "path": "docs/ecod-background-example.md",
+      "source_revision": "3b7534174d63b7f7efc7647cf0ac3f3ba397b7cc",
+      "sha256": "898d9bbf356a9490ad35a747f0af7cd2e6e94619b63f85086b19622aaf0ae190"
+    },
+    {
+      "path": "docs/ecod-background.md",
+      "source_revision": "3b7534174d63b7f7efc7647cf0ac3f3ba397b7cc",
+      "sha256": "c5f699fb2f8a9e751863102fd5921e6716443d4316fbc6cbeb4ba6c96c9e9fb2"
+    },
+    {
+      "path": "src/ecod_lab/models/ecod_background.py",
+      "source_revision": "3b7534174d63b7f7efc7647cf0ac3f3ba397b7cc",
+      "sha256": "c73b04405389f4e5a841d1f49a9ef09571cf9df3d810d07042d65486c28996e9"
+    },
+    {
+      "path": "tests/ecod_background_example.py",
+      "source_revision": "3b7534174d63b7f7efc7647cf0ac3f3ba397b7cc",
+      "sha256": "f3edefca69fcb1bfae0650cf5879a5c9fbf44687628c9f3287cbd6320962d5b9"
+    },
+    {
+      "path": "tests/test_ecod_background.py",
+      "source_revision": "3b7534174d63b7f7efc7647cf0ac3f3ba397b7cc",
+      "sha256": "144be53d54e84df83448e3d7e1688f3d40a8c1a00b265999a8abced929d31d14"
+    },
+    {
+      "path": "docs/issue11-control-handoff.md",
+      "source_revision": "c0cdfb642e8a26ffa0baf2bd5d97645040bc4b3b",
+      "sha256": "3b95805431b85db500b0d82fe9bd768e97b9bac777d0d609732dbcbe3b08df0c"
+    },
+    {
+      "path": "experiments/issue11-control-provenance.json",
+      "source_revision": "c0cdfb642e8a26ffa0baf2bd5d97645040bc4b3b",
+      "sha256": "642f098579770439ebb02de526ea8b8e09504f79c8f46997e7b83704fb1a7475"
+    },
+    {
+      "path": "experiments/issue11-control.json",
+      "source_revision": "c0cdfb642e8a26ffa0baf2bd5d97645040bc4b3b",
+      "sha256": "b1c56379cdd0ace17b200fc2b569a2cb98ea102619c211a630b209bf08fa6db5"
+    },
+    {
+      "path": "experiments/verify_issue11_control.py",
+      "source_revision": "c0cdfb642e8a26ffa0baf2bd5d97645040bc4b3b",
+      "sha256": "d9100d6a33e03ce2a30400d84a3b0ad176f863a4f2f7e6091fe13ee1acb29a7c"
+    },
+    {
+      "path": "tests/test_issue11_verifier.py",
+      "source_revision": "c0cdfb642e8a26ffa0baf2bd5d97645040bc4b3b",
+      "sha256": "ce4ecbfed13dfcc911782f12c83de086a7362436d23ce9527d1ebb87fa4c22ab"
+    },
+    {
+      "path": "src/ecod_lab/models/__init__.py",
+      "source_revision": "3b7534174d63b7f7efc7647cf0ac3f3ba397b7cc",
+      "sha256": "ec785d66361e769f395837dca7ebc218d25756d500d9c91c0ff69de1a3065aae"
+    },
+    {
+      "path": "reports/sources/README.md",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "c50ac1d3d36055615d59bf01a5abe427bc99ddeec3937eee10b9a5914c935860"
+    },
+    {
+      "path": "reports/sources/data-hung.md",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "c27d83de64ce6a9e98e6349931737859a2abe6aa1827ad2a7948aed3ce969f53"
+    },
+    {
+      "path": "reports/sources/experimental-setup-hung.md",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "4fe7e215c2a392f6b8a7f3da3d8947523a933467e6d2bb92bc64f6c8e2f1105c"
+    },
+    {
+      "path": "reports/sources/reproduction-table4-SHA256SUMS",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "2590849cc89265c2ce546dadcc5c0aa8f6d633616d08aa8cacc1c2a3814b49f1"
+    },
+    {
+      "path": "reports/sources/reproduction-table4-khanghy.md",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "8373d6e86b290454e8d2aad0fb1553021312ffd287bc366819945d182638ca1d"
+    },
+    {
+      "path": "reports/sources/reproduction-table4-trials.csv",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "7598532459e2a3d073c800beb407ff376208581d933e0463c4046d4b4c81648a"
+    }
+  ]
+}
