@@ -1,0 +1,28 @@
+{
+  "sklearn_version": "1.9.1",
+  "method": "Unfitted constructors from installed pinned library; default parameters supplement the requested/effective parameters recorded per run, not additional benchmark results",
+  "LOF_defaults": {
+    "algorithm": "auto",
+    "contamination": "auto",
+    "leaf_size": 30,
+    "metric": "minkowski",
+    "metric_params": null,
+    "n_jobs": null,
+    "n_neighbors": 20,
+    "novelty": true,
+    "p": 2
+  },
+  "IForest_defaults_seed0": {
+    "bootstrap": false,
+    "contamination": "auto",
+    "max_features": 1.0,
+    "max_samples": "auto",
+    "n_estimators": 100,
+    "n_jobs": null,
+    "random_state": 0,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "random_state_rule": "IForest uses run seed 0..4; LOF/HBOS deterministic; no leaf_size tuning",
+  "observed_n_neighbors_rule": "actual n_neighbors_used is stored in each run.json"
+}

@@ -2,6 +2,8 @@
 
 Đồ án Machine Learning Lab 03 về ECOD. Bản tích hợp tuần 2 của Hưng (issue #12) đã có ECODPaper, đối chứng tỷ lệ A-only, ECODBackground, baseline và validation thật: **210/210 lượt bộ 6, 900/900 lượt bộ 30**, đã kiểm lại từ raw scores. **Chưa chấm test dự trữ**, đang chờ xác nhận lock của nhóm. Xem [cài/chạy và bàn giao tuần 2](docs/week2-handoff.md), [Experimental Setup](reports/week2/experimental-setup.md) và [artifacts](reports/week2/artifacts.md). Tài liệu/kết quả tuần 1 được giữ làm lịch sử.
 
+Snapshot tuần 2 hiện hành là **v2**, đã tích hợp sửa LF/CRLF của Hy (`5ffedd6`). [Đối chiếu nghiệm thu](reports/week2/acceptance.md) ghi rõ phần đã kiểm, Windows chưa chạy và final test còn BLOCKED; lock v1 giữ làm lịch sử.
+
 ## Tài liệu tham khảo
 
 - Paper: [ECOD](https://arxiv.org/abs/2201.00382).

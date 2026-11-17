@@ -1,6 +1,6 @@
 # Validation — extended30
 
-Nguồn: `week2-extended30-final`; 900/900 lượt, lỗi 0; chưa chấm test. Mean ± sample SD trên các seed, mỗi dataset riêng. Số bên dưới sinh từ raw scores đã đối chiếu lại bằng API của Phúc.
+Nguồn: `week2-extended30-v2`; 900/900 lượt, lỗi 0; chưa chấm test. Mean ± sample SD trên các seed, mỗi dataset riêng. Số bên dưới sinh từ raw scores đã đối chiếu lại bằng API của Phúc.
 
 | Dataset | Model | AP | ROC-AUC |
 | --- | --- | --- | --- |

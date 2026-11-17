@@ -35,3 +35,7 @@ Kết quả bộ 6: background macro AP .597003/AUC .880451, ratio .599463/.8863
 [Lock](../../experiments/week2-lock.json) có code/config/data/splits/reference/fit rule và timestamp trước test. Refit lại 60% train cũ, tái tạo validation predictions/weights rồi mới chấm cùng test cố định; không refit train+validation. Mỗi actor Hưng/Khiêm/Hy/Phúc xác nhận SHA trước khi runner mở test. Hiện **0 lượt test** do thiếu xác nhận. Tham số/config không chọn lại dựa vào test. Khác môi trường/source cần validation/lock/xác nhận mới.
 
 Kết quả chính chạy trên Python 3.14.0/macOS arm64; venv sạch đã tái lập đúng mọi vector scores của 210 lượt bộ 6, max |delta|=0. Bộ 30 chính đã verify 900 lượt nhưng chưa rerun toàn bộ ở máy Phúc. Quyền repo của Phúc kiểm được là write; việc Phúc trực tiếp tải/chạy/approve còn chờ, không thay bằng xác nhận của Hưng.
+
+## Snapshot v2 và nghiệm thu
+
+Verifier Hy cập nhật tới `5ffedd6`; source hashes chuẩn LF, raw artifacts vẫn hash byte. Cả hai suite chạy mới sau đổi fingerprint, score/state của 1110 lượt khớp v1 tuyệt đối; không sửa số lịch sử. Venv mới + checkout CRLF: 98 tests, hand example và main6 210/210 PASS; extended30 verify read-only 900/900 PASS. Chưa chạy Windows và chưa có nghiệm thu Phúc. [Acceptance](acceptance.md) phân biệt điều kiện kỹ thuật đã đạt và phần con người/test còn pending.

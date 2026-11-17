@@ -142,6 +142,11 @@
       "path": "reports/sources/reproduction-table4-trials.csv",
       "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
       "sha256": "7598532459e2a3d073c800beb407ff376208581d933e0463c4046d4b4c81648a"
+    },
+    {
+      "path": ".gitattributes",
+      "source_revision": "2e9833ec29abee12637711f1f08ac207bf5c53c1",
+      "sha256": "ced447a891638bf2cc804146c15fd5b0d6f511be94c9d2369e4be0e6d8abf09e"
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "suite_comparisons": [
+    {
+      "old": "week2-main6-final",
+      "new": "week2-main6-v2",
+      "raw_score_runs_exactly_equal": 210,
+      "learned_state_runs_exactly_equal": 90,
+      "max_absolute_score_difference": 0.0
+    },
+    {
+      "old": "week2-extended30-final",
+      "new": "week2-extended30-v2",
+      "raw_score_runs_exactly_equal": 900,
+      "learned_state_runs_exactly_equal": 600,
+      "max_absolute_score_difference": 0.0
+    },
+    {
+      "old": "week2-main6-v2",
+      "new": "week2-main6-crlf-v2",
+      "raw_score_runs_exactly_equal": 210,
+      "learned_state_runs_exactly_equal": 90,
+      "max_absolute_score_difference": 0.0
+    }
+  ],
+  "prior_locked_manifests_and_proofs_unchanged": true
+}

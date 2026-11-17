@@ -8,12 +8,12 @@ Nhánh `feat/hung-week2-benchmarks` bắt đầu từ main `0045bfd392ee0d66c705
 
 - Phúc, PR #8, `2e9833ec29abee12637711f1f08ac207bf5c53c1`: evaluation/metrics và test liên quan; chỉ lấy nguồn báo cáo cần cho test, không làm lại toàn bộ IEEE.
 - Khiêm, PR #14, `3b7534174d63b7f7efc7647cf0ac3f3ba397b7cc`: ECODBackground, tài liệu, test và ví dụ độc lập.
-- Hy, PR #15, `c0cdfb642e8a26ffa0baf2bd5d97645040bc4b3b`: config/provenance/verifier issue #11 và test. Không gán kết quả 150 lượt lịch sử cho lần chạy mới.
+- Hy, PR #15, `5ffedd66e9cd8ead3733a4eaeb34189e72caa7a4`: verifier LF/CRLF và test mới; config/provenance vẫn từ `c0cdfb6` vì nội dung không đổi. Fixture test có chỉnh tích hợp nhỏ được attribution trong manifest. Không gán kết quả 150 lượt lịch sử cho lần chạy mới.
 - Hưng: tích hợp runner, manifest/loader 30 mục, đối chứng A-only/neutral nhỏ, thu trạng thái nhóm/trọng số, verification, lock/test guard và bàn giao.
 
 Không thay thuật toán ECODPaper/ECODBackground của đồng đội. Không push nhánh đồng đội, merge PR/main, đóng issue hoặc gửi comment/message GitHub. API validation tuần 1 vẫn giữ guard chưa chấm test; seed 5–9 dùng verifier tuần 2 riêng thay vì nới guard của reader tuần 1.
 
-Mã Python thực thi đúng commit `9ee5230e6b7b47cbd30e63385b6dae3f4472d5b7`, fingerprint `53bb9736474bb820ce727469d0ef5bb5e13b94ca1a0a503feb7bab42f11cd572`. Cờ dirty của run chính do có tài liệu bàn giao chưa commit; đã đối chiếu toàn bộ Python nguồn với blob commit, không thay hash để ép pass. Các commit tài liệu sau có cùng fingerprint. Kết quả ban đầu ở `32116c9` giữ riêng; sửa canonical path trên macOS rồi chạy lại toàn bộ hai suite vào thư mục mới, không ghi đè artifact cũ.
+Mã Python snapshot v2 ở commit `fa3afd44e80da8653782239bd52c6482fb044a6a`, fingerprint `48192f6166ab99285d56c4b4fa5848e730bf3119ab2f99c1a242c58489438d56`. Đổi verifier/provenance nên chạy mới cả 210/900 lượt, không gán hash mới cho artifact cũ. [Đối chiếu](../reports/week2/snapshot-equivalence.json) cho thấy 1110 vector scores và mọi learned state khớp v1 tuyệt đối. Run có thể ghi dirty khi đang bổ sung tài liệu/attributes; code hashes khớp blob commit. Các commit tài liệu sau có cùng fingerprint. V1 giữ nguyên ở commit `be5e25a`, release cũ và [lock lịch sử](../experiments/locks/week2-20261117-c2138010.json); `32116c9`/`9ee5230` vẫn là mốc lịch sử.
 
 ## Môi trường mới và chạy lại
 
@@ -42,19 +42,19 @@ PowerShell: tạo venv bằng `python -m venv .venv-week2`, dùng `& .\.venv-wee
 
 `prepare` tải/kiểm hash sáu bộ và sinh đúng splits tuần 1. Runner extended tải archive nguồn theo URL/checksum trong manifest; có thể mất thời gian khi tải DAMI lần đầu. Mỗi output phải là thư mục mới. Runner ghi summary từng fold để bàn giao từng phần; lượt lỗi vẫn có run.json/error. `verify` tính lại AP/AUC và **sinh lại** `per_run.csv`, `summary.csv`, `summary.json`, proof từ raw scores. Bảng gồm mean/sample SD theo seed mỗi dataset, macro của mean từng dataset, tăng/hòa/giảm; không nhập số tay hoặc gộp dòng nhiều bộ.
 
-Checkout + venv mới đã chạy 93 unittest, ví dụ tính tay kiểm mọi điểm trung gian và toàn bộ bộ 6: 210/210; đối chiếu 210 raw score vectors với bản chính, sai khác tuyệt đối lớn nhất 0. Bằng chứng ở [fresh-checkout.json](../reports/week2/fresh-checkout.json). Chưa có lượt chạy lại toàn bộ bộ 30 trong venv mới; bộ 30 chính đã qua verification 900/900. Không nhận là Phúc đã chạy/approve.
+Checkout + venv mới đã chạy 98 unittest ở cả nguồn LF và CRLF thực tế, ví dụ tính tay kiểm mọi điểm trung gian và toàn bộ bộ 6: 210/210; đối chiếu 210 raw score vectors với bản chính, sai khác tuyệt đối lớn nhất 0. Bằng chứng ở [fresh-checkout.json](../reports/week2/fresh-checkout.json). Cả 900 lượt v2 chính dùng venv mới; checkout CRLF đã verify read-only toàn bộ 900 lượt này, chưa fit thêm 900 lượt trong clone CRLF. Đây là kiểm thử line endings trên macOS, chưa chạy hệ điều hành Windows. Không nhận là Phúc đã chạy/approve.
 
 ## Khóa cấu hình và đường test riêng
 
-[week2-lock.json](../experiments/week2-lock.json) khóa code hashes, môi trường, run/config/expected matrix/data/splits manifests và proof; có thời điểm trước test. Suite được unpack tại đúng đường dẫn tương đối `results/week2-main6-final` và `results/week2-extended30-final`.
+[week2-lock.json](../experiments/week2-lock.json) khóa code hashes, môi trường, run/config/expected matrix/data/splits manifests và proof; có thời điểm trước test. Suite được unpack tại đúng đường dẫn tương đối `results/week2-main6-v2` và `results/week2-extended30-v2`.
 
 Lock hiện tại yêu cầu mỗi thành viên Hưng, Khiêm, Hy và Phúc xác nhận đúng SHA trong issue #12. Runner đọc tác giả comment thực từ GitHub; không nhận file tự khai làm xác nhận. Quy tắc cụ thể là body đúng `APPROVE TEST <lock_sha256>`. Hiện không có xác nhận; **lệnh test đã được thử và bị chặn trước tải/chấm test, không tạo thư mục test**. Hưng không tự đăng xác nhận thay nhóm.
 
 ```bash
 # Kiểm raw artifact đã khóa mà không sửa proof/timestamp:
-python -c 'from pathlib import Path; from experiments.week2 import verify; verify(Path("results/week2-main6-final"), Path("data"), persist=False); verify(Path("results/week2-extended30-final"), Path("data"), persist=False)'
+python -c 'from pathlib import Path; from experiments.week2 import verify; verify(Path("results/week2-main6-v2"), Path("data"), persist=False); verify(Path("results/week2-extended30-v2"), Path("data"), persist=False)'
 # Chỉ chạy sau khi đủ xác nhận live cho đúng lock (cần gh đã login):
-python experiments/week2.py test --lock experiments/week2-lock.json --output results/week2-test
+python experiments/week2.py test --lock experiments/week2-lock.json --output results/week2-test-v2
 ```
 
 Không chạy `verify` dạng CLI trên gói đã khóa: nó sinh proof mới và làm hash trong lock thay đổi. Với một lần chạy validation mới, tạo **lock mới**, không sửa đè lock cũ:
@@ -69,4 +69,20 @@ Lock mới phải được nhóm xác nhận SHA riêng. Sau đủ xác nhận v
 
 Xác nhận lock từ bốn thành viên; sau đó mới đánh giá test và bàn giao bảng test riêng. Phúc cần kiểm quyền đọc artifacts, chạy lại độc lập và review snapshot; nhóm cần nghiệm thu phối hợp. Các điều kiện này chưa được đánh dấu hoàn thành. Video thuộc tuần 3.
 
-SHA lock hiện tại: `c21380101d5c9dd64cbfec44eaa852760bc1e4bff1b28f96c3c0b1d9235f11de`.
+SHA lock hiện tại: `326a451fc42ce681a3a9d434297a3f070dcf8b29cb36c30c79d5bf08f2fc1aab`.
+
+## LF/CRLF, integrity và phối hợp merge
+
+Source hashes v2 dùng `sha256_source_lf_v1`: chỉ chuẩn hóa CRLF/CR→LF, không bỏ khoảng trắng, comment, token hay sửa nội dung khác. Hash archive/data/NPZ/config/proof vẫn là SHA-256 byte thật. Test chứng minh cùng nguồn LF/CRLF được nhận, đổi code/factory/hash bị từ chối. Verifier Hy giữ exact upstream blob; fixture test dùng canonical hash tương ứng. `.gitattributes` lấy nguyên bản từ PR #8 (`text=auto eol=lf`, PNG/PDF binary) để checkout `core.autocrlf=true` vẫn đúng. Đây không phải xác nhận chạy Windows.
+
+Pre-test refit hiện kiểm predictions validation và tất cả state được lưu: weights trái/phải, A/N, seed scores và group means trước truy cập test. Regression dùng dữ liệu tổng hợp riêng, không chấm tập held-out của benchmark. Approval guard vẫn yêu cầu đúng bốn tác giả GitHub cho chính xác SHA; không dùng xác nhận cũ cho v2.
+
+PR #16 sạch với main hiện tại. Kiểm merge-tree không sửa branch: PR #14 không conflict; khi ghép PR #15 cần giữ fixture canonical hash của Hưng; PR #8 còn conflict README/experiments/reports/tests docs tuần 1–2. Cần Phúc phối hợp giữ cả lịch sử tuần 1 và hướng dẫn tuần 2; không chọn toàn bộ ours/theirs hoặc overwrite IEEE. Không merge các nhánh này trong công việc hiện tại. Xem [bằng chứng review và nghiệm thu](../reports/week2/acceptance.md).
+
+Cách xác nhận: mỗi người tự đọc/review snapshot rồi đăng **một comment riêng bằng đúng tài khoản của mình** trên issue #12, body chính xác:
+
+```text
+APPROVE TEST 326a451fc42ce681a3a9d434297a3f070dcf8b29cb36c30c79d5bf08f2fc1aab
+```
+
+Hưng không đăng thay ai; đây là hướng dẫn, không phải xác nhận đã có.

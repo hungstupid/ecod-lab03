@@ -1,25 +1,29 @@
 {
-  "checkout": "/var/folders/vy/m8wm117x3ns8p50nhqp76cp00000gn/T/ecod-week2-clean-rb0kvv8y/repo",
-  "python": "/Users/nguyenduchung/ecod-lab3-hung-week2/.venv-replay/bin/python",
-  "tests": 93,
-  "hand_example": "PASS",
-  "full_main6_rerun": "210/210 PASS",
-  "revision": "9ee5230e6b7b47cbd30e63385b6dae3f4472d5b7",
-  "raw_score_runs_compared": 210,
-  "max_absolute_score_difference": 0.0,
-  "comparison_rtol": 1e-12,
-  "comparison_atol": 1e-12,
-  "fresh_verification": {
+  "checkout": "/private/var/folders/vy/m8wm117x3ns8p50nhqp76cp00000gn/T/ecod-week2-review-o33xfmus/repo",
+  "python": "/Users/nguyenduchung/ecod-lab3-hung-week2/.venv-review/bin/python",
+  "revision": "fa3afd44e80da8653782239bd52c6482fb044a6a",
+  "autocrlf_true_checkout_has_lf_sources": true,
+  "unit_tests_lf": {
+    "status": "PASS",
+    "count": 98
+  },
+  "unit_tests_physical_crlf": {
+    "status": "PASS",
+    "count": 98
+  },
+  "compileall": "PASS",
+  "pip_check": "PASS",
+  "hand_example_lf": "PASS: all intermediate and final values",
+  "hand_example_physical_crlf": "PASS: all intermediate and final values",
+  "main6_physical_crlf": {
     "expected": 210,
     "completed": 210,
-    "failed_or_missing": 0,
-    "errors": [],
-    "test_scored": false,
-    "code_fingerprint": "53bb9736474bb820ce727469d0ef5bb5e13b94ca1a0a503feb7bab42f11cd572",
-    "verification_utc": "2026-11-17T12:02:03.933749+00:00"
+    "failed_or_missing": 0
   },
-  "fresh_data_download": "PASS: all six raw downloads with TLS validation",
-  "fresh_split_content_matches": 30,
-  "ssl_certificate_file": "/etc/ssl/cert.pem",
-  "initial_download_failure": "Python.org installation did not locate CA roots; retried with verified OS CA bundle; TLS not disabled"
+  "extended30_verification_physical_crlf": {
+    "completed": 900,
+    "failed_or_missing": 0
+  },
+  "windows_os_execution": "SKIP: macOS host; physical CRLF and core.autocrlf=true checkout emulated",
+  "extended30_fresh_fits": "SKIP: no extra fit rerun in CRLF clone; new primary 900 fits used freshly installed venv"
 }

@@ -1,6 +1,6 @@
 # Validation — main6
 
-Nguồn: `week2-main6-final`; 210/210 lượt, lỗi 0; chưa chấm test. Mean ± sample SD trên các seed, mỗi dataset riêng. Số bên dưới sinh từ raw scores đã đối chiếu lại bằng API của Phúc.
+Nguồn: `week2-main6-v2`; 210/210 lượt, lỗi 0; chưa chấm test. Mean ± sample SD trên các seed, mỗi dataset riêng. Số bên dưới sinh từ raw scores đã đối chiếu lại bằng API của Phúc.
 
 | Dataset | Model | AP | ROC-AUC |
 | --- | --- | --- | --- |

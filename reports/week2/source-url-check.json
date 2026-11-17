@@ -1,0 +1,87 @@
+[
+  {
+    "url": "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/23_mammography.npz",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/36_speech.npz",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/45_wine.npz",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/4_breastw.npz",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/arrhythmia.mat",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/cardio.mat",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/ionosphere.mat",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/lympho.mat",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/optdigits.mat",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/pima.mat",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/satellite.mat",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/satimage-2.mat",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/shuttle.mat",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yzhao062/pyod/bd110115c680d29561dd7e05d8f4b7af4f3512f7/notebooks/data/wbc.mat",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/literature.tar.gz",
+    "status": 200,
+    "accessible": true
+  },
+  {
+    "url": "https://www.dbs.ifi.lmu.de/research/outlier-evaluation/input/semantic.tar.gz",
+    "status": 200,
+    "accessible": true
+  }
+]
