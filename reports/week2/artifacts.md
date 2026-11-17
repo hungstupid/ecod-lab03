@@ -1,6 +1,6 @@
 # Raw artifacts và nguồn chạy lại
 
-Repo `hungstupid/ecod-lab03` là private. Gói bàn giao ở draft release tag `hung-week2-validation-20261117`; dùng GitHub CLI đã login có quyền repo để truy cập:
+Repo `hungstupid/ecod-lab03` là private. Gói bàn giao ở [draft release](https://github.com/hungstupid/ecod-lab03/releases/tag/untagged-a141564dfc83291df536) tag `hung-week2-validation-20261117`; dùng GitHub CLI đã login có quyền repo để truy cập:
 
 ```bash
 gh release view hung-week2-validation-20261117 --repo hungstupid/ecod-lab03
@@ -29,3 +29,5 @@ tar -xzf handoff-week2/week2-extended30-final.tar.gz -C results
 Đọc/tái kiểm theo [hướng dẫn](../../docs/week2-handoff.md). Không gọi CLI `verify` làm mới proof của gói đã khóa; dùng `verify(..., persist=False)` như hướng dẫn. Gói mã nguồn/docs có thể có commit sau mã chạy benchmark nhưng fingerprint Python vẫn phải đúng lock.
 
 Phúc có quyền **write** đã kiểm qua GitHub API, đủ điều kiện xem draft release trong repo private. Kiểm tra tải và checksum bằng tài khoản Hưng chỉ chứng minh endpoint/asset hoạt động và quyền cấu hình; việc Phúc trực tiếp tải/chạy/review còn chờ xác nhận của Phúc. Không đưa token vào tài liệu hoặc URL.
+
+Đã tải lại cả sáu asset bằng `gh release download` và kiểm SHA256SUMS thành công; metadata/URL/checksum và thời điểm kiểm nằm trong `artifacts.json`.
