@@ -25,5 +25,14 @@
     "failed_or_missing": 0
   },
   "windows_os_execution": "SKIP: macOS host; physical CRLF and core.autocrlf=true checkout emulated",
-  "extended30_fresh_fits": "SKIP: no extra fit rerun in CRLF clone; new primary 900 fits used freshly installed venv"
+  "extended30_fresh_fits": "SKIP: no extra fit rerun in CRLF clone; new primary 900 fits used freshly installed venv",
+  "remote_private_checkout": {
+    "status": "PASS",
+    "checkout": "/private/var/folders/vy/m8wm117x3ns8p50nhqp76cp00000gn/T/ecod-v2-github-replay-s_x7qips/repo",
+    "source_archive_commit": "28e848b6940741366ce997537fd1de60f740edb7",
+    "core_autocrlf_true_all_sources_lf": true,
+    "all_source_hashes_match_lock": true,
+    "runner_help": "PASS",
+    "git_status": "clean"
+  }
 }

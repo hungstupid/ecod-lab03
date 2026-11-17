@@ -224,5 +224,6 @@
     "phuctran33"
   ],
   "lock_sha256": "326a451fc42ce681a3a9d434297a3f070dcf8b29cb36c30c79d5bf08f2fc1aab",
-  "merge_checked_commit": "085e06e53517681253ba02eb8294fca744bf3890"
+  "merge_checked_commit": "085e06e53517681253ba02eb8294fca744bf3890",
+  "approved_confirmers": []
 }

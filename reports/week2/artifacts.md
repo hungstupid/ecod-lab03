@@ -1,6 +1,6 @@
 # Raw artifacts và nguồn chạy lại
 
-Repo `hungstupid/ecod-lab03` là private. Gói bàn giao ở draft release v2 tag `hung-week2-validation-v2-20261117`; dùng GitHub CLI đã login có quyền repo để truy cập:
+Repo `hungstupid/ecod-lab03` là private. Gói bàn giao ở [draft release v2](https://github.com/hungstupid/ecod-lab03/releases/tag/untagged-923e0ffff5734bb41e24) tag `hung-week2-validation-v2-20261117`; dùng GitHub CLI đã login có quyền repo để truy cập:
 
 ```bash
 gh release view hung-week2-validation-v2-20261117 --repo hungstupid/ecod-lab03
@@ -33,3 +33,5 @@ Phúc có quyền **write** đã kiểm qua GitHub API, đủ điều kiện xem
 Đã tải lại cả sáu asset bằng `gh release download` và kiểm SHA256SUMS thành công; metadata/URL/checksum và thời điểm kiểm nằm trong `artifacts.json`.
 
 V1 vẫn ở [release cũ](https://github.com/hungstupid/ecod-lab03/releases/tag/untagged-a141564dfc83291df536) và commit `be5e25a`; chưa xóa/overwrite asset. V2 có lock/source khác, phải dùng đúng gói và xác nhận SHA v2.
+
+Source archive commit: `28e848b6940741366ce997537fd1de60f740edb7`; Python bên trong đã đối chiếu toàn bộ với lock. Archive là snapshot không kèm `.git`; runner ghi Git provenance nên chạy bằng checkout Git đúng commit này, không chạy trực tiếp từ tar chưa có metadata Git. Metadata/tài liệu cập nhật sau archive vẫn giữ cùng Python fingerprint.

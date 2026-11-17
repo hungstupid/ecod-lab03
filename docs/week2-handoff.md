@@ -19,6 +19,16 @@ Mã Python snapshot v2 ở commit `fa3afd44e80da8653782239bd52c6482fb044a6a`, fi
 
 Đã kiểm tra Python 3.14.0 trên macOS 14.6.1 arm64, venv cài mới từ PyPI, không dùng system-site-packages. Phiên bản đúng tại [requirements-week2.lock](../requirements-week2.lock): NumPy 2.3.5, SciPy 1.18.1, scikit-learn 1.9.1, Matplotlib 3.11.2, joblib 1.6.0, threadpoolctl 3.7.0; không cần PyOD cho các config này. Chưa kiểm chứng Windows hoặc Python khác.
 
+Checkout đúng snapshot source (cần GitHub CLI đã login có quyền repo, không dán token vào lệnh/chat):
+
+```bash
+gh repo clone hungstupid/ecod-lab03 ecod-week2-replay -- --branch feat/hung-week2-benchmarks
+cd ecod-week2-replay
+git checkout 28e848b6940741366ce997537fd1de60f740edb7
+```
+
+Source tar không kèm `.git`; các lệnh dưới chạy tại root Git checkout để runner ghi provenance đúng. Commit source archive có cùng Python fingerprint với nhánh Hưng hiện tại.
+
 Chạy tại root checkout, bash/zsh:
 
 ```bash

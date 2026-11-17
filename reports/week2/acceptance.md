@@ -9,7 +9,7 @@ Snapshot v2: validation Main6 210/210, Extended30 900/900, không lỗi/missing;
 | Không trộn protocol/backend hoặc gọi các tập liên quan là độc lập | PASS | Hai suite riêng, validation/test riêng, ghi backend thật; macro theo dataset; test cố định không độc lập; dữ liệu tên trùng/mismatch/cap công khai. |
 | Test sau khi khóa, không dùng để chọn phương án | BLOCKED | 0 final-test runs; thiếu bốn xác nhận đúng lock. Guard thực tế exit 2 trước tải/chấm test. |
 | Người kiểm tra chạy README trong môi trường mới | PENDING PHÚC | Agent đã cài venv mới, 98 tests cả LF/CRLF; main6 CRLF 210/210 và extended verify 900/900. Chưa thay cho người review chạy lại; Windows OS SKIP. |
-| Nguồn dữ liệu, source và artifacts có thể truy cập | PASS sau kiểm gói | 17 URL nguồn HEAD 200/TLS; cached raw checksum được kiểm mỗi lần load; draft release private tải lại/checksum, Phúc write. Quyền cấu hình không được gọi là Phúc đã tải/nghiệm thu. |
+| Nguồn dữ liệu, source và artifacts có thể truy cập | PASS | 17 URL nguồn HEAD 200/TLS; cached raw checksum được kiểm mỗi lần load; draft release private tải lại/checksum, Phúc write. Quyền cấu hình không được gọi là Phúc đã tải/nghiệm thu. |
 
 ## Thay đổi vừa làm
 

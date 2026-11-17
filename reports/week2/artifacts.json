@@ -7,19 +7,52 @@
   "test_status": "BLOCKED_missing_four_lock_confirmations",
   "packages": [
     {
-      "filename": "week2-main6-v2.tar.gz",
-      "bytes": 11858329,
-      "sha256": "a683b5b9dfbd2cc58f82089a7065b25e7253ddcbb4696405edf18232e4906e4c"
+      "filename": "SHA256SUMS",
+      "bytes": 448,
+      "sha256": "cfaab67415811baea64408d0b8ef5b53b23aed24111e41e4913d435b7ec091ba",
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-923e0ffff5734bb41e24/SHA256SUMS"
     },
     {
       "filename": "week2-extended30-v2.tar.gz",
       "bytes": 131494907,
-      "sha256": "2f4abe96bd023ad59f1fabf89c5826b0ea63d523f785db024a928f2f28f768c0"
+      "sha256": "2f4abe96bd023ad59f1fabf89c5826b0ea63d523f785db024a928f2f28f768c0",
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-923e0ffff5734bb41e24/week2-extended30-v2.tar.gz"
+    },
+    {
+      "filename": "week2-lock-v2.json",
+      "bytes": 4462,
+      "sha256": "f83d3f71c2a0b97527afde8eead9181bb685e89f88d6f85f997d8a1e5e593b04",
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-923e0ffff5734bb41e24/week2-lock-v2.json"
     },
     {
       "filename": "week2-main6-crlf-v2.tar.gz",
       "bytes": 11863783,
-      "sha256": "aff5ca769a72cfe394af25fcf3fc1304ed524be5f57c9a0e6846e9b5c24f72d7"
+      "sha256": "aff5ca769a72cfe394af25fcf3fc1304ed524be5f57c9a0e6846e9b5c24f72d7",
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-923e0ffff5734bb41e24/week2-main6-crlf-v2.tar.gz"
+    },
+    {
+      "filename": "week2-main6-v2.tar.gz",
+      "bytes": 11858329,
+      "sha256": "a683b5b9dfbd2cc58f82089a7065b25e7253ddcbb4696405edf18232e4906e4c",
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-923e0ffff5734bb41e24/week2-main6-v2.tar.gz"
+    },
+    {
+      "filename": "week2-source-v2.tar.gz",
+      "bytes": 308397,
+      "sha256": "b28cde75c83a0ca082419637e3f2da0b26bc2061a30683c8489897e97edfc8bf",
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-923e0ffff5734bb41e24/week2-source-v2.tar.gz"
     }
-  ]
+  ],
+  "release_url": "https://github.com/hungstupid/ecod-lab03/releases/tag/untagged-923e0ffff5734bb41e24",
+  "release_is_draft": true,
+  "source_archive_commit": "28e848b6940741366ce997537fd1de60f740edb7",
+  "access_checked_utc": "2026-11-17T14:39:47.603741+00:00",
+  "access_check": {
+    "download_actor": "hungstupid",
+    "all_six_assets_downloaded": true,
+    "all_package_sha256": "PASS",
+    "source_archive_python_hashes_match_lock": true,
+    "phuctran33_repository_permission": "write",
+    "phuctran33_download_or_acceptance_confirmed": false
+  }
 }
