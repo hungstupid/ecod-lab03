@@ -7,6 +7,7 @@ Issue #11 run matrix and the original runner artifacts. Never scores test.
 import argparse
 from collections import Counter
 import hashlib
+import importlib
 import inspect
 import json
 from pathlib import Path
@@ -41,6 +42,89 @@ def require(condition, message):
         raise AssertionError(message)
 
 
+def verify_model_provenance(
+    original,
+    expected_model,
+    manifest_entry,
+    repo_root,
+):
+    """Verify model metadata and the actual imported factory source."""
+    model_name = expected_model["name"]
+
+    recorded_model = original.get("model", {})
+
+    require(
+        recorded_model.get("name") == expected_model["name"],
+        f"{model_name}: recorded model name differs from trusted config",
+    )
+    require(
+        recorded_model.get("factory") == expected_model["factory"],
+        f"{model_name}: recorded factory differs from trusted config",
+    )
+    require(
+        recorded_model.get("parameters") == expected_model["parameters"],
+        f"{model_name}: recorded parameters differ from trusted config",
+    )
+
+    expected_factory = expected_model["factory"]
+
+    require(
+        manifest_entry.get("factory") == expected_factory,
+        f"{model_name}: manifest factory differs from trusted config",
+    )
+
+    recorded_hash = original.get("factory_source_sha256")
+    pinned_hash = manifest_entry.get("sha256")
+
+    require(
+        isinstance(recorded_hash, str)
+        and len(recorded_hash) == 64
+        and all(c in "0123456789abcdef" for c in recorded_hash),
+        f"{model_name}: missing or invalid factory_source_sha256",
+    )
+    require(
+        isinstance(pinned_hash, str)
+        and len(pinned_hash) == 64
+        and all(c in "0123456789abcdef" for c in pinned_hash),
+        f"{model_name}: missing or invalid pinned source hash",
+    )
+    require(
+        recorded_hash == pinned_hash,
+        f"{model_name}: artifact source hash differs from manifest",
+    )
+
+    try:
+        module_name, attribute_name = expected_factory.split(":", 1)
+        module = importlib.import_module(module_name)
+        factory = getattr(module, attribute_name)
+    except (ImportError, AttributeError, ValueError) as exc:
+        raise AssertionError(
+            f"{model_name}: cannot import factory {expected_factory}: {exc}"
+        ) from exc
+
+    require(callable(factory), f"{model_name}: factory is not callable")
+
+    actual_source = Path(inspect.getfile(factory)).resolve()
+    expected_source = (repo_root / manifest_entry["source"]).resolve()
+
+    require(
+        actual_source == expected_source,
+        f"{model_name}: imported source path mismatch: "
+        f"expected {expected_source}, got {actual_source}",
+    )
+    require(
+        actual_source.is_file(),
+        f"{model_name}: factory source file does not exist",
+    )
+
+    actual_hash = sha256_file(actual_source)
+
+    require(
+        actual_hash == pinned_hash,
+        f"{model_name}: imported source hash differs from pinned manifest",
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
@@ -59,13 +143,60 @@ def main():
     require(not args.output.exists(), f"Refusing to overwrite {args.output}")
     require(args.input.is_dir(), f"Input directory does not exist: {args.input}")
 
+    repo_root = Path(__file__).resolve().parents[1]
+
+    trusted_config_path = (
+        repo_root / "experiments" / "issue11-control.json"
+    )
+    manifest_path = (
+        repo_root / "experiments" / "issue11-control-provenance.json"
+    )
+
     config_path = args.input / "config.json"
     summary_path = args.input / "summary.json"
+
     require(config_path.is_file(), "Missing config.json")
     require(summary_path.is_file(), "Missing summary.json")
 
+    require(trusted_config_path.is_file(), "Missing trusted Issue #11 config")
+    require(manifest_path.is_file(), "Missing Issue #11 provenance manifest")
+
+    # Phải đọc config trước khi so sánh
     config = json.loads(config_path.read_text(encoding="utf-8"))
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
+
+    trusted_config = json.loads(
+        trusted_config_path.read_text(encoding="utf-8")
+    )
+    manifest = json.loads(
+        manifest_path.read_text(encoding="utf-8")
+    )
+
+    require(
+        config == trusted_config,
+        "Artifact config differs from trusted repository config",
+    )
+    require(
+        manifest.get("schema_version") == 1,
+        "Unexpected provenance manifest schema",
+    )
+
+    config_models = {
+        model["name"]: model
+        for model in trusted_config["models"]
+    }
+    manifest_models = manifest.get("models", {})
+
+    require(
+        set(manifest_models) == set(config_models),
+        "Provenance manifest model set differs from trusted config",
+    )
+
+    for name, model_config in config_models.items():
+        require(
+            manifest_models[name].get("factory") == model_config["factory"],
+            f"{name}: manifest factory differs from trusted config",
+        )
 
     require(config.get("schema_version") == 1, "Unexpected config schema")
     require(config.get("protocol") == "fixed_train_validation_only",
@@ -165,6 +296,18 @@ def main():
         dataset_name = original["dataset"]
         model_name = original["model"]["name"]
         seed = original["seed"]
+
+        require(
+            model_name in config_models,
+            f"Unexpected model in artifact: {model_name}",
+        )
+
+        verify_model_provenance(
+            original=original,
+            expected_model=config_models[model_name],
+            manifest_entry=manifest_models[model_name],
+            repo_root=repo_root,
+        )
 
         key = (dataset_name, seed, model_name)
         require(key in expected_paths, f"Unexpected artifact: {key}")
