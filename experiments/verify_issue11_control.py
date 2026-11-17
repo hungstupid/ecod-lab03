@@ -42,6 +42,13 @@ def require(condition, message):
         raise AssertionError(message)
 
 
+def sha256_source_file(path):
+    """Hash source content after normalizing line endings to LF."""
+    content = Path(path).read_bytes()
+    normalized = content.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(normalized).hexdigest()
+
+
 def verify_model_provenance(
     original,
     expected_model,
@@ -117,7 +124,7 @@ def verify_model_provenance(
         f"{model_name}: factory source file does not exist",
     )
 
-    actual_hash = sha256_file(actual_source)
+    actual_hash = sha256_source_file(actual_source)
 
     require(
         actual_hash == pinned_hash,

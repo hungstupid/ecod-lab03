@@ -1,10 +1,10 @@
-
 import copy
 import hashlib
 import importlib
 import inspect
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,6 +116,24 @@ class TestIssue11ModelProvenance(unittest.TestCase):
 
         with self.assertRaises(AssertionError):
             self.verify(original=original, manifest=manifest)
+
+    def test_source_hash_is_stable_across_lf_and_crlf(self):
+        from verify_issue11_control import sha256_source_file
+
+        source = b"class Example:\n    pass\n"
+        crlf_source = source.replace(b"\n", b"\r\n")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            lf_path = Path(temp_dir) / "source_lf.py"
+            crlf_path = Path(temp_dir) / "source_crlf.py"
+
+            lf_path.write_bytes(source)
+            crlf_path.write_bytes(crlf_source)
+
+            self.assertEqual(
+                sha256_source_file(lf_path),
+                sha256_source_file(crlf_path),
+            )
 
 
 if __name__ == "__main__":
