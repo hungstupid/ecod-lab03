@@ -18,14 +18,23 @@ scores đã lưu, tạo bảng mean ± sample SD/runtime, biểu đồ, 24 ví d
   phạm vi năm benchmark cộng AI4I, tên đầy đủ bốn tác giả và đơn vị HCMUS.
   Giữ attribution nguồn từng thành viên; đoạn tóm tắt mới cần Khiêm/Hy rà bản ghép.
 
-Validation: 40 tests checkout Phúc PASS, checksum và 25 nhóm/250 trial CSV
-được kiểm; PDF build thành công. Hưng đã xác nhận 56 tests tích hợp, 24 nhóm
-validation từ CSV 120 dòng và ví dụ AI4I ở review trước; không chạy lại
-benchmark 120/250 lượt trong cập nhật này.
+Đã tích hợp main `861f797` và xử lý conflict ở README gốc, experiments,
+reports, tests; giữ cả hướng dẫn runner Hưng, evaluation Phúc và model mới
+của Khiêm. Code/model/cấu hình tuần 1 và 74 file kết quả/nguồn/provenance
+được bảo vệ giữ nguyên hash so với `2e9833e`.
+
+Validation sau tích hợp: **78 unit tests PASS**, compileall đạt. Verifier
+kiểm lại 120 score artifacts đã lưu, 30 split hashes, preprocessing/backend,
+metrics/timing và 24 nhóm bảng; bảng tái sinh giống nguyên byte. 25 nhóm/250
+trial CSV reproduction và checksum kiểm lại đạt, CSV/LaTeX/provenance không đổi.
+PDF IEEE build lại từ source thành công, text không đổi, không overfull hay
+thiếu reference/citation. Không fit lại benchmark 120/250 lượt.
 
 Bằng chứng: `reports/reproduction-analysis.md`, `reports/reproduction-table4/provenance.json`,
-`docs/integration-check-hung-head.json`; source/PDF ở `reports/ieee/`.
+`docs/integration-check-hung-head.json`, `docs/pr8-main-integration-check.json`;
+source/PDF ở `reports/ieee/`.
 
-Còn chờ Hưng rà source/PDF/bảng cuối để approve, Khiêm/Hy và nhóm xác nhận
-nội dung ghép. Raw-score AUC audit riêng của Phúc vẫn là giới hạn đã công bố.
-Cải tiến/đối chứng theo mốc tuần 2; chưa chấm final test hoặc tự đóng issue #4.
+Hưng đã xác nhận phần tuần 1 tại `2e9833e` và issue #4 hoàn thành; còn review
+commit tích hợp main để approve PR #8. Raw-score AUC audit riêng của Phúc
+vẫn là giới hạn đã công bố. Phân tích cải tiến tuần 2 theo issue #13;
+các kết quả/PDF tuần 1 vẫn tách riêng và không chấm final test.

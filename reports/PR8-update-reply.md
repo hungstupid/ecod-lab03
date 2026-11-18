@@ -1,24 +1,21 @@
-@hungstupid Mình đã xử lý ba điểm review còn lại:
+@hungstupid Mình đã tích hợp main `861f797` vào nhánh PR #8 và xử lý đủ
+bốn file conflict: README gốc, experiments/README, reports/README, tests/README.
+Giữ hướng dẫn runner/data của Hưng, evaluation/bảng/IEEE và model mới từ main.
 
-1. Đồng bộ tài liệu, bảng, citation và provenance với PR #9 commit cuối
-   `018abb4` được Khiêm approve. Đã kiểm SHA-256 `trials.csv` và tính lại
-   mean/sample SD/delta từ 250 dòng: cả 25 nhóm khớp bảng Hy ở ba chữ số;
-   CSV sinh giữ cả số chưa làm tròn.
-2. PDF/phân tích/provenance phân biệt rõ: mình đã kiểm **bảng tổng hợp từ CSV**,
-   chưa tự kiểm **ROC-AUC từ raw score vectors**. Kết quả checker raw của Hy/Khiêm
-   được ghi là bằng chứng phía bàn giao/reviewer, không nhận là mình tự làm.
-   Đã ghi giới hạn LOF/Breastw: reproduction khác 9/10 trial, tối đa khoảng
-   0.00375 AUC; validation Hưng chạy lại khác 5/120 lượt. Chưa rõ nguyên nhân,
-   không quy thành lỗi thuật toán hay kết luận bảng sai; giữ nguyên kết quả gốc.
-3. Bổ sung đoạn ngắn trong IEEE về thực nghiệm gốc: 30 dataset, 11 baseline,
-   60% train/40% test, 10 trials, ROC-AUC/AP và phát hiện chính. Làm rõ phạm vi
-   năm benchmark cộng AI4I tổng hợp mới so paper, không nhận là tái hiện đủ 30 bộ.
+Kiểm tra sau tích hợp:
+- 78 unit tests PASS, compileall đạt.
+- 74 file code/config/bảng/hình/cases/nguồn/provenance tuần 1 giữ nguyên
+  SHA-256 so với `2e9833e`; runner/preprocessing giống bản `e651dea` đã kiểm.
+- Verifier kiểm lại 120 artifacts đã lưu: AP/AUC, nhãn/row IDs, 30 split hashes,
+  preprocessing train-only, backend/tham số và timing; bảng 24 nhóm tái sinh
+  giống nguyên byte bảng đã duyệt.
+- Checksum và 25 nhóm từ 250 dòng reproduction CSV đạt; CSV/LaTeX/provenance
+  tái sinh giống nguyên byte. Giữ giới hạn Phúc chưa kiểm AUC từ raw scores.
+- PDF IEEE build lại thành công từ source, 6 trang và text không đổi;
+  không overfull hay reference/citation chưa giải quyết.
 
-Source và PDF đã cập nhật. 40 tests checkout mình PASS (thêm kiểm CSV);
-không mở rộng benchmark hoặc chạy lại 120/250 lượt Hưng/Khiêm đã kiểm đạt.
-Phần backend docs giữ bản đã sửa đúng.
+Bằng chứng: `docs/pr8-main-integration-check.json`.
+Không fit lại benchmark 120/250 lượt hoặc chấm final test. Phần phân tích
+cải tiến tuần 2 tiếp tục riêng theo issue #13.
 
-Nhờ Hưng rà source/PDF/bảng lần cuối để approve #8.
-@TTKhiem @nguyenkhanghy nhờ hai bạn rà thêm đoạn tóm tắt thực nghiệm gốc và
-phần ghép tương ứng trước khi nhóm chốt báo cáo. Hiện còn chờ xác nhận bản ghép;
-raw-score audit riêng của Phúc vẫn là giới hạn công bố, không còn thiếu trial CSV.
+Nhờ Hưng review commit tích hợp mới trên PR này để approve và merge #8 nhé.

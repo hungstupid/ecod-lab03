@@ -10,6 +10,12 @@ Kết quả ở `reports/demo-validation` là minh họa tổng hợp riêng; te
 Đã ghép [đánh giá tương đương Bảng 4 của Khang Hy](reports/reproduction-analysis.md)
 thành mục riêng, giữ rõ khác biệt protocol và nguồn của số liệu.
 
+Runner, dữ liệu và preprocessing của Hưng đã có trong bản tích hợp này.
+Xem [bằng chứng Hưng](docs/validation-check.json), [cài/chạy](experiments/README.md),
+[nguồn dữ liệu](data/README.md) và [Experimental Setup](reports/experimental-setup.md).
+`ECODBackground` từ main thuộc tuần 2; các bảng/PDF tuần 1 dưới đây vẫn chỉ
+đánh giá bản gốc và baseline, không phải kết quả của cải tiến.
+
 ## Tài liệu tham khảo
 
 - Paper nghiên cứu: [ECOD 2022, arXiv v3](https://arxiv.org/abs/2201.00382v3).
@@ -46,9 +52,9 @@ Người 3 chuẩn bị Breastw, Cardio, Mammography, Satimage-2, Ionosphere và
 ghi nguồn/checksum và danh sách ID chia tập. Test 20% cố định seed 2026;
 80% còn lại chia train/validation 3:1 với seed 0–4; tiền xử lý chỉ học từ train.
 AI4I dùng 5 thông số vận hành, nhãn Machine failure, bỏ ID/cột nguyên nhân hỏng.
-Loader/runner ở PR #6, HEAD `e651dea`, chưa merge vào main tại thời điểm cập nhật.
-Lần kiểm chứng mới dùng detached worktree ngoài workspace; nhánh Hưng không bị
-sửa. Native runner đã có backend thực, effective parameters, train95 và feature
+Loader/runner PR #6 đã merge vào main; bản tích hợp hiện có cả runner và
+metrics của Phúc. Bằng chứng tuần 1 giữ nguyên revision runner `e651dea` đã
+kiểm chứng; lần kiểm trước dùng detached worktree ngoài workspace. Native runner đã có backend thực, effective parameters, train95 và feature
 names; không còn cần patch. `experiments/validation.json` là cấu hình chung,
 có cùng nội dung với HEAD Hưng. Xem [cách tái lập tích hợp](docs/hung-integration.md).
 
@@ -81,11 +87,16 @@ Xem `reports/validation/summary.md` để đọc bảng AP/AUC/thời gian, bi�
 | [results/](results/README.md) | Hướng dẫn lưu kết quả chạy |
 | [reports/](reports/README.md) | Báo cáo và hình minh họa |
 | [docs/](docs/README.md) | Ghi chú lý thuyết và phương pháp |
-| [tests/](tests/README.md) | Kiểm tra công thức, chiều điểm, metric và tổng hợp |
+| [tests/](tests/README.md) | Kiểm tra công thức, dữ liệu/chia tập, runner, metric và tổng hợp |
 
 `src` chứa package `ecod_lab`; chạy qua `PYTHONPATH=src`. `requirements.txt`
 khai báo khoảng phiên bản tương thích, chưa phải lockfile. Metadata từng lượt
 lưu phiên bản thực tế; môi trường đã kiểm tra của Người 4 nằm trong tài liệu bàn giao.
+Cấu hình chung dùng HBOS NumPy (`use_pyod=false`), lưu backend thực sau fit
+và gọi `ecod_lab.evaluation:ranking_metrics`. Nếu không import được metrics,
+runner lưu `scores_only` và exit 2, không nhận là lượt hoàn chỉnh.
+Nguồn có vector X trùng và một nhóm Mammography khác nhãn; giữ nguyên
+nguồn/nhãn và ghi giới hạn trong phân tích, không tự sửa dữ liệu.
 
 ## Phân công tuần 1 và issue bàn giao
 
@@ -123,5 +134,9 @@ reviewer Hưng (`@hungstupid`). Bản cập nhật đã nhận phần đánh gi�
 PR #9 của Khang Hy tại `018abb4`: đã kiểm checksum và tổng hợp 25 nhóm từ
 250 dòng `trials.csv`; chưa tự kiểm AUC từ raw scores. Xem
 [phân tích và giới hạn LOF/Breastw](reports/reproduction-analysis.md).
-Còn chờ Hưng/nhóm rà bản báo cáo tích hợp. Chưa có tuyên bố hiệu quả cải tiến; tuần này
-chưa mở tập test cuối và chưa tự đóng issue #4.
+Hưng đã xác nhận phần tuần 1 tại commit `2e9833e` và issue #4 hoàn thành;
+còn cần review commit tích hợp main sau khi xử lý conflict để approve PR #8.
+Xem [kiểm chứng sau tích hợp](docs/pr8-main-integration-check.json).
+Phân tích cải tiến tuần 2 tiếp tục riêng theo
+[issue #13](https://github.com/hungstupid/ecod-lab03/issues/13).
+Các kết quả tuần 1 chưa chấm final test và không tuyên bố hiệu quả cải tiến.

@@ -1,4 +1,4 @@
-# Bàn giao Phúc — chốt phản hồi PR #8 ngày 16/11/2026
+# Bàn giao Phúc — PR #8, cập nhật tích hợp ngày 18/11/2026
 
 Branch `feat/week1-evaluation-report`; [PR #8](https://github.com/hungstupid/ecod-lab03/pull/8),
 [issue #4](https://github.com/hungstupid/ecod-lab03/issues/4). Reviewer Hưng (`@hungstupid`).
@@ -37,7 +37,7 @@ Branch `feat/week1-evaluation-report`; [PR #8](https://github.com/hungstupid/eco
   [giới hạn và lệnh kiểm CSV](reproduction-analysis.md), [nguồn](sources/README.md).
 - [PDF IEEE](ieee/main.pdf), [source/Overleaf](ieee/README.md),
   [đối chiếu tác giả](ieee/authors.md).
-- Lần cập nhật này: **40 tests** trên checkout Phúc PASS (thêm 3 test CSV),
+- Lần cập nhật 16/11: **40 tests** trên checkout Phúc PASS (thêm 3 test CSV),
   kiểm đủ 250 dòng/25 nhóm và checksum, build PDF thành công.
   Hưng đã xác nhận **56 tests tích hợp**, bảng validation 24 nhóm từ CSV
   120 dòng và ví dụ AI4I ở review trước. Không nhận 56 là bộ mới chạy trong
@@ -51,10 +51,32 @@ Raw kết quả validation ở `results/week1-e651dea-raw`, không commit.
 
 ## Còn chờ
 
-- Hưng rà source/PDF/bảng cập nhật lần cuối và quyết định approve PR #8.
-- Khiêm/Hy và nhóm xác nhận phần tóm tắt/thư mục/nội dung ghép trước khi chốt.
+- Theo review mới của Hưng, phần tuần 1 ở `2e9833e` và issue #4 đã hoàn thành.
+  Còn Hưng review commit tích hợp main để approve và merge PR #8.
+- Cả nhóm rà phần viết/thư mục/nội dung ghép trước hồ sơ nộp cuối.
 - Raw-score AUC audit riêng của Phúc còn là giới hạn công bố; không còn thiếu
   `trials.csv`. Nếu cần audit đó, phải nhận raw score vectors tương ứng.
 
 Cải tiến/đối chứng tuần 2 thực hiện theo mốc riêng. Final test vẫn khóa;
 chưa tự đóng issue hoặc approve/merge PR của người khác.
+
+## Giải quyết conflict với main — 18/11
+
+- Gộp main `861f7978fd69c5be58cd1989e781482b3876a1c7` vào nhánh Phúc,
+  giữ cả runner/data, reproduction và model ECODBackground đã merge trên main.
+- Resolve bốn README bằng cách ghép hướng dẫn runner, evaluation và model;
+  sửa trạng thái cũ về metrics/worktree. Không đổi cấu hình tuần 1 hoặc ghép
+  kết quả cải tiến tuần 2 vào báo cáo này; phần tuần 2 theo issue #13.
+- **74 file được bảo vệ giữ nguyên SHA-256** so với `2e9833e`: code evaluation,
+  model/baseline gốc, config, bảng/hình/cases, nguồn reproduction, provenance,
+  source IEEE và bằng chứng tuần 1. Runner/preprocessing giống `e651dea`.
+- Verifier tính lại AP/AUC từ **120 score artifacts đã lưu**, kiểm ID/nhãn,
+  30 split hashes, preprocessing train-only, backend/tham số/timing;
+  bảng 24 nhóm tái sinh giống nguyên byte bảng đã duyệt. Không fit lại model.
+- Kiểm lại checksum và 25 nhóm/250 dòng reproduction CSV: CSV/LaTeX/provenance
+  sinh lại giống nguyên byte. Giới hạn chưa kiểm raw-score AUC của Phúc giữ nguyên.
+- **78 unit tests PASS**, compileall đạt. PDF 6 trang build lại thành công;
+  text trích xuất không đổi, không overfull hoặc thiếu citation/reference.
+
+Bằng chứng chi tiết và hash nằm ở
+[`docs/pr8-main-integration-check.json`](../docs/pr8-main-integration-check.json).
