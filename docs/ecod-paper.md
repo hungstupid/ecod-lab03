@@ -86,10 +86,16 @@ từng đặc trưng, không cần tham số thuật toán, nhưng vẫn có cá
 | 7 | 6 | 5 |
 | 8 | 100 | 6 |
 
-Hai cột có dấu độ lệch lần lượt dương và âm, vì vậy auto chọn đuôi phải cho
-`x` và đuôi trái cho `y`. Chọn hàng 8 `(100, 6)` để minh họa vì cả hai giá trị
-đều là cực đại trong cột tương ứng; do đó với mỗi cột `F_left = 8/8` và
-`F_right = 1/8`. Suy ra:
+Trung bình hai cột là `mean(x) = 15.125` và `mean(y) = -9.875`. Tổng lập
+phương các độ lệch đã tâm hóa lần lượt là
+`sum((x_i - mean(x))^3) = 597923.15625 > 0` và
+`sum((y_i - mean(y))^3) = -716020.59375 < 0`. Mẫu số trong công thức skew
+dương ở cả hai cột, nên `gamma_x > 0` và `gamma_y < 0`. Vì vậy auto chọn đuôi
+phải cho `x` và đuôi trái cho `y`.
+
+Chọn hàng 8 `(100, 6)` để minh họa điểm vì cả hai giá trị đều là cực đại
+trong cột tương ứng; do đó với mỗi cột `F_left = 8/8` và `F_right = 1/8`.
+Suy ra:
 
 ```text
 O_left  = -log(8/8) - log(8/8) = 0
@@ -138,8 +144,8 @@ khớp tham số, cũng chỉ khớp trên tập huấn luyện và tái sử d�
 
 ## Đối chiếu với mã ECOD của PyOD
 
-Phiên bản tham chiếu để đối chiếu mã là **PyOD 3.6.7**, bản phát hành mới nhất
-tại ngày 10/11/2026. Đây là đối chiếu tĩnh với mã nguồn ở tag phát hành, không
+Phiên bản tham chiếu để đối chiếu mã là **PyOD 3.6.7**.
+Đây là đối chiếu tĩnh với mã nguồn ở tag phát hành, không
 phải dependency của `ECODPaper` và không có nghĩa PyOD đã được cài hoặc chạy
 trong thực nghiệm này. Repository không sao chép mã PyOD. Các tệp nguồn được
 đối chiếu là [`ecod.py` tại tag v3.6.7](https://github.com/yzhao062/pyod/blob/v3.6.7/pyod/models/ecod.py)

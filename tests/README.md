@@ -65,3 +65,74 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m compileall -q src tests
 PYTHONPATH=src python3 -c 'from ecod_lab.models import ECODPaper; print(ECODPaper.__name__)'
 ```
+
+## ECOD theo hiệu chỉnh
+
+`ECODBackground` là bản trọng số hai đuôi có hiệu chỉnh nền, giữ riêng
+`ECODPaper` để đối chiếu. Mô hình học trọng số trên train và giữ cố định khi
+chấm query; hỗ trợ ECDF tham chiếu train cố định và chế độ `train_query`.
+Xem [phương pháp và API](../docs/ecod-background.md) và
+[ví dụ tính tay đầy đủ](../docs/ecod-background-example.md).
+
+Model chỉ cần NumPy `>= 1.22`. Cài thư viện vào đúng Python đang dùng;
+`PYTHONPATH` giúp tìm package trong repo. Test `sklearn.base.clone` là tùy
+chọn và tự bỏ qua nếu chưa cài scikit-learn.
+
+Từ thư mục gốc `ecod-lab03`, chạy trên PowerShell:
+
+```powershell
+python -m pip install "numpy>=1.22"
+python -c "import sys, numpy; print(sys.executable); print(numpy.__version__)"
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -p "test_ecod_background.py" -v
+python tests/ecod_background_example.py
+```
+
+Kết quả mong đợi: **19 test** ECODBackground kết thúc `OK`; test clone có thể
+được báo `skipped` khi thiếu dependency tùy chọn. Ví dụ tính tay kết thúc bằng:
+
+```text
+query=[1000,-1000], F_L=[1,1/11], F_R=[1/11,1], score=4.715685088561
+PASS: all intermediate values and final scores match ECODBackground (atol=1e-12).
+```
+
+Ví dụ 10 × 2 tạo `A=[2,6]`, `N=[1,3,4,5,7,8,9,10]` theo số hàng bắt đầu từ 1;
+trọng số trái xấp xỉ `[0.016434082562, 0.983027512248]`. Hai nhóm đủ lớn nên
+không dùng fallback. Các giá trị kỳ vọng được tính độc lập bằng vòng đếm và
+`math`, rồi đối chiếu với các giá trị trung gian và điểm cuối của model.
+
+Bash/zsh:
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_ecod_background.py' -v
+PYTHONPATH=src python3 tests/ecod_background_example.py
+```
+
+### Kiểm tra chung
+
+8 test trong mục ECOD theo paper ở trên kiểm tra riêng `ECODPaper`.
+Thêm 19 test `ECODBackground` thành **27 test ECOD**:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -p "test_ecod*.py" -v
+python -m compileall -q src tests
+python -c "from ecod_lab.models import ECODPaper, ECODBackground; print(ECODPaper.__name__, ECODBackground.__name__)"
+```
+
+Kết quả mong đợi: 27 test kết thúc `OK`; `compileall -q` không in gì khi thành
+công và có mã thoát `0`; lệnh import in `ECODPaper ECODBackground`.
+
+Bash/zsh:
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_ecod*.py' -v
+PYTHONPATH=src python3 -m compileall -q src tests
+PYTHONPATH=src python3 -c 'from ecod_lab.models import ECODPaper, ECODBackground; print(ECODPaper.__name__, ECODBackground.__name__)'
+```
+
+Lệnh `python -m unittest discover -s tests -v` chạy toàn bộ test hiện có, cần
+cả dependency dữ liệu và baseline. Branch ECOD hiện có 33 test (27 ECOD + 6
+baseline). Khi tích hợp thêm 19 test dữ liệu/runner từ `main`, tổng dự kiến
+là 52 test. Số 33/50 test trong phần bàn giao của Hưng ở trên thuộc các phiên
+bản đã được Hưng kiểm tra; không phải tổng test mới sau khi bổ sung model này.
