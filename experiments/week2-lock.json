@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "locked_utc": "2026-11-22T03:20:12.627436+00:00",
+  "required_confirmers": [
+    "TTKhiem",
+    "hungstupid",
+    "nguyenkhanghy",
+    "phuctran33"
+  ],
+  "approval_rule": "Each actor posts APPROVE TEST <lock_sha256> in issue #12; live GitHub authorship checked",
+  "code_hashes": {
+    "src/ecod_lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/ecod_lab/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/ecod_lab/data/benchmark.py": "50217ed1e91e2ad24934502e98e814ede3c4e6cc8c32705da7c863c5a1223929",
+    "src/ecod_lab/data/datasets.py": "539d6c87ccf9455863d77c84657d8f0e7f8553b1f22641b890c1d26e4df58c3e",
+    "src/ecod_lab/data/prepare.py": "10c97770f2f9be6c962f01ab178283168f75d330454cdc1e75a94a56664fede8",
+    "src/ecod_lab/data/preprocessing.py": "4b610696fd82936292c095d568a40a860fe0fa53aca5c05973fbdba26ecb5d22",
+    "src/ecod_lab/data/splits.py": "fd6ea900079901f042b178a9920d3ddce347b1f2a6d27aa2ed9e7590156fdc7f",
+    "src/ecod_lab/evaluation/__init__.py": "a844b1dc8bd5a7def6786f9e0d5ead18344d39d5028a9aa3fef239c04c8426bf",
+    "src/ecod_lab/evaluation/artifacts.py": "6a5ae80f961b3d00bfa217f9d2f19dc81c63cf37b3abf8149f970723d1c907f4",
+    "src/ecod_lab/evaluation/explanations.py": "d7668435fae3484ca96c086dd5d205e19d0f2521a757cd299c2f01559561aa49",
+    "src/ecod_lab/evaluation/hung_artifacts.py": "286aa3d1a63ccc74ec75c2fae760bfae477a8e4ed04c5be266698921bfd06fba",
+    "src/ecod_lab/evaluation/metrics.py": "6ea6a0b7e116544254508cb98a0d3a0bc4d29fdbb03d73bfa12aa033840eb964",
+    "src/ecod_lab/evaluation/report.py": "62a78bde1991aadde566f16ca30f18d176b0ab980e4500c7ad5c8e6fe8b4030e",
+    "src/ecod_lab/evaluation/reproduction_handoff.py": "b032739e92255a2b9a8a579fa2f87e80bd9e7383bd451733ced713f0a852203b",
+    "src/ecod_lab/models/__init__.py": "ec785d66361e769f395837dca7ebc218d25756d500d9c91c0ff69de1a3065aae",
+    "src/ecod_lab/models/baselines.py": "7eff644384d38a35095f789c750fcb79eb89fa9d86f0ef30bb3b06d212c11389",
+    "src/ecod_lab/models/ecod_background.py": "c73b04405389f4e5a841d1f49a9ef09571cf9df3d810d07042d65486c28996e9",
+    "src/ecod_lab/models/ecod_paper.py": "a501b013cf571d2d13103b4b3de3dce5f0e16da2b0d265ba9374eac77f47d468",
+    "experiments/check_validation_update.py": "c610d09c5ad3f8cc4669f788ccce524477ef7cf8751d4a935f6813b5c8c162df",
+    "experiments/demo_evaluation.py": "c1904bb221021371eb6ae2550a6003637885a3407dc559534d9f10c41ba6face",
+    "experiments/explain_validation.py": "923d8c4f8087d0eb8e35ef60d86bbf8bef96f75746faf6f869cb651c33dbb522",
+    "experiments/reproduce_table4.py": "09450c870d72c84e9447912a4bd0483eb1ac819e0accb19d8289458ef49802a4",
+    "experiments/run_validation.py": "af2260e7416dc059668f81bee7904c2e163e7a3ab4552a29a2f88e022d62b9a5",
+    "experiments/verify_issue11_control.py": "15c631b8fac3b5658af982fc395c1f53cae21716838c77d70f74de8d8dbe74ed",
+    "experiments/verify_reproduction_scores.py": "936fbb8a60b08401a28474c51a8a825afc76f748afe99aad9c194adc55af1b5e",
+    "experiments/verify_validation.py": "5cb954621f87d90652f57b96ae50ba4faa1ad7ec837c245ddc34589b52780f56",
+    "experiments/week2.py": "f4b5f00cc9387d2de6ecd55b31bdeb796f67d594d5884bda060386c9634049a6"
+  },
+  "environment": {
+    "python": "3.14.0",
+    "platform": "macOS-14.6.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pyod": null
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "fit_rule": "Refit each frozen 60% train only; reproduce stored validation predictions/weights before scoring the single fixed test; no train+validation refit",
+  "test_interpretation": "Repeated trained models score the same heldout test; not independent test sets",
+  "suites": [
+    {
+      "output": "results/week2-background-main6-20261122",
+      "manifest_sha256": "e0192dc077363bef139fb6ce86c639b1ef6bb791f89e35ed1bd9a3be89102671",
+      "expected_matrix_sha256": "c9e5750f302d13464ddeca5a9db8defcec40b6f9bdf50752d2a7a4eb108d155d",
+      "verification_sha256": "e525d57ef49097e1fac4b050410981e30c8bf4163a66b9d1136078bb4f03a9f9",
+      "summary_hashes": {
+        "per_run.csv": "564839aa423d959c8fc6a306009456959309675ee3ab6e28c98c6ba5802c6d3d",
+        "summary.csv": "87400ac55b06ecf4af74efb1e7ea67bad64ec781b8976684a22bd04e980ed825",
+        "summary.json": "3746af5f83193cbd25073ba2142012274511fbc0f761b84c3936b2f9553679b7"
+      }
+    },
+    {
+      "output": "results/week2-background-extended30-20261122",
+      "manifest_sha256": "c9f609af23fbf18849a2e1ef1066697a3222c4a4c1e990c22f845ccd0b82ebde",
+      "expected_matrix_sha256": "0a627566228e182e2e0db6c36f07d1584f0c6452216f63e6407ac1d89b8cabc1",
+      "verification_sha256": "be94ca8e80addaa624878be85898b682ee06ee104625e9c544c7a1d6499db141",
+      "summary_hashes": {
+        "per_run.csv": "6606f591dfbd290486c92cceb291ce45c9d52446bbb1739c352826cfb54e6dda",
+        "summary.csv": "50aa44556c03488000c148fcb932bc109319c4746c77667c6fd3029ca2d7d79a",
+        "summary.json": "26ddf4c249b32a636e312d0dd2e0a049eb323db3f6d819951ab5be8ab2298050"
+      }
+    }
+  ],
+  "lock_sha256": "6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f"
+}

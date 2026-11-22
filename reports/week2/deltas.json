@@ -1,0 +1,111 @@
+{
+  "main6": {
+    "outcomes": {
+      "ap": {
+        "gain": 6
+      },
+      "roc_auc": {
+        "gain": 5,
+        "loss": 1
+      }
+    },
+    "deltas": {
+      "ap": {
+        "breastw": 0.007720111346089853,
+        "cardio": 0.10646728518468501,
+        "mammography": 0.023626341279043894,
+        "satimage-2": 0.6865608538423446,
+        "ionosphere": 0.011353377907795226,
+        "ai4i": 0.07892587356242775
+      },
+      "roc_auc": {
+        "breastw": 0.0055243445692882975,
+        "cardio": 0.014415192058696569,
+        "mammography": 0.004573138531948628,
+        "satimage-2": 0.12079960144476276,
+        "ionosphere": -0.015111111111111075,
+        "ai4i": 0.06482767019851421
+      }
+    }
+  },
+  "extended30": {
+    "outcomes": {
+      "ap": {
+        "gain": 22,
+        "loss": 7,
+        "tie": 1
+      },
+      "roc_auc": {
+        "gain": 20,
+        "loss": 9,
+        "tie": 1
+      }
+    },
+    "deltas": {
+      "ap": {
+        "odds-arrhythmia": 0.08443496074689977,
+        "odds-breastw": 0.007086847386173711,
+        "odds-cardio": 0.11283471873557505,
+        "odds-ionosphere": 0.01890091074222211,
+        "odds-lympho": -0.033333333333333326,
+        "odds-mammography": 0.025246934226338336,
+        "odds-optdigits": -0.006597706477605797,
+        "odds-pima": 0.129362659300241,
+        "odds-satellite": 0.28207641165085373,
+        "odds-satimage-2": 0.7074030566265124,
+        "odds-shuttle": 0.08717687552600595,
+        "odds-speech": 0.01343395701176367,
+        "odds-wbc": 0.00957451751359073,
+        "odds-wine": 0.06941591017677967,
+        "dami-arrhythmia": 0.04591555644905487,
+        "dami-cardiotocography": 0.017830710264138405,
+        "dami-heartdisease": 0.0852016381717845,
+        "dami-hepatitis": 0.09686147186147187,
+        "dami-internetads": 0.11204224773940774,
+        "dami-pima": 0.129362659300241,
+        "dami-spambase": -0.019277714866172135,
+        "dami-stamps": 0.14115477547098565,
+        "dami-ionosphere": -0.005228866066208204,
+        "dami-kddcup99": -0.03711296788925972,
+        "dami-lymphography": -0.04999999999999993,
+        "dami-shuttle": 0.006292947129698072,
+        "dami-waveform": 0.008899955998575765,
+        "dami-wbc": 0.0,
+        "dami-wdbc": -0.10860222909135953,
+        "dami-wpbc": 9.400151162802795e-05
+      },
+      "roc_auc": {
+        "odds-arrhythmia": 0.03698224852071008,
+        "odds-breastw": 0.004868913857677959,
+        "odds-cardio": 0.00838152783772117,
+        "odds-ionosphere": -0.018577777777777804,
+        "odds-lympho": -0.006896551724137945,
+        "odds-mammography": 0.005309804611864144,
+        "odds-optdigits": -0.0050444225074037785,
+        "odds-pima": 0.13355555555555565,
+        "odds-satellite": 0.1434353361626089,
+        "odds-satimage-2": 0.11907460455847552,
+        "odds-shuttle": 0.004045173996708673,
+        "odds-speech": 0.023540229885057495,
+        "odds-wbc": 0.03888888888888886,
+        "odds-wine": 0.06666666666666665,
+        "dami-arrhythmia": 0.03733200597312092,
+        "dami-cardiotocography": -0.01948191593352888,
+        "dami-heartdisease": 0.11486111111111108,
+        "dami-hepatitis": 0.05723443223443225,
+        "dami-internetads": 0.12465920769504846,
+        "dami-pima": 0.13355555555555565,
+        "dami-spambase": 0.010994847543760677,
+        "dami-stamps": 0.0747311827956989,
+        "dami-ionosphere": -0.03928888888888882,
+        "dami-kddcup99": -2.0609412501260138e-05,
+        "dami-lymphography": -0.0034482758620689724,
+        "dami-shuttle": 0.05266666666666664,
+        "dami-waveform": 0.05831838565022418,
+        "dami-wbc": 0.0,
+        "dami-wdbc": -0.04236111111111107,
+        "dami-wpbc": -0.02899999999999997
+      }
+    }
+  }
+}

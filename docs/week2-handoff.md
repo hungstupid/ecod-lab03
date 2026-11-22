@@ -39,7 +39,14 @@ split, run manifest, raw scores, model state, per-run CSV và summary.
 Dùng tên output mới khi chạy lại. Source hash chuẩn LF; file dữ liệu và
 artifacts dùng SHA-256 theo byte.
 
-## Khóa và đánh giá
+## Gói kết quả và khóa
+
+Xem [raw packages và checksum](../reports/week2/artifacts.md). Validation đã
+verify đủ 150/150 và 600/600, lỗi 0. Final test đang BLOCKED.
+
+SHA hiện hành: `6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f`.
+
+### Tạo lock khi chạy lại
 
 ```bash
 python experiments/week2.py lock --input results/week2-background-main6-20261122 results/week2-background-extended30-20261122 --output results/week2-lock-replay.json

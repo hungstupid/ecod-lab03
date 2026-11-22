@@ -169,3 +169,17 @@ Các việc tiếp theo:
 - Phối hợp tích hợp evaluation của PR #4 với nhánh phụ trách tương ứng.
 - Tiếp tục viết related work và reproduction cho deadline T6.
 - Rà soát bản báo cáo tích hợp vào ngày 22/11.
+
+## Sau khi tích hợp tuần 2
+
+PR #15, #14 và #8 đã merge. Bản tích hợp dùng cùng helper SHA-256 chuẩn LF
+cho source trong runner, production verifier và test fixture. Dữ liệu và
+artifact vẫn so theo hash byte. Test đã chạy trên checkout LF và bản sao
+source CRLF thực tế trên macOS. Chưa chạy Windows OS.
+
+Các pin và số liệu ở trên mô tả snapshot 150 lượt lịch sử. Xem
+[hướng dẫn tuần 2](week2-handoff.md) cho benchmark chính thức và lock mới.
+CSV reproduction 250 lượt ở reports/sources giữ đúng checksum gốc dù tên
+file nhập vào repo là reproduction-table4-trials.csv. Sai khác LOF/Breastw
+giữa các môi trường vẫn được ghi trong
+[phân tích reproduction](../reports/reproduction-analysis.md).
