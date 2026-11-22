@@ -1,12 +1,12 @@
 # Machine Learning Lab 03 — ECOD
 
 Đồ án Machine Learning Lab 03 về **ECOD 2022**. Đã có ECOD theo công thức paper,
-Isolation Forest/LOF/HBOS và công cụ đánh giá validation. Đã chạy đủ **120 lượt
-validation thật**, đã kiểm chứng lại với HEAD Hưng `e651dea` ngày 14/11/2026.
+Isolation Forest/LOF/HBOS và công cụ đánh giá. Tuần 1 lưu **120 lượt
+validation**, đã kiểm lại với HEAD Hưng `e651dea` ngày 14/11/2026.
 Đọc [bảng/biểu đồ thật](reports/week1-validation/summary.md),
 [phân tích kết quả và lỗi](reports/validation-analysis.md),
 [24 ví dụ có đóng góp từng cột](reports/week1-cases/cases.md).
-Kết quả ở `reports/demo-validation` là minh họa tổng hợp riêng; test cuối chưa chấm.
+Tuần 1 chỉ chấm validation. Kết quả ở `reports/demo-validation` là minh họa tổng hợp riêng.
 Đã ghép [đánh giá tương đương Bảng 4 của Khang Hy](reports/reproduction-analysis.md)
 thành mục riêng, giữ rõ khác biệt protocol và nguồn của số liệu.
 
@@ -20,8 +20,8 @@ Tuần 2 nghiên cứu ECODBackground và so sánh với ECODPaper. Main6 còn c
 Isolation Forest, LOF và HBOS NumPy. Đã verify **150/150 lượt Main6** và
 **600/600 lượt Extended30** từ raw scores. Final test có đủ **150/150 Main6**
 và **600/600 Extended30**, lỗi 0 theo cùng SHA lock. Xem [cách chạy từ checkout sạch](docs/week2-handoff.md),
-[checklist nghiệm thu](reports/week2/acceptance.md), [đối chiếu rubric](reports/week2/rubric-audit.md) và
-[IEEE PDF](reports/ieee/main.pdf).
+[checklist nghiệm thu](reports/week2/acceptance.md) và [đối chiếu rubric](reports/week2/rubric-audit.md).
+Báo cáo hiện tại gồm cả validation và held-out. [IEEE PDF](reports/ieee/main.pdf).
 
 ## Tài liệu tham khảo
 

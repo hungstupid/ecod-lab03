@@ -7,13 +7,15 @@ Bản hiện tại dùng IEEEtran conference, pdfLaTeX và BibTeX. Đọc
 Số liệu reproduction xem [báo cáo riêng](../reproduction-analysis.md).
 
 Từ repo root, dùng cùng venv và giải nén raw artifacts tại đúng hai thư mục
-mà lock chỉ định. Chuẩn bị dữ liệu theo [hướng dẫn](../../docs/week2-handoff.md).
-Sinh bảng, hình và ví dụ, sau đó build PDF:
+mà lock chỉ định. Chuẩn bị [dữ liệu và môi trường](../../docs/week2-handoff.md)
+rồi tải [gói validation](../week2/artifacts.md) và
+[gói held-out](../week2/heldout-artifacts.md) theo đường dẫn trong các lệnh tải.
+Sinh bảng và hình cho cả hai giai đoạn trước khi build PDF:
 
 ```bash
 PYTHONPATH=src python reports/ieee/generate_week2.py --lock experiments/week2-lock.json
-cd reports/ieee
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+PYTHONPATH=src python reports/week2/verify_confirmed_test.py --input results/heldout-audit/week2-background-test-20261122 --latex
+(cd reports/ieee && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
 ```
 
 Generator kiểm checksum của các đầu vào được khóa, đọc mean và sample SD
@@ -21,12 +23,6 @@ từ summary đã kiểm, rồi tái tạo feature contributions AI4I từ train
 minh với raw scores validation. Các bảng/hình nhỏ đã có sẵn trong repo,
 nên có thể build LaTeX trực tiếp, hoặc đưa main.tex, references.bib và
 các file week2-*.tex, week2-deltas.pdf lên Overleaf.
-
-Kiểm tra artifacts held-out và sinh lại các bảng test riêng từ thư mục gốc:
-
-```bash
-PYTHONPATH=src python reports/week2/verify_confirmed_test.py --input results/week2-background-test-20261122 --latex
-```
 
 Phân tích Satimage-2 sắp raw scores giảm dần trong từng seed và kiểm điểm
 ở hai phía của hạng 14 trước khi đếm nhãn dương. Để đối chiếu mức ảnh hưởng

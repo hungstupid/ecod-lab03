@@ -8,7 +8,7 @@ chọn lại tham số.
 
 - [Main6 summary](heldout-main6-summary.csv) · [per-run](heldout-main6-per-run.csv)
 - [Extended30 summary](heldout-extended30-summary.csv) · [per-run](heldout-extended30-per-run.csv)
-- [Verification và provenance xác nhận](heldout-verification.json)
+- [Tóm tắt verification và provenance xác nhận](heldout-verification.json)
 - [IEEE PDF](../ieee/main.pdf) · [Validation artifacts](artifacts.md)
 - [Release kết quả test riêng tư](https://github.com/hungstupid/ecod-lab03/releases/tag/untagged-444c012a33fb26eb96fd)
 
@@ -17,11 +17,17 @@ Hưng xác nhận trực tiếp cả nhóm đã duyệt và không cần comment
 bằng xác minh tài khoản admin và SHA đã xác nhận. Cơ chế đọc comment gốc,
 lock, Python nguồn, validation artifacts và môi trường đều giữ nguyên.
 Archive gồm raw test scores, labels, row IDs, learned state, run manifests,
-authorization, summary và full verification proof.
+authorization, summary và proof đầy đủ với hash của từng lượt.
 
-Từ thư mục gốc, chuẩn bị dữ liệu và giải nén các validation suite theo
-[hướng dẫn](../../docs/week2-handoff.md). Sau đó dùng cùng môi trường
-đã khóa để kiểm gói test. Chọn một thư mục giải nén mới nếu đã có output.
+GitHub dùng URL web `untagged-444c012a33fb26eb96fd` cho draft release
+ID `454186821`. Tag đã khai báo trong API, cũng là đối số đã kiểm trực tiếp
+với `gh release download`, là `week2-heldout-20261122`. Tài khoản GitHub CLI
+cần quyền write trở lên trong repository riêng tư để đọc draft. Kiểm bằng
+`gh auth status`. Đăng nhập qua trình duyệt bằng `gh auth login --web` nếu cần.
+
+Chuẩn bị [dữ liệu Main6 và Extended30](../../docs/week2-handoff.md#kiểm-chứng-từ-checkout-sạch)
+và giải nén [hai gói validation](artifacts.md) trước khi chạy các lệnh dưới.
+Dùng cùng môi trường đã khóa và thư mục giải nén mới nếu đã có output.
 
 ```bash
 gh release download week2-heldout-20261122 --repo hungstupid/ecod-lab03 --dir results/week2-heldout-download

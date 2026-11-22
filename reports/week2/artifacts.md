@@ -14,15 +14,21 @@ Main6 150/150 và Extended30 600/600 đã verify raw scores. Xem
 - File .npz trong gói có dữ liệu đánh giá đã qua pipeline. Tải archive
   nguồn theo loader và nguồn đã ghim để đối chiếu.
 
+Sau khi [chuẩn bị cả hai bộ nguồn](../../docs/week2-handoff.md#kiểm-chứng-từ-checkout-sạch),
+chạy ở repo root với virtualenv đã kích hoạt. Cần đăng nhập GitHub CLI bằng
+tài khoản có quyền write trở lên trong repository riêng tư để đọc draft.
+
 ```bash
+gh auth status
 gh release download week2-background-20261122 --repo hungstupid/ecod-lab03 --dir results/week2-official-download
 (cd results/week2-official-download && shasum -a 256 -c SHA256SUMS)
 tar -xzf results/week2-official-download/week2-background-main6-20261122.tar.gz -C results
 tar -xzf results/week2-official-download/week2-background-extended30-20261122.tar.gz -C results
+PYTHONPATH=src python experiments/week2.py verify --input results/week2-background-main6-20261122
+PYTHONPATH=src python experiments/week2.py verify --input results/week2-background-extended30-20261122
 ```
 
-Xem [các lệnh xác minh](../../docs/week2-handoff.md). Proof được giữ nguyên
-khi chạy verifier lại. Các release cũ thuộc snapshot trước tích hợp.
+Proof được giữ nguyên khi chạy verifier lại. Các release cũ thuộc snapshot trước tích hợp.
 
 Bản bàn giao nằm ở [draft release private](https://github.com/hungstupid/ecod-lab03/releases/tag/untagged-975e05f7dfe91909ad63).
 Đã tải lại cả năm asset bằng tài khoản `hungstupid` và kiểm SHA-256,
