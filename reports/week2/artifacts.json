@@ -1,0 +1,48 @@
+{
+  "release_url": "https://github.com/hungstupid/ecod-lab03/releases/tag/untagged-975e05f7dfe91909ad63",
+  "tag": "week2-background-20261122",
+  "private_draft": true,
+  "source_archive_commit": "eb242dfed37f817a1639ac6ae0072fa648677ad7",
+  "executed_source_commit": "37f6b1f709268174c5cf2e0202b14a24a0a7ef13",
+  "lock_sha256": "6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f",
+  "checked_utc": "2026-11-22T03:24:53.486129+00:00",
+  "access": {
+    "all_assets_downloaded_as": "hungstupid",
+    "asset_checksums": "PASS",
+    "source_and_frozen_manifests_match_lock": true,
+    "phuctran33_repo_permission": "write",
+    "phuctran33_personal_download_confirmed": false
+  },
+  "assets": [
+    {
+      "filename": "SHA256SUMS",
+      "bytes": 403,
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-975e05f7dfe91909ad63/SHA256SUMS",
+      "sha256": "6295f78d88a0423fbbd915aeb30a1915daa4799520d63648ccdead73ce0ff8b2"
+    },
+    {
+      "filename": "week2-background-extended30-20261122.tar.gz",
+      "bytes": 86785169,
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-975e05f7dfe91909ad63/week2-background-extended30-20261122.tar.gz",
+      "sha256": "d843c825defca16a8d479f0d7d8ebb3c0d3b65f6e1ae366bcd72135626bf2318"
+    },
+    {
+      "filename": "week2-background-main6-20261122.tar.gz",
+      "bytes": 7835003,
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-975e05f7dfe91909ad63/week2-background-main6-20261122.tar.gz",
+      "sha256": "c4f3de53b243cface0d8fc2e35e3949d34ac5dd9d5a6fdbc432758adac46688c"
+    },
+    {
+      "filename": "week2-background-source-20261122.tar.gz",
+      "bytes": 2566215,
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-975e05f7dfe91909ad63/week2-background-source-20261122.tar.gz",
+      "sha256": "28d035f6808ae3dbab47c00ea00d045679f5a76b77ef89740ada0c4a4774845b"
+    },
+    {
+      "filename": "week2-lock.json",
+      "bytes": 5332,
+      "url": "https://github.com/hungstupid/ecod-lab03/releases/download/untagged-975e05f7dfe91909ad63/week2-lock.json",
+      "sha256": "5012b6a857a48755f45489d56faabe4db1a319a9c1918a305a96159274322124"
+    }
+  ]
+}

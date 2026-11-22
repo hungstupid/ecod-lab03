@@ -25,3 +25,15 @@ ghi rõ liên hệ nguồn, cap và các biến thể lệch kích thước pape
 - So sánh dùng macro của mean theo entry; sample SD qua seed là độ biến
   thiên mô tả. Không suy rộng thành ý nghĩa thống kê.
 - Điều kiện kỹ thuật không thay cho xác nhận cá nhân trên issue #12.
+
+## Lock và trạng thái final test
+
+`6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f`
+
+Lệnh test trả exit 2 vì thiếu xác nhận từ `hungstupid`, `TTKhiem`,
+`nguyenkhanghy` và `phuctran33`. Chưa có thư mục test hoặc lượt test.
+Mỗi người tự review rồi đăng đúng dòng dưới đây trên issue #12:
+
+```text
+APPROVE TEST 6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f
+```

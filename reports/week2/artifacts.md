@@ -23,3 +23,11 @@ tar -xzf results/week2-official-download/week2-background-extended30-20261122.ta
 
 Xem [các lệnh xác minh](../../docs/week2-handoff.md). Proof được giữ nguyên
 khi chạy verifier lại. Các release cũ thuộc snapshot trước tích hợp.
+
+Bản bàn giao nằm ở [draft release private](https://github.com/hungstupid/ecod-lab03/releases/tag/untagged-975e05f7dfe91909ad63).
+Đã tải lại cả năm asset bằng tài khoản `hungstupid` và kiểm SHA-256,
+đối chiếu Python trong source archive và manifests trong tar với lock.
+`phuctran33` có quyền write trong repo, còn chờ Phúc xác nhận tự tải.
+[Manifest link và checksum](artifacts.json) ghi source archive
+`eb242df`, benchmark chạy code `37f6b1f`. Hai revision này có cùng
+fingerprint Python đã khóa.
