@@ -1,0 +1,41 @@
+{
+  "lock_sha256": "6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f",
+  "published_official_assets_sha256_verified": true,
+  "official_runtime": {
+    "python": "3.14.0",
+    "platform": "macOS-14.6.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pyod": null
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "historical_ratio_source_sha256": "47a7825fa92cdd1f22efb034950a4d19d892d80257cad11e2035ed4e07f63895",
+  "phase": "validation",
+  "test_scores_accessed": false,
+  "benchmarks_refit": false,
+  "suites": {
+    "main6": {
+      "paired_splits": 30,
+      "official_runs_checked": 150,
+      "historical_runs_checked": 210,
+      "paper_and_background_score_vectors_identical": 60,
+      "historical_archive_sha256": "a683b5b9dfbd2cc58f82089a7065b25e7253ddcbb4696405edf18232e4906e4c",
+      "historical_manifest_sha256": "8e1bf99a027e6db067fb1b3f8598dd97d1295aaf31c9e5df303aeab52ab3e6de"
+    },
+    "extended30": {
+      "paired_splits": 300,
+      "official_runs_checked": 600,
+      "historical_runs_checked": 900,
+      "paper_and_background_score_vectors_identical": 600,
+      "historical_archive_sha256": "2f4abe96bd023ad59f1fabf89c5826b0ea63d523f785db024a928f2f28f768c0",
+      "historical_manifest_sha256": "eb55553ec03b47f12d6cebc37d72d0cf4470d615c8d33aaf0ae239f7a53a7d45"
+    }
+  }
+}

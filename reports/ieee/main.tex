@@ -23,8 +23,11 @@ entries and 600 cells on 30 extended benchmark entries. Relative to ECODPaper,
 mean dataset-level AP and ROC-AUC increase on both suites, with losses on
 individual entries. Isolation Forest has the highest macro AP and ROC-AUC on
 Main6. We audit scores, row indices and model state, and illustrate feature
-contributions using an AI4I validation fold. The comparison assesses the
-combined method changes. Held-out evaluation awaits four confirmations of the frozen protocol.
+contributions using an AI4I validation fold. A paired comparison with an
+A-only weighting rule examines the contribution of background normalization
+while holding tail smoothing, seed groups and aggregation fixed. Against
+A-only, Background has lower macro ROC-AUC on both validation suites. Held-out
+evaluation awaits four confirmations of the frozen protocol.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -209,6 +212,36 @@ difference. The AUC marker at each rank refers to the same entry.}
 
 \input{week2-discussion.tex}
 
+\subsection{Matched Weight Controls}
+The historical v2 validation handoff includes an A-only control that sets
+the left weight to $(\bar{L}_A+\epsilon)/(\bar{L}_A+\bar{R}_A+2\epsilon)$,
+with a complementary right weight and the same small-group fallback. Main6
+also includes an equal-weight control. These models share the smoothed tails,
+training reference, seed construction and weighted-sum scoring rule.
+Background versus A-only isolates the N-group normalization in the weight
+formula under those conditions. Background versus Paper compares the full
+methods, including their differences in smoothing and aggregation.
+
+We matched source content, train/validation/test split indices, validation
+labels and rows, and preprocessing for all 330 folds across the two
+handoffs. Paper and Background score vectors match exactly across the two
+releases. The official tables use the release locked for held-out testing.
+The matched controls in Table~\ref{tab:controls} come from the earlier v2
+validation artifacts and are supplementary to that release.
+
+\begin{table}[t]
+\centering\small
+\caption{Matched validation controls. Macro means weight every dataset entry equally.}
+\label{tab:controls}
+\begin{tabular}{llrr}
+\hline
+Suite & Method & AP & ROC-AUC \\ \hline
+\input{week2-controls.tex}
+\end{tabular}
+\end{table}
+
+\input{week2-control-discussion.tex}
+
 \subsection{Feature-level examples}
 Table~\ref{tab:cases} uses saved AI4I validation rows from seed 0. The
 classification examples apply a descriptive cutoff of
@@ -232,9 +265,9 @@ Case & Row & Score & Top feature (term) \\ \hline
 \section{Limitations}
 The method remains marginal and may miss multivariate or local anomalies.
 High-seed groups may contain inliers and can be unstable with small groups
-or tied scores. Gains and losses compare the full scoring methods, including
-smoothing, seed construction and final aggregation. They do not isolate the
-effect of any one change. The shared data, overlapping splits and related
+or tied scores. Gains and losses against Paper reflect the full scoring
+methods. The matched controls examine normalization within the shared
+pipeline. The shared data, overlapping splits and related
 entries prevent treating seeds and all 30 entries as independent observations.
 The descriptive sample SD records seed variation and does not give a confidence
 interval or significance claim.
@@ -256,8 +289,9 @@ official lock.
 On fixed-reference validation, ECODBackground improves the macro rankings
 of ECODPaper on both suites. The per-entry losses and the stronger Main6
 Isolation Forest macro results limit claims of universal improvement.
-The report supplies traceable evidence from raw scores, model state and row
-identities. Held-out performance remains open.
+Within the shared scoring pipeline, normalizing against the background group
+lowers macro ROC-AUC on both validation suites relative to A-only. Its macro
+AP effect varies between suites. Held-out performance remains open.
 
 \section*{Contributions}
 Tiet Trong Khiem developed the method and independent hand example.

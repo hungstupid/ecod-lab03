@@ -30,6 +30,12 @@ ghi rõ liên hệ nguồn, cap và các biến thể lệch kích thước pape
 
 `6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f`
 
+Phúc đã đối chiếu các gói validation chính thức và gói lịch sử độc lập.
+Phần [đối chứng bổ sung](control-comparison.md) ghép được 330 split và 660
+vector điểm ECODPaper/ECODBackground trùng chính xác. PDF cập nhật bảng
+tỷ lệ cũ, đối chứng trọng số 0,5 trên Main6 và phân tích tác dụng riêng của
+chuẩn hóa nền trong cùng pipeline. Đây là kết quả bổ sung trên validation.
+
 Lệnh test trả exit 2 vì thiếu xác nhận từ `hungstupid`, `TTKhiem`,
 `nguyenkhanghy` và `phuctran33`. Chưa có thư mục test hoặc lượt test.
 Mỗi người tự review rồi đăng đúng dòng dưới đây trên issue #12:
