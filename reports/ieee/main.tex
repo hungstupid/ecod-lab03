@@ -21,10 +21,11 @@ a high-seed-score group and the remainder of the training data. In a fixed
 training-reference protocol, we run 150 validation cells on six dataset
 entries and 600 cells on 30 extended benchmark entries. Relative to ECODPaper,
 mean dataset-level AP and ROC-AUC increase on both suites, with losses on
-individual entries. Isolation Forest has the highest macro AP and ROC-AUC on
-Main6. We audit scores, row indices and model state, and illustrate feature
-contributions using an AI4I validation fold. The comparison assesses the
-combined method changes. Held-out evaluation awaits four confirmations of the frozen protocol.
+individual entries. Held-out evaluation repeats the 150 and 600 cells with
+frozen training fits and a fixed test set per entry. Background exceeds Paper
+in held-out macro AP and ROC-AUC on both suites. On Main6, Background has the
+highest held-out macro AP and Isolation Forest has the highest held-out
+macro ROC-AUC. The comparison assesses the combined method changes.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -165,8 +166,10 @@ AP and ROC-AUC are computed again from stored scores~\cite{sklearnmetrics}.
 Dataset-level cells use the mean and sample standard deviation across seeds.
 Macro means average the dataset means with equal weights. Fit and score times
 are arithmetic means of dataset means on macOS arm64 with Python 3.14.0.
-All official runs in this report are validation. No candidate or threshold is
-selected on the reserved test set.
+For held-out evaluation, we refit on the same 60\% training portion and check
+validation predictions and learned state before scoring the frozen test rows.
+The seeds share one test set per entry. No candidate or threshold is selected
+on test.
 
 \section{Results and Discussion}
 We completed and verified all 150 Main6 and 600 Extended30 validation cells.
@@ -229,6 +232,32 @@ Case & Row & Score & Top feature (term) \\ \hline
 \end{tabular}
 \end{table}
 
+\subsection{Held-out evaluation}
+Table~\ref{tab:heldout} reports the 150 Main6 and 600 Extended30 test cells.
+We recomputed AP and ROC-AUC from stored raw scores and checked labels, row
+IDs, splits and learned state against the locked artifacts.
+
+\begin{table}[t]
+\centering\small
+\caption{Held-out macro averages. Each entry uses the same held-out rows across seeds.}
+\label{tab:heldout}
+\begin{tabular}{llrr}
+\hline
+Suite & Model & AP & ROC-AUC \\ \hline
+\input{week2-heldout-macro.tex}
+\end{tabular}
+\end{table}
+
+\input{week2-heldout-discussion.tex}
+
+Main6 background macro AP rose from .597 on validation to .625 on held-out,
+while macro ROC-AUC was approximately .880 on both splits. Isolation Forest
+still led held-out ROC-AUC (.907). On Extended30, background macro AP and
+ROC-AUC dropped from .574/.821 to .559/.806. Extended30 includes an AP loss
+of .320 on ODDS Wine and a ROC-AUC loss of .051 on ODDS Speech, relative to
+Paper. Main6's only held-out ROC-AUC loss was Cardio (.003).
+The per-entry comparisons are descriptive.
+
 \section{Limitations}
 The method remains marginal and may miss multivariate or local anomalies.
 High-seed groups may contain inliers and can be unstable with small groups
@@ -249,15 +278,13 @@ between environments in the cross-check, with maximum AUC difference about
 0.00375~\cite{khanghyhandoff}. A separate validation replay found five
 LOF/Breastw deviations among 120 weekly runs~\cite{hungreview}. These results
 remain in their historical reports and help qualify cross-platform replay.
-The fixed held-out set will be scored after the four owners confirm the
-official lock.
 
 \section{Conclusion}
-On fixed-reference validation, ECODBackground improves the macro rankings
-of ECODPaper on both suites. The per-entry losses and the stronger Main6
-Isolation Forest macro results limit claims of universal improvement.
-The report supplies traceable evidence from raw scores, model state and row
-identities. Held-out performance remains open.
+ECODBackground improves macro AP and ROC-AUC over ECODPaper under the
+fixed-reference validation and held-out protocols on both suites. Its
+entry-level losses and Isolation Forest's stronger Main6 held-out ROC-AUC
+limit the scope of this result. The differences reflect the complete
+methods. Raw scores, learned state and row identities support the audit.
 
 \section*{Contributions}
 Tiet Trong Khiem developed the method and independent hand example.

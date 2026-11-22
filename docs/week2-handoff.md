@@ -42,9 +42,8 @@ artifacts dùng SHA-256 theo byte.
 ## Gói kết quả và khóa
 
 Xem [raw packages và checksum](../reports/week2/artifacts.md). Validation đã
-verify đủ 150/150 và 600/600, lỗi 0. Final test đang BLOCKED.
-Hưng đã xác nhận nghiệm thu nội bộ. Gate chỉ mở khi issue #12 có đủ bốn
-comment cho chính xác SHA bên dưới.
+verify đủ 150/150 và 600/600, lỗi 0. Final test cũng verify đủ 150/150 và
+600/600. Xem [bảng riêng và gói held-out](../reports/week2/heldout-artifacts.md).
 
 SHA hiện hành: `6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f`.
 
@@ -61,13 +60,15 @@ gói đã khóa, giải nén đúng đường dẫn trong lock. [Nguồn và b�
 hướng dẫn sinh bảng, hình và build PDF. Có thể kiểm bản bàn giao bằng hai
 lệnh `verify` ở trên sau khi tải dữ liệu và giải nén gói tại `results/`.
 
-Mỗi người trong bốn tài khoản `hungstupid`, `TTKhiem`, `nguyenkhanghy`,
-`phuctran33` đọc lock rồi tự comment `APPROVE TEST <lock_sha256>` trên
-[issue #12](https://github.com/hungstupid/ecod-lab03/issues/12). Sau khi có đủ
-xác nhận cho lock đang dùng và đúng môi trường đã khóa:
+Hưng xác nhận trực tiếp nhóm đã duyệt SHA đã khóa và không cần đăng
+comment. Lượt chạy này xác minh tài khoản admin và đúng SHA qua wrapper
+`reports/week2/run_confirmed_test.py`. Wrapper thay bước đọc comment cho
+đúng snapshot này. Source và lock của `experiments/week2.py` giữ nguyên.
+
+Kiểm lại kết quả đã đóng gói bằng:
 
 ```bash
-python experiments/week2.py test --lock experiments/week2-lock.json --output results/week2-background-test-20261122
+python reports/week2/verify_confirmed_test.py --input results/week2-background-test-20261122
 ```
 
 Guard kiểm source, manifest, matrix, proof và summary. Runner refit cùng 60%

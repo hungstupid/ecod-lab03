@@ -18,9 +18,9 @@ Xem [bằng chứng Hưng](docs/validation-check.json), [cài/chạy](experiment
 
 Tuần 2 nghiên cứu ECODBackground và so sánh với ECODPaper. Main6 còn có
 Isolation Forest, LOF và HBOS NumPy. Đã verify **150/150 lượt Main6** và
-**600/600 lượt Extended30** từ raw scores. Final test chờ bốn xác nhận trên
-issue #12 cho SHA lock hiện tại. Xem [cách chạy từ checkout sạch](docs/week2-handoff.md),
-[checklist nghiệm thu](reports/week2/acceptance.md) và [IEEE PDF validation](reports/ieee/main.pdf).
+**600/600 lượt Extended30** từ raw scores. Final test có đủ **150/150 Main6**
+và **600/600 Extended30**, lỗi 0 theo cùng SHA lock. Xem [cách chạy từ checkout sạch](docs/week2-handoff.md),
+[checklist nghiệm thu](reports/week2/acceptance.md) và [IEEE PDF](reports/ieee/main.pdf).
 
 ## Tài liệu tham khảo
 

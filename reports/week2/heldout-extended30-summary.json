@@ -1,0 +1,31 @@
+{
+  "expected": 600,
+  "observed": 600,
+  "counts": {
+    "complete": 600
+  },
+  "macro_average_of_dataset_means": {
+    "ecod-background-train": {
+      "n_datasets": 30,
+      "ap": 0.5593782831791788,
+      "roc_auc": 0.8060215113004079
+    },
+    "ecod-paper": {
+      "n_datasets": 30,
+      "ap": 0.5094971473751727,
+      "roc_auc": 0.7788580023946315
+    }
+  },
+  "background_minus_paper_dataset_counts": {
+    "ap": {
+      "gain": 18,
+      "loss": 10,
+      "tie": 2
+    },
+    "roc_auc": {
+      "gain": 19,
+      "loss": 9,
+      "tie": 2
+    }
+  }
+}

@@ -34,3 +34,5 @@ Bản bàn giao nằm ở [draft release private](https://github.com/hungstupid/
 fingerprint Python đã khóa.
 PDF hiện tại trên main có cập nhật tài liệu. Source archive tiếp tục giữ
 PDF của revision bàn giao và checksum gốc.
+
+Bảng, verification và raw package của final test ở [trang held-out](heldout-artifacts.md).

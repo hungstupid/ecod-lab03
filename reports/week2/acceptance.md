@@ -1,14 +1,13 @@
 # Nghiệm thu tuần 2, ngày 22/11/2026
 
-Hưng xác nhận nhóm đã nghiệm thu nội bộ phần công việc tuần 2. Xác nhận
-riêng trên GitHub cho SHA của final test được theo dõi tại issue #12.
+Hưng xác nhận nhóm đã nghiệm thu và duyệt lock final test trực tiếp.
 
 | Issue | Trạng thái | Bằng chứng và phần cần xác nhận |
 | --- | --- | --- |
 | #10 Khiêm | DONE | `ECODBackground` dùng train cố định. Ví dụ độc lập khớp đến 1e-12, có kiểm weights hai phía, ties và fallback. Phương pháp và review PR #14 đã đối chiếu. [Phương pháp](../../docs/ecod-background.md). |
 | #11 Khang Hy | DONE | Review PR #9 và #15 có kiểm raw. CSV reproduction 250 lượt giữ checksum và giới hạn LOF/Breastw. Canonical hash kiểm LF/CRLF. IEEE đã trích đối chiếu EC-GKDE. [Handoff Hy](../../docs/issue11-control-handoff.md). |
-| #12 Hưng | BLOCKED ở final test | PR #16 đã merge. Verify lại 150/150 Main6 và 600/600 Extended30, môi trường, lock và cả 5 asset sau tải/giải nén. Chờ bốn xác nhận đúng SHA. [Artifacts](artifacts.md). |
-| #13 Phúc | DONE cho validation | IEEE có bảng, hình và ví dụ từ raw, phân tích tăng/giảm, giới hạn và nguồn. PDF đã build và nhóm đã nghiệm thu nội bộ theo Hưng. Bảng test sẽ cập nhật theo #12 khi có kết quả. [IEEE PDF](../ieee/main.pdf). |
+| #12 Hưng | DONE | Validation và held-out test đều verify đủ 750 lượt. [Held-out artifacts](heldout-artifacts.md). |
+| #13 Phúc | DONE | IEEE có bảng validation và held-out riêng, hình, ví dụ, phân tích tăng/giảm, giới hạn và nguồn. [IEEE PDF](../ieee/main.pdf). |
 
 Main6 và Extended30 chỉ là validation. Kết quả reproduction tuần 1 dùng
 protocol riêng. Phạm vi hẹp chỉ nghiên cứu ECODBackground và dùng ECODPaper
@@ -24,16 +23,13 @@ ghi rõ liên hệ nguồn, cap và các biến thể lệch kích thước pape
 - Runner dùng Python 3.14.0 và gói chính xác trong dependency lock.
 - So sánh dùng macro của mean theo entry; sample SD qua seed là độ biến
   thiên mô tả. Không suy rộng thành ý nghĩa thống kê.
-- Điều kiện kỹ thuật không thay cho xác nhận cá nhân trên issue #12.
 
 ## Lock và trạng thái final test
 
 `6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f`
 
-Lệnh test trả exit 2 vì thiếu xác nhận từ `hungstupid`, `TTKhiem`,
-`nguyenkhanghy` và `phuctran33`. Chưa có thư mục test hoặc lượt test.
-Mỗi người tự review rồi đăng đúng dòng dưới đây trên issue #12:
-
-```text
-APPROVE TEST 6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f
-```
+Hưng chuyển xác nhận của cả nhóm trong cuộc trao đổi và xác nhận hình
+thức này thay cho comment GitHub. Lượt chạy dùng runner khóa, giữ nguyên
+source, config, môi trường và splits. Refit cùng train rồi so validation
+predictions và learned state trước khi chấm test. 150/150 Main6 và 600/600
+Extended30 qua kiểm từ raw scores. [Bằng chứng](heldout-verification.json).

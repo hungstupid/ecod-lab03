@@ -10,11 +10,11 @@ Từ repo root, dùng cùng venv và giải nén raw artifacts tại đúng hai 
 mà lock chỉ định. Chuẩn bị dữ liệu theo [hướng dẫn](../../docs/week2-handoff.md).
 Sinh bảng, hình và ví dụ, sau đó build PDF:
 
-\`\`\`bash
+```bash
 PYTHONPATH=src python reports/ieee/generate_week2.py --lock experiments/week2-lock.json
 cd reports/ieee
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-\`\`\`
+```
 
 Generator kiểm checksum của các đầu vào được khóa, đọc mean và sample SD
 từ summary đã kiểm, rồi tái tạo feature contributions AI4I từ train và xác
@@ -22,8 +22,12 @@ minh với raw scores validation. Các bảng/hình nhỏ đã có sẵn trong r
 nên có thể build LaTeX trực tiếp, hoặc đưa main.tex, references.bib và
 các file week2-*.tex, week2-deltas.pdf lên Overleaf.
 
-Fit và score times là số đo từ lượt chính thức. Một lần chạy mới có thời
-gian đo khác và lock khác. PDF hiện mô tả validation. Final test đang chờ
-bốn xác nhận GitHub cho SHA đã khóa trên issue #12. Source archive trong
-release giữ PDF tại revision bàn giao. `main.pdf` trên main có phần trích
-dẫn và trạng thái cập nhật, với cùng các bảng validation.
+Kiểm tra artifacts held-out và sinh lại các bảng test riêng từ thư mục gốc:
+
+```bash
+PYTHONPATH=src python reports/week2/verify_confirmed_test.py --input results/week2-background-test-20261122 --latex
+```
+
+Fit và score times trong bảng validation là số đo từ lượt chính thức. PDF
+trên main gồm validation và held-out. Source archive của release validation
+giữ PDF tại revision bàn giao. [Gói held-out](../week2/heldout-artifacts.md).

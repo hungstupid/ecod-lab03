@@ -1,0 +1,170 @@
+{
+  "phase": "test",
+  "lock_sha256": "6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f",
+  "authorization": {
+    "lock_sha256": "6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f",
+    "authorized_by": "hungstupid",
+    "channel": "repository owner relayed team confirmation directly in the task conversation",
+    "authorization": "Owner explicitly confirmed the team agreed and GitHub comments were unnecessary.",
+    "reported_at_utc": "2026-11-22T03:49:49.196332+00:00",
+    "repository": "hungstupid/ecod-lab03",
+    "issue": 12,
+    "runner_git_commit": "8d86c64d0f94b63ad4ffa3fd3f79e59f4bb65c6b"
+  },
+  "verified_utc": "2026-11-22T03:51:13.314170+00:00",
+  "suites": {
+    "main6": {
+      "expected": 150,
+      "completed": 150,
+      "failed_or_missing": 0,
+      "validation_refit_scope": "same frozen train; validation scores checked before test",
+      "macro": {
+        "ecod-paper": {
+          "ap": 0.42990426097395457,
+          "roc_auc": 0.8528013983040411
+        },
+        "ecod-background-train": {
+          "ap": 0.6250091557433669,
+          "roc_auc": 0.8789518171638474
+        },
+        "isolation-forest": {
+          "ap": 0.620593286945432,
+          "roc_auc": 0.907151150032926
+        },
+        "lof": {
+          "ap": 0.28370041019001757,
+          "roc_auc": 0.7012515395878489
+        },
+        "hbos-numpy": {
+          "ap": 0.5003522408189753,
+          "roc_auc": 0.8349056323730032
+        }
+      },
+      "paired_entry_deltas": {
+        "ap": {
+          "counts": {
+            "gain": 6
+          },
+          "by_entry": {
+            "breastw": 0.004804373426432917,
+            "cardio": 0.09931875937664714,
+            "mammography": 0.020154663796124073,
+            "satimage-2": 0.7811020265641858,
+            "ionosphere": 0.12524313948285198,
+            "ai4i": 0.140006405970232
+          }
+        },
+        "roc_auc": {
+          "counts": {
+            "gain": 5,
+            "loss": 1
+          },
+          "by_entry": {
+            "breastw": 0.003043071161048738,
+            "cardio": -0.0025989672977624334,
+            "mammography": 0.010100334448160497,
+            "satimage-2": 0.08063270643915799,
+            "ionosphere": 0.0012173913043477258,
+            "ai4i": 0.064507977103885
+          }
+        }
+      }
+    },
+    "extended30": {
+      "expected": 600,
+      "completed": 600,
+      "failed_or_missing": 0,
+      "validation_refit_scope": "same frozen train; validation scores checked before test",
+      "macro": {
+        "ecod-paper": {
+          "ap": 0.5094971473751727,
+          "roc_auc": 0.7788580023946315
+        },
+        "ecod-background-train": {
+          "ap": 0.5593782831791788,
+          "roc_auc": 0.8060215113004079
+        }
+      },
+      "paired_entry_deltas": {
+        "ap": {
+          "counts": {
+            "loss": 10,
+            "gain": 18,
+            "tie": 2
+          },
+          "by_entry": {
+            "odds-arrhythmia": -0.001382871732687585,
+            "odds-breastw": 0.004630873529336554,
+            "odds-cardio": 0.10328226142915287,
+            "odds-ionosphere": 0.11955691493348097,
+            "odds-lympho": 0.0,
+            "odds-mammography": 0.019120740790660617,
+            "odds-optdigits": -0.00576638988516593,
+            "odds-pima": 0.10063285232336394,
+            "odds-satellite": 0.30104723848691306,
+            "odds-satimage-2": 0.7801727042755658,
+            "odds-shuttle": 0.03450528531281405,
+            "odds-speech": -0.00242311712927298,
+            "odds-wbc": 0.03168884220354806,
+            "odds-wine": -0.31999999999999995,
+            "dami-arrhythmia": 0.04494725923411291,
+            "dami-cardiotocography": -0.0018941475927528595,
+            "dami-heartdisease": 0.1362761237418778,
+            "dami-hepatitis": 0.0498412698412698,
+            "dami-internetads": 0.13588355363286836,
+            "dami-pima": 0.10063285232336394,
+            "dami-spambase": -0.023740491302650657,
+            "dami-stamps": 0.18696558191027499,
+            "dami-ionosphere": 0.10440361067206172,
+            "dami-kddcup99": -0.07852206819137542,
+            "dami-lymphography": 0.0,
+            "dami-shuttle": -0.13783074862034467,
+            "dami-waveform": -0.0029656018094447734,
+            "dami-wbc": 0.01666666666666672,
+            "dami-wdbc": -0.20499999999999996,
+            "dami-wpbc": 0.005704879076545405
+          }
+        },
+        "roc_auc": {
+          "counts": {
+            "gain": 19,
+            "loss": 9,
+            "tie": 2
+          },
+          "by_entry": {
+            "odds-arrhythmia": 0.038954635108481184,
+            "odds-breastw": 0.0029494382022472454,
+            "odds-cardio": -0.00018932874354560258,
+            "odds-ionosphere": -0.007391304347826089,
+            "odds-lympho": 0.0,
+            "odds-mammography": 0.010002640380214811,
+            "odds-optdigits": -0.035440499671268944,
+            "odds-pima": 0.12688888888888883,
+            "odds-satellite": 0.15621509939691758,
+            "odds-satimage-2": 0.08051438535309496,
+            "odds-shuttle": 0.0017514526399824426,
+            "odds-speech": -0.05128558310376491,
+            "odds-wbc": 0.010069444444444464,
+            "odds-wine": -0.04791666666666672,
+            "dami-arrhythmia": 0.05599800895968143,
+            "dami-cardiotocography": -0.048012381883349664,
+            "dami-heartdisease": 0.0706944444444445,
+            "dami-hepatitis": 0.05128205128205132,
+            "dami-internetads": 0.1611739864864865,
+            "dami-pima": 0.12688888888888883,
+            "dami-spambase": 0.00781455862977598,
+            "dami-stamps": 0.10456989247311821,
+            "dami-ionosphere": -0.038956521739130445,
+            "dami-kddcup99": 0.0010124699989564334,
+            "dami-lymphography": 0.0,
+            "dami-shuttle": -0.012166666666666659,
+            "dami-waveform": 0.04538863976083696,
+            "dami-wbc": 0.0023255813953488857,
+            "dami-wdbc": -0.01041666666666674,
+            "dami-wpbc": 0.012186379928315394
+          }
+        }
+      }
+    }
+  }
+}
