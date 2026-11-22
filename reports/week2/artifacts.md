@@ -27,7 +27,10 @@ khi chạy verifier lại. Các release cũ thuộc snapshot trước tích hợ
 Bản bàn giao nằm ở [draft release private](https://github.com/hungstupid/ecod-lab03/releases/tag/untagged-975e05f7dfe91909ad63).
 Đã tải lại cả năm asset bằng tài khoản `hungstupid` và kiểm SHA-256,
 đối chiếu Python trong source archive và manifests trong tar với lock.
-`phuctran33` có quyền write trong repo, còn chờ Phúc xác nhận tự tải.
+`TTKhiem`, `nguyenkhanghy` và `phuctran33` đều có quyền write trong repo,
+đủ quyền xem draft. Kiểm tra tải và giải nén được thực hiện bằng `hungstupid`.
 [Manifest link và checksum](artifacts.json) ghi source archive
 `eb242df`, benchmark chạy code `37f6b1f`. Hai revision này có cùng
 fingerprint Python đã khóa.
+PDF hiện tại trên main có cập nhật tài liệu. Source archive tiếp tục giữ
+PDF của revision bàn giao và checksum gốc.

@@ -1,5 +1,8 @@
 # Issue #11 — Bàn giao cấu hình đối chứng ECOD
 
+Các mục 1–10 ghi lại snapshot đối chứng lúc bàn giao. Dùng
+[hướng dẫn tuần 2](week2-handoff.md) cho bản tích hợp hiện tại.
+
 ## 1. Mục đích
 
 Tài liệu này bàn giao cấu hình và hướng dẫn tái chạy bộ đối chứng validation-only của Issue #11, nhằm so sánh:
@@ -143,7 +146,9 @@ https://github.com/hungstupid/ecod-lab03/pull/14#pullrequestreview-5931686030
 
 Review chưa xác nhận blocker nghiêm trọng trong snapshot đã kiểm tra, nhưng có nêu các trường hợp biên và đề xuất kiểm thử bổ sung. Unit test và ví dụ tính tay không đủ để chứng minh hiệu quả thực nghiệm.
 
-Phần related work cần đối chiếu EC-GKDE và các công trình liên quan bằng nguồn có thể kiểm tra. Không tuyên bố phương pháp này là phương pháp đầu tiên dùng trọng số tail thích nghi. Điểm khác biệt dự kiến cần làm rõ là cách sử dụng thống kê nhóm suspect/background để học trọng số trái/phải theo feature; cần đối chiếu cẩn thận với công trình đã công bố.
+Related Work của IEEE tuần 2 đối chiếu EC-GKDE của Wang và cộng sự. EC-GKDE
+dùng ước lượng mật độ Gaussian để gán trọng số đuôi. ECODBackground dùng
+trung bình điểm đuôi theo nhóm A/N. [ACOD, §2.2](https://doi.org/10.1145/3725472.3725480).
 
 ## 9. Giới hạn và lưu ý bàn giao
 
@@ -156,7 +161,7 @@ Phần related work cần đối chiếu EC-GKDE và các công trình liên qua
 - Chưa có ablation tách riêng tác động của seed aggregation và learned weights.
 - Cần phân biệt số liệu paper, kết quả reproduction tuần 1 và benchmark validation cải tiến trong báo cáo.
 
-## 10. Người phụ trách và bước tiếp theo
+## 10. Người phụ trách và các bước tại thời điểm bàn giao
 
 - Phụ trách Issue #11: Khang Hy (`@nguyenkhanghy`).
 - Kiểm tra chéo: Khiêm (`@TTKhiem`).
@@ -183,3 +188,10 @@ CSV reproduction 250 lượt ở reports/sources giữ đúng checksum gốc dù
 file nhập vào repo là reproduction-table4-trials.csv. Sai khác LOF/Breastw
 giữa các môi trường vẫn được ghi trong
 [phân tích reproduction](../reports/reproduction-analysis.md).
+
+Khiêm chạy 250 lượt reproduction trên Windows tại PR #9, kiểm lại ROC-AUC
+từ raw scores và xác nhận đã xử lý lỗi UTF-8. Tại PR #15, Khiêm kiểm
+snapshot `5ffedd6`, đối chiếu 150 lượt, tính lại Breastw/Cardio seed 0 và
+ghi nhận scores, row IDs và metrics khớp.
+[Review reproduction](https://github.com/hungstupid/ecod-lab03/pull/9) ·
+[Review đối chứng](https://github.com/hungstupid/ecod-lab03/pull/15).

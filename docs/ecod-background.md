@@ -133,11 +133,10 @@ bằng train vẫn tạo tham chiếu `2*n` hàng, không tự động loại b�
 vậy ở chế độ `train_query`, `decision_function(X_train)` có thể khác thuộc
 tính này; muốn lấy điểm train ban đầu thì đọc `decision_scores_`.
 
-PDF benchmark chấm validation với ECDF `train + validation`, w học trên
-train. Chọn `train_query` mới khớp lựa chọn tham chiếu đó; phần bàn giao này
-chưa tái chạy benchmark PDF. Mặc định `train` phù hợp chấm mẫu mới độc lập.
-Khi đo tác dụng công thức, so bản gốc/tỷ lệ cũ/hiệu chỉnh trên cùng split,
-tiền xử lý và chế độ ECDF; chốt lựa chọn trước khi chấm test.
+Benchmark chính thức dùng `reference_mode="train"`. Các lượt validation
+giữ cùng dữ liệu, splits và preprocessing cho ECODPaper và ECODBackground.
+Một thử nghiệm nội bộ trước đây dùng ECDF nối train với validation, tương ứng
+chế độ `train_query`. Xem [protocol chính thức](week2-handoff.md).
 
 ## 4. Trường hợp đặc biệt
 
@@ -237,9 +236,15 @@ tra bằng 0. Pipeline nên chuẩn hóa đặc trưng bằng bước tiền x�
 trên train. Đây là giới hạn số học hiện có, không được che bằng cách tự đổi
 quy tắc `gamma == 0` của tài liệu thành một tolerance khác.
 
-Theo PDF nội bộ, mức tăng so tỷ lệ cũ nhỏ, chưa có ý nghĩa thống kê; AUC nhóm
-30 còn giảm nhẹ. Các kiểm chứng hiện tại xác nhận công thức/code trên dữ liệu nhỏ;
-chạy 6 dataset/30 mục và đánh giá AP/AUC/test thuộc thực nghiệm chung.
+Validation chính thức so sánh ECODBackground với ECODPaper. Macro AP và
+ROC-AUC tăng trên cả hai bộ. Một số entry giảm điểm. Kết quả phản ánh mọi
+khác biệt về smoothing, cách tạo nhóm và tổng hợp điểm. Xem [IEEE PDF](../reports/ieee/main.pdf)
+và [kết quả theo entry](../reports/week2/deltas.json). Final test thuộc issue #12.
+
+EC-GKDE của Wang và cộng sự cũng gán trọng số cho hai đuôi thực nghiệm, dùng
+ước lượng mật độ Gaussian cho dữ liệu truy vấn kho. ECODBackground học trọng
+số theo từng đặc trưng từ trung bình điểm đuôi ở hai nhóm A/N của train.
+[Bài ACOD, §2.2](https://doi.org/10.1145/3725472.3725480).
 
 Nguồn:
 

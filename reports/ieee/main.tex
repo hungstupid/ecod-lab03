@@ -24,7 +24,7 @@ mean dataset-level AP and ROC-AUC increase on both suites, with losses on
 individual entries. Isolation Forest has the highest macro AP and ROC-AUC on
 Main6. We audit scores, row indices and model state, and illustrate feature
 contributions using an AI4I validation fold. The comparison assesses the
-combined method changes. Held-out test evaluation is pending team confirmation.
+combined method changes. Held-out evaluation awaits four confirmations of the frozen protocol.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -47,9 +47,14 @@ Isolation Forest uses randomized isolation trees~\cite{iforest}. LOF uses
 relative local density~\cite{lof}. HBOS estimates marginal histogram
 densities~\cite{hbos}. ECOD uses empirical marginal tails and exposes additive
 terms within each scoring branch~\cite{ecod2022}. These methods capture different
-signals, so we compare all five implementations on Main6. The week's prior
+signals, so we compare all five implementations on Main6. The Week~1
 Table~IV comparable evaluation also includes PyOD ECOD under a separate protocol
 and keeps both ECOD implementations distinct~\cite{khanghyhandoff}.
+
+Wang et al.\ introduced EC-GKDE for anomaly scoring of data lakehouse
+queries~\cite{wangacod2025}. It assigns empirical-tail weights using Gaussian
+kernel density estimates. In our design, ECODBackground derives fixed
+featurewise weights from the training groups' mean tail scores.
 
 \section{Original ECOD}
 \subsection{Inputs and Tail Estimates}

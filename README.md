@@ -16,7 +16,11 @@ Xem [bằng chứng Hưng](docs/validation-check.json), [cài/chạy](experiment
 `ECODBackground` từ main thuộc tuần 2; các bảng/PDF tuần 1 dưới đây vẫn chỉ
 đánh giá bản gốc và baseline, không phải kết quả của cải tiến.
 
-Tuần 2 đánh giá ECODPaper, ECODBackground và ba baseline. Xem [hướng dẫn từ checkout sạch](docs/week2-handoff.md), [bằng chứng nghiệm thu](reports/week2/acceptance.md) và [IEEE report](reports/ieee/main.pdf).
+Tuần 2 nghiên cứu ECODBackground và so sánh với ECODPaper. Main6 còn có
+Isolation Forest, LOF và HBOS NumPy. Đã verify **150/150 lượt Main6** và
+**600/600 lượt Extended30** từ raw scores. Final test chờ bốn xác nhận trên
+issue #12 cho SHA lock hiện tại. Xem [cách chạy từ checkout sạch](docs/week2-handoff.md),
+[checklist nghiệm thu](reports/week2/acceptance.md) và [IEEE PDF validation](reports/ieee/main.pdf).
 
 ## Tài liệu tham khảo
 
@@ -24,7 +28,7 @@ Tuần 2 đánh giá ECODPaper, ECODBackground và ba baseline. Xem [hướng d�
 - Thư viện tham chiếu: [PyOD](https://github.com/yzhao062/pyod).
 - Mẫu báo cáo Moodle: [IEEE Conference Template](https://www.overleaf.com/latex/templates/ieee-conference-template/grfzhhncsfqn).
 
-## Cài đặt và chạy nhanh
+## Cài đặt và chạy demo tuần 1
 
 Python 3.11 được dùng để kiểm tra phần đánh giá; các thư viện bắt buộc nằm trong
 `requirements.txt`. Trên PowerShell, tại thư mục gốc repo:
@@ -48,7 +52,7 @@ Demo và reporter từ chối ghi đè đầu ra đã có; chọn thư mục m�
 Không cần PyOD cho demo. Để chạy HBOS backend PyOD, cài `pyod` vào môi trường
 của runner và ghi lại phiên bản/backend thực sự dùng; xem [hướng dẫn baseline](docs/baselines.md).
 
-## Dữ liệu thật và kết quả
+## Dữ liệu thật và kết quả tuần 1
 
 Người 3 chuẩn bị Breastw, Cardio, Mammography, Satimage-2, Ionosphere và AI4I;
 ghi nguồn/checksum và danh sách ID chia tập. Test 20% cố định seed 2026;
@@ -74,7 +78,7 @@ Xem `reports/validation/summary.md` để đọc bảng AP/AUC/thời gian, bi�
 
 Đọc ngay [kết quả demo](reports/demo-validation/summary.md),
 [phân tích hai TP và hai lỗi](reports/demo-analysis.md),
-[bản nháp IEEE và cách mở Overleaf](reports/ieee/README.md),
+[bản IEEE tuần 1](https://github.com/hungstupid/ecod-lab03/blob/91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4/reports/ieee/main.pdf),
 [tình trạng bàn giao Người 4](reports/week1-handoff.md).
 
 ## Cấu trúc dự án

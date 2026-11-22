@@ -23,4 +23,7 @@ nên có thể build LaTeX trực tiếp, hoặc đưa main.tex, references.bib 
 các file week2-*.tex, week2-deltas.pdf lên Overleaf.
 
 Fit và score times là số đo từ lượt chính thức. Một lần chạy mới có thời
-gian đo khác và lock khác. PDF hiện mô tả validation; final test chờ lock.
+gian đo khác và lock khác. PDF hiện mô tả validation. Final test đang chờ
+bốn xác nhận GitHub cho SHA đã khóa trên issue #12. Source archive trong
+release giữ PDF tại revision bàn giao. `main.pdf` trên main có phần trích
+dẫn và trạng thái cập nhật, với cùng các bảng validation.

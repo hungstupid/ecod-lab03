@@ -1,14 +1,14 @@
 # Nghiệm thu tuần 2, ngày 22/11/2026
 
-Các trạng thái dưới đây ghi nhận kiểm chứng kỹ thuật của bản tích hợp.
-Review và xác nhận của từng thành viên được theo dõi riêng.
+Hưng xác nhận nhóm đã nghiệm thu nội bộ phần công việc tuần 2. Xác nhận
+riêng trên GitHub cho SHA của final test được theo dõi tại issue #12.
 
 | Issue | Trạng thái | Bằng chứng và phần cần xác nhận |
 | --- | --- | --- |
-| #10 Khiêm | DONE kỹ thuật | Giữ ECODBackground từ PR #14; kiểm ECDF/ties/quantile, nhóm A/N train-only, epsilon, fallback, giải thích và ví dụ tính tay đến dung sai 1e-12. Hy đã approve snapshot #14. Runner gọi chế độ train cố định. [Phương pháp](../../docs/ecod-background.md). |
-| #11 Khang Hy | DONE kỹ thuật | Giữ config và protocol đã merge. Fixture, runner và verifier dùng chung canonical source hash. 97 tests đạt ở LF và bản sao CRLF thực tế trên macOS. Bộ test từ chối sai factory, hash thiếu/giả và source đổi. CSV reproduction 250 lượt giữ checksum gốc. [Handoff Hy](../../docs/issue11-control-handoff.md). |
-| #12 Hưng | PARTIAL | Tích hợp PR #16, 150/150 Main6 và 600/600 Extended30 qua verifier, venv mới và tải nguồn sạch. [Artifacts](artifacts.md). Final test BLOCKED cho tới khi bốn người xác nhận SHA lock mới. Phúc còn cần xác nhận tự tải/chạy và nghiệm thu. |
-| #13 Phúc | PARTIAL | Giữ evaluation API đã merge. [IEEE report](../ieee/main.pdf) có số liệu, đồ thị và ví dụ từ artifact đã kiểm. Nhóm cần rà lại bản ghép, final test còn chờ. |
+| #10 Khiêm | DONE | `ECODBackground` dùng train cố định. Ví dụ độc lập khớp đến 1e-12, có kiểm weights hai phía, ties và fallback. Phương pháp và review PR #14 đã đối chiếu. [Phương pháp](../../docs/ecod-background.md). |
+| #11 Khang Hy | DONE | Review PR #9 và #15 có kiểm raw. CSV reproduction 250 lượt giữ checksum và giới hạn LOF/Breastw. Canonical hash kiểm LF/CRLF. IEEE đã trích đối chiếu EC-GKDE. [Handoff Hy](../../docs/issue11-control-handoff.md). |
+| #12 Hưng | BLOCKED ở final test | PR #16 đã merge. Verify lại 150/150 Main6 và 600/600 Extended30, môi trường, lock và cả 5 asset sau tải/giải nén. Chờ bốn xác nhận đúng SHA. [Artifacts](artifacts.md). |
+| #13 Phúc | DONE cho validation | IEEE có bảng, hình và ví dụ từ raw, phân tích tăng/giảm, giới hạn và nguồn. PDF đã build và nhóm đã nghiệm thu nội bộ theo Hưng. Bảng test sẽ cập nhật theo #12 khi có kết quả. [IEEE PDF](../ieee/main.pdf). |
 
 Main6 và Extended30 chỉ là validation. Kết quả reproduction tuần 1 dùng
 protocol riêng. Phạm vi hẹp chỉ nghiên cứu ECODBackground và dùng ECODPaper

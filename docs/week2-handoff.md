@@ -43,6 +43,8 @@ artifacts dùng SHA-256 theo byte.
 
 Xem [raw packages và checksum](../reports/week2/artifacts.md). Validation đã
 verify đủ 150/150 và 600/600, lỗi 0. Final test đang BLOCKED.
+Hưng đã xác nhận nghiệm thu nội bộ. Gate chỉ mở khi issue #12 có đủ bốn
+comment cho chính xác SHA bên dưới.
 
 SHA hiện hành: `6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc07f`.
 
@@ -56,7 +58,8 @@ Benchmark chạy lại có timings và metadata mới nên tạo SHA lock mới.
 giao dùng payload trong [lock chính thức](../experiments/week2-lock.json).
 Verifier chỉ ghi proof một lần, các lần sau tính lại và đối chiếu. Khi dùng
 gói đã khóa, giải nén đúng đường dẫn trong lock. [Nguồn và bảng IEEE](../reports/ieee/README.md)
-hướng dẫn sinh bảng, hình và build PDF.
+hướng dẫn sinh bảng, hình và build PDF. Có thể kiểm bản bàn giao bằng hai
+lệnh `verify` ở trên sau khi tải dữ liệu và giải nén gói tại `results/`.
 
 Mỗi người trong bốn tài khoản `hungstupid`, `TTKhiem`, `nguyenkhanghy`,
 `phuctran33` đọc lock rồi tự comment `APPROVE TEST <lock_sha256>` trên
