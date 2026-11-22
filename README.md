@@ -16,6 +16,8 @@ Xem [bằng chứng Hưng](docs/validation-check.json), [cài/chạy](experiment
 `ECODBackground` từ main thuộc tuần 2; các bảng/PDF tuần 1 dưới đây vẫn chỉ
 đánh giá bản gốc và baseline, không phải kết quả của cải tiến.
 
+Tuần 2 đánh giá ECODPaper, ECODBackground và ba baseline. Xem [hướng dẫn từ checkout sạch](docs/week2-handoff.md), [bằng chứng nghiệm thu](reports/week2/acceptance.md) và [IEEE report](reports/ieee/main.pdf).
+
 ## Tài liệu tham khảo
 
 - Paper nghiên cứu: [ECOD 2022, arXiv v3](https://arxiv.org/abs/2201.00382v3).
@@ -134,8 +136,7 @@ reviewer Hưng (`@hungstupid`). Bản cập nhật đã nhận phần đánh gi�
 PR #9 của Khang Hy tại `018abb4`: đã kiểm checksum và tổng hợp 25 nhóm từ
 250 dòng `trials.csv`; chưa tự kiểm AUC từ raw scores. Xem
 [phân tích và giới hạn LOF/Breastw](reports/reproduction-analysis.md).
-Hưng đã xác nhận phần tuần 1 tại commit `2e9833e` và issue #4 hoàn thành;
-còn cần review commit tích hợp main sau khi xử lý conflict để approve PR #8.
+Hưng đã xác nhận phần tuần 1 tại commit `2e9833e` và PR #8 đã merge.
 Xem [kiểm chứng sau tích hợp](docs/pr8-main-integration-check.json).
 Phân tích cải tiến tuần 2 tiếp tục riêng theo
 [issue #13](https://github.com/hungstupid/ecod-lab03/issues/13).

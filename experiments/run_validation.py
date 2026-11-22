@@ -17,14 +17,14 @@ import traceback
 
 import numpy as np
 
-from ecod_lab.data.datasets import SOURCES, load_dataset, sha256_file
+from ecod_lab.data.datasets import SOURCES, load_dataset, sha256_file, sha256_source_file
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
 from ecod_lab.data.splits import SPLIT_SEEDS, load_split, split_content_sha256
 from ecod_lab.models import ECODPaper
 
 
 def write_json(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+    Path(path).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def load_callable(spec):
@@ -88,6 +88,24 @@ def fitted_model_metadata(model, parameters):
     return backend, effective
 
 
+def capture_fit_state(model, directory, train_row_ids=None):
+    if hasattr(model, "weights_left_"):
+        state = {name.rstrip("_"): getattr(model, name) for name in (
+            "weights_left_", "weights_right_", "suspect_mask_", "background_mask_",
+            "seed_scores_", "mean_left_A_", "mean_right_A_", "mean_left_N_", "mean_right_N_"
+        ) if getattr(model, name, None) is not None}
+        state["train_row_ids"] = (np.arange(len(model.seed_scores_)) if train_row_ids is None else train_row_ids)
+        state_path = directory / "model_state.npz"
+        np.savez_compressed(state_path, **state)
+        return dict(model_state_sha256=sha256_file(state_path),
+                        group_counts=model.group_counts_, weight_fallback=bool(model.weight_fallback_),
+                        seed_threshold=float(model.seed_threshold_),
+                        reference_mode=model.reference_mode_,
+                        weight_rule=type(model).__name__,
+                        state_row_ids_are_source=train_row_ids is not None)
+    return {}
+
+
 def code_provenance():
     root = Path(__file__).resolve().parents[1]
     head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
@@ -96,7 +114,8 @@ def code_provenance():
     paths = [Path(__file__), *sorted((root / "src/ecod_lab/data").glob("*.py"))]
     return {
         "git_commit": head, "worktree_dirty": dirty,
-        "source_sha256": {str(path.relative_to(root)): sha256_file(path) for path in paths},
+        "source_hash_rule": "sha256_source_lf_v1",
+        "source_sha256": {str(path.resolve().relative_to(root)): sha256_source_file(path) for path in paths},
     }
 
 
@@ -116,7 +135,7 @@ def environment():
 
 
 def run_one(model_config, X_train, X_validation, y_validation, row_indices,
-            seed, directory, common, metrics_spec):
+            seed, directory, common, metrics_spec, *, train_row_ids=None):
     directory.mkdir(parents=True, exist_ok=False)
     metadata = {**common, "model": model_config, "seed": seed,
                 "status": "blocked", "timings_seconds": {}}
@@ -131,7 +150,7 @@ def run_one(model_config, X_train, X_validation, y_validation, row_indices,
             metadata["blocked_reason"] = f"Model dependency unavailable: {exc}"
             return metadata
         source_file = Path(inspect.getfile(factory))
-        metadata["factory_source_sha256"] = sha256_file(source_file)
+        metadata["factory_source_sha256"] = sha256_source_file(source_file)
         parameters = dict(model_config.get("parameters", {}))
         if model_config.get("seed_parameter"):
             parameters[model_config["seed_parameter"]] = seed
@@ -141,6 +160,7 @@ def run_one(model_config, X_train, X_validation, y_validation, row_indices,
         model.fit(X_train)  # No labels, validation rows or test rows enter fit.
         metadata["timings_seconds"]["fit"] = time.perf_counter() - fit_start
         metadata["model_backend"], metadata["effective_parameters"] = fitted_model_metadata(model, parameters)
+        metadata.update(capture_fit_state(model, directory, train_row_ids))
         score_start = time.perf_counter()
         raw_scores = validate_scores(model.decision_function(X_validation), len(row_indices))
         metadata["timings_seconds"]["score_validation"] = time.perf_counter() - score_start
@@ -176,7 +196,7 @@ def run_one(model_config, X_train, X_validation, y_validation, row_indices,
                 write_json(directory / "metrics.json", metrics)
                 metadata["timings_seconds"]["metrics"] = time.perf_counter() - metric_start
                 metadata["metrics_factory"] = metrics_spec
-                metadata["metrics_source_sha256"] = sha256_file(inspect.getfile(metric_function))
+                metadata["metrics_source_sha256"] = sha256_source_file(inspect.getfile(metric_function))
                 metadata["status"] = "complete"
         return metadata
     except Exception as exc:

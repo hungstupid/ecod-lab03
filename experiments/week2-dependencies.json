@@ -1,0 +1,204 @@
+{
+  "base_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+  "files": [
+    {
+      "path": "docs/evaluation.md",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "51ad7dbbfc9e71c5f977b48271e59fabb4ea126a78c24e34cef3a272db719aeb",
+      "integrated_sha256": "51ad7dbbfc9e71c5f977b48271e59fabb4ea126a78c24e34cef3a272db719aeb"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/README.md",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "b201bd4e1a42b371aebb03933ec160977fb0b772b33b664ab56342ebf599e701",
+      "integrated_sha256": "b201bd4e1a42b371aebb03933ec160977fb0b772b33b664ab56342ebf599e701"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/__init__.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "a844b1dc8bd5a7def6786f9e0d5ead18344d39d5028a9aa3fef239c04c8426bf",
+      "integrated_sha256": "a844b1dc8bd5a7def6786f9e0d5ead18344d39d5028a9aa3fef239c04c8426bf"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/artifacts.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "6a5ae80f961b3d00bfa217f9d2f19dc81c63cf37b3abf8149f970723d1c907f4",
+      "integrated_sha256": "6a5ae80f961b3d00bfa217f9d2f19dc81c63cf37b3abf8149f970723d1c907f4"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/explanations.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "d7668435fae3484ca96c086dd5d205e19d0f2521a757cd299c2f01559561aa49",
+      "integrated_sha256": "d7668435fae3484ca96c086dd5d205e19d0f2521a757cd299c2f01559561aa49"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/hung_artifacts.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "286aa3d1a63ccc74ec75c2fae760bfae477a8e4ed04c5be266698921bfd06fba",
+      "integrated_sha256": "286aa3d1a63ccc74ec75c2fae760bfae477a8e4ed04c5be266698921bfd06fba"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/metrics.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "6ea6a0b7e116544254508cb98a0d3a0bc4d29fdbb03d73bfa12aa033840eb964",
+      "integrated_sha256": "6ea6a0b7e116544254508cb98a0d3a0bc4d29fdbb03d73bfa12aa033840eb964"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/report.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "62a78bde1991aadde566f16ca30f18d176b0ab980e4500c7ad5c8e6fe8b4030e",
+      "integrated_sha256": "62a78bde1991aadde566f16ca30f18d176b0ab980e4500c7ad5c8e6fe8b4030e"
+    },
+    {
+      "path": "src/ecod_lab/evaluation/reproduction_handoff.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "b032739e92255a2b9a8a579fa2f87e80bd9e7383bd451733ced713f0a852203b",
+      "integrated_sha256": "b032739e92255a2b9a8a579fa2f87e80bd9e7383bd451733ced713f0a852203b"
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "5c5b2fc5ec7e8a036f65027365ee8d621bfc64a3a2bfe2593c2d11d681409901",
+      "integrated_sha256": "5c5b2fc5ec7e8a036f65027365ee8d621bfc64a3a2bfe2593c2d11d681409901"
+    },
+    {
+      "path": "tests/test_reproduction_handoff.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "0924472141ef658106b9845929f1fee760e88ef6d62a1f42c3fcb50be3796d3c",
+      "integrated_sha256": "0924472141ef658106b9845929f1fee760e88ef6d62a1f42c3fcb50be3796d3c"
+    },
+    {
+      "path": "docs/ecod-background-example.md",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "898d9bbf356a9490ad35a747f0af7cd2e6e94619b63f85086b19622aaf0ae190",
+      "integrated_sha256": "898d9bbf356a9490ad35a747f0af7cd2e6e94619b63f85086b19622aaf0ae190"
+    },
+    {
+      "path": "docs/ecod-background.md",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "c5f699fb2f8a9e751863102fd5921e6716443d4316fbc6cbeb4ba6c96c9e9fb2",
+      "integrated_sha256": "c5f699fb2f8a9e751863102fd5921e6716443d4316fbc6cbeb4ba6c96c9e9fb2"
+    },
+    {
+      "path": "src/ecod_lab/models/ecod_background.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "c73b04405389f4e5a841d1f49a9ef09571cf9df3d810d07042d65486c28996e9",
+      "integrated_sha256": "c73b04405389f4e5a841d1f49a9ef09571cf9df3d810d07042d65486c28996e9"
+    },
+    {
+      "path": "tests/ecod_background_example.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "f3edefca69fcb1bfae0650cf5879a5c9fbf44687628c9f3287cbd6320962d5b9",
+      "integrated_sha256": "f3edefca69fcb1bfae0650cf5879a5c9fbf44687628c9f3287cbd6320962d5b9"
+    },
+    {
+      "path": "tests/test_ecod_background.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "144be53d54e84df83448e3d7e1688f3d40a8c1a00b265999a8abced929d31d14",
+      "integrated_sha256": "144be53d54e84df83448e3d7e1688f3d40a8c1a00b265999a8abced929d31d14"
+    },
+    {
+      "path": "docs/issue11-control-handoff.md",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "3b95805431b85db500b0d82fe9bd768e97b9bac777d0d609732dbcbe3b08df0c",
+      "integrated_sha256": "3b95805431b85db500b0d82fe9bd768e97b9bac777d0d609732dbcbe3b08df0c"
+    },
+    {
+      "path": "experiments/issue11-control-provenance.json",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "642f098579770439ebb02de526ea8b8e09504f79c8f46997e7b83704fb1a7475",
+      "integrated_sha256": "642f098579770439ebb02de526ea8b8e09504f79c8f46997e7b83704fb1a7475"
+    },
+    {
+      "path": "experiments/issue11-control.json",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "b1c56379cdd0ace17b200fc2b569a2cb98ea102619c211a630b209bf08fa6db5",
+      "integrated_sha256": "b1c56379cdd0ace17b200fc2b569a2cb98ea102619c211a630b209bf08fa6db5"
+    },
+    {
+      "path": "experiments/verify_issue11_control.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "fb37be445821d7a663a589b8467ea4ac8229931a51bad9172f20e1586e1fcffb",
+      "integrated_sha256": "15c631b8fac3b5658af982fc395c1f53cae21716838c77d70f74de8d8dbe74ed"
+    },
+    {
+      "path": "tests/test_issue11_verifier.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "302b3394e284654176779be96494a7f0f8213ea338af409a7891ab70aec01af8",
+      "integrated_sha256": "f47c952753bbee279559c6fb8a32a2c22d63c9ced89abb6b85e975715bcd560e"
+    },
+    {
+      "path": "src/ecod_lab/models/__init__.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "ec785d66361e769f395837dca7ebc218d25756d500d9c91c0ff69de1a3065aae",
+      "integrated_sha256": "ec785d66361e769f395837dca7ebc218d25756d500d9c91c0ff69de1a3065aae"
+    },
+    {
+      "path": "reports/sources/README.md",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "c50ac1d3d36055615d59bf01a5abe427bc99ddeec3937eee10b9a5914c935860",
+      "integrated_sha256": "c50ac1d3d36055615d59bf01a5abe427bc99ddeec3937eee10b9a5914c935860"
+    },
+    {
+      "path": "reports/sources/data-hung.md",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "c27d83de64ce6a9e98e6349931737859a2abe6aa1827ad2a7948aed3ce969f53",
+      "integrated_sha256": "c27d83de64ce6a9e98e6349931737859a2abe6aa1827ad2a7948aed3ce969f53"
+    },
+    {
+      "path": "reports/sources/experimental-setup-hung.md",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "4fe7e215c2a392f6b8a7f3da3d8947523a933467e6d2bb92bc64f6c8e2f1105c",
+      "integrated_sha256": "4fe7e215c2a392f6b8a7f3da3d8947523a933467e6d2bb92bc64f6c8e2f1105c"
+    },
+    {
+      "path": "reports/sources/reproduction-table4-SHA256SUMS",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "2590849cc89265c2ce546dadcc5c0aa8f6d633616d08aa8cacc1c2a3814b49f1",
+      "integrated_sha256": "2590849cc89265c2ce546dadcc5c0aa8f6d633616d08aa8cacc1c2a3814b49f1"
+    },
+    {
+      "path": "reports/sources/reproduction-table4-khanghy.md",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "8373d6e86b290454e8d2aad0fb1553021312ffd287bc366819945d182638ca1d",
+      "integrated_sha256": "8373d6e86b290454e8d2aad0fb1553021312ffd287bc366819945d182638ca1d"
+    },
+    {
+      "path": "reports/sources/reproduction-table4-trials.csv",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "7598532459e2a3d073c800beb407ff376208581d933e0463c4046d4b4c81648a",
+      "integrated_sha256": "7598532459e2a3d073c800beb407ff376208581d933e0463c4046d4b4c81648a"
+    },
+    {
+      "path": ".gitattributes",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "ced447a891638bf2cc804146c15fd5b0d6f511be94c9d2369e4be0e6d8abf09e",
+      "integrated_sha256": "ced447a891638bf2cc804146c15fd5b0d6f511be94c9d2369e4be0e6d8abf09e"
+    },
+    {
+      "path": "experiments/run_validation.py",
+      "source_revision": "271ac8168dfc3e1014d807e97278f475dd1368ec",
+      "source_sha256": "d9cefaf5deaa550c8eea430de0469e192c5044238ac0fa6adc11645d06d95272",
+      "integrated_sha256": "af2260e7416dc059668f81bee7904c2e163e7a3ab4552a29a2f88e022d62b9a5"
+    },
+    {
+      "path": "experiments/week2.py",
+      "source_revision": "271ac8168dfc3e1014d807e97278f475dd1368ec",
+      "source_sha256": "7217c1d4f8709183e07aedc8352478e96af44fb62e00c9abda2d8362f2b8dfd9",
+      "integrated_sha256": "f4b5f00cc9387d2de6ecd55b31bdeb796f67d594d5884bda060386c9634049a6"
+    },
+    {
+      "path": "src/ecod_lab/data/benchmark.py",
+      "source_revision": "271ac8168dfc3e1014d807e97278f475dd1368ec",
+      "source_sha256": "50217ed1e91e2ad24934502e98e814ede3c4e6cc8c32705da7c863c5a1223929",
+      "integrated_sha256": "50217ed1e91e2ad24934502e98e814ede3c4e6cc8c32705da7c863c5a1223929"
+    },
+    {
+      "path": "src/ecod_lab/data/datasets.py",
+      "source_revision": "91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4",
+      "source_sha256": "a045b64a99fc22f55ef98c63f19ba3212a53e30ddd8e2c040589c7c142ed5d9f",
+      "integrated_sha256": "539d6c87ccf9455863d77c84657d8f0e7f8553b1f22641b890c1d26e4df58c3e"
+    }
+  ],
+  "notes": "Merged evaluation and model files come from main; differences in verifier/fixture reuse one canonical hash. PR16 runner is adapted to the official matrix. Legacy experiment commits and packages remain in history."
+}

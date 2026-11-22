@@ -89,6 +89,12 @@ def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def sha256_source_file(path):
+    """Hash Python source after canonicalizing CRLF and CR to LF."""
+    source = Path(path).read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(source).hexdigest()
+
+
 def download_dataset(name, raw_dir):
     """Download only a registered HTTPS artifact and verify its pinned digest."""
     source = SOURCES[name]

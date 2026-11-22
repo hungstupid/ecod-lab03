@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "suite": "main6",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "datasets": [
+    {
+      "id": "breastw",
+      "format": "week1",
+      "base_name": "breastw"
+    },
+    {
+      "id": "cardio",
+      "format": "week1",
+      "base_name": "cardio"
+    },
+    {
+      "id": "mammography",
+      "format": "week1",
+      "base_name": "mammography"
+    },
+    {
+      "id": "satimage-2",
+      "format": "week1",
+      "base_name": "satimage-2"
+    },
+    {
+      "id": "ionosphere",
+      "format": "week1",
+      "base_name": "ionosphere"
+    },
+    {
+      "id": "ai4i",
+      "format": "week1",
+      "base_name": "ai4i"
+    }
+  ],
+  "models": [
+    {
+      "name": "ecod-paper",
+      "factory": "ecod_lab.models:ECODPaper",
+      "parameters": {},
+      "score_direction": "higher"
+    },
+    {
+      "name": "ecod-background-train",
+      "factory": "ecod_lab.models.ecod_background:ECODBackground",
+      "parameters": {
+        "reference_mode": "train"
+      },
+      "score_direction": "higher"
+    },
+    {
+      "name": "isolation-forest",
+      "factory": "ecod_lab.models.baselines:IForestBaseline",
+      "parameters": {
+        "n_estimators": 100,
+        "max_samples": "auto"
+      },
+      "seed_parameter": "random_state",
+      "score_direction": "higher"
+    },
+    {
+      "name": "lof",
+      "factory": "ecod_lab.models.baselines:LOFBaseline",
+      "parameters": {
+        "n_neighbors": 20
+      },
+      "score_direction": "higher"
+    },
+    {
+      "name": "hbos-numpy",
+      "factory": "ecod_lab.models.baselines:HBOSBaseline",
+      "parameters": {
+        "n_bins": 10,
+        "alpha": 0.1,
+        "tol": 0.5,
+        "use_pyod": false
+      },
+      "score_direction": "higher"
+    }
+  ],
+  "metrics": "ecod_lab.evaluation:ranking_metrics",
+  "protocol": "fixed_train_validation_only"
+}

@@ -140,4 +140,8 @@ metrics snapshot; metadata ghi đúng HEAD runner, dirty flag và hash mã ngu�
 Xem [schema](../results/README.md), [nguồn dữ liệu](../data/README.md),
 [Experimental Setup](../reports/experimental-setup.md). Phúc đã đối chiếu
 artifact/backend/config ở proof tuần 1; Hưng đã rà phần đó tại `2e9833e`.
-Commit tích hợp main cần Hưng review lại trước khi approve PR #8.
+PR #8 đã merge. Các lệnh trên tái lập protocol tuần 1.
+
+## Benchmark tuần 2
+
+Hướng dẫn [Main6, Extended30, verification, IEEE và lock](../docs/week2-handoff.md) dùng môi trường khóa riêng.

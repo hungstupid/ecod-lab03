@@ -15,7 +15,7 @@ import subprocess
 
 import numpy as np
 
-from ecod_lab.data.datasets import SOURCES, load_dataset, sha256_file
+from ecod_lab.data.datasets import SOURCES, load_dataset, sha256_file, sha256_source_file
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
 from ecod_lab.data.splits import load_split, split_content_sha256
 
@@ -40,13 +40,6 @@ EXPECTED_BACKENDS = {
 def require(condition, message):
     if not condition:
         raise AssertionError(message)
-
-
-def sha256_source_file(path):
-    """Hash source content after normalizing line endings to LF."""
-    content = Path(path).read_bytes()
-    normalized = content.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
-    return hashlib.sha256(normalized).hexdigest()
 
 
 def verify_model_provenance(
