@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "models": {
+    "ecod-paper": {
+      "factory": "ecod_lab.models:ECODPaper",
+      "source": "src/ecod_lab/models/ecod_paper.py",
+      "snapshot_commit": "0045bfd392ee0d66c705da77e8819ccf5cd45b33",
+      "sha256": "a501b013cf571d2d13103b4b3de3dce5f0e16da2b0d265ba9374eac77f47d468"
+    },
+    "ecod-background-train": {
+      "factory": "ecod_lab.models.ecod_background:ECODBackground",
+      "source": "src/ecod_lab/models/ecod_background.py",
+      "snapshot_commit": "976fbb8ac64ccb1c9e1460fcc490e7a7a8382709",
+      "sha256": "c73b04405389f4e5a841d1f49a9ef09571cf9df3d810d07042d65486c28996e9"
+    },
+    "isolation-forest": {
+      "factory": "ecod_lab.models.baselines:IForestBaseline",
+      "source": "src/ecod_lab/models/baselines.py",
+      "snapshot_commit": "0045bfd392ee0d66c705da77e8819ccf5cd45b33",
+      "sha256": "7eff644384d38a35095f789c750fcb79eb89fa9d86f0ef30bb3b06d212c11389"
+    },
+    "lof": {
+      "factory": "ecod_lab.models.baselines:LOFBaseline",
+      "source": "src/ecod_lab/models/baselines.py",
+      "snapshot_commit": "0045bfd392ee0d66c705da77e8819ccf5cd45b33",
+      "sha256": "7eff644384d38a35095f789c750fcb79eb89fa9d86f0ef30bb3b06d212c11389"
+    },
+    "hbos-numpy": {
+      "factory": "ecod_lab.models.baselines:HBOSBaseline",
+      "source": "src/ecod_lab/models/baselines.py",
+      "snapshot_commit": "0045bfd392ee0d66c705da77e8819ccf5cd45b33",
+      "sha256": "7eff644384d38a35095f789c750fcb79eb89fa9d86f0ef30bb3b06d212c11389"
+    }
+  }
+}
