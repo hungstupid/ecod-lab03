@@ -28,6 +28,13 @@ Kiểm tra artifacts held-out và sinh lại các bảng test riêng từ thư m
 PYTHONPATH=src python reports/week2/verify_confirmed_test.py --input results/week2-background-test-20261122 --latex
 ```
 
+Phân tích Satimage-2 sắp raw scores giảm dần trong từng seed và kiểm điểm
+ở hai phía của hạng 14 trước khi đếm nhãn dương. Để đối chiếu mức ảnh hưởng
+lên macro AP, lấy chênh lệch AP giữa hai model từ mean chưa làm tròn cho
+từng entry, rồi lấy trung bình đều có và không có entry Satimage-2.
+[Validation Main6](../week2/main6-summary.csv) · [Validation Extended30](../week2/extended30-summary.csv) ·
+[Held-out Main6](../week2/heldout-main6-summary.csv) · [Held-out Extended30](../week2/heldout-extended30-summary.csv).
+
 Fit và score times trong bảng validation là số đo từ lượt chính thức. PDF
 trên main gồm validation và held-out. Source archive của release validation
 giữ PDF tại revision bàn giao. [Gói held-out](../week2/heldout-artifacts.md).

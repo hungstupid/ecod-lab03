@@ -9,8 +9,17 @@ số 12, trang 12181–12193, 2023. DOI:
 [10.1109/TKDE.2022.3159580](https://doi.org/10.1109/TKDE.2022.3159580).
 Bản preprint được đăng trên arXiv ngày 2/1/2022:
 [arXiv:2201.00382v3](https://arxiv.org/abs/2201.00382v3). Trang arXiv ghi danh sách
-tác giả, tóm tắt và nội dung; DOI xác định bản xuất bản của IEEE. Nên nộp cả
-trích dẫn và trang DOI/arXiv làm bằng chứng thư mục theo yêu cầu môn học.
+tác giả, tóm tắt và nội dung. DOI xác định bản xuất bản đã qua phản biện.
+SCImago xếp IEEE TKDE hạng Q1 năm 2023 trong hạng mục Information Systems.
+[Hồ sơ tạp chí trên SCImago](https://www.scimagojr.com/journalsearch.php?q=17362&tip=sid).
+
+Mục IV của paper dùng 30 bộ dữ liệu và biến thể ODDS/DAMI, 11 baseline,
+60% train và 40% test trong 10 trials. Bảng IV–V ghi macro ROC-AUC/AP
+của ECOD là 0.825/0.565, so với 0.809/0.538 của Isolation Forest. ECOD
+đạt AUC 0.994 trên Breastw nhưng chỉ 0.485 trên Speech. Phần III của
+[IEEE report](../reports/ieee/main.pdf) phân tích các trường hợp đó và nêu
+riêng khác biệt về scoring so với PyOD và protocol của nhóm.
+[Paper gốc, mục IV](https://arxiv.org/html/2201.00382v3#S4).
 
 ## Bài toán, đầu vào và đầu ra
 

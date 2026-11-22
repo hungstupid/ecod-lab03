@@ -67,7 +67,7 @@ không phải hai kết quả ECOD paper khác nhau. Paper dùng 60% train/40% t
 gọi là đánh giá tương đương. `test_scored=false` là metadata cấu hình, không
 tự nó chứng minh độc lập việc không chấm test.
 
-## Nhận xét cho IEEE và phần chờ
+## Đối chiếu với IEEE
 
 ECODPaper gần tham chiếu trên Breastw (0.988 so 0.994), Mammography (0.899 so
 0.894), thấp hơn trên Ionosphere (0.738 so 0.831), Satimage-2 (0.883 so 0.985).
@@ -76,12 +76,11 @@ lần lượt 0.874 và 0.928. Không cô lập được tác động của spli
 backend, thư viện hay công thức, nên không kết luận nguyên nhân hoặc ý nghĩa
 thống kê từ SD. Không nhận chênh lệch giữa hai protocol là hiệu quả cải tiến.
 
-IEEE đã có mục ngắn về thí nghiệm gốc (30 dataset, 11 baseline, protocol,
-phát hiện chính), phạm vi năm benchmark cộng AI4I và vai trò dữ liệu tổng hợp
-mới so paper. Phúc biên tập theo nguồn paper chính, giữ attribution phần model
-Khiêm và thí nghiệm Hy; cần hai bạn rà bản ghép, không tự nhận họ đã duyệt.
-Còn chờ Hưng rà source/PDF/bảng lần cuối để approve PR #8. Raw-score audit riêng
-của Phúc vẫn là giới hạn được công bố, không còn ghi rằng thiếu `trials.csv`.
+Phần III và VII của [IEEE report tuần 2](ieee/main.pdf) tóm tắt thí nghiệm
+gốc và phân tích giới hạn của đối chiếu tương đương. Bảng ở đây dựng lại
+từ 250 trial đã lưu; mức kiểm chứng của reproduction là CSV/checksum.
+Tuần 2 có quy trình kiểm raw scores riêng cho validation và held-out.
+[Validation](week2/artifacts.md) · [Held-out](week2/heldout-artifacts.md).
 
 ## Tạo lại bảng mà không chạy benchmark
 

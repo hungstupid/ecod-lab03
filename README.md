@@ -20,7 +20,8 @@ Tuần 2 nghiên cứu ECODBackground và so sánh với ECODPaper. Main6 còn c
 Isolation Forest, LOF và HBOS NumPy. Đã verify **150/150 lượt Main6** và
 **600/600 lượt Extended30** từ raw scores. Final test có đủ **150/150 Main6**
 và **600/600 Extended30**, lỗi 0 theo cùng SHA lock. Xem [cách chạy từ checkout sạch](docs/week2-handoff.md),
-[checklist nghiệm thu](reports/week2/acceptance.md) và [IEEE PDF](reports/ieee/main.pdf).
+[checklist nghiệm thu](reports/week2/acceptance.md), [đối chiếu rubric](reports/week2/rubric-audit.md) và
+[IEEE PDF](reports/ieee/main.pdf).
 
 ## Tài liệu tham khảo
 

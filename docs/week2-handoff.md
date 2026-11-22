@@ -39,6 +39,22 @@ split, run manifest, raw scores, model state, per-run CSV và summary.
 Dùng tên output mới khi chạy lại. Source hash chuẩn LF; file dữ liệu và
 artifacts dùng SHA-256 theo byte.
 
+## Luồng từ dữ liệu đến bảng
+
+| Bước | Điểm vào | Đầu vào và đầu ra |
+| --- | --- | --- |
+| Nạp dữ liệu | [`load_entry`](../src/ecod_lab/data/benchmark.py) | Entry trong manifest và gói nguồn đã kiểm hash → ma trận số `X`, nhãn riêng `y`, tên cột và ID dòng gốc. |
+| Chia tập | [`fold`](../experiments/week2.py), [`validate_split`](../src/ecod_lab/data/splits.py) | Nhãn để stratify, test seed 2026 và seed của lượt chạy → vị trí train, validation và test không giao nhau. Split lưu cả vị trí lẫn ID gốc. |
+| Tiền xử lý | [`make_preprocessor`](../src/ecod_lab/data/preprocessing.py) | Học median, lọc cột hằng và chuẩn hóa từ `X_train`. Chỉ transform validation hoặc test với trạng thái đã học. |
+| Fit và score | [`run_one`](../experiments/run_validation.py), [models](../src/ecod_lab/models/) | `fit(X_train)` tạo tham chiếu cho ECODPaper và thêm nhóm A/N, trọng số cho ECODBackground. `decision_function(X_query)` trả một điểm hữu hạn mỗi dòng. [Config Main6](../experiments/week2-background-main6.json) khóa tham số và model. |
+| Đánh giá | [`ranking_metrics`](../src/ecod_lab/evaluation/metrics.py) | Điểm hướng cao-là-bất-thường và nhãn thật → AP/ROC-AUC. Cutoff minh họa AI4I lấy phân vị 0.95 từ điểm train, dùng riêng để tạo TP/FP/FN/TN cho phần giải thích. |
+| Tổng hợp | [`summarize` và `verify`](../experiments/week2.py) | Lưu điểm, nhãn, ID, seed, phiên bản, trạng thái fit và thời gian. Verifier kiểm checksum và tính lại metrics trước khi đối chiếu bảng. |
+
+Để theo dõi một lượt chạy trong buổi demo, dùng ví dụ tám dòng với
+[`ECODPaper`](ecod-paper.md) và ví dụ tính độc lập cho
+[`ECODBackground`](ecod-background-example.md). Hai ví dụ cho thấy bước
+`fit` tạo trạng thái gì và `decision_function` dùng lại trạng thái đó ra sao.
+
 ## Gói kết quả và khóa
 
 Xem [raw packages và checksum](../reports/week2/artifacts.md). Validation đã

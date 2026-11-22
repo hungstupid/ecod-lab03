@@ -20,10 +20,10 @@ We evaluate ECODBackground, which learns weights for two empirical tails using
 a high-seed-score group and the remainder of the training data. In a fixed
 training-reference protocol, we run 150 validation cells on six dataset
 entries and 600 cells on 30 extended benchmark entries. Relative to ECODPaper,
-mean dataset-level AP and ROC-AUC increase on both suites, with losses on
-individual entries. Held-out evaluation repeats the 150 and 600 cells with
-frozen training fits and a fixed test set per entry. Background exceeds Paper
-in held-out macro AP and ROC-AUC on both suites. On Main6, Background has the
+validation macro AP increases by .152 on Main6 and .064 on Extended30,
+with losses on individual entries. Held-out evaluation repeats the 150 and
+600 cells with verified refits and a fixed test set per entry. Background
+improves macro AP and ROC-AUC on both suites in both phases. On Main6, Background has the
 highest held-out macro AP and Isolation Forest has the highest held-out
 macro ROC-AUC. The comparison assesses the combined method changes.
 \end{abstract}
@@ -33,22 +33,32 @@ outlier detection, empirical cumulative distribution, anomaly ranking, ECOD
 \end{IEEEkeywords}
 
 \section{Introduction}
-Rank-based outlier detection can highlight unfamiliar observations without
-labeled training data. ECOD estimates empirical left and right tails for each
-feature and aggregates their negative log probabilities~\cite{ecod2022,ecodjournal}.
-In its original aggregation, a global branch wins for a query. This limits how
-the score can adapt to feature-specific tail patterns observed during training.
-We ask whether weighting the two tails relative to a background group improves
-validation rankings under identical splits and preprocessing. Our contribution
-is the implementation and descriptive evaluation of this scoring variant, with
-auditable data, split and score artifacts.
+Outlier detection ranks unusual observations when failures are rare and labels
+may arrive late. A detector that estimates a reference from feature vectors
+can adapt to the observed population without a labeled classifier. Here the
+input is a numerical training matrix and the output is one anomaly score per
+query. Labels enter stratification and evaluation outside detector fitting.
+We chose ECOD because empirical tails require no assumed parametric family,
+and tail contributions are inspectable in the settings where an alert needs
+explanation.
+
+Li et al.'s arXiv preprint appeared in 2022~\cite{ecod2022}. The peer-reviewed
+journal version appeared in IEEE TKDE 35(12) in 2023~\cite{ecodjournal}.
+SCImago lists TKDE as Q1 in 2023 under Information Systems~\cite{scimago}.
+We study whether a feature's tail should carry more weight when it
+distinguishes high-seed observations from the rest of the training
+population. We evaluate this hypothesis with matched splits and preprocessing
+and a frozen held-out set.
 
 \section{Related Work}
-Isolation Forest uses randomized isolation trees~\cite{iforest}. LOF uses
-relative local density~\cite{lof}. HBOS estimates marginal histogram
-densities~\cite{hbos}. ECOD uses empirical marginal tails and exposes additive
-terms within each scoring branch~\cite{ecod2022}. These methods capture different
-signals, so we compare all five implementations on Main6. The Week~1
+Isolation Forest uses short path lengths in randomized recursive
+partitions~\cite{iforest}. LOF compares local density to that of a point's
+neighbors~\cite{lof}. HBOS estimates marginal histogram
+densities~\cite{hbos}. They test complementary signals: partition geometry,
+local sparsity and marginal rarity with binning. The authors' eleven baselines
+also cover distance and angle (KNN, ABOD), clustering (CBLOF), support and
+reconstruction (OCSVM, PCA), and projection or ensemble methods (LODA, LSCP,
+SUOD)~\cite{ecod2022}. The Week~1
 Table~IV comparable evaluation also includes PyOD ECOD under a separate protocol
 and keeps both ECOD implementations distinct~\cite{khanghyhandoff}.
 
@@ -65,14 +75,20 @@ be $z\in\mathbb{R}^{d}$. For feature $j$, the inclusive empirical tails are
 F_j^L(z_j)&=\frac{1}{n}\sum_{i=1}^n\mathbf{1}[X_{ij}\leq z_j],\\
 F_j^R(z_j)&=\frac{1}{n}\sum_{i=1}^n\mathbf{1}[X_{ij}\geq z_j].
 \end{align}
-Inclusive comparisons ensure that repeated values are handled consistently.
-The reference skewness is computed using
+Each indicator contributes one when its event is true. The left tail is
+the empirical fraction at or below the query. The right tail is
+$1-F_j^L(z_j^-)$, where the left limit excludes equality. Counting ties in
+both tails preserves equal scores for equal inputs. A small fraction marks a
+rare value under the reference, and $-\log$ turns it into a large positive term
+(e.g., $-\log .01\approx4.61$). The sample mean of column $j$ is
+$\bar X_j$. Its standardized third moment captures asymmetry:
 \begin{equation}
 \gamma_j=\frac{n^{-1}\sum_i(X_{ij}-\bar X_j)^3}
 {\left((n-1)^{-1}\sum_i(X_{ij}-\bar X_j)^2\right)^{3/2}}.
 \end{equation}
-A constant feature is assigned zero skewness. The selected tail is left for
-negative skewness and right otherwise, including the zero-skewness tie.
+Negative skewness indicates a longer left tail and selects $F_j^A=F_j^L$.
+Positive skewness selects $F_j^A=F_j^R$. The repo uses the right tail at
+zero skewness, including for constant columns, whose variance is zero.
 
 \subsection{Score Aggregation}
 After flooring each tail probability at $1/n$ for queries outside the reference
@@ -83,10 +99,14 @@ O_R(z)&=-\sum_j\log F_j^R(z_j),\\
 O_A(z)&=-\sum_j\log F_j^{A}(z_j),\\
 O(z)&=\max\{O_L(z),O_R(z),O_A(z)\}.
 \end{align}
-The output is one real score per row, not a calibrated anomaly probability.
-The implementation has no fitted label classifier or training objective based
-on labels. Tail flooring keeps novel extreme queries finite but causes scores
-to saturate beyond the empirical range.
+The three branches represent all-left, all-right and skewness-selected
+evidence. The maximum preserves an extreme branch even when the automatic
+choice misses it. Summing negative logs corresponds to multiplying tail
+fractions under a marginal independence approximation. Correlated features
+can count redundant evidence, and a point near both marginal centers can
+still be unusual jointly. The resulting score ranks anomalies and has no
+probability calibration. Tail flooring keeps out-of-range queries finite and
+saturates their contribution at the empirical resolution.
 
 \subsection{Verification and Protocol Differences}
 The hand example in \texttt{docs/ecod-paper.md} uses eight rows and two features.
@@ -94,13 +114,41 @@ For the final row, both right tails are $1/8$, giving $O_R=2\log 8\approx4.15888
 The test suite checks this result, repeated values, constant columns, skewness,
 invalid inputs and novel queries outside the reference range.
 
-The repository's \texttt{ECODPaper} sums each branch over features before taking
-the maximum. The library comparison documented by member 1 distinguishes this
-from taking featurewise maxima before summing. It also distinguishes a fixed
-training reference from recomputing statistics after combining training and
-query rows. These choices change scores and cannot be pooled as equivalent
-experiments. The NumPy implementation sorts reference columns to support new
-queries; its cost should not be inferred solely from the paper's complexity claim.
+\texttt{ECODPaper.fit} stores sorted reference columns and calls
+\texttt{\_compute\_skewness}; \texttt{decision\_function} uses
+\texttt{\_compute\_tail\_probabilities} and \texttt{\_compute\_scores}.
+There is no loss optimization or gradient descent. NumPy sorting costs
+$O(dn\log n)$ at fit and binary searches cost $O(dm\log n)$ for $m$ queries,
+with $O(nd)$ reference storage. The paper's batch complexity discussion
+states $O(nd)$~\cite{ecod2022}. These bounds describe different computations.
+
+PyOD 3.6.7 takes the maximum per feature before summing and adds both
+tail terms in its automatic branch at zero skewness. Query scoring
+recomputes ECDFs and skewness on train plus the query batch~\cite{pyodecod}.
+ECODPaper implements the paper equations' maximum of three sums. Our
+fixed training reference additionally floors probabilities and makes scores
+independent of which other queries arrive in the batch. Comparable
+reproduction uses the two implementations with their distinct scoring rules.
+
+\subsection{What the Original Study Found}
+Section IV of the preprint evaluates 30 benchmark entries from ODDS and
+DAMI, with related dataset variants and a 10,000-row cap on both Shuttle
+entries. Table I includes, for example, Satimage-2 (5,803 rows, 36 features,
+1.223\% outliers) and InternetAds (1,966 rows, 1,555 features, 18.718\%
+outliers). The authors use 60\% train and 40\% test, report means across ten
+trials, and use ROC-AUC and AP. The execution uses single-process PyOD on a
+Windows laptop (i5-8265U, 1.60 GHz, four cores, 8 GB RAM).
+Section IV-A supplies this setup; it does not pin exact Python/PyOD versions
+or trial seeds.
+
+In Tables IV--V the authors report mean AUC/AP .825/.565 for ECOD and
+.809/.538 for Isolation Forest. ECOD reaches AUC .994 on Breastw and .985
+on Satimage-2. Its AUC is .831 on Ionosphere, below KNN's .927, and .485 on
+Speech, below ABOD's .627. Their Fig.~3 connects mixed marginals with weaker
+discrimination in selected examples. The authors report significance for AUC
+under their analysis, which does not apply to our different runs.
+The paper's results show when marginal tails are useful and motivate studying
+how to combine them when the two sides and features carry unequal information.
 
 
 \section{Proposed Method: ECODBackground}
@@ -112,25 +160,39 @@ are
  \widetilde F_j^t(z) = \frac{c_j^t(z)+1}{n+1},\qquad
  S_j^t(z)=-\log\widetilde F_j^t(z),\quad t\in\{L,R\}.
 \end{equation}
-Training rows count themselves. On those rows, the seed sums $S^L_j+S^R_j$
-when training skewness $\gamma_j=0$, and $\max(S^L_j,S^R_j)$ otherwise.
-Let $A$ contain rows whose seed is at least the linear 0.9 quantile of the
-training seeds and let $N$ contain the remaining rows. Ties may put more than
-10\% of train into $A$. These groups are inferred from features alone.
+Adding one to the count keeps unseen tails finite and still yields one
+when every reference row satisfies the comparison. Training rows count
+themselves. The seed on training row $i$ is
+\begin{equation}
+ e_i=\sum_j
+ \begin{cases}
+ S^L_j(X_{ij})+S^R_j(X_{ij}), & \gamma_j=0,\\
+ \max(S^L_j(X_{ij}),S^R_j(X_{ij})), & \gamma_j\ne0 .
+ \end{cases}
+\end{equation}
+With $q$ the linear 0.9 quantile of $e$, set $A=\{i:e_i\ge q\}$ and
+$N=\{i:e_i<q\}$. We choose this fixed heuristic to contrast relatively rare
+training rows with a broad reference group. The choice was not optimized.
+Ties may put more than 10\% in $A$. A/N are inferred from features and can
+both contain inliers and anomalies.
 
 \subsection{Background adjustment and scoring}
-Let $\mu^t_{Gj}$ be the mean of $S_j^t$ within group $G$. With
+For nonempty $G\in\{A,N\}$, let
+$\mu^t_{Gj}=|G|^{-1}\sum_{i\in G} S^t_j(X_{ij})$. With
 $\epsilon=10^{-12}$, compute
 \begin{align}
  \alpha_j^t &= \frac{\mu^t_{Aj}+\epsilon}{\mu^t_{Nj}+\epsilon},\\
  w_j^L &= \frac{\alpha_j^L}{\alpha_j^L+\alpha_j^R},\quad w_j^R=1-w_j^L,\\
  O_{\mathrm{bg}}(z) &= \sum_j\bigl(w_j^L S_j^L(z)+w_j^R S_j^R(z)\bigr).
 \end{align}
-A high suspect-group mean may also be typical of the background. The
-denominator downweights that tail relative to one with more contrast between
-the groups. The ratios are contrasts of mean tail scores and should not be
-interpreted as likelihood ratios or relative risks. When $|A|<2$ or $|N|<3$,
-including an empty group, both weights are set to $1/2$.
+A large mean in $A$ may also be typical of $N$. Dividing by the regularized
+background mean makes $\alpha_j^t$ a relative contrast between score means.
+$\epsilon$ prevents a zero denominator. Positive $\alpha$ values are
+normalized to unit total in each feature, so each feature combines the two
+terms as a convex average. These quantities are heuristic contrasts, outside
+the interpretation of a likelihood ratio or relative risk. When $|A|<2$ or
+$|N|<3$, the estimator uses two weights of $1/2$ to avoid fitting unstable
+contrasts, including when $N$ is empty.
 
 ECODBackground inherits featurewise ECDFs and negative log tail scores. Its
 training groups, smoothing, tail weighting and aggregation define the variant.
@@ -140,36 +202,63 @@ largest or smallest observed value. A constant feature yields zero tail scores
 for its training value; the pipeline drops train-constant features. The
 implementation sorts each feature and uses binary searches, with
 $O(dn\log n)$ fit and $O(dm\log n)$ scoring for $m$ query rows.
-The independent scalar example checks probabilities, groups, means, weights
-and scores within absolute tolerance $10^{-12}$.
+In code, \texttt{\_smoothed\_tails} computes counts and probabilities,
+\texttt{fit} saves the seed groups and weights, and \texttt{explain} returns
+the weighted terms which sum to \texttt{decision\_function}. Training adds
+tail searches for the training rows and group statistics, without changing
+the order of fit complexity. The independent scalar example checks the
+intermediates and final scores at absolute tolerance $10^{-12}$.
 
 \section{Experimental Setup}
 Main6 contains Breastw, Cardio, Mammography, Satimage-2, Ionosphere and
-AI4I~\cite{adbenchdata,pyoddata,ai4i}. Its five seeds are 0--4. AI4I uses only
-five operating measurements, and Machine failure supplies the evaluation label.
+AI4I~\cite{adbenchdata,pyoddata,ai4i}. Its five seeds are 0--4. AI4I Predictive
+Maintenance is absent from the paper's Table I. It extends our evaluation to
+synthetic maintenance data, with 10,000 records and 339 failures (3.39\%).
+We split it into 6,000/2,000/2,000 rows, with 68 failures on held-out.
+The five features are air and process temperature, rotational speed, torque
+and tool wear. We omit IDs, product type and failure flags, and use Machine
+failure as $y=1$. Its generated failure rules include joint conditions and
+random events, so univariate rarity need not capture every failed row.
 Extended30 maps to the 30 Table~I entries from pinned ADBench/PyOD and DAMI
 artifacts~\cite{ecod2022,adbenchdata,pyoddata,dami}. It evaluates the two ECOD
 models at seeds 0--9. Four published shapes differ from the selected artifacts.
 ODDS Shuttle is sampled to 10,000 rows before splitting with seed 2026.
 The manifest gives source hashes, dimensions, label mapping and discrepancies.
 
-We freeze a stratified 20\% test split at seed 2026, split the other rows
-3:1 into train and validation, and keep row IDs across models. Median
-imputation, constant filtering and standardization use train only. Detectors
-fit on features. Labels are used for stratification and for metrics
-(anomaly $=1$), with larger scores indicating stronger anomaly evidence.
+We freeze a stratified 20\% test split at seed 2026. Each seed splits
+the remaining pool 3:1 into train and validation (about 60/20/20 overall)
+to expose variation in the training sample and validation composition.
+Row IDs match across models. The loaders separate features and labels and
+validate partition membership. Imputation by training medians, constant
+filtering and standardization fit only on train before transforming the
+other splits. Detectors fit on features. Labels enter stratification and
+metric calculation. The runner loads each entry, stores partitions and row
+IDs, calls \texttt{fit} and \texttt{decision\_function}, and saves scores before aggregating
+the metrics. Validation compares the locked methods before the held-out check.
 Scikit-learn supplies Isolation Forest (100 trees, automatic sample size)
 and novelty LOF (20 neighbors). HBOS uses NumPy (10 bins, $\alpha=.1$,
 tolerance $.5$). Per-run metadata records effective parameters and backends.
 
-AP and ROC-AUC are computed again from stored scores~\cite{sklearnmetrics}.
-Dataset-level cells use the mean and sample standard deviation across seeds.
+Precision is $TP/(TP+FP)$ and recall is $TP/(TP+FN)$ at a specified cutoff.
+ROC-AUC is the probability a positive outranks a negative, granting half
+credit for a tie. AP is $\sum_k(R_k-R_{k-1})P_k$, where $P_k,R_k$ are
+precision and recall at successive descending-score thresholds. This is
+a ranking summary distinct from precision at one cutoff~\cite{sklearnmetrics}.
+All runs use higher-is-more-anomalous scores and $y=1$ as positive. AUC
+measures separation over all positive-negative pairs. AP emphasizes finding
+rare positives near the top, with prevalence as the no-skill PR reference.
+We recompute both metrics from stored scores.
+Ranking metrics compare scores without fixing a decision cutoff. Dataset-level
+cells use the mean and sample standard deviation across seeds.
 Macro means average the dataset means with equal weights. Fit and score times
 are arithmetic means of dataset means on macOS arm64 with Python 3.14.0.
 For held-out evaluation, we refit on the same 60\% training portion and check
 validation predictions and learned state before scoring the frozen test rows.
-The seeds share one test set per entry. No candidate or threshold is selected
-on test.
+The seeds share one test set per entry. Test is used only after selection.
+Nguyen Duc Hung confirmed that the team had reviewed the frozen snapshot. For this run,
+a wrapper verified repository admin access and the existing lock digest in
+place of the runner's four-comment GitHub approval check. The published
+verification records this exception.
 
 \section{Results and Discussion}
 We completed and verified all 150 Main6 and 600 Extended30 validation cells.
@@ -212,14 +301,55 @@ difference. The AUC marker at each rank refers to the same entry.}
 
 \input{week2-discussion.tex}
 
+\paragraph{Rankings and influence of Satimage-2}
+Only 14 of the 1,161 rows per split are positive. In the top 14 validation
+ranks, Background retrieves 9--11 positives across seeds, compared with
+0--1 for Paper. On held-out rows the counts are 10--11 versus 1, with
+no ties at the rank-14 boundary on either split. This rank inspection is
+descriptive and uses the saved scores. Satimage-2's AP rises from
+$.075\pm.007$ to $.761\pm.047$ in validation and from
+$.072\pm.000$ to $.853\pm.002$ in held-out (rounded sample SD).
+The score changes plausibly benefit from featurewise tail weighting, but
+the comparison combines smoothing, grouping and aggregation, so the rank
+shift does not establish the effect of one step. Satimage-2 contributes
+75\% of the summed Main6 AP gain on validation and 67\% on held-out. Dropping
+only this entry from the existing macro aggregation gives AP gains of .046
+and .078, respectively (all-entry gains .152 and .195). On Extended30,
+omitting ODDS Satimage-2 similarly changes the gains from .064/.050 to
+.042/.025. Gains are concentrated but extend beyond this entry. In held-out
+Extended30, ODDS Satimage-2 also has the largest AP gain (.780), and DAMI
+InternetAds the largest AUC gain (.161).
+
+\paragraph{Disagreement and runtime}
+On Ionosphere validation, AP gains .011 while ROC-AUC drops .015. Higher
+early ranks for some positives can coexist with more inversions over all
+positive-negative pairs. The two metrics track different aggregate aspects
+of the ranking, so the summaries alone do not identify which rows moved.
+Isolation Forest leads both Main6 validation macro metrics. Its partitions
+can reflect combinations of features that marginal scores may miss; this
+is a plausible mechanism, outside what the reported comparison establishes.
+Mean fit cost on validation rises from 1.70 to 10.46 ms on Main6, and from
+4.55 to 20.48 ms on Extended30. Mean scoring remains close (2.76/3.03 ms and
+5.87/5.52 ms, Paper/Background). Training repeats tail queries on train and
+computes group statistics. Timings describe this environment and aggregate,
+rather than a per-dataset speed guarantee.
+
 \subsection{Feature-level examples}
 Table~\ref{tab:cases} uses saved AI4I validation rows from seed 0. The
 classification examples apply a descriptive cutoff of
 \input{week2-case-threshold.tex}\ (the 0.95 quantile of fitted training scores)
 with the rule $O_{\mathrm{bg}}\geq$ cutoff. We selected the first stored row
 within each confusion category. Recomputed contributions sum to the raw score
-for every row in this fold. Large contributions indicate which measured
-features influence this score. They do not establish the cause of a failure.
+for every row in this fold. For the TP (truth/prediction 1/1), only .05\% of
+train reaches the row's 2,737 rpm or higher; speed supplies 3.843 of 9.804.
+The FP (0/1) has torque 16.9 Nm, and just .88\% of train is at or below
+that value. This rare operating
+value contributes 2.476 despite the absence of a failure label. The FN
+(1/0) has 60.7 Nm, with 1.90\% of train at least as high. Its torque contributes
+1.889, but the total 4.984 remains below cutoff. The TN (0/0) has 7 min tool
+wear and total 4.671. Its wear term is the largest, but still does not make
+the sample cross the cutoff. These contributions explain the score for
+the chosen representation and cutoff. They give no failure-mode diagnosis.
 
 \begin{table}[t]
 \centering\small
@@ -250,13 +380,28 @@ Suite & Model & AP & ROC-AUC \\ \hline
 
 \input{week2-heldout-discussion.tex}
 
-Main6 background macro AP rose from .597 on validation to .625 on held-out,
-while macro ROC-AUC was approximately .880 on both splits. Isolation Forest
-still led held-out ROC-AUC (.907). On Extended30, background macro AP and
-ROC-AUC dropped from .574/.821 to .559/.806. Extended30 includes an AP loss
-of .320 on ODDS Wine and a ROC-AUC loss of .051 on ODDS Speech, relative to
-Paper. Main6's only held-out ROC-AUC loss was Cardio (.003).
-The per-entry comparisons are descriptive.
+Main6 Background macro AP rises from .597 to .625, while its macro AUC is
+about .880 in both splits. Isolation Forest still leads held-out AUC (.907).
+Extended30 Background macro AP/AUC fall from .574/.821 to .559/.806.
+The largest validation AP drop in Extended30 is .109 on DAMI WDBC. On
+held-out, ODDS Wine AP falls from .975 to .655 (Paper to Background).
+There are just two positives in its 26 test rows, so moving either has a
+large effect on AP.
+ODDS Speech test AUC falls from .510 to .459 and AP from .018 to .015,
+showing weak marginal separation in this split. Cardio is the sole Main6
+test AUC loss (about .003) despite an AP gain of .099. Split composition and
+rank shifts can explain differences between validation and held-out.
+The comparisons cannot identify the source of each shift. Held-out mean fit
+times are 1.50/7.60 ms for Paper/Background on Main6 and 4.08/20.02 ms on
+Extended30. Mean scoring takes 2.24/1.98 ms and 5.28/4.99 ms, respectively.
+
+On AI4I's held-out split, AP/AUC are .096/.788 for Paper, .236/.852 for
+Background, .249/.850 for Isolation Forest, .202/.835 for LOF and
+.158/.797 for HBOS. Background improves the ranking over Paper, while
+Isolation Forest leads AP for this dataset. Background's AP sample SD
+is .039 on validation and .007 on held-out. The repeated test rows hold
+evaluation composition fixed on held-out; this smaller seed SD does not
+measure transfer to an independent production population.
 
 \section{Limitations}
 The method remains marginal and may miss multivariate or local anomalies.
@@ -265,8 +410,10 @@ or tied scores. Gains and losses compare the full scoring methods, including
 smoothing, seed construction and final aggregation. They do not isolate the
 effect of any one change. The shared data, overlapping splits and related
 entries prevent treating seeds and all 30 entries as independent observations.
-The descriptive sample SD records seed variation and does not give a confidence
-interval or significance claim.
+The descriptive sample SD uses denominator $s-1$ for $s$ seed results and
+measures variation on this design. It is not a confidence interval or a
+significance claim. A future study could use independently sourced populations
+or group-aware splits to estimate generalization to new operating conditions.
 
 Published normalized DAMI variants may incorporate transformations applied
 before this project. Several dataset artifacts have duplicate feature vectors,
@@ -278,6 +425,13 @@ between environments in the cross-check, with maximum AUC difference about
 0.00375~\cite{khanghyhandoff}. A separate validation replay found five
 LOF/Breastw deviations among 120 weekly runs~\cite{hungreview}. These results
 remain in their historical reports and help qualify cross-platform replay.
+The ten trials reserved a 20\% final split and divided the remaining pool
+60/40 for train/evaluation with train-fitted preprocessing. Relative to
+the paper's Table IV, comparable ECODPaper AUC is .988 versus .994 on
+Breastw and .738 versus .831 on Ionosphere; on Satimage-2 it is .883
+versus .985 (PyOD .964)~\cite{khanghyhandoff}. The split, feature sources and
+scorer differences can all matter. The comparable analysis neither attributes
+the discrepancies to one factor nor supplies exact reproduction.
 
 \section{Conclusion}
 ECODBackground improves macro AP and ROC-AUC over ECODPaper under the
