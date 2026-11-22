@@ -10,8 +10,8 @@ python3 -m compileall -q src/ecod_lab/data experiments tests/test_data_experimen
 ```
 
 PowerShell: đặt `$env:PYTHONPATH = "src"`, dùng `python` thay `python3`;
-các đối số unittest/compileall giữ nguyên. PowerShell chưa được chạy trong
-lần kiểm tra này.
+các đối số unittest/compileall giữ nguyên. Số liệu môi trường Hưng dưới đây
+thuộc lần bàn giao cũ; kết quả Windows sau tích hợp PR #8 được ghi ở cuối.
 
 19 tests dữ liệu/runner đã đạt trên Python 3.14.0, NumPy 2.3.5, SciPy 1.18.1,
 scikit-learn 1.9.1: allowlist AI4I, checksum không ghi đè, kiểm kê thiếu/hằng,
@@ -21,7 +21,7 @@ không hữu hạn và dependency thiếu không tạo output giả. Bốn regre
 kiểm hash nội dung qua ZIP repacking, backend/tham số/timing của factory thật,
 HBOS fallback thực khi thiếu optional dependency và không nhận complete khi thiếu metrics.
 
-Kiểm tra dữ liệu thực và tích hợp tại [hướng dẫn worktree](../experiments/README.md):
+Kiểm tra dữ liệu thực và tích hợp trước đây tại [lịch sử worktree](../experiments/README.md):
 6 dataset × 5 splits; toàn nhánh Hưng **33 tests PASS** (19 data/runner, 8 ECOD,
 6 baseline). Ghép metrics đã commit của Phúc trong worktree: **50 tests PASS**.
 Đã chạy 120 lượt validation complete; verifier kiểm nhãn, row IDs, source/hash,
@@ -45,7 +45,7 @@ python -c "from ecod_lab.models import ECODPaper; print(ECODPaper.__name__)"
 
 Kết quả mong đợi:
 
-- Riêng ECOD có 8 tests; baseline có 6 tests. Lệnh discover chạy tất cả tests hiện có.
+- ECODPaper có 8 tests; baseline có 6 tests. Lệnh discover chạy toàn bộ suite, gồm cả evaluation và ECODBackground.
 - `compileall -q`: không in gì khi thành công; mã thoát là `0`.
 - Lệnh import: in `ECODPaper`.
 
@@ -131,8 +131,32 @@ PYTHONPATH=src python3 -m compileall -q src tests
 PYTHONPATH=src python3 -c 'from ecod_lab.models import ECODPaper, ECODBackground; print(ECODPaper.__name__, ECODBackground.__name__)'
 ```
 
-Lệnh `python -m unittest discover -s tests -v` chạy toàn bộ test hiện có, cần
-cả dependency dữ liệu và baseline. Branch ECOD hiện có 33 test (27 ECOD + 6
-baseline). Khi tích hợp thêm 19 test dữ liệu/runner từ `main`, tổng dự kiến
-là 52 test. Số 33/50 test trong phần bàn giao của Hưng ở trên thuộc các phiên
-bản đã được Hưng kiểm tra; không phải tổng test mới sau khi bổ sung model này.
+Lệnh `python -m unittest discover -s tests -v` chạy toàn bộ suite và cần
+các dependency dữ liệu, baseline và evaluation. Các số 33/50 trong bàn giao
+Hưng ở trên là lịch sử kiểm tra, không phải tổng sau tích hợp PR #8.
+
+## Evaluation và reproduction — Phúc
+
+`test_evaluation.py` kiểm AP/AUC theo tính tay, điểm hòa, chiều điểm,
+nhãn một lớp/NaN/Inf, sample SD, TP/FP/FN, định dạng artifact, trùng/thiếu lượt,
+split/backend, demo/thật, độ phủ 120 lượt và provenance. 120 lượt trong test
+là fixture tạm, không phải benchmark thật. `test_reproduction_handoff.py`
+kiểm bảng 25 nhóm từ 250 dòng CSV, từ chối trial thiếu/trùng/lỗi, AUC không
+hữu hạn, số mẫu lệch hoặc mean/SD không khớp; không nhận là raw-score AUC audit.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -v
+python -m compileall -q src experiments tests
+```
+
+Kết quả sau khi tích hợp main `861f797` vào nhánh PR #8 được ghi trong
+[proof tích hợp](../docs/pr8-main-integration-check.json), gồm tổng tests,
+kiểm hash code/config/kết quả tuần 1 và build PDF. Không chạy lại toàn bộ
+benchmark nếu đường chạy tuần 1 và artifacts vẫn giữ nguyên.
+
+Ngày 18/11/2026 trên CPython 3.11.7/Windows: **78 tests PASS**, không skip;
+`compileall` cho `src`, `experiments`, `tests` đạt. Tổng gồm 8 ECODPaper,
+6 baseline, 19 dữ liệu/runner, 19 ECODBackground và 26 evaluation/handoff.
+Verifier kiểm lại 120 artifacts đã lưu, 30 split IDs và 24 nhóm bảng;
+không fit lại detector. PDF build lại từ source có nội dung không đổi.

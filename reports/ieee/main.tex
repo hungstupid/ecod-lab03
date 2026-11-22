@@ -1,0 +1,390 @@
+% Structure based on the IEEE template supplied on Moodle:
+% https://www.overleaf.com/latex/templates/ieee-conference-template/grfzhhncsfqn
+% Original report text, composed from the repository's member 1/2 notes and
+% member 4's evaluation implementation. Week 1 draft, not a final submission.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\newcommand{\resultpath}{../week1-validation}
+\IfFileExists{week1-validation/summary.tex}{\renewcommand{\resultpath}{week1-validation}}{}
+\newcommand{\repropath}{../reproduction-table4}
+\IfFileExists{reproduction-table4/reported-comparison.tex}{\renewcommand{\repropath}{reproduction-table4}}{}
+
+\title{Understanding and Evaluating ECOD for Unsupervised Outlier Detection}
+\author{\IEEEauthorblockN{Tiet Trong Khiem, Nguyen Khang Hy, Nguyen Duc Hung, Tran Thien Phuc}
+\IEEEauthorblockA{\textit{Faculty of Information Technology}\\
+\textit{University of Science, VNU-HCM}\\
+Ho Chi Minh City, Vietnam}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report studies ECOD using the 2022 paper and a paper-formula implementation
+with an explicit training reference. We describe the original scoring rule,
+distinguish it from the library implementation, and define a validation protocol
+for comparisons with Isolation Forest, Local Outlier Factor and HBOS. Our
+evaluation tools recompute ranking metrics from saved scores and produce tables,
+figures and traceable error examples. We run 120 validation evaluations on six
+datasets using shared train-only preprocessing and repeated splits. ECOD has
+the highest mean average precision among the four methods on two datasets,
+while its results are weaker on several others. Feature contributions explain
+selected correct detections and errors. This fixed-reference evaluation is
+distinct from an exact reproduction; no model improvement or final test result
+is claimed. A separately attributed comparable evaluation supplied by a
+teammate is discussed under its own protocol and evidence limits.
+\end{abstract}
+
+\begin{IEEEkeywords}
+ECOD, outlier detection, empirical cumulative distribution, reproducible evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Anomaly detection ranks observations that depart from an estimated reference
+distribution. In the unsupervised setting, a detector is fitted without anomaly
+labels; labels may still be available for external evaluation. ECOD is a useful
+study topic because its marginal tail estimates can be inspected directly,
+allowing the link between code, equations and scores to be checked.
+
+We study the 2022 version of ECOD by Li et al.~\cite{ecod2022}.
+The related journal article is identified separately by its DOI~\cite{ecodjournal}.
+This week covers the original method and controlled comparisons. Changing an
+implementation to match a paper equation is not an original model improvement.
+Any later improvement must be motivated and evaluated in a separate experiment.
+
+\subsection{Original Empirical Study and Our Scope}
+The original study evaluates 30 public ODDS/DAMI datasets against 11 baselines:
+ABOD, CBLOF, HBOS, IForest, KNN, LODA, LOF, LSCP, OCSVM, PCA and SUOD.
+It uses 60\% training and 40\% testing, averages ROC-AUC and AP over ten
+independent trials, and compares methods using Wilcoxon tests with Holm
+correction. The paper reports the highest average ROC-AUC and AP for ECOD,
+with weaker performance when anomalies mingle with inliers rather than occupy
+marginal tails. Its runtime comparison ranks ECOD third among twelve methods
+on average; this is not a universal runtime guarantee~\cite{ecod2022}.
+
+Our week-1 scope is a selected subset: five Table IV benchmarks (Breastw,
+Cardio, Ionosphere, Mammography and Satimage-2) spanning different sizes,
+dimensions and anomaly rates, plus AI4I. AI4I is a new dataset relative to
+the paper's benchmark, used to examine transfer to synthetic predictive
+maintenance data and explain successes and errors. It is neither a new
+dataset contribution nor evidence for all 30 benchmarks. Three contrasting
+baselines fit the agreed course scope; the original eleven-method comparison
+is not reproduced in full.
+
+\section{Related Work}
+The baseline integration described in the repository provides three contrasting
+mechanisms. Isolation Forest isolates observations using random partitions.
+Local Outlier Factor (LOF) compares local density with neighboring densities.
+HBOS aggregates histogram-based feature scores. The experiment uses existing
+implementations rather than claiming to reimplement all three methods.
+
+The adapters use scikit-learn for Isolation Forest and LOF. LOF is configured
+with \texttt{novelty=True} for unseen validation rows. Their \texttt{score\_samples}
+outputs are negated so that larger scores denote stronger anomalies. HBOS can
+use PyOD or a local NumPy fallback; the fitted backend must be logged and the
+two backends must not be silently treated as identical. The demo explicitly
+selects the NumPy fallback. Sources, configuration and implementation limits
+are recorded in \texttt{docs/baselines.md}.
+
+\section{Original Model and Implementation}
+\subsection{Inputs and Tail Estimates}
+Let the numerical reference matrix be $X\in\mathbb{R}^{n\times d}$ and a query
+be $z\in\mathbb{R}^{d}$. For feature $j$, the inclusive empirical tails are
+\begin{align}
+F_j^L(z_j)&=\frac{1}{n}\sum_{i=1}^n\mathbf{1}[X_{ij}\leq z_j],\\
+F_j^R(z_j)&=\frac{1}{n}\sum_{i=1}^n\mathbf{1}[X_{ij}\geq z_j].
+\end{align}
+Inclusive comparisons ensure that repeated values are handled consistently.
+The reference skewness is computed using
+\begin{equation}
+\gamma_j=\frac{n^{-1}\sum_i(X_{ij}-\bar X_j)^3}
+{\left((n-1)^{-1}\sum_i(X_{ij}-\bar X_j)^2\right)^{3/2}}.
+\end{equation}
+A constant feature is assigned zero skewness. The selected tail is left for
+negative skewness and right otherwise, including the zero-skewness tie.
+
+\subsection{Score Aggregation}
+After flooring each tail probability at $1/n$ for queries outside the reference
+range, compute
+\begin{align}
+O_L(z)&=-\sum_j\log F_j^L(z_j),\\
+O_R(z)&=-\sum_j\log F_j^R(z_j),\\
+O_A(z)&=-\sum_j\log F_j^{A}(z_j),\\
+O(z)&=\max\{O_L(z),O_R(z),O_A(z)\}.
+\end{align}
+The output is one real score per row, not a calibrated anomaly probability.
+The implementation has no fitted label classifier or training objective based
+on labels. Tail flooring keeps novel extreme queries finite but causes scores
+to saturate beyond the empirical range.
+
+\subsection{Verification and Protocol Differences}
+The hand example in \texttt{docs/ecod-paper.md} uses eight rows and two features.
+For the final row, both right tails are $1/8$, giving $O_R=2\log 8\approx4.158883$.
+The test suite checks this result, repeated values, constant columns, skewness,
+invalid inputs and novel queries outside the reference range.
+
+The repository's \texttt{ECODPaper} sums each branch over features before taking
+the maximum. The library comparison documented by member 1 distinguishes this
+from taking featurewise maxima before summing. It also distinguishes a fixed
+training reference from recomputing statistics after combining training and
+query rows. These choices change scores and cannot be pooled as equivalent
+experiments. The NumPy implementation sorts reference columns to support new
+queries; its cost should not be inferred solely from the paper's complexity claim.
+
+\section{Experimental Setup}
+\subsection{Data and Splits}
+The agreed scope is Breastw, Cardio, Mammography, Satimage-2, Ionosphere and AI4I.
+Member 3's data code is used at commit
+\texttt{e651deaa9d041e01d7760036e571696657ed4c19}. It pins the source URLs and
+SHA-256 checksums and validates dimensions and anomaly counts. The first five
+datasets occur in the 2022 paper; AI4I is the additional dataset in the handoff.
+The registered artifacts come from ADBench, PyOD's data repository and
+UCI's AI4I archive~\cite{adbenchdata,pyoddata,ai4i}.
+AI4I is synthetic predictive-maintenance data. Its selected features are
+air temperature, process temperature, rotational speed, torque and tool wear;
+the target is Machine failure. IDs and failure-cause columns are excluded.
+
+\begin{table}[t]
+\caption{Dataset inventory from the verified data handoff.}
+\label{tab:data}\centering
+\begin{tabular}{lrrr}\hline
+Dataset & Rows & Features & Anomalies\\\hline
+Breastw & 683 & 9 & 239\\
+Cardio & 1831 & 21 & 176\\
+Mammography & 11183 & 6 & 260\\
+Satimage-2 & 5803 & 36 & 71\\
+Ionosphere & 351 & 33 & 126\\
+AI4I & 10000 & 5 & 339\\\hline
+\end{tabular}
+\end{table}
+The source artifacts have no missing values or constant columns according to
+the supplied audit. The pipeline still fits median imputation, constant-column
+filtering and standard scaling on train for each seed. Dataset URLs, hashes
+and the original data author's setup text accompany the repository report.
+Source feature vectors include duplicates; Mammography has 3335 repeated
+rows beyond the first occurrence and one feature vector with both labels.
+Disjoint row IDs do not ensure independence by object or unique feature vector.
+The agreed row-based protocol is retained and this limitation is reported.
+
+A stratified 20\% final test set is held fixed with seed 2026. From the remaining
+80\%, train and validation are split 3:1 for seeds 0--4, giving approximately
+60/20/20 proportions. Preprocessing is fitted on train only. All methods must
+use the same original row IDs for each split. Test is not scored in week 1.
+Five repeated splits may overlap and are not five independent test sets.
+
+\subsection{Models and Measurement}
+The primary protocol fits ECOD on train and scores validation with the same
+fixed reference. Three baseline adapters follow the same fit/score interface.
+This gives $6\times4\times5=120$ main validation evaluations. A paper-matching
+or explicitly comparable reproduction study is tracked separately by member 2.
+Requested and effective model parameters, actual backend, preprocessing,
+software versions, hardware, seeds, split identifiers and source commit are
+retained in each run artifact. Portable split-content hashes encode the index
+vectors independently of ZIP headers; file hashes still protect each artifact.
+
+Fit and scoring times are measured separately with a monotonic timer. Their
+sum excludes data loading, preprocessing, metric computation, error-analysis
+threshold calculation and figure generation. The run uses 100 trees and
+\texttt{max\_samples=auto} for Isolation Forest, 20 neighbors for LOF, and
+10 bins, $\alpha=0.1$, tolerance 0.5 for HBOS. HBOS is explicitly fixed to the
+NumPy backend. The environment is Windows x64, Python 3.11.7, NumPy 2.3.5,
+SciPy 1.17.1, scikit-learn 1.8.0 and Matplotlib 3.10.8. Full per-run metadata,
+source hashes and separate timings are retained with the generated tables.
+
+\subsection{Metrics and Aggregation}
+The positive label is 1 (anomaly). Average precision is
+\begin{equation}
+\mathrm{AP}=\sum_k(R_k-R_{k-1})P_k,
+\end{equation}
+where $P_k$ and $R_k$ are precision and recall at distinct score thresholds.
+We use scikit-learn's AP implementation rather than trapezoidal PR area.
+ROC-AUC measures the probability that a randomly selected anomaly has a
+higher score than a normal row, with ties contributing one half~\cite{sklearnmetrics}.
+AP highlights the ability to prioritize positives in imbalanced data, while
+ROC-AUC measures ranking across positive--negative pairs. We retain prevalence
+because AP values across different datasets require context.
+
+For each dataset and model, each metric is computed separately per seed and
+reported as mean and sample standard deviation ($ddof=1$). No validation rows
+are concatenated across seeds. One-class labels, non-finite scores and unequal
+score/label lengths cause evaluation to fail. Score direction is declared by
+the producer and tested on controlled examples; a low validation AUC never
+automatically triggers sign reversal. SD describes variability and is not a
+confidence interval or a significance test.
+
+\section{Results and Discussion}
+\subsection{Validation Comparison}
+All 120 selected validation runs completed. The reporter verifies all six
+datasets, four methods and seeds 0--4, equal validation row IDs and labels,
+matching preprocessing state, and the score-file hashes. It recomputes AP
+and ROC-AUC rather than trusting manually entered metric values.
+Table~\ref{tab:validation} is included directly from generated LaTeX.
+This run combines member 3's data code with the already merged model adapters
+and member 4's reporting tools. It is not a claim that member 3 authored or
+reviewed the resulting analysis. The separate paper-reproduction study remains
+distinct from these validation results. No final test result is reported.
+The updated runner's 120 score vectors and AP/AUC values match the previous
+integration exactly in this environment. All 30 portable split hashes match
+member 3's published proof. Saved metric files and all 24 summary rows,
+including runtime means and SDs, are checked against the new run artifacts.
+Runtime values are fresh Windows measurements; equality with earlier timings
+or the data author's macOS run is not assumed.
+
+% Upload reports/validation/summary.tex as validation/summary.tex to include
+% real results. The selected run below lives at reports/week1-validation.
+\IfFileExists{\resultpath/summary.tex}{
+\begin{table*}[t]
+\caption{Validation metrics: mean and sample SD over repeated splits.}
+\label{tab:validation}
+\centering\resizebox{\textwidth}{!}{\input{\resultpath/summary.tex}}
+\end{table*}
+}{\noindent\textit{Upload week1-validation/summary.tex alongside the ieee directory.}}
+
+\IfFileExists{\resultpath/dataset-04.png}{
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{\resultpath/dataset-04.png}
+\caption{Mammography validation: all four methods and five splits. Error bars
+show sample SD; fit-plus-score excludes preprocessing and error analysis.}
+\label{fig:mammography}\end{figure*}
+}{}
+
+ECOD has the highest mean AP among these four methods on Breastw and
+Mammography. Breastw is close to Isolation Forest; the latter has slightly
+higher mean AUC. On Mammography ECOD reaches mean AP 0.4281, compared with
+0.2023 for Isolation Forest. Its AP SD of 0.1003 also shows substantial split
+variability. On Cardio and Ionosphere it trails stronger baseline results.
+On Satimage-2 its mean AP is 0.0748 versus 0.9058 for Isolation Forest;
+on AI4I its mean AP is 0.0851 versus 0.1808 for LOF. These observations do not
+establish statistical significance or one universal explanation.
+
+ECOD's mean fit-plus-score time is lower than Isolation Forest and LOF on
+these six datasets, while NumPy HBOS is faster on three. Runtime is measured
+once per split and includes system noise and library initialization. We keep
+all seeds, including the large LOF runtime variation on Cardio.
+
+\subsection{Separate Comparable Evaluation}
+Member 2 supplied a comparable evaluation in PR 9 at revision
+\texttt{018abb4}~\cite{khanghyhandoff}.
+The author reports 250 successful trials: five benchmark datasets, five
+implementations and ten splits. The locked final test is excluded; a 60/40
+split of the remaining 80\% pool corresponds to approximately 48\% training
+and 32\% evaluation over all rows. This differs from both the primary
+60/20/20 protocol and the paper's reported 40\% test setup.
+
+Table~\ref{tab:comparable} is generated from the final 250-row
+\texttt{trials.csv}, whose SHA-256 matches the handed-off checksum.
+We independently recompute each group's mean and sample SD from the saved
+trial AUCs and confirm all 25 groups agree with the author's three-decimal
+summary. Unrounded aggregates are retained in the generated CSV. This checks
+aggregation, not ROC-AUC from raw scores: those score vectors have not been
+supplied here. The comparison reports ROC-AUC; AP is not inferred and the
+handed-off runtime columns are not pooled with primary validation timings.
+HBOS uses PyOD in that study, whereas our primary validation fixes NumPy HBOS.
+The library ECOD and ECODPaper rows are separate implementations.
+The updated handoff reports a separate author-side check of 250 raw score
+files against the trial CSV with zero AUC discrepancies. Those raw artifacts
+have not been supplied here, so this remains an author-reported check rather
+than an independent verification by Phuc. The paper's ECOD reference is
+repeated on the two implementation rows for comparison; it is one paper result.
+
+\IfFileExists{\repropath/reported-comparison.tex}{
+\begin{table*}[t]
+\caption{Comparable evaluation from Khang Hy's final trial CSV: mean ROC-AUC
+and sample SD over ten trials, displayed to three decimals. All 25 groups
+are checked against the reported table; AUC from raw scores is not independently
+verified by Phuc. Conditions differ from Table~\ref{tab:validation}.}
+\label{tab:comparable}\centering
+\input{\repropath/reported-comparison.tex}
+\end{table*}
+}{}
+
+In the reported comparable study, ECODPaper is close to the paper reference
+on Breastw and Mammography but lower on Ionosphere and Satimage-2. On
+Satimage-2 the reported ECODPaper and PyOD ECOD means are 0.883 and 0.964,
+respectively, compared with the paper reference 0.985. The differences may
+involve implementation, preprocessing or sampling; these experiments do not
+isolate the causal factor or establish statistical significance.
+
+\subsection{Cross-Environment Reproducibility Limit}
+The PR 9 review records differences in nine of ten LOF/Breastw reproduction
+trials between environments, with a maximum absolute ROC-AUC difference of
+approximately 0.00375~\cite{khanghyhandoff}. Separately, Hung reports that his
+validation rerun matches AP/AUC in 115 of 120 runs; the five differing runs
+are all LOF/Breastw~\cite{hungreview}. These are teammate-reported cross-checks,
+distinct from Phuc's same-environment integration check above.
+The cause remains undetermined. These observations neither establish an
+algorithm error nor show that the handed-off table is incorrect. We retain
+the original results and identify the environment limitation when interpreting
+LOF/Breastw, rather than replacing selected runs.
+
+\subsection{Real-Data Error Analysis}
+Seed 0 is selected in advance for detailed inspection. At a threshold equal
+to the 95th percentile of training scores, AI4I source rows 1784 and 5334 are
+true positives. Row 1784 scores 13.7651; torque 3.8 Nm contributes 8.6995 to
+the winning left branch. Row 5334 scores 13.5131; rotational speed 2706 rpm
+contributes 7.3132 to the right branch. These are score explanations, not
+claims about the physical cause of failure.
+
+Normal row 919 is a false positive with score 19.2497. Its air temperature
+295.4 K and process temperature 305.8 K each contribute 8.6995 in the left
+branch, at the $\log6000$ probability-floor limit. Rarity relative to train
+does not guarantee a failure label. Anomalous row 5941 is a false negative
+with score 4.3432, below threshold 10.5763. Its largest contribution is only
+1.6288 from torque 48.5 Nm. The winning branch has limited marginal-tail
+evidence; a hypothesis involving feature combinations requires further study.
+
+The generated case report verifies source labels, split hashes and full
+validation scores before explaining 24 selected cases across six datasets.
+For Breastw seed 0 there are no false positives at the chosen threshold, so
+two false negatives are reported instead. High ranking AP does not guarantee
+recall under a fixed threshold whose tail fraction differs from label prevalence.
+
+\subsection{Synthetic Workflow Demonstration}
+A separate offline demo checks artifact exchange before real data are
+available. It deliberately contains both correct detections and mistakes.
+All demo outputs are labeled synthetic and kept separate from the 120 real
+runs. The reporter rejects mixed demo and real inputs. It records shortages
+of true-positive or error examples rather than fabricating missing cases.
+
+\subsection{Limitations and Next Experiments}
+The fixed-reference setup differs from a batch reproduction or a library
+workflow that combines reference and query rows. Numerical results under those
+protocols should not be presented as identical. Marginal tail scores can miss
+anomalies expressed through feature dependence or central values; however,
+these hypotheses require real-data evidence before motivating an improvement.
+Runtime measurements also depend on environment and backend. Next steps are
+to obtain raw score artifacts if an independent AUC audit of the comparable
+study is needed and investigate weak datasets without tuning on final test.
+Hung has checked the validation CSV summary and AI4I examples; final review
+of this revised PDF and the team's confirmation of the original-study summary
+remain to be obtained.
+
+\section{Conclusion}
+The week-1 draft explains the original ECOD scoring rule and provides an
+auditable validation reporting workflow. Controlled checks, 120 real validation
+runs and selected feature-level examples support the analysis. Results vary
+substantially by dataset; the fixed-reference protocol and NumPy HBOS backend
+limit direct comparisons with other implementations. The separately reported
+comparable study is included with explicit provenance and a verified CSV
+aggregation; its raw-score AUC audit by Phuc and final report review remain
+pending. Cross-environment LOF/Breastw differences have an undetermined cause.
+No model improvement has been implemented
+or claimed, and the final test remains unscored.
+
+\section*{Contribution and Handoff}
+Tiet Trong Khiem supplied the ECOD equations, implementation and verification notes.
+Nguyen Khang Hy supplied the baselines and the comparable evaluation in PR 9.
+Nguyen Duc Hung supplied the data,
+splitting and experimental-setup text from issue 3. Tran Thien Phuc integrated the current
+validation run, metrics, tables, feature-level error analysis and report draft.
+Source documents are retained with attribution. This draft still requires
+Nguyen Duc Hung's cross-check and the team's review; it does not certify their approval.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

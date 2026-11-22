@@ -1,15 +1,38 @@
-# Cài và chạy phần Hưng — issue #3
+# Thực nghiệm: runner, evaluation và báo cáo
 
-Nhánh `feat/hung-data-experiments` đã đồng bộ `main` chứa ECOD và ba baseline.
-Cấu hình `validation.json` nối đủ factory và API metrics của Phúc.
-Ngày 14/11/2026 đã chạy 120/120 lượt validation thật trong worktree tích hợp;
-[bằng chứng kiểm tra](../docs/validation-check.json). PR #8 chứa metrics vẫn chưa
-merge; checkout Hưng riêng sẽ lưu scores thật với trạng thái `scores_only` khi
-chưa import được metrics. Đây không phải kết quả hoàn chỉnh có metrics.
+Bản tích hợp PR #8 có cả runner PR #6, model/baseline và API metrics của Phúc.
+`validation.json` là cấu hình dùng chung; không cần ghép snapshot evaluation
+qua worktree để chạy checkout này. Đã có 120/120 lượt validation tuần 1;
+xem [proof Hưng](../docs/validation-check.json),
+[proof Phúc](../docs/integration-check-hung-head.json) và
+[bảng thật](../reports/week1-validation/summary.md).
+
+## Đánh giá và tổng hợp — Phúc
+
+Đã kiểm native runner `e651dea`, không áp dụng patch cũ.
+`check_validation_update.py` so bộ điểm cũ/mới, portable split hashes và
+24 nhóm metric/runtime. `explain_validation.py` kiểm điểm nguồn và tạo
+[24 ví dụ có đóng góp từng cột](../reports/week1-cases/cases.md).
+`ecod_lab.evaluation.reproduction_handoff` kiểm checksum và tính lại bảng từ
+250 dòng CSV của Hy; không nhận là kiểm AUC từ raw scores và không gộp
+250 trials đó vào fixed-train validation. Xem
+[lệnh kiểm CSV](../reports/reproduction-analysis.md).
+
+Demo offline tạo 20 lượt **minh họa tổng hợp**, không thay benchmark thật:
+
+```powershell
+$env:PYTHONPATH = "src"
+python experiments/demo_evaluation.py --output results/demo-raw
+python -m ecod_lab.evaluation.report --input results/demo-raw --output reports/demo-local
+```
+
+Chọn thư mục output mới. Demo không tạo/chấm final test, nhãn chỉ đưa vào
+bộ ghi kết quả. Xem [artifact API](../docs/evaluation.md) và
+[hướng dẫn tích hợp tuần 1](../docs/hung-integration.md).
 
 ## Môi trường và chuẩn bị
 
-Đã kiểm tra: macOS, Python 3.14.0, NumPy 2.3.5, SciPy 1.18.1,
+Môi trường Hưng đã kiểm ở lần bàn giao: macOS, Python 3.14.0, NumPy 2.3.5, SciPy 1.18.1,
 scikit-learn 1.9.1. `requirements.txt` thống nhất với danh sách của Phúc ở
 commit `a119ef5`; đây là khoảng phiên bản tương thích, không phải lockfile.
 Mỗi lượt lưu phiên bản thực tế. PyOD không cần cho mốc so sánh dùng HBOS NumPy.
@@ -25,7 +48,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -q
 python3 -m compileall -q src experiments tests
 ```
 
-PowerShell (hướng dẫn chưa được chạy trên Windows trong lần kiểm tra này):
+PowerShell (venv mới là hướng dẫn; kiểm tra tích hợp trên CPython Windows được ghi riêng trong proof Phúc):
 
 ```powershell
 python -m venv .venv
@@ -42,9 +65,25 @@ chia tập. `--datasets ai4i breastw` chọn một phần dữ liệu; `--data-d
 cache khác. Nếu Python macOS báo lỗi chứng chỉ, cấu hình CA tin cậy bằng
 `SSL_CERT_FILE`; môi trường đã dùng `/etc/ssl/cert.pem`, không tắt xác minh TLS.
 
-## Chạy chung khi metrics chưa merge
+## Chạy trực tiếp trong checkout đã tích hợp
 
-Chỉ thêm dependency đã commit của Phúc vào **worktree tạm của Hưng**; không
+Sau bước chuẩn bị môi trường/dữ liệu ở trên, chọn output mới:
+
+```bash
+PYTHONPATH=src python3 experiments/run_validation.py --output results/validation-rerun
+PYTHONPATH=src python3 experiments/verify_validation.py --input results/validation-rerun --output results/validation-proof.json --report-output results/phuc-reader-rerun
+```
+
+PowerShell: đặt `$env:PYTHONPATH = "src"` và dùng `python` thay `python3`.
+Chỉ muốn kiểm lại điểm/bảng đã lưu thì chạy verifier hoặc reporter, không
+cần fit lại 120 lượt. Các model tuần 2 từ main không được thêm vào
+`validation.json` tuần 1 trong lần giải quyết conflict này.
+
+## Lịch sử kiểm tra trước khi ghép PR #8 (không cần cho checkout hiện tại)
+
+Các lệnh worktree dưới đây giữ lại để truy vết bằng chứng ngày 14/11,
+không phải bước cài đặt hiện tại. Khi đó chỉ thêm dependency đã commit của
+Phúc vào **worktree tạm của Hưng**; không
 merge PR #8 và không chép implementation evaluation vào PR #6. Cấu hình hiện
 có cùng factory/tham số với `validation-with-metrics.json` ở PR #8 `a119ef5`.
 Các trường của patch tích hợp PR #8 đã được đưa vào runner; bỏ bước `git apply`.
@@ -76,13 +115,6 @@ $env:PYTHONPATH = "$PWD\..\ecod-hung-metrics-check\src"
 & $py experiments/verify_validation.py --input results/validation-rerun --data-dir data --output results/validation-proof.json --report-output results/phuc-reader-rerun
 ```
 
-Khi metrics có trong checkout tích hợp đã được nhóm chốt, chạy trực tiếp:
-
-```bash
-PYTHONPATH=src python3 experiments/run_validation.py --output results/validation-rerun
-PYTHONPATH=src python3 experiments/verify_validation.py --input results/validation-rerun --output results/validation-proof.json --report-output results/phuc-reader-rerun
-```
-
 Verifier gọi reader và metrics của Phúc, kiểm đúng 120 lượt/24 nhóm, nhãn,
 row IDs, nguồn/hash, preprocessing từ train, backend sau fit, tham số thực tế
 và timing. Nó không viết lại metrics hoặc diễn giải kết quả thay Phúc.
@@ -106,5 +138,6 @@ callable phải khớp revision đó. Mỗi output phải mới, không ghi đè
 `results/phuc-reader-check/`, đều được Git bỏ qua. Worktree audit chỉ ghép
 metrics snapshot; metadata ghi đúng HEAD runner, dirty flag và hash mã nguồn.
 Xem [schema](../results/README.md), [nguồn dữ liệu](../data/README.md),
-[Experimental Setup](../reports/experimental-setup.md). Phúc vẫn cần review
-artifact mới của Hưng; chạy qua reader không thay cho xác nhận con người.
+[Experimental Setup](../reports/experimental-setup.md). Phúc đã đối chiếu
+artifact/backend/config ở proof tuần 1; Hưng đã rà phần đó tại `2e9833e`.
+Commit tích hợp main cần Hưng review lại trước khi approve PR #8.
