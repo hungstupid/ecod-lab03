@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "suite": "extended30",
+  "manifest": "experiments/extended30-manifest.json",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "models": [
+    {
+      "name": "ecod-paper",
+      "factory": "ecod_lab.models:ECODPaper",
+      "parameters": {},
+      "score_direction": "higher"
+    },
+    {
+      "name": "ecod-background-train",
+      "factory": "ecod_lab.models.ecod_background:ECODBackground",
+      "parameters": {
+        "reference_mode": "train"
+      },
+      "score_direction": "higher"
+    },
+    {
+      "name": "ecod-background-pca",
+      "factory": "ecod_lab.models.ecod_background_pca:ECODBackgroundPCA",
+      "parameters": {},
+      "score_direction": "higher"
+    }
+  ],
+  "metrics": "ecod_lab.evaluation:ranking_metrics",
+  "protocol": "fixed_train_validation_only"
+}
