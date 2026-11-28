@@ -68,13 +68,15 @@ File PageBlocks không cung cấp ID tài liệu cho từng khối. Vì vậy ph
 Dùng chung pipeline tiền xử lý tuần 2 và fit lại chỉ trên train.
 ECODBackground là đối chứng chính. Cấu hình PCA giữ công thức
 `0.5 × S_original/d + 0.5 × S_PCA/r` với full SVD và toàn bộ trục qua ngưỡng
-numerical rank. Manifest ghi SHA-256 chuẩn LF của đầu vào PCA dùng ở
-bench tuần 3. Cần xác nhận revision với Khiêm trước khi khóa để chấm tuần 4.
+numerical rank. Kế hoạch ghim revision `f0cb6f2f465fcffabd7ef2cd82d06eab6abddf05` và SHA-256 chuẩn
+LF của module từ PR khôi phục #24. Revision này đã qua kiểm chứng tuần 3.
+Việc tích hợp và protocol tuần 4 chờ nhóm xác nhận, gồm lịch sử sử dụng
+ngoài repo theo thông tin của Phúc.
 Fit PCA, hai ECDF và nhóm A/N chỉ trên train. Nhãn dùng
 để stratify và tính chỉ số, nằm ngoài đầu vào detector. Giữ cả điểm thô,
 điểm từng nhánh, row ID, nhãn, checksum và thông tin phiên chạy. Nếu so
 thời gian, chạy lặp trong cùng môi trường và ghi cấu hình máy.
-[Phương pháp PCA của Khiêm](https://github.com/hungstupid/ecod-lab03/blob/1a641e424ba25a2a1af8571ea8aa68b689912e36/docs/ecod-background-pca.md).
+[Phương pháp PCA của Khiêm](ecod-background-pca.md).
 
 AP là chỉ số chính, ROC-AUC bổ sung. Tính ΔAP = AP(PCA) − AP(Background)
 trên cùng tập đánh giá cho từng bộ. Chỉ đề xuất trình bày PCA trong phần

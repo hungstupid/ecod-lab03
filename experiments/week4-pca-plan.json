@@ -35,9 +35,9 @@
     },
     "candidate": {
       "factory": "ecod_lab.models.ecod_background_pca:ECODBackgroundPCA",
-      "source_revision": "1a641e424ba25a2a1af8571ea8aa68b689912e36",
-      "source_sha256": "a60e0d5b333ddccb8b04cb7e21d27adb38cc68dbbaee8a18f4ebc70d311917f6",
-      "source_status": "pending-model-and-protocol-confirmation",
+      "source_revision": "f0cb6f2f465fcffabd7ef2cd82d06eab6abddf05",
+      "source_sha256": "a0358b3eb281ba8141bb33a19e7c275ca9470f51ef0980c57a93d0264f40f1c1",
+      "source_status": "restored-source-verified-protocol-pending",
       "parameters": {},
       "pca_solver": "full",
       "pca_round_decimals": 12,
