@@ -1,0 +1,51 @@
+{
+  "task": "AI4I seed 0 fresh Windows fit and verify from the release source ZIP",
+  "source_commit_of_zip": "7a1ff16c09ba3c0bfa68c3fde8b69e0dede0585b",
+  "source_zip_sha256": "5669499acef7a90485a43ca942eaf48fc1925d8aa5388f83d53299608e74d187",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.7",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0"
+  },
+  "test_scored": false,
+  "runs": {
+    "ecod-paper": {
+      "ap": 0.07641299100367904,
+      "roc_auc": 0.7619732675678967,
+      "rows": 2000,
+      "max_abs_score_delta_vs_release": 0.0
+    },
+    "ecod-background-train": {
+      "ap": 0.13376075360338985,
+      "roc_auc": 0.8163895993179882,
+      "rows": 2000,
+      "max_abs_score_delta_vs_release": 0.0
+    },
+    "isolation-forest": {
+      "ap": 0.1269179488426188,
+      "roc_auc": 0.7942622701254415,
+      "rows": 2000,
+      "max_abs_score_delta_vs_release": 5.551115123125783e-17
+    },
+    "lof": {
+      "ap": 0.15469307538745547,
+      "roc_auc": 0.7899616368286445,
+      "rows": 2000,
+      "max_abs_score_delta_vs_release": 6.661338147750939e-16
+    },
+    "hbos-numpy": {
+      "ap": 0.10654047635210473,
+      "roc_auc": 0.7662168128120814,
+      "rows": 2000,
+      "max_abs_score_delta_vs_release": 0.0
+    },
+    "ecod-background-pca": {
+      "ap": 0.2305642076083659,
+      "roc_auc": 0.8471410303251736,
+      "rows": 2000,
+      "max_abs_score_delta_vs_release": 0.0
+    }
+  }
+}

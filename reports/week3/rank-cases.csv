@@ -1,0 +1,3 @@
+dataset,seed,row_id,label,n_validation,d,r,original_score_per_column,pca_score_per_axis,combined_score,background_rank,pca_rank,combined_rank,background_file,pca_file
+ai4i,0,1123,1,2000,5,5,1.4070207871834204,1.8241556211173606,1.6155882041503906,145.0,40.0,50.0,ai4i/seed_0/ecod-background-train/validation_scores.npz,ai4i/seed_0/ecod-background-pca/validation_scores.npz
+mammography,0,2229,1,2237,6,6,2.1031496251850377,1.7445205870420892,1.9238351061135635,38.0,138.0,68.0,mammography/seed_0/ecod-background-train/validation_scores.npz,mammography/seed_0/ecod-background-pca/validation_scores.npz

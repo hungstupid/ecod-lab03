@@ -1,0 +1,1142 @@
+{
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "scipy": "1.17.1",
+  "python": "3.11.7",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "single_thread": true,
+  "source_sha256": "3c079fd7687efd6d722d1704da55c067116cc1dfd9873a2215e1fdd5d0a3ccd1",
+  "pair_min_abs_pearson": 0.7,
+  "mixture_each_block": 0.5,
+  "attribution_controls_added_after_initial_pilot": [
+    "a_only_pca",
+    "neutral_pca",
+    "background_random"
+  ],
+  "random_rotation_seed": 20261122,
+  "phase": "exploratory, Main6 validation only",
+  "synthetic": {
+    "background": {
+      "ap": 0.5149490032615561,
+      "roc_auc": 0.5706024999999999
+    },
+    "background_pairs": {
+      "ap": 0.9577218337756044,
+      "roc_auc": 0.9366125000000001
+    },
+    "background_pca": {
+      "ap": 0.8388665078133892,
+      "roc_auc": 0.8802355
+    },
+    "pca_view_only": {
+      "ap": 0.9523883264001984,
+      "roc_auc": 0.9288465000000001
+    },
+    "pairs_view_only": {
+      "ap": 0.9610288810704677,
+      "roc_auc": 0.942491
+    },
+    "a_only": {
+      "ap": 0.5148778379693078,
+      "roc_auc": 0.5705105
+    },
+    "a_only_pca": {
+      "ap": 0.8384928508855167,
+      "roc_auc": 0.8803135
+    },
+    "neutral": {
+      "ap": 0.5147571838763068,
+      "roc_auc": 0.5704045
+    },
+    "neutral_pca": {
+      "ap": 0.8372034725767071,
+      "roc_auc": 0.8804625
+    },
+    "background_random": {
+      "ap": 0.5196917067498897,
+      "roc_auc": 0.5752915
+    }
+  },
+  "folds": [
+    {
+      "dataset": "breastw",
+      "seed": 0,
+      "n_train": 409,
+      "n_validation": 137,
+      "validation_positives": 48,
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "split_content_sha256": "f3a739f34035b0d9794b16504eb95f61590fbad9495f4226b6670090540ae880",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 9,
+      "n_pc": 9,
+      "pairs": [
+        [
+          "feature_1",
+          "feature_2",
+          0.892502478226241
+        ]
+      ]
+    },
+    {
+      "dataset": "breastw",
+      "seed": 1,
+      "n_train": 409,
+      "n_validation": 137,
+      "validation_positives": 48,
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "split_content_sha256": "8de4dfd636b5db5434d38b75a88331156cd4f34b5c7b55c41b4903404abcd681",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 9,
+      "n_pc": 9,
+      "pairs": [
+        [
+          "feature_1",
+          "feature_2",
+          0.9099541121741672
+        ]
+      ]
+    },
+    {
+      "dataset": "breastw",
+      "seed": 2,
+      "n_train": 409,
+      "n_validation": 137,
+      "validation_positives": 48,
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "split_content_sha256": "90a2d8f08803790b855c89773122cd4c857b68ad54ed7bc65ecda6d8f1375de5",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 9,
+      "n_pc": 9,
+      "pairs": [
+        [
+          "feature_1",
+          "feature_2",
+          0.9096851034175902
+        ]
+      ]
+    },
+    {
+      "dataset": "breastw",
+      "seed": 3,
+      "n_train": 409,
+      "n_validation": 137,
+      "validation_positives": 48,
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "split_content_sha256": "e5533f937dac602cf356b8544a940dea68b73eddf4791d9662fb326da418ba13",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 9,
+      "n_pc": 9,
+      "pairs": [
+        [
+          "feature_1",
+          "feature_2",
+          0.9148087810272861
+        ],
+        [
+          "feature_3",
+          "feature_5",
+          0.7012425471344064
+        ]
+      ]
+    },
+    {
+      "dataset": "breastw",
+      "seed": 4,
+      "n_train": 409,
+      "n_validation": 137,
+      "validation_positives": 48,
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "split_content_sha256": "919993dcc3eb34c0ef02dfeeca562cd2a79f9e7294d1f54656f4fd5053f9f32e",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 9,
+      "n_pc": 9,
+      "pairs": [
+        [
+          "feature_1",
+          "feature_2",
+          0.9049264149371435
+        ]
+      ]
+    },
+    {
+      "dataset": "cardio",
+      "seed": 0,
+      "n_train": 1098,
+      "n_validation": 366,
+      "validation_positives": 35,
+      "source_sha256": "5e568b6a73711012c481fa6cc984ab9c68e9a4fa44d6aeb3b43efa381c3f695b",
+      "split_content_sha256": "8cde1157e316607d013d8a29a42b7990512150b53e794405b856ff1756630482",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 21,
+      "n_pc": 20,
+      "pairs": [
+        [
+          "feature_17",
+          "feature_18",
+          0.9442452683621695
+        ],
+        [
+          "feature_11",
+          "feature_12",
+          -0.8911404161778715
+        ]
+      ]
+    },
+    {
+      "dataset": "cardio",
+      "seed": 1,
+      "n_train": 1098,
+      "n_validation": 366,
+      "validation_positives": 35,
+      "source_sha256": "5e568b6a73711012c481fa6cc984ab9c68e9a4fa44d6aeb3b43efa381c3f695b",
+      "split_content_sha256": "e3d4bb7ee99c1836fe2b510d21b735f6040306ade0a5b4ed141450a64b059188",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 21,
+      "n_pc": 20,
+      "pairs": [
+        [
+          "feature_17",
+          "feature_18",
+          0.9532561669812019
+        ],
+        [
+          "feature_11",
+          "feature_12",
+          -0.894774336911651
+        ]
+      ]
+    },
+    {
+      "dataset": "cardio",
+      "seed": 2,
+      "n_train": 1098,
+      "n_validation": 366,
+      "validation_positives": 35,
+      "source_sha256": "5e568b6a73711012c481fa6cc984ab9c68e9a4fa44d6aeb3b43efa381c3f695b",
+      "split_content_sha256": "9f4c2290a39505f5166722ee2f078bbfde4b8b9a08bb6b76f9942eca58af6a33",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 21,
+      "n_pc": 20,
+      "pairs": [
+        [
+          "feature_17",
+          "feature_18",
+          0.9493194895407434
+        ],
+        [
+          "feature_11",
+          "feature_12",
+          -0.8896889636341961
+        ]
+      ]
+    },
+    {
+      "dataset": "cardio",
+      "seed": 3,
+      "n_train": 1098,
+      "n_validation": 366,
+      "validation_positives": 35,
+      "source_sha256": "5e568b6a73711012c481fa6cc984ab9c68e9a4fa44d6aeb3b43efa381c3f695b",
+      "split_content_sha256": "d6fd5526f61407e3a2352a6489ad36af2df4c02d66b4794026cd916827e3cc9f",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 21,
+      "n_pc": 20,
+      "pairs": [
+        [
+          "feature_17",
+          "feature_18",
+          0.9462300173751846
+        ],
+        [
+          "feature_11",
+          "feature_12",
+          -0.8920094355207013
+        ]
+      ]
+    },
+    {
+      "dataset": "cardio",
+      "seed": 4,
+      "n_train": 1098,
+      "n_validation": 366,
+      "validation_positives": 35,
+      "source_sha256": "5e568b6a73711012c481fa6cc984ab9c68e9a4fa44d6aeb3b43efa381c3f695b",
+      "split_content_sha256": "34db7ea721976c9de8c3806556754da9454f84bd8d796cf033a4a86905cb9afa",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 21,
+      "n_pc": 20,
+      "pairs": [
+        [
+          "feature_17",
+          "feature_18",
+          0.9474571331303471
+        ],
+        [
+          "feature_11",
+          "feature_12",
+          -0.8844455915352177
+        ]
+      ]
+    },
+    {
+      "dataset": "mammography",
+      "seed": 0,
+      "n_train": 6709,
+      "n_validation": 2237,
+      "validation_positives": 52,
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "split_content_sha256": "9e0c25765e39569a5c482fdf6833ffe74e32d3beb6de9fad30660696471a7094",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 6,
+      "n_pc": 6,
+      "pairs": [
+        [
+          "feature_3",
+          "feature_5",
+          0.8607477352417492
+        ]
+      ]
+    },
+    {
+      "dataset": "mammography",
+      "seed": 1,
+      "n_train": 6709,
+      "n_validation": 2237,
+      "validation_positives": 52,
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "split_content_sha256": "02b4f992f46478393d190224eb1b62f15bcc8d57505d1249885781cf3afed1ca",
+      "baseline_score_max_abs_diff": 1.7763568394002505e-15,
+      "n_features": 6,
+      "n_pc": 6,
+      "pairs": [
+        [
+          "feature_3",
+          "feature_5",
+          0.8675299385148646
+        ]
+      ]
+    },
+    {
+      "dataset": "mammography",
+      "seed": 2,
+      "n_train": 6709,
+      "n_validation": 2237,
+      "validation_positives": 52,
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "split_content_sha256": "b1db7ea005d6ac83979c307e6817587d3f765ae24946c3303e8380490d1db452",
+      "baseline_score_max_abs_diff": 8.881784197001252e-16,
+      "n_features": 6,
+      "n_pc": 6,
+      "pairs": [
+        [
+          "feature_3",
+          "feature_5",
+          0.8712195475906063
+        ]
+      ]
+    },
+    {
+      "dataset": "mammography",
+      "seed": 3,
+      "n_train": 6709,
+      "n_validation": 2237,
+      "validation_positives": 52,
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "split_content_sha256": "c9d303064d1e823c5597de44b8d7e78f46326273b130f60a03006b423a52b42d",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 6,
+      "n_pc": 6,
+      "pairs": [
+        [
+          "feature_3",
+          "feature_5",
+          0.8677733524503594
+        ]
+      ]
+    },
+    {
+      "dataset": "mammography",
+      "seed": 4,
+      "n_train": 6709,
+      "n_validation": 2237,
+      "validation_positives": 52,
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "split_content_sha256": "09964f853a268c274d743df610ac88fd1d37cd7547d29a8128d94801aed7ffe2",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 6,
+      "n_pc": 6,
+      "pairs": [
+        [
+          "feature_3",
+          "feature_5",
+          0.8676584360914451
+        ]
+      ]
+    },
+    {
+      "dataset": "satimage-2",
+      "seed": 0,
+      "n_train": 3481,
+      "n_validation": 1161,
+      "validation_positives": 14,
+      "source_sha256": "95c37a07cea2cb201f6900d14f521510e10b6b2f0074c06ac46d3157440ec67b",
+      "split_content_sha256": "7066666ba26753f35a5cd95e39ee6afccfe0fcfd0d6d7fc52283ba40f3d47207",
+      "baseline_score_max_abs_diff": 7.105427357601002e-15,
+      "n_features": 36,
+      "n_pc": 36,
+      "pairs": [
+        [
+          "feature_29",
+          "feature_33",
+          0.9489240949874823
+        ],
+        [
+          "feature_16",
+          "feature_20",
+          0.9478276541315285
+        ],
+        [
+          "feature_17",
+          "feature_21",
+          0.947357197403589
+        ],
+        [
+          "feature_28",
+          "feature_32",
+          0.9472716190782033
+        ],
+        [
+          "feature_0",
+          "feature_4",
+          0.9463202778684378
+        ],
+        [
+          "feature_1",
+          "feature_5",
+          0.9442159001281948
+        ],
+        [
+          "feature_19",
+          "feature_23",
+          0.9412772960210797
+        ],
+        [
+          "feature_31",
+          "feature_35",
+          0.9401631543899319
+        ],
+        [
+          "feature_30",
+          "feature_34",
+          0.937233137051733
+        ],
+        [
+          "feature_18",
+          "feature_22",
+          0.9358988273855346
+        ],
+        [
+          "feature_6",
+          "feature_10",
+          0.9344542830948493
+        ],
+        [
+          "feature_7",
+          "feature_11",
+          0.9332969490647504
+        ],
+        [
+          "feature_14",
+          "feature_15",
+          0.9321994243013202
+        ],
+        [
+          "feature_12",
+          "feature_24",
+          0.929673476104312
+        ],
+        [
+          "feature_13",
+          "feature_25",
+          0.9271215664338939
+        ],
+        [
+          "feature_2",
+          "feature_3",
+          0.9260185712867501
+        ],
+        [
+          "feature_26",
+          "feature_27",
+          0.9252790180706559
+        ],
+        [
+          "feature_8",
+          "feature_9",
+          0.7378964432221313
+        ]
+      ]
+    },
+    {
+      "dataset": "satimage-2",
+      "seed": 1,
+      "n_train": 3481,
+      "n_validation": 1161,
+      "validation_positives": 14,
+      "source_sha256": "95c37a07cea2cb201f6900d14f521510e10b6b2f0074c06ac46d3157440ec67b",
+      "split_content_sha256": "eacb45c3caef9043dc06e38911d51a9985cb1fa8bb676002ed8d23d54c5d1d89",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 36,
+      "n_pc": 36,
+      "pairs": [
+        [
+          "feature_29",
+          "feature_33",
+          0.9477990618566495
+        ],
+        [
+          "feature_28",
+          "feature_32",
+          0.9449390126841654
+        ],
+        [
+          "feature_0",
+          "feature_4",
+          0.9446652599025411
+        ],
+        [
+          "feature_17",
+          "feature_21",
+          0.944354251303026
+        ],
+        [
+          "feature_12",
+          "feature_16",
+          0.9441959338354332
+        ],
+        [
+          "feature_1",
+          "feature_5",
+          0.9428659802590641
+        ],
+        [
+          "feature_15",
+          "feature_19",
+          0.9404474649288973
+        ],
+        [
+          "feature_31",
+          "feature_35",
+          0.9398415704325912
+        ],
+        [
+          "feature_30",
+          "feature_34",
+          0.9356206484349643
+        ],
+        [
+          "feature_14",
+          "feature_18",
+          0.9354537171063122
+        ],
+        [
+          "feature_6",
+          "feature_10",
+          0.9331419740265233
+        ],
+        [
+          "feature_7",
+          "feature_11",
+          0.9329325567872436
+        ],
+        [
+          "feature_22",
+          "feature_23",
+          0.9279177501113146
+        ],
+        [
+          "feature_2",
+          "feature_3",
+          0.9273184386254624
+        ],
+        [
+          "feature_26",
+          "feature_27",
+          0.9263739969461426
+        ],
+        [
+          "feature_13",
+          "feature_25",
+          0.9248768191995904
+        ],
+        [
+          "feature_8",
+          "feature_20",
+          0.9235690564566896
+        ]
+      ]
+    },
+    {
+      "dataset": "satimage-2",
+      "seed": 2,
+      "n_train": 3481,
+      "n_validation": 1161,
+      "validation_positives": 14,
+      "source_sha256": "95c37a07cea2cb201f6900d14f521510e10b6b2f0074c06ac46d3157440ec67b",
+      "split_content_sha256": "a4eafae24b03b40d1d702a68a58c97bd2d218477c9f41f81fe4c5f6a1ff59a58",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 36,
+      "n_pc": 36,
+      "pairs": [
+        [
+          "feature_25",
+          "feature_29",
+          0.9475224691695183
+        ],
+        [
+          "feature_28",
+          "feature_32",
+          0.9469339291981121
+        ],
+        [
+          "feature_16",
+          "feature_20",
+          0.9465006573442778
+        ],
+        [
+          "feature_13",
+          "feature_17",
+          0.9460244741381055
+        ],
+        [
+          "feature_0",
+          "feature_4",
+          0.9457971920380052
+        ],
+        [
+          "feature_1",
+          "feature_5",
+          0.9436295779558304
+        ],
+        [
+          "feature_15",
+          "feature_19",
+          0.9407517040071599
+        ],
+        [
+          "feature_31",
+          "feature_35",
+          0.9365934985260318
+        ],
+        [
+          "feature_14",
+          "feature_18",
+          0.9363872508111373
+        ],
+        [
+          "feature_26",
+          "feature_30",
+          0.9354969008574727
+        ],
+        [
+          "feature_3",
+          "feature_7",
+          0.9325932240482238
+        ],
+        [
+          "feature_6",
+          "feature_10",
+          0.9320450275642898
+        ],
+        [
+          "feature_22",
+          "feature_23",
+          0.9271863179366
+        ],
+        [
+          "feature_12",
+          "feature_24",
+          0.9271631492907041
+        ],
+        [
+          "feature_21",
+          "feature_33",
+          0.9251378855660402
+        ],
+        [
+          "feature_27",
+          "feature_34",
+          0.8086681166162947
+        ],
+        [
+          "feature_2",
+          "feature_11",
+          0.7798160027317063
+        ],
+        [
+          "feature_8",
+          "feature_9",
+          0.7350625587722874
+        ]
+      ]
+    },
+    {
+      "dataset": "satimage-2",
+      "seed": 3,
+      "n_train": 3481,
+      "n_validation": 1161,
+      "validation_positives": 14,
+      "source_sha256": "95c37a07cea2cb201f6900d14f521510e10b6b2f0074c06ac46d3157440ec67b",
+      "split_content_sha256": "9ec40930d4436c839c107ff26778f69e1b6d8b4aa38084168f306ab07b9d593b",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 36,
+      "n_pc": 36,
+      "pairs": [
+        [
+          "feature_29",
+          "feature_33",
+          0.9493195605085604
+        ],
+        [
+          "feature_0",
+          "feature_4",
+          0.9470930331925023
+        ],
+        [
+          "feature_28",
+          "feature_32",
+          0.9467480414400419
+        ],
+        [
+          "feature_13",
+          "feature_17",
+          0.9465173441831439
+        ],
+        [
+          "feature_16",
+          "feature_20",
+          0.9462888017681104
+        ],
+        [
+          "feature_5",
+          "feature_9",
+          0.9451477955670206
+        ],
+        [
+          "feature_19",
+          "feature_23",
+          0.9417185999991221
+        ],
+        [
+          "feature_31",
+          "feature_35",
+          0.9387285629636888
+        ],
+        [
+          "feature_14",
+          "feature_18",
+          0.9375373516208539
+        ],
+        [
+          "feature_26",
+          "feature_30",
+          0.937455881220587
+        ],
+        [
+          "feature_3",
+          "feature_7",
+          0.9357268809241444
+        ],
+        [
+          "feature_6",
+          "feature_10",
+          0.9332330123342604
+        ],
+        [
+          "feature_12",
+          "feature_24",
+          0.9271329653193435
+        ],
+        [
+          "feature_22",
+          "feature_34",
+          0.9147848044655921
+        ],
+        [
+          "feature_15",
+          "feature_27",
+          0.9147405928167085
+        ],
+        [
+          "feature_1",
+          "feature_21",
+          0.8381314637900669
+        ],
+        [
+          "feature_2",
+          "feature_11",
+          0.7814583661443496
+        ]
+      ]
+    },
+    {
+      "dataset": "satimage-2",
+      "seed": 4,
+      "n_train": 3481,
+      "n_validation": 1161,
+      "validation_positives": 14,
+      "source_sha256": "95c37a07cea2cb201f6900d14f521510e10b6b2f0074c06ac46d3157440ec67b",
+      "split_content_sha256": "f9e65a7b839b673933c6b7db0ec60e404c79a27d6c17682b4d32eee8d31bd342",
+      "baseline_score_max_abs_diff": 7.105427357601002e-15,
+      "n_features": 36,
+      "n_pc": 36,
+      "pairs": [
+        [
+          "feature_29",
+          "feature_33",
+          0.9477432932182622
+        ],
+        [
+          "feature_0",
+          "feature_4",
+          0.9470865661523264
+        ],
+        [
+          "feature_13",
+          "feature_17",
+          0.9462020063040923
+        ],
+        [
+          "feature_24",
+          "feature_28",
+          0.9461385800235572
+        ],
+        [
+          "feature_12",
+          "feature_16",
+          0.9456239705629538
+        ],
+        [
+          "feature_1",
+          "feature_5",
+          0.9444459196824073
+        ],
+        [
+          "feature_15",
+          "feature_19",
+          0.9413774506229309
+        ],
+        [
+          "feature_31",
+          "feature_35",
+          0.938304954881475
+        ],
+        [
+          "feature_14",
+          "feature_18",
+          0.9372662124379058
+        ],
+        [
+          "feature_30",
+          "feature_34",
+          0.937117894147427
+        ],
+        [
+          "feature_3",
+          "feature_7",
+          0.93488643967669
+        ],
+        [
+          "feature_6",
+          "feature_10",
+          0.933417373073194
+        ],
+        [
+          "feature_26",
+          "feature_27",
+          0.9275883110000988
+        ],
+        [
+          "feature_20",
+          "feature_32",
+          0.9275182880278393
+        ],
+        [
+          "feature_22",
+          "feature_23",
+          0.9270810467133052
+        ],
+        [
+          "feature_9",
+          "feature_21",
+          0.9236038455489584
+        ],
+        [
+          "feature_2",
+          "feature_11",
+          0.7776819417505736
+        ]
+      ]
+    },
+    {
+      "dataset": "ionosphere",
+      "seed": 0,
+      "n_train": 210,
+      "n_validation": 70,
+      "validation_positives": 25,
+      "source_sha256": "8ac5dfa6f47db4acdfe10615489b7f7dd015d79d5b381ce641e72baca3cfefb0",
+      "split_content_sha256": "77746152aa297331eca61f8e49d609804d2eddb9f6d886d580915d7507db1693",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 33,
+      "n_pc": 33,
+      "pairs": [
+        [
+          "feature_11",
+          "feature_13",
+          0.818294276575996
+        ],
+        [
+          "feature_9",
+          "feature_15",
+          0.7540027610660329
+        ],
+        [
+          "feature_29",
+          "feature_31",
+          0.7109416448983897
+        ]
+      ]
+    },
+    {
+      "dataset": "ionosphere",
+      "seed": 1,
+      "n_train": 210,
+      "n_validation": 70,
+      "validation_positives": 25,
+      "source_sha256": "8ac5dfa6f47db4acdfe10615489b7f7dd015d79d5b381ce641e72baca3cfefb0",
+      "split_content_sha256": "e775d5fd11b08847a8320b2aa9f580f6806bf498d401dad6a25fbe33ceba4dfd",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 33,
+      "n_pc": 33,
+      "pairs": [
+        [
+          "feature_11",
+          "feature_13",
+          0.8547458742716507
+        ],
+        [
+          "feature_15",
+          "feature_17",
+          0.7763614186644441
+        ],
+        [
+          "feature_7",
+          "feature_9",
+          0.717985295325741
+        ],
+        [
+          "feature_29",
+          "feature_31",
+          0.7148657103331344
+        ]
+      ]
+    },
+    {
+      "dataset": "ionosphere",
+      "seed": 2,
+      "n_train": 210,
+      "n_validation": 70,
+      "validation_positives": 25,
+      "source_sha256": "8ac5dfa6f47db4acdfe10615489b7f7dd015d79d5b381ce641e72baca3cfefb0",
+      "split_content_sha256": "5462270b8d425775434c4092dfdcf4af33e339cb8a7117714f863619c63d5a74",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 33,
+      "n_pc": 33,
+      "pairs": [
+        [
+          "feature_11",
+          "feature_13",
+          0.8054732830820327
+        ],
+        [
+          "feature_9",
+          "feature_15",
+          0.7809343665511126
+        ]
+      ]
+    },
+    {
+      "dataset": "ionosphere",
+      "seed": 3,
+      "n_train": 210,
+      "n_validation": 70,
+      "validation_positives": 25,
+      "source_sha256": "8ac5dfa6f47db4acdfe10615489b7f7dd015d79d5b381ce641e72baca3cfefb0",
+      "split_content_sha256": "9dc2e76bcecc624c39dc7f720fafb94f6dac3a863f4d66ed7a15de7e2567e16b",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 33,
+      "n_pc": 33,
+      "pairs": [
+        [
+          "feature_11",
+          "feature_13",
+          0.821016952380364
+        ],
+        [
+          "feature_9",
+          "feature_15",
+          0.7741978408543437
+        ]
+      ]
+    },
+    {
+      "dataset": "ionosphere",
+      "seed": 4,
+      "n_train": 210,
+      "n_validation": 70,
+      "validation_positives": 25,
+      "source_sha256": "8ac5dfa6f47db4acdfe10615489b7f7dd015d79d5b381ce641e72baca3cfefb0",
+      "split_content_sha256": "4fdee8c604a504136a48b2ac755200cb4a0ca90c3fae702c090d3a5ca94e79c6",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 33,
+      "n_pc": 33,
+      "pairs": [
+        [
+          "feature_11",
+          "feature_13",
+          0.8178058505344209
+        ],
+        [
+          "feature_9",
+          "feature_15",
+          0.801738093145183
+        ],
+        [
+          "feature_7",
+          "feature_17",
+          0.7154755596997198
+        ]
+      ]
+    },
+    {
+      "dataset": "ai4i",
+      "seed": 0,
+      "n_train": 6000,
+      "n_validation": 2000,
+      "validation_positives": 68,
+      "source_sha256": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252",
+      "split_content_sha256": "99fd5efef2ef9613316d5d1777d5fd267c3b74f4e3ac249519f876dd9a8f5e4f",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 5,
+      "n_pc": 5,
+      "pairs": [
+        [
+          "Air temperature [K]",
+          "Process temperature [K]",
+          0.8772139880724324
+        ],
+        [
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          -0.877145551965311
+        ]
+      ]
+    },
+    {
+      "dataset": "ai4i",
+      "seed": 1,
+      "n_train": 6000,
+      "n_validation": 2000,
+      "validation_positives": 68,
+      "source_sha256": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252",
+      "split_content_sha256": "1dd1ee51f9fad580e5ba38ca7f0e9bb7af19700e1a2bcb53afb3d00d473b1b1b",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 5,
+      "n_pc": 5,
+      "pairs": [
+        [
+          "Air temperature [K]",
+          "Process temperature [K]",
+          0.8747851890186173
+        ],
+        [
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          -0.873346735118935
+        ]
+      ]
+    },
+    {
+      "dataset": "ai4i",
+      "seed": 2,
+      "n_train": 6000,
+      "n_validation": 2000,
+      "validation_positives": 68,
+      "source_sha256": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252",
+      "split_content_sha256": "e974c803058c7bcbe7f9b54f2d3816fc30315a11290a26f45cc12c4bf5374537",
+      "baseline_score_max_abs_diff": 8.881784197001252e-16,
+      "n_features": 5,
+      "n_pc": 5,
+      "pairs": [
+        [
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          -0.8751712115691593
+        ],
+        [
+          "Air temperature [K]",
+          "Process temperature [K]",
+          0.875170846010416
+        ]
+      ]
+    },
+    {
+      "dataset": "ai4i",
+      "seed": 3,
+      "n_train": 6000,
+      "n_validation": 2000,
+      "validation_positives": 68,
+      "source_sha256": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252",
+      "split_content_sha256": "0d0a6bea43cca43366f72a827e15105cb2fd80de9ff848c167f9f64c5f3a31c0",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 5,
+      "n_pc": 5,
+      "pairs": [
+        [
+          "Air temperature [K]",
+          "Process temperature [K]",
+          0.8780320672663474
+        ],
+        [
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          -0.8775588544895708
+        ]
+      ]
+    },
+    {
+      "dataset": "ai4i",
+      "seed": 4,
+      "n_train": 6000,
+      "n_validation": 2000,
+      "validation_positives": 68,
+      "source_sha256": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252",
+      "split_content_sha256": "3ac6c4e635d8248172f8d05662c454084dd4dd80a722d9f835f86b35f177a290",
+      "baseline_score_max_abs_diff": 0.0,
+      "n_features": 5,
+      "n_pc": 5,
+      "pairs": [
+        [
+          "Air temperature [K]",
+          "Process temperature [K]",
+          0.8761615023396213
+        ],
+        [
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          -0.8750288065666461
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "source": "https://github.com/hungstupid/ecod-lab03/releases/tag/untagged-71c26c9957bae6735a2e",
+  "runner_revision": "e494c8629b699bb37d027b5288ad9a300bb997c4",
+  "pca_revision": "f0cb6f2f465fcffabd7ef2cd82d06eab6abddf05",
+  "metric_tolerance": 1e-12,
+  "suites": {
+    "main6": {
+      "runs": 180,
+      "origins": {
+        "week3-run": 30,
+        "week2-locked-baseline": 150
+      },
+      "test_scored": false,
+      "run_manifest_sha256": "093b9896922abe486eb5a4da2bbee814ef86777c1e8b4de9f533ff084f52190f",
+      "verification_sha256": "fdf5c75d1fe9a2a02991280c4ba527172c18b50eed34acc86d0e968ee246e28d",
+      "macro": {
+        "ecod-background-pca": {
+          "ap": 0.6555157876466551,
+          "roc_auc": 0.9187989051093366
+        },
+        "ecod-background-train": {
+          "ap": 0.5970027772417055,
+          "roc_auc": 0.8804514741995886
+        },
+        "ecod-paper": {
+          "ap": 0.44456047005464105,
+          "roc_auc": 0.8479466682509053
+        },
+        "isolation-forest": {
+          "ap": 0.6067908488934193,
+          "roc_auc": 0.9072242283475028
+        },
+        "lof": {
+          "ap": 0.2834429242790006,
+          "roc_auc": 0.6676795631072983
+        },
+        "hbos-numpy": {
+          "ap": 0.45592645109298935,
+          "roc_auc": 0.825174922829945
+        }
+      },
+      "macro_pca_minus_background": {
+        "ap": 0.058513010404949606,
+        "roc_auc": 0.038347430909748015
+      },
+      "entry_delta_ap": {
+        "ai4i": 0.06651822841886239,
+        "breastw": 0.003249281442621199,
+        "cardio": 0.009784447922113703,
+        "ionosphere": 0.18501948749373825,
+        "mammography": -0.030983378916073324,
+        "satimage-2": 0.1174899960684358
+      },
+      "entry_outcomes": {
+        "gain": 5,
+        "loss": 1
+      },
+      "pair_outcomes": {
+        "gain": 21,
+        "loss": 9
+      },
+      "pilot_comparison": {
+        "folds": 30,
+        "metrics_match_atol": 1e-12,
+        "max_abs_combined_score_delta": 2.220446049250313e-16
+      }
+    },
+    "extended30": {
+      "runs": 900,
+      "origins": {
+        "week3-run": 300,
+        "week2-locked-baseline": 600
+      },
+      "test_scored": false,
+      "run_manifest_sha256": "dbfdf798f2c20d418b05a314b197727dcd1ca306b523aef1bd7d449c9a302349",
+      "verification_sha256": "37d6676bdb16d8a2fb23edc84d8724dd313ad81e5cb9e0318a081b274b050c91",
+      "macro": {
+        "ecod-background-pca": {
+          "ap": 0.5631538995831235,
+          "roc_auc": 0.8246893428995747
+        },
+        "ecod-background-train": {
+          "ap": 0.5737471299113576,
+          "roc_auc": 0.820820313989254
+        },
+        "ecod-paper": {
+          "ap": 0.5093987663841574,
+          "roc_auc": 0.7846542209042495
+        }
+      },
+      "macro_pca_minus_background": {
+        "ap": -0.010593230328234116,
+        "roc_auc": 0.0038690289103207043
+      },
+      "entry_delta_ap": {
+        "dami-arrhythmia": -0.03670638486971757,
+        "dami-cardiotocography": -0.009665975238534847,
+        "dami-heartdisease": -0.06100226734656531,
+        "dami-hepatitis": -0.07218253968253967,
+        "dami-internetads": -0.04583223622788848,
+        "dami-ionosphere": 0.22949583966775114,
+        "dami-kddcup99": -0.14435195183525426,
+        "dami-lymphography": 0.05,
+        "dami-pima": -0.03783323758194883,
+        "dami-shuttle": 0.026344892990454123,
+        "dami-spambase": -0.03751295054426692,
+        "dami-stamps": -0.029985621676798153,
+        "dami-waveform": 0.016008325978870887,
+        "dami-wbc": 0.016666666666666653,
+        "dami-wdbc": -0.004666662857839304,
+        "dami-wpbc": -0.0210842743640003,
+        "odds-arrhythmia": -0.058728920900664075,
+        "odds-breastw": 0.0018882364604134506,
+        "odds-cardio": 0.010564235195218846,
+        "odds-ionosphere": 0.1931612245855858,
+        "odds-lympho": 0.0,
+        "odds-mammography": -0.03685840085680368,
+        "odds-optdigits": -0.007705437580269629,
+        "odds-pima": -0.03783323758194883,
+        "odds-satellite": 0.02720559467617355,
+        "odds-satimage-2": 0.1096248286467122,
+        "odds-shuttle": -0.03094312486437938,
+        "odds-speech": 0.0016315436646243582,
+        "odds-wbc": -0.10684031246531243,
+        "odds-wine": -0.22065476190476188
+      },
+      "entry_outcomes": {
+        "loss": 18,
+        "gain": 11,
+        "tie": 1
+      },
+      "pair_outcomes": {
+        "gain": 107,
+        "loss": 166,
+        "tie": 27
+      }
+    }
+  }
+}

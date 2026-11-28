@@ -6,7 +6,7 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{url}
-\title{Evaluating Background-Adjusted ECOD for Unsupervised Outlier Detection}
+\title{Evaluating Background-Adjusted ECOD With and Without PCA}
 \author{\IEEEauthorblockN{Tiet Trong Khiem, Nguyen Khang Hy, Nguyen Duc Hung, Tran Thien Phuc}
 \IEEEauthorblockA{\textit{Faculty of Information Technology}\\
 \textit{University of Science, VNU-HCM}\\
@@ -25,7 +25,11 @@ with losses on individual entries. Held-out evaluation repeats the 150 and
 600 cells with verified refits and a fixed test set per entry. Background
 improves macro AP and ROC-AUC on both suites in both phases. On Main6, Background has the
 highest held-out macro AP and Isolation Forest has the highest held-out
-macro ROC-AUC. The comparison assesses the combined method changes.
+macro ROC-AUC. A subsequent validation study combines Background scores on
+the original features and on principal components. Against Background, macro
+AP changes by $+.0585$ on Main6 and $-.0106$ on Extended30. The corresponding
+ROC-AUC changes are $+.0383$ and $+.0039$. Rank changes illustrate how the
+projected score can help or hurt the prioritization of individual outliers.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -48,7 +52,8 @@ SCImago lists TKDE as Q1 in 2023 under Information Systems~\cite{scimago}.
 We study whether a feature's tail should carry more weight when it
 distinguishes high-seed observations from the rest of the training
 population. We evaluate this hypothesis with matched splits and preprocessing
-and a frozen held-out set.
+and a frozen held-out set. We also investigate a linear projection extension
+to capture rarity in combinations of features.
 
 \section{Related Work}
 Isolation Forest uses short path lengths in randomized recursive
@@ -66,6 +71,14 @@ Wang et al.\ introduced EC-GKDE for anomaly scoring of data lakehouse
 queries~\cite{wangacod2025}. It assigns empirical-tail weights using Gaussian
 kernel density estimates. In our design, ECODBackground derives fixed
 featurewise weights from the training groups' mean tail scores.
+
+Aryal et al.\ combine original features and principal components in a
+histogram-based detector~\cite{aryal2019spad}. Shahrestani and Sanislav
+evaluate ECOD on PCA and ICA representations in geochemical
+exploration~\cite{shahrestani2025ecod}. Our experiment evaluates two separately
+fitted ECODBackground scores, tests the effect of adding the projected
+score against the same original detector, and examines entry-level gains
+and losses under a fixed-reference protocol.
 
 \section{Original ECOD}
 \subsection{Inputs and Tail Estimates}
@@ -208,6 +221,28 @@ the weighted terms which sum to \texttt{decision\_function}. Training adds
 tail searches for the training rows and group statistics, without changing
 the order of fit complexity. The independent scalar example checks the
 intermediates and final scores at absolute tolerance $10^{-12}$.
+
+\subsection{PCA extension}
+An observation can be ordinary along each coordinate and rare in a linear
+combination. For two positively correlated features, a contrast direction
+can expose a large difference even when both original values are common.
+On the preprocessed training matrix of size $n\times d$, we fit full-SVD PCA
+and keep the $r$ components with singular value
+$s_k>s_1\max(n,d)\epsilon_{\mathrm{machine}}$. Small nonzero directions can
+carry the contrast. After centering by the train PCA mean, we project each
+row, divide axis $k$ by $s_k/\sqrt{n-1}$, and round the standardized
+coordinates to 12 decimal places. We use the same accumulation order for
+each row to control round-off differences across query batch shapes.
+Two ECODBackground instances fit their own reference ECDFs, seed groups
+and tail weights on their respective train representations. The score is
+\begin{equation}
+S_{\mathrm{blend}}(z) =
+  \tfrac{1}{2} S_{\mathrm{orig}}(z)/d +
+  \tfrac{1}{2} S_{\mathrm{PCA}}(z)/r .
+\end{equation}
+The width normalization keeps the two blocks equally weighted at the
+aggregation step. A PCA loading defines a linear combination. Its outlier
+contribution also depends on the query coordinate and the fitted tails.
 
 \section{Experimental Setup}
 Main6 contains Breastw, Cardio, Mammography, Satimage-2, Ionosphere and
@@ -403,6 +438,54 @@ is .039 on validation and .007 on held-out. The repeated test rows hold
 evaluation composition fixed on held-out; this smaller seed SD does not
 measure transfer to an independent production population.
 
+\subsection{Week 3 PCA validation}
+Tables~\ref{tab:week3-main6} and~\ref{tab:week3-extended30} use the Week~2
+train and validation partitions. Main6 uses five seeds and six detectors
+(180 runs). Extended30 uses ten seeds and three detectors (900 runs).
+The runner fits 330 new PCA instances, using train-fitted preprocessing,
+and scores each complete validation fold in a single batch. The 750
+baseline runs come from the locked Week~2 validation artifacts with
+matching split, preprocessing, backend and raw-score provenance
+~\cite{week3benchmark}. A separate report audit recomputes AP and ROC-AUC
+from the original score vectors and checks row IDs, paired labels and score
+components. Main6 validation informed development. Extended30 extends the
+validation comparison to the registered 30 entries. Only the Week~2
+Background comparison uses the earlier held-out evaluation. The baseline
+timings come from an earlier run, so we omit a Week~3 runtime comparison.
+
+\input{week3-main6.tex}
+\input{week3-extended30.tex}
+
+On Main6, PCA increases mean AP on five entries and decreases it on
+Mammography ($-.0310$, with a decrease in all five seeds). The largest
+increases are Ionosphere ($+.1850$), Satimage-2 ($+.1175$) and AI4I
+($+.0665$). On Extended30, PCA increases/ties/decreases mean AP on
+11/1/18 entries at tolerance $10^{-12}$ and on 107/27/166 matched
+entry--seed pairs. Despite slightly higher macro ROC-AUC, macro AP drops.
+On the available variants, the largest AP gain is DAMI Ionosphere
+($+.2295$), and the largest drop is ODDS Wine ($-.2207$).
+These metrics capture different parts of the ranking. The broad
+validation set therefore gives a different picture of early retrieval
+than Main6.
+
+The two rows in Table~\ref{tab:week3-cases} revisit the positive seed-0
+pilot examples using the archived Week~3 scores. For AI4I row 1123, the
+original score ranks 145th and the PCA score ranks 40th, yielding
+combined rank 50. For Mammography row 2229, the original score ranks
+38th and the PCA score ranks 138th, yielding combined rank 68.
+The PCA block can promote one positive and demote another. These are
+observations of score attribution on two validation samples.
+
+\input{week3-cases.tex}
+
+Hy's mechanism check uses 10 matched seeds for each of two two-feature
+simulations~\cite{week3controls}. With the restored model, the local replay
+increases mean AP from .109 to .237 when permuting one coordinate within
+the anomaly group and from .636 to .933 when shifting one coordinate by
+five units. The simulation shows how a contrast can expose both types of
+perturbation under strong correlation. Mammography and Wine illustrate
+why the evaluation on real entries is needed.
+
 \section{Limitations}
 The method remains marginal and may miss multivariate or local anomalies.
 High-seed groups may contain inliers and can be unstable with small groups
@@ -414,6 +497,10 @@ The descriptive sample SD uses denominator $s-1$ for $s$ seed results and
 measures variation on this design. It is not a confidence interval or a
 significance claim. A future study could use independently sourced populations
 or group-aware splits to estimate generalization to new operating conditions.
+PCA captures linear directions, can amplify small numerical perturbations
+in nearly singular directions, and adds full-SVD and projection cost.
+A fixed 50/50 mixture can dilute a strong original-feature score. The
+prespecified HTRU2 and PageBlocks protocol will provide another scope check.
 
 Published normalized DAMI variants may incorporate transformations applied
 before this project. Several dataset artifacts have duplicate feature vectors,
@@ -437,14 +524,17 @@ the discrepancies to one factor nor supplies exact reproduction.
 ECODBackground improves macro AP and ROC-AUC over ECODPaper under the
 fixed-reference validation and held-out protocols on both suites. Its
 entry-level losses and Isolation Forest's stronger Main6 held-out ROC-AUC
-limit the scope of this result. The differences reflect the complete
-methods. Raw scores, learned state and row identities support the audit.
+limit the scope of this result. Adding PCA improves validation AP on
+Main6 but lowers macro AP on Extended30, illustrating the dependence on
+the dataset and metric. Raw scores, learned state and row identities
+support the audit of both effects.
 
 \section*{Contributions}
-Tiet Trong Khiem developed the method and independent hand example.
-Nguyen Khang Hy developed reproduction and control verification.
-Nguyen Duc Hung integrated data, benchmark and provenance.
-Tran Thien Phuc developed evaluation, explanation and reporting.
+Tiet Trong Khiem developed the scoring methods, PCA model and worked examples.
+Nguyen Khang Hy developed reproduction, control verification and the PCA simulations.
+Nguyen Duc Hung integrated datasets, runner and benchmark provenance.
+Tran Thien Phuc designed the PCA pilot, audited results, analyzed rank changes
+and integrated the report and video outline.
 The Week~1 report and member handoffs remain in the repository history.
 
 \bibliographystyle{IEEEtran}
