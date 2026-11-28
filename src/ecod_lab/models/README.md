@@ -27,10 +27,3 @@ Xem [phương pháp/API](../../../docs/ecod-background.md),
 [ví dụ tính tay đầy đủ](../../../docs/ecod-background-example.md) và
 [lệnh kiểm chứng](../../../tests/README.md). `ECODPaper` giữ công thức riêng;
 không thay nó bằng model hiệu chỉnh trong cấu hình mà không đổi tên model.
-
-## ECODBackground kết hợp PCA
-
-`ECODBackgroundPCA` nhận đặc trưng đã tiền xử lý bởi runner; `.fit(X_train)`
-fit PCA và hai nhánh Background, `.decision_function(X_query)` trả điểm ghép,
-`.explain(X_query)` trả điểm hai nhánh và đóng góp từng trục. Xem
-[công thức, cấu hình runner và ví dụ](../../../docs/ecod-background-pca.md).
