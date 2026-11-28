@@ -233,4 +233,22 @@ Hai fold mẫu AI4I và DAMI InternetAds đã vượt qua kiểm tra độc lậ
 
 Đây là kiểm chứng mẫu trên hai fold, không phải xác minh lại toàn bộ 1.080 lượt benchmark. Các thống kê tổng thể Main6 và Extended30 ở Mục 4 là kết quả bàn giao của Hưng; không được diễn giải thành toàn bộ đã được người phụ trách Issue #19 tính lại độc lập.
 
-Việc đối chiếu numerical rank, chuẩn hóa tọa độ và tie handling với artifact pilot của Phúc vẫn chờ có artifact tương ứng. Chưa kết luận có sai khác hay không khi chưa có dữ liệu pilot để đối chiếu.
+Đã có đối chiếu mã nguồn và kết quả pilot của Phúc tại PR #26; chi tiết xem Mục 10.5. Phạm vi đối chiếu pilot được giới hạn ở 30 split Main6 được báo cáo, không thay thế việc kiểm chứng toàn bộ benchmark.
+
+
+### 10.5. Đối chiếu pilot Phúc (PR #26)
+
+Đối chiếu `reports/week3/pilot.py` trong PR #26 với implementation PCA được khôi phục tại commit `f0cb6f2` cho thấy các quy tắc cốt lõi thống nhất:
+
+- **Numerical rank:** cả hai dùng ngưỡng `s_max × max(n_samples, n_features) × eps` và giữ singular values lớn hơn ngưỡng.
+- **Chuẩn hóa tọa độ:** cả hai chia tọa độ PCA cho `singular_value / sqrt(n_train - 1)`.
+- **Ổn định số học:** cả hai làm tròn tọa độ PCA đến 12 chữ số thập phân trước khi tính ECODBackground.
+- **Tie trong báo cáo thứ hạng:** README của pilot mô tả dùng average rank cho các trường hợp tie. Việc làm tròn tọa độ trong code nhằm ổn định phép tính số học; không đồng nhất hai cơ chế này.
+
+Pilot dùng `sklearn.PCA(svd_solver="full").transform()`, trong khi implementation được khôi phục tính phép chiếu bằng `einsum` với thứ tự cộng cố định nhằm hạn chế sai khác theo batch. Vì vậy, công thức và quy tắc xử lý chính tương đương, nhưng không khẳng định mọi tọa độ trung gian phải giống tuyệt đối trên mọi nền tảng.
+
+Theo README và evidence của PR #26, 30 split pilot Main6 có row IDs và labels khớp; AP và ROC-AUC khớp trong sai số `1e-12`; sai khác fusion lớn nhất được báo cáo là `2.22e-16`. Đây là kết quả đối chiếu do Phúc báo cáo trong PR #26, không phải 30 split được người phụ trách Issue #19 tự chạy lại độc lập.
+
+`random_axes` trong pilot là một control dùng random rotation, không phải implementation PCA; không dùng kết quả control này để kết luận về tính tương đương của PCA.
+
+**Kết luận:** không thấy sai khác về công thức numerical rank, chuẩn hóa tọa độ và làm tròn tọa độ giữa pilot và implementation được khôi phục. Kết luận này dựa trên đối chiếu mã nguồn và kết quả pilot được bàn giao; phạm vi kết quả pilot được báo cáo là 30 split Main6.
