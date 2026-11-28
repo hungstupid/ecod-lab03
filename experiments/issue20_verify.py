@@ -10,6 +10,7 @@ from ecod_lab.data.benchmark import load_entry
 from ecod_lab.data.datasets import sha256_file
 from experiments.issue20_benchmark import (
     BACKGROUND,
+    PCA_INPUT_STATUS,
     PCA_MODEL,
     benchmark_sources,
     dump,
@@ -143,9 +144,9 @@ def verify(suite_name, data_dir, output):
             manifest["week2_config_sha256"] == cfg["config_sha256"] and
             manifest["extended_manifest_sha256"] == cfg.get("data_manifest_sha256") and
             manifest["score_batch"] == "one-full-validation-fold" and
-            manifest["pca_input_status"] == "unmerged-pinned-input" and
+            manifest["pca_input_status"] == PCA_INPUT_STATUS and
             manifest["week2_lock_sha256"] == lock["lock_sha256"] and
-            manifest["model_sources"] == pins and not manifest["test_scored"] and
+            manifest["model_sources"] == pins and manifest["test_scored"] is False and
             manifest["code_hashes"] == benchmark_sources(),
             "Run manifest does not match the configuration, code or Week 2 lock")
     require(matrix == read_json(output / "expected_matrix.json"), "Expected matrix differs")
@@ -155,6 +156,8 @@ def verify(suite_name, data_dir, output):
             not list(output.rglob("test_scores.npz")), "Some validation runs are missing, extra, failed or score test")
     prior = {}
     if manifest["week2_verification_sha256"] is not None:
+        require(manifest["environment"] == lock["environment"],
+                "Recorded environment differs from the Week 2 lock")
         proof_file = output / "week2-verification.json"
         require(sha256_file(proof_file) == manifest["week2_verification_sha256"]
                 == suite["verification_sha256"], "Invalid Week 2 proof checksum")

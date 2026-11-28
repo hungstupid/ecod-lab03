@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import inspect
-from importlib.util import module_from_spec, spec_from_file_location
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,8 +35,11 @@ BACKGROUND = "ecod-background-train"
 LOCK = ROOT / "experiments/week2-lock.json"
 
 SUITES = ("main6", "extended30")
-PCA_REVISION = "1a641e424ba25a2a1af8571ea8aa68b689912e36"
-PCA_SHA256 = "a60e0d5b333ddccb8b04cb7e21d27adb38cc68dbbaee8a18f4ebc70d311917f6"
+PCA_REVISION = "f0cb6f2f465fcffabd7ef2cd82d06eab6abddf05"
+PCA_SHA256 = "a0358b3eb281ba8141bb33a19e7c275ca9470f51ef0980c57a93d0264f40f1c1"
+PCA_INPUT_STATUS = "restored-pca-checkout"
+MODELS_EXPORTS = "src/ecod_lab/models/__init__.py"
+RESTORED_EXPORTS_SHA256 = "fd05cf2b84985cbe99c4500fd24afc2e8102fab55b18745782b5337e03841fcd"
 PCA_SOURCE = "src/ecod_lab/models/ecod_background_pca.py"
 PCA_FACTORY = "ecod_lab.models.ecod_background_pca"
 PCA_SPEC = {
@@ -66,22 +68,13 @@ def configuration(suite):
 
 
 def factory_pins(cfg):
+    require(sha256_source_file(ROOT / PCA_SOURCE) == PCA_SHA256,
+            f"Checkout PCA differs from the pinned revision {PCA_REVISION}")
     baselines = [spec for spec in cfg["models"] if spec["name"] != PCA_MODEL]
     return {**week2.factory_pins({"models": baselines}), PCA_MODEL: {
         "factory": PCA_SPEC["factory"], "source": PCA_SOURCE,
         "sha256": PCA_SHA256, "git_revision": PCA_REVISION,
     }}
-
-
-def load_pca(source):
-    path = Path(source).resolve()
-    require(sha256_source_file(path) == PCA_SHA256,
-            f"PCA input differs from the pinned revision {PCA_REVISION}")
-    spec = spec_from_file_location(PCA_FACTORY, path)
-    require(spec is not None and spec.loader is not None, f"Cannot load Python module: {path}")
-    module = module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.ECODBackgroundPCA
 
 
 def requested_parameters(spec, seed):
@@ -242,8 +235,10 @@ def baseline_source(path, cfg, output):
             prior["environment"] == lock["environment"] == environment() and
             prior["factories"] == week2.factory_pins(historical), "Incompatible Week 2 baseline")
     current = week2.sources()
-    require(all(current.get(key) == digest for key, digest in lock["code_hashes"].items()),
-            "Locked Week 2 implementation changed")
+    # The exact restored export adds PCA alongside the unchanged baseline classes.
+    expected = {**lock["code_hashes"], MODELS_EXPORTS: RESTORED_EXPORTS_SHA256}
+    require(all(current.get(key) == digest for key, digest in expected.items()),
+            "Locked Week 2 implementation or restored model exports changed")
     shutil.copyfile(path / "verification.json", output / "week2-verification.json")
     proof = read_json(output / "week2-verification.json")
     require(proof["failed_or_missing"] == 0 and not proof["test_scored"],
@@ -305,30 +300,32 @@ def selected_matrix(cfg, dataset, seed):
     return matrix
 
 
-def run(suite_name, data_dir, output, pca_source, *, download=False, baseline=None, dataset=None, seed=None):
+def run(suite_name, data_dir, output, *, download=False, baseline=None, dataset=None, seed=None):
     cfg = configuration(suite_name)
-    pca_factory = load_pca(pca_source)
+    pins = factory_pins(cfg)
+    pca_factory = load_callable(PCA_SPEC["factory"])
+    require(Path(inspect.getfile(pca_factory)).resolve() == (ROOT / PCA_SOURCE).resolve(),
+            "Imported PCA factory is outside the pinned source")
     matrix = selected_matrix(cfg, dataset, seed)
     output = Path(output)
     if baseline is not None:
         baseline = Path(baseline)
     lock, suite = locked_suite(cfg)
     output.mkdir(parents=True, exist_ok=False)
-    pins = factory_pins(cfg)
     proof = baseline_source(baseline, cfg, output) if baseline is not None else None
     revision = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
-                              capture_output=True, text=True, check=False)
+                              capture_output=True, text=True, check=False) if shutil.which("git") else None
     dump(output / "run_manifest.json", {
         "issue": 20,
         "suite": cfg["suite"],
         "protocol": cfg["protocol"],
         "week2_config_sha256": cfg["config_sha256"],
         "extended_manifest_sha256": cfg.get("data_manifest_sha256"),
-        "pca_input_status": "unmerged-pinned-input",
+        "pca_input_status": PCA_INPUT_STATUS,
         "score_batch": "one-full-validation-fold",
         "model_sources": pins,
         "code_hashes": benchmark_sources(),
-        "runner_revision": revision.stdout.strip() or None,
+        "runner_revision": revision.stdout.strip() if revision and revision.returncode == 0 else None,
         "environment": environment(),
         "week2_lock_sha256": lock["lock_sha256"],
         "week2_verification_sha256": suite["verification_sha256"] if proof is not None else None,
@@ -386,7 +383,6 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--download", action="store_true")
-    parser.add_argument("--pca-source", type=Path)
     parser.add_argument("--reuse-week2", type=Path)
     parser.add_argument("--dataset")
     parser.add_argument("--seed", type=int)
@@ -394,9 +390,7 @@ def main():
     if args.action == "verify":
         verify(args.suite, args.data_dir, args.output)
     else:
-        if args.pca_source is None:
-            parser.error("--pca-source is required for run")
-        raise SystemExit(run(args.suite, args.data_dir, args.output, args.pca_source,
+        raise SystemExit(run(args.suite, args.data_dir, args.output,
                              download=args.download, baseline=args.reuse_week2,
                              dataset=args.dataset, seed=args.seed))
 
