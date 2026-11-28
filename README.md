@@ -23,6 +23,12 @@ và **600/600 Extended30**, lỗi 0 theo cùng SHA lock. Xem [cách chạy từ 
 [checklist nghiệm thu](reports/week2/acceptance.md) và [đối chiếu rubric](reports/week2/rubric-audit.md).
 Báo cáo hiện tại gồm cả validation và held-out. [IEEE PDF](reports/ieee/main.pdf).
 
+Tuần 3 mở rộng ECODBackground với nhánh PCA 50/50. Phần Issue #20 dùng
+đúng split validation tuần 2 và mã PCA ghim từ nhánh của Khiêm trong
+checkout riêng. Main6 và Extended30 giữ bảng riêng. Hướng dẫn có lệnh demo
+một split, kiểm lại bảng từ raw scores và lấy ZIP mã nguồn.
+[Bàn giao tuần 3](docs/week3-handoff.md) · [Kế hoạch tuần 4](docs/week4-pca-protocol.md).
+
 ## Tài liệu tham khảo
 
 - Paper nghiên cứu: [ECOD 2022, arXiv v3](https://arxiv.org/abs/2201.00382v3).
