@@ -1,4 +1,6 @@
 # Lý thuyết và phương pháp
+- [`ecod-background-pca.md`](ecod-background-pca.md): hai nhánh Background và PCA,
+  API, ví dụ tính tay, giới hạn và smoke test Extended30.
 
 - [`ecod-paper.md`](ecod-paper.md): thông tin bài báo, công thức, giới hạn,
   ví dụ tính tay, khác biệt với PyOD và hướng dẫn tái hiện theo lô hoặc dùng
