@@ -174,3 +174,63 @@ Nhóm không tuyên bố PCA kết hợp anomaly detection hoặc ECOD trên PCA
 Mã chạy benchmark, cấu hình, mô phỏng và kiểm thử liên quan nằm trong `experiments/` và `tests/`.
 
 Các kết quả chi tiết và metadata chạy được lưu trong thư mục `results/` cục bộ. Khi chia sẻ hoặc tái lập, cần sử dụng đúng cấu hình, dữ liệu, môi trường và split tương ứng; không suy rộng các đối chiếu raw score đã chọn thành xác nhận cho mọi seed.
+
+## 10. Kiểm chứng độc lập artifact PCA đã khôi phục — PR #24 và #25
+
+Sau khi Hưng bàn giao benchmark chạy trên revision PCA đã khôi phục, đã thực hiện kiểm tra độc lập hai fold mẫu từ release `hung-issue20-pca-fixed-20261128`.
+
+### 10.1. Xác nhận revision triển khai
+
+- PR #24 khôi phục file `ecod_background_pca.py` từ revision `f0cb6f2f465fcffabd7ef2cd82d06eab6abddf05`.
+- SHA-256 file triển khai đối chiếu được: `a0358b3eb281ba8141bb33a19e7c275ca9470f51ef0980c57a93d0264f40f1c1`.
+- File trong PR #24 khớp chính xác file tại revision được Hưng công bố.
+- Đã đọc phần projection và scoring: phép chiếu sử dụng thứ tự tính toán ổn định theo từng hàng; `decision_function` lấy điểm từ `explain`.
+
+### 10.2. Kiểm tra checksum release
+
+Đã tải release `hung-issue20-pca-fixed-20261128` và xác minh SHA-256SUMS.
+
+Cả bốn artifact đều có checksum hợp lệ:
+
+- `week3-pca-fixed-main6.tar.gz`
+- `week3-pca-fixed-extended30.tar.gz`
+- `week3-pca-fixed-handoff.tar.gz`
+- `ecod-lab03-hung-week3-pca-fixed-source.zip`
+
+### 10.3. Đối chiếu độc lập hai fold mẫu
+
+| Nội dung | Main6 — AI4I, seed 0 | Extended30 — DAMI InternetAds, seed 0 |
+|---|---:|---:|
+| Train rows | 6.000 | 1.179 |
+| Validation rows | 2.000 | 393 |
+| PCA rank | 5 | 638 |
+| Số mẫu dương validation | 68 | 73 |
+| AP tính lại | 0.230564207608366 | 0.637613738069139 |
+| ROC-AUC tính lại | 0.847141030325174 | 0.841395547945206 |
+| Fusion max absolute difference | 0 | 0 |
+| Train row ID hash | Khớp | Khớp |
+| Validation row ID hash | Khớp | Khớp |
+| PCA state hash | Khớp | Khớp |
+| Train-validation overlap | 0 | 0 |
+
+AP và ROC-AUC được tính lại độc lập từ `y_true` và `scores` bằng scikit-learn. Kết quả khớp với `per_run.csv` trong sai số số học.
+
+Công thức fusion được kiểm tra lại trực tiếp; sai khác lớn nhất giữa điểm tái tạo và `scores` bằng 0 ở cả hai fold.
+
+Row ID hash được tính theo đúng hàm `array_hash()` trong `src/ecod_lab/data/benchmark.py`, bao gồm chuẩn hóa dtype, shape và bytes. Hash tính lại khớp metadata `run.json` cho cả train và validation.
+
+Ngoài ra:
+
+- Train IDs và validation IDs đều duy nhất trong từng fold.
+- Không có giao nhau giữa train và validation.
+- `learned_state_before_score_sha256` và `learned_state_after_score_sha256` giống nhau.
+- Metadata ghi `reference_mode=train`, `test_scored=False`.
+- PCA state hash trong metadata khớp hash file `pca_state.npz`.
+
+### 10.4. Kết luận và giới hạn
+
+Hai fold mẫu AI4I và DAMI InternetAds đã vượt qua kiểm tra độc lập về metrics, công thức fusion, row IDs, split separation và PCA state.
+
+Đây là kiểm chứng mẫu trên hai fold, không phải xác minh lại toàn bộ 1.080 lượt benchmark. Các thống kê tổng thể Main6 và Extended30 ở Mục 4 là kết quả bàn giao của Hưng; không được diễn giải thành toàn bộ đã được người phụ trách Issue #19 tính lại độc lập.
+
+Việc đối chiếu numerical rank, chuẩn hóa tọa độ và tie handling với artifact pilot của Phúc vẫn chờ có artifact tương ứng. Chưa kết luận có sai khác hay không khi chưa có dữ liệu pilot để đối chiếu.
