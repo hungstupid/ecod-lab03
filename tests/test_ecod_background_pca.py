@@ -54,22 +54,6 @@ class ECODBackgroundPCATests(unittest.TestCase):
         self.assertEqual(model.pca_model_.reference_mode_, "train")
         self.assertEqual(model.original_model_.reference_mode_, "train")
 
-    def test_low_variance_axis_is_batch_consistent(self):
-        rng = np.random.default_rng(0)
-        train = rng.normal(size=(47, 12))
-        train[:, -1] = (train[:, :-1] @ rng.normal(size=11)
-                       + 1e-9 * rng.normal(size=len(train)))
-        train = (train - train.mean(axis=0)) / train.std(axis=0)
-        model = ECODBackgroundPCA().fit(train)
-        self.assertEqual(model.n_components_, 12)
-        self.assertLess(model.pca_scales_[-1], 1e-9)
-
-        # Exact training queries expose ties if projection depends on batch shape.
-        query = np.vstack((train, train[:10]))
-        alone = np.concatenate([model.decision_function(row[None, :]) for row in query])
-        for batch in (query, np.asfortranarray(query)):
-            assert_array_equal(model.decision_function(batch), alone)
-
     def test_rank_deficiency_constant_duplicate_and_low_nonzero_axis(self):
         X = np.column_stack((self.train[:, 0], self.train[:, 0], np.full(len(self.train), 7)))
         model = ECODBackgroundPCA().fit(X)

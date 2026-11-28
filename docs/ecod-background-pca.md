@@ -70,9 +70,7 @@ nhỏ còn trên ngưỡng; số trục giữ là `r`. Trên từng trục, tr�
 train, chiếu vào vector trục rồi chia cho `s_k / sqrt(n - 1)`. Làm tròn cả
 train lẫn query tới 12 chữ số thập phân trước khi chấm ECDF; các tọa độ bằng
 nhau sau làm tròn được xem là tie theo ECODBackground. Làm tròn có thể gộp
-những giá trị rất gần nhau. Code cộng tích theo cùng thứ tự cho từng dòng
-để tránh phép chiếu phụ thuộc kích thước batch. Sai số rất nhỏ có thể
-tăng khi chia cho độ lệch chuẩn thấp, đủ làm lệch các giá trị hòa.
+những giá trị rất gần nhau.
 
 Hai model `ECODBackground(reference_mode="train")` được fit độc lập: một
 trên cột đã xử lý, một trên tọa độ PCA. Mỗi nhánh tự tạo A từ điểm mồi train

@@ -46,11 +46,8 @@ class ECODBackgroundPCA:
         return self
 
     def _project(self, X):
-        # Keep the per-row summation order independent of batch size and layout.
-        # Dividing by a small valid scale can amplify BLAS rounding enough to undo ties.
-        centered = np.subtract(X, self.pca_.mean_, order="C")
-        coordinates = np.einsum("ij,kj->ik", centered, self.components_, optimize=False)
-        return np.round(coordinates / self.pca_scales_, decimals=12)
+        coordinates = self.pca_.transform(X)[:, :self.n_components_] / self.pca_scales_
+        return np.round(coordinates, decimals=12)
 
     def explain(self, X):
         """Return branch scores, standardized PCA coordinates and contributions."""
