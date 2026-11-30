@@ -1,4 +1,11 @@
-# IEEE report tuần 2
+# IEEE report tuần 3
+
+Tuần 3 bổ sung mô hình PCA, hai bảng validation và hai ví dụ đổi hạng.
+Phần held-out tuần 2 ở mục riêng. Bảng Main6 và Extended30 sinh từ raw
+scores của PR #25. Đọc nguồn và cách tính lại trong [bàn giao](../week3/README.md).
+Các file week3-*.tex đã được sinh cùng PDF và cần có khi build hoặc dùng Overleaf.
+
+## Nguồn và hướng dẫn tái sinh số liệu tuần 2
 
 Bản hiện tại dùng IEEEtran conference, pdfLaTeX và BibTeX. Đọc
 [PDF đã build](main.pdf), [nguồn LaTeX](main.tex) và
@@ -32,5 +39,5 @@ từng entry, rồi lấy trung bình đều có và không có entry Satimage-2
 [Held-out Main6](../week2/heldout-main6-summary.csv) · [Held-out Extended30](../week2/heldout-extended30-summary.csv).
 
 Fit và score times trong bảng validation là số đo từ lượt chính thức. PDF
-trên main gồm validation và held-out. Source archive của release validation
+gồm validation tuần 2–3 và held-out tuần 2. Source archive của release validation
 giữ PDF tại revision bàn giao. [Gói held-out](../week2/heldout-artifacts.md).
