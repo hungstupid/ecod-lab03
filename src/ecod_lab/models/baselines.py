@@ -10,16 +10,16 @@ PyOD (HBOS, giấy phép BSD-2-Clause) nếu cài, nếu không dùng bản nump
 """
 from __future__ import annotations
 
+from numbers import Integral, Real
+
 import numpy as np
 from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import LocalOutlierFactor
+from sklearn.utils.validation import check_array
 
 
 def _as_2d(X):
-    X = np.asarray(X, dtype=float)
-    if X.ndim != 2:
-        raise ValueError("X phải là mảng 2 chiều (n_mẫu, n_đặc_trưng)")
-    return X
+    return check_array(X, dtype=float)
 
 
 class IForestBaseline:
@@ -45,12 +45,16 @@ class LOFBaseline:
 
     def fit(self, X):
         X = _as_2d(X)
+        if len(X) < 2:
+            raise ValueError("LOF requires at least 2 training samples.")
+        n_neighbors = self.params["n_neighbors"]
+        if not isinstance(n_neighbors, Integral) or n_neighbors < 1:
+            raise ValueError("n_neighbors must be a positive integer.")
         # n_neighbors có thể bị cắt nếu tập train nhỏ hơn tham số yêu cầu;
         # lưu giá trị THỰC TẾ đã dùng để ghi đúng vào báo cáo/cấu hình.
-        self.n_neighbors_used_ = min(self.params["n_neighbors"], len(X) - 1)
-        self.model_ = LocalOutlierFactor(
-            **{**self.params, "n_neighbors": self.n_neighbors_used_}
-        ).fit(X)
+        used = min(n_neighbors, len(X) - 1)
+        self.model_ = LocalOutlierFactor(**{**self.params, "n_neighbors": used}).fit(X)
+        self.n_neighbors_used_ = used
         return self
 
     def decision_function(self, X):
@@ -73,31 +77,44 @@ class HBOSBaseline:
 
     def fit(self, X):
         X = _as_2d(X)
-        self.backend_ = "numpy"
         if self.use_pyod:
             try:
                 from pyod.models.hbos import HBOS
-                self.model_ = HBOS(n_bins=self.n_bins, alpha=self.alpha, tol=self.tol).fit(X)
-                self.backend_ = "pyod"
-                return self
+                model = HBOS(n_bins=self.n_bins, alpha=self.alpha, tol=self.tol).fit(X)
             except ImportError:
                 pass
-        self.hist_, self.edges_ = [], []
+            else:
+                self.model_ = model
+                self.backend_ = "pyod"
+                self.n_features_in_ = X.shape[1]
+                return self
+        if not isinstance(self.alpha, Real) or not np.isfinite(self.alpha) or self.alpha <= 0:
+            raise ValueError("alpha must be finite and positive.")
+        if not isinstance(self.tol, Real) or not np.isfinite(self.tol) or self.tol < 0:
+            raise ValueError("tol must be finite and nonnegative.")
+        histograms, edges = [], []
         for j in range(X.shape[1]):
             h, e = np.histogram(X[:, j], bins=self.n_bins, density=True)
-            self.hist_.append(h / h.max() if h.max() > 0 else h)
-            self.edges_.append(e)
+            histograms.append(h / h.max() if h.max() > 0 else h)
+            edges.append(e)
+        self.hist_, self.edges_ = histograms, edges
+        self.backend_ = "numpy"
+        self.n_features_in_ = X.shape[1]
         return self
 
     def decision_function(self, X):
+        if not hasattr(self, "n_features_in_"):
+            raise RuntimeError("Call fit before decision_function.")
         X = _as_2d(X)
+        if X.shape[1] != self.n_features_in_:
+            raise ValueError("X must have the same number of features as train.")
         if self.backend_ == "pyod":
             # PyOD đã theo đúng quy ước "điểm lớn = bất thường hơn" nên
             # KHÔNG đảo dấu ở đây (khác với IForest/LOF phía trên).
             return np.asarray(self.model_.decision_function(X))
         score = np.zeros(len(X))
         for j, (h, e) in enumerate(zip(self.hist_, self.edges_)):
-            idx = np.clip(np.searchsorted(e, X[:, j], side="right") - 1, 0, self.n_bins - 1)
+            idx = np.clip(np.searchsorted(e, X[:, j], side="right") - 1, 0, len(h) - 1)
             dens = h[idx].copy()
             width = e[1] - e[0]
             outside = (X[:, j] < e[0] - self.tol * width) | (X[:, j] > e[-1] + self.tol * width)

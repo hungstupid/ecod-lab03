@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import time
 import traceback
@@ -108,9 +109,16 @@ def capture_fit_state(model, directory, train_row_ids=None):
 
 def code_provenance():
     root = Path(__file__).resolve().parents[1]
-    head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
-    dirty = bool(subprocess.check_output(
-        ["git", "-C", str(root), "status", "--porcelain"], text=True).strip())
+    head = dirty = None
+    if shutil.which("git"):
+        git = ["git", "-C", str(root)]
+        revision = subprocess.run([*git, "rev-parse", "--show-toplevel", "HEAD"],
+                                  capture_output=True, text=True, check=False)
+        if revision.returncode == 0:
+            toplevel, candidate = revision.stdout.splitlines()
+            if Path(toplevel).resolve() == root:
+                head = candidate
+                dirty = bool(subprocess.check_output([*git, "status", "--porcelain"], text=True).strip())
     paths = [Path(__file__), *sorted((root / "src/ecod_lab/data").glob("*.py"))]
     return {
         "git_commit": head, "worktree_dirty": dirty,

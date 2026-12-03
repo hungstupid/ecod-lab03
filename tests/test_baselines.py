@@ -48,6 +48,41 @@ class BaselineDirectionTest(unittest.TestCase):
         model = make_model("lof", n_neighbors=20).fit(small_train)
         self.assertEqual(model.n_neighbors_used_, 4)  # min(20, 5-1)
 
+    def test_lof_rejects_invalid_neighbors_even_when_train_is_smaller(self):
+        for n_neighbors in (100.5, 0, -1, "20"):
+            with self.subTest(n_neighbors=n_neighbors), self.assertRaisesRegex(ValueError, "positive integer"):
+                make_model("lof", n_neighbors=n_neighbors).fit(self.train[:5])
+        with self.assertRaisesRegex(ValueError, "at least 2 training samples"):
+            make_model("lof").fit(self.train[:1])
+
+    def test_hbos_rejects_invalid_matrices_in_both_backends(self):
+        invalid = (np.empty((0, 4)), np.empty((3, 0)), np.zeros(4),
+                   np.full((2, 4), np.nan), np.full((2, 4), np.inf))
+        for use_pyod in (False, True):
+            model = HBOSBaseline(use_pyod=use_pyod)
+            with self.assertRaisesRegex(RuntimeError, "Call fit"):
+                model.decision_function(self.inlier)
+            model.fit(self.train)
+            for X in invalid:
+                with self.subTest(use_pyod=use_pyod, shape=X.shape):
+                    with self.assertRaises(ValueError):
+                        model.fit(X)
+                    with self.assertRaises(ValueError):
+                        model.decision_function(X)
+            for width in (3, 5):
+                with self.assertRaisesRegex(ValueError, "same number of features"):
+                    model.decision_function(np.zeros((1, width)))
+            self.assertEqual(model.decision_function(self.inlier).shape, (1,))
+
+    def test_hbos_numpy_validates_histogram_parameters(self):
+        for params in ({"alpha": 0}, {"alpha": np.nan}, {"tol": -1}, {"tol": np.inf}):
+            with self.subTest(params=params), self.assertRaises(ValueError):
+                HBOSBaseline(use_pyod=False, **params).fit(self.train)
+        model = HBOSBaseline(use_pyod=False, n_bins="auto").fit(np.ones((3, 1)))
+        scores = model.decision_function([[1], [100]])
+        self.assertTrue(np.isfinite(scores).all())
+        self.assertGreater(scores[1], scores[0])
+
     def test_reproducible(self):
         a = make_model("iforest", random_state=1).fit(self.train).decision_function(self.outlier)
         b = make_model("iforest", random_state=1).fit(self.train).decision_function(self.outlier)

@@ -8,7 +8,6 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 import shutil
-import subprocess
 import sys
 import time
 
@@ -19,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 
 from experiments import week2
 from experiments.run_validation import (
+    code_provenance,
     environment,
     load_callable,
     fitted_model_metadata,
@@ -313,8 +313,6 @@ def run(suite_name, data_dir, output, *, download=False, baseline=None, dataset=
     lock, suite = locked_suite(cfg)
     output.mkdir(parents=True, exist_ok=False)
     proof = baseline_source(baseline, cfg, output) if baseline is not None else None
-    revision = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
-                              capture_output=True, text=True, check=False) if shutil.which("git") else None
     dump(output / "run_manifest.json", {
         "issue": 20,
         "suite": cfg["suite"],
@@ -325,7 +323,7 @@ def run(suite_name, data_dir, output, *, download=False, baseline=None, dataset=
         "score_batch": "one-full-validation-fold",
         "model_sources": pins,
         "code_hashes": benchmark_sources(),
-        "runner_revision": revision.stdout.strip() if revision and revision.returncode == 0 else None,
+        "runner_revision": code_provenance()["git_commit"],
         "environment": environment(),
         "week2_lock_sha256": lock["lock_sha256"],
         "week2_verification_sha256": suite["verification_sha256"] if proof is not None else None,
