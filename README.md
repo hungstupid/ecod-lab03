@@ -23,6 +23,8 @@ python -m ecod_lab.evaluation.report --input results/demo-raw --output results/d
 
 Demo sinh 20 lượt trên dữ liệu tổng hợp. Lệnh sau tải AI4I từ UCI, kiểm SHA-256, tạo split cố định rồi fit cả sáu mô hình trên split seed 0. Output phải là thư mục mới. [Nguồn Main6 và cách dựng dữ liệu](data/README.md).
 
+Nếu CPython trên macOS báo lỗi xác thực chứng chỉ khi tải dữ liệu, dùng kho CA hệ thống qua `export SSL_CERT_FILE=/etc/ssl/cert.pem` rồi chạy lại bước tải.
+
 ```bash
 python -m ecod_lab.data.prepare --datasets ai4i --download
 python -m experiments.issue20_benchmark run --suite main6 --dataset ai4i --seed 0 --output results/ai4i-smoke

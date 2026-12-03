@@ -1,7 +1,10 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -11,6 +14,7 @@ from ecod_lab.evaluation.report import aggregate, generate_report, select_exampl
 from ecod_lab.evaluation.artifacts import file_sha256
 from ecod_lab.evaluation.explanations import explain_ecod
 from ecod_lab.models import ECODPaper
+from experiments import demo_evaluation
 
 
 def metadata(**changes):
@@ -54,6 +58,17 @@ class ArtifactReportingTest(unittest.TestCase):
     def write(self, directory="raw/0", **changes):
         write_run(self.root / directory, metadata(**changes), ["a", "b", "c", "d"],
                   [1, 1, 0, 1], [0.9, 0.8, 0.7, 0.1], features={"x__value": [9, 8, 7, 1]})
+
+    def test_demo_records_source_hash_without_a_git_checkout(self):
+        output = self.root / "demo"
+        with (patch("experiments.demo_evaluation.git_state",
+                    return_value={"git_commit": None, "worktree_dirty": None}),
+              redirect_stdout(StringIO())):
+            demo_evaluation.main(["--output", str(output)])
+        runs = load_runs(output)
+        self.assertEqual(len(runs), 20)
+        expected = f"sha256:{file_sha256(demo_evaluation.__file__)}"
+        self.assertTrue(all(run["meta"]["source_commit"] == expected for run in runs))
 
     def test_sample_sd_and_single_run(self):
         self.write()
