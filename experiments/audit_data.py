@@ -2,16 +2,16 @@
 
 import argparse
 import csv
-import json
 from itertools import combinations
 from pathlib import Path
 
 import numpy as np
 
 from ecod_lab.data.benchmark import array_hash, load_entry
-from ecod_lab.data.datasets import SOURCES
+from ecod_lab.data.datasets import SOURCES, sha256_file
 from ecod_lab.data.splits import split_content_sha256
 from experiments import week2
+from experiments.run_validation import code_provenance, environment, write_json
 
 
 PARTITIONS = ("train", "validation", "test")
@@ -31,6 +31,8 @@ def describe(entry, dataset, ids, unique, groups):
     positives = np.bincount(groups, weights=y)
     source = SOURCES[entry["base_name"]] if entry["format"] == "week1" else entry["source"]
     feature_names = list(dataset.feature_names)
+    if ids.shape != y.shape or ids.dtype.kind not in "iu" or np.any(ids < 0) or len(np.unique(ids)) != len(y):
+        raise ValueError(f"{entry['id']}: invalid or duplicate source row IDs")
     if set(map(str.lower, feature_names)) & {"id", "outlier", "machine failure", "twf", "hdf", "pwf", "osf", "rnf"}:
         raise ValueError(f"{entry['id']}: target or excluded identifier in X")
     label_mapping = "Source binary benchmark y, 1=positive"
@@ -49,7 +51,7 @@ def describe(entry, dataset, ids, unique, groups):
         "constant_features": [feature_names[j] for j, column in enumerate(X.T)
                               if len(np.unique(column[np.isfinite(column)])) == 1],
         "source_row_range_inclusive": [int(ids[0]), int(ids[-1])],
-        "source_rows_unique": int(len(np.unique(ids))), "row_id_sha256": array_hash(ids),
+        "source_rows_unique": len(ids), "row_id_sha256": array_hash(ids),
         "content_sha256": array_hash(X, y, ids), "distinct_vectors": len(unique),
         "duplicate_rows_excess": len(y) - len(unique), "repeated_vector_groups": int((counts > 1).sum()),
         "conflicting_label_groups": int(((positives > 0) & (positives < counts)).sum()),
@@ -75,9 +77,16 @@ def fold_row(suite, entry, dataset, ids, vector_ids, split, seed):
 
 
 def run(data_dir, output, download):
+    if output.exists():
+        raise FileExistsError(output)
     inventory, uniqueness, folds, existing = [], {}, [], {}
+    configs = {}
     for suite in ("main6", "extended30"):
-        cfg = week2.config(week2.ROOT / f"experiments/week2-background-{suite}.json")
+        config_path = f"experiments/week2-background-{suite}.json"
+        cfg = week2.config(week2.ROOT / config_path)
+        configs[config_path] = cfg["config_sha256"]
+        if cfg.get("data_manifest_sha256"):
+            configs[cfg["manifest"]] = cfg["data_manifest_sha256"]
         for entry in cfg["datasets"]:
             dataset, ids = load_entry(entry, data_dir, download=download)
             unique, groups = np.unique(row_keys(dataset.X), return_inverse=True)
@@ -107,11 +116,17 @@ def run(data_dir, output, download):
     output.mkdir(parents=True, exist_ok=False)
     report = {"datasets": inventory, "same_width_ordered_feature_overlap": matching,
               "source_row_id_base": 0, "fixed_test_seed": 2026}
-    (output / "data-inventory.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    write_json(output / "data-inventory.json", report)
     with (output / "split-overlap.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, list(folds[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(folds)
+    write_json(output / "provenance.json", {
+        "source": code_provenance("experiments/audit_data.py", "experiments/week2.py"),
+        "environment": environment(), "configs_sha256": configs,
+        "output_sha256": {name: sha256_file(output / name)
+                          for name in ("data-inventory.json", "split-overlap.csv")},
+    })
     print(f"Verified {len(inventory)} entries and {len(folds)} splits")
 
 
