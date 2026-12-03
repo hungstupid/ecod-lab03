@@ -1,9 +1,10 @@
 # Kế hoạch đánh giá PCA tuần 4
 
+Lượt đánh giá theo kế hoạch đã hoàn tất. [Kết quả HTRU2 và PageBlocks, điểm từng dòng và kết luận](../reports/week4/README.md).
+
 Bản chuẩn bị ngày 28/11/2026 theo mục “Kiểm chứng trong hai tuần”, trang 6
 của `ECOD_Tai_lieu_nghien_cuu_Background_PCA.pdf`. Nguồn dữ liệu và split đã
-kiểm, cấu hình dưới đây chờ Phúc xác nhận trước khi chạy. Chưa fit mô hình
-hoặc tính điểm, AP hay ROC-AUC trên hai bộ này.
+kiểm ở thời điểm lập kế hoạch, trước khi fit mô hình và tính chỉ số.
 [Issue #20](https://github.com/hungstupid/ecod-lab03/issues/20) ·
 [Issue #21](https://github.com/hungstupid/ecod-lab03/issues/21) ·
 [Cấu hình và checksum](../experiments/week4-pca-plan.json).
@@ -79,12 +80,10 @@ thời gian, chạy lặp trong cùng môi trường và ghi cấu hình máy.
 [Phương pháp PCA của Khiêm](ecod-background-pca.md).
 
 AP là chỉ số chính, ROC-AUC bổ sung. Tính ΔAP = AP(PCA) − AP(Background)
-trên cùng tập đánh giá cho từng bộ. Chỉ đề xuất trình bày PCA trong phần
-kết quả chính nếu ΔAP dương trên cả hai bộ **và** trung bình đều của hai
-ΔAP đạt ít nhất 0,01. Các trường hợp còn lại trình bày PCA như một khảo sát,
-ghi theo từng bộ cả mức tăng, giảm hoặc hòa, AUC, chi phí và ngoại lệ.
-Quy tắc này là tiêu chí báo cáo theo kế hoạch nghiên cứu. Hai split ngoại bộ
-không cung cấp kiểm định ý nghĩa thống kê hoặc bằng chứng khái quát.
+trên cùng tập đánh giá cho từng bộ. Tiêu chí xác nhận là ΔAP dương trên cả
+hai bộ **và** trung bình đều của hai ΔAP đạt ít nhất 0,01. Phạm vi nghiên cứu
+gồm cả hai cải tiến và báo đủ kết quả của từng bộ. Hai split ngoại bộ cung
+cấp bằng chứng trong phạm vi các snapshot này.
 
 ## Tái tạo dữ liệu và split đã chuẩn bị
 

@@ -11,7 +11,6 @@ import csv
 import importlib
 import json
 import platform
-import subprocess
 import time
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -19,6 +18,8 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
+
+from ecod_lab.evaluation.artifacts import git_state
 
 # Phần dữ liệu ngoài test cố định = 80% số dòng (test 20%, seed 2026 theo protocol nhóm).
 POOL_FRACTION = 0.8
@@ -146,15 +147,6 @@ def versions():
         except PackageNotFoundError:
             out[name] = None
     return out
-
-
-def git_state(root):
-    try:
-        head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
-        dirty = bool(subprocess.check_output(["git", "-C", str(root), "status", "--porcelain"], text=True).strip())
-        return {"git_commit": head, "worktree_dirty": dirty}
-    except Exception:
-        return {"git_commit": None, "worktree_dirty": None}
 
 
 def main(argv=None):

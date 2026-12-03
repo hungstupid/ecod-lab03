@@ -7,6 +7,8 @@ import csv
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +23,24 @@ TEXT_FIELDS = ("dataset", "model", "protocol", "split_id", "dataset_source",
 
 def file_sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def git_state(root):
+    """Record Git provenance only when the given directory is the checkout root."""
+    state = {"git_commit": None, "worktree_dirty": None}
+    executable = shutil.which("git")
+    if executable is None:
+        return state
+    root = Path(root).resolve()
+    git = [executable, "-C", str(root)]
+    revision = subprocess.run([*git, "rev-parse", "--show-toplevel", "HEAD"],
+                              capture_output=True, text=True, check=False)
+    if revision.returncode == 0:
+        toplevel, head = revision.stdout.splitlines()
+        if Path(toplevel).resolve() == root:
+            dirty = subprocess.check_output([*git, "status", "--porcelain"], text=True)
+            state = {"git_commit": head, "worktree_dirty": bool(dirty.strip())}
+    return state
 
 
 def validate_metadata(meta):

@@ -1,6 +1,6 @@
 # Hướng dẫn đóng góp
 
-Repository hiện chỉ có khung. Nhóm sẽ tạo issue và hạn bàn giao sau, thống nhất phạm vi trước khi bắt đầu implementation.
+Chạy [unit tests và demo](README.md#cài-đặt-và-chạy) trước khi đề xuất thay đổi. Ghi revision, dữ liệu và môi trường của mỗi lượt thực nghiệm.
 
 ## Nhánh và pull request
 
@@ -14,7 +14,7 @@ Repository hiện chỉ có khung. Nhóm sẽ tạo issue và hạn bàn giao sa
 ## Kiểm tra chéo
 
 - Kiểm tra nội dung có đúng phạm vi, đường dẫn tài liệu có tồn tại và báo cáo có phản ánh đúng code hay không.
-- Khi có thuật toán, kiểm tra bằng ví dụ tính tay và các trường hợp có ý nghĩa; ghi lại lệnh và kết quả kiểm tra. Hiện chưa có lệnh test hoặc môi trường chạy được thiết lập; không thêm test rỗng hay hàm trả kết quả giả.
+- Với thay đổi thuật toán, dùng ví dụ tính tay và các trường hợp có ý nghĩa. Ghi lệnh và kết quả kiểm tra.
 - Phân biệt PyOD nguyên bản, bản sát paper và cải tiến; sửa lệch giữa paper và implementation không được nhận là ý tưởng mới.
 - Mô tả riêng quy trình tái hiện và quy trình tham chiếu train cố định; so sánh trên cùng dữ liệu, cách chia và chỉ số.
 - Không đưa nhãn vào detector, không dùng test để chọn tham số. Kiểm tra nguồn và giấy phép của mọi đoạn code tái sử dụng.

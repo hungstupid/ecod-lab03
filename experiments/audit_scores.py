@@ -31,7 +31,8 @@ def ranked_metrics(y, scores):
             or not np.array_equal(np.unique(y), [0, 1])):
         raise ValueError("Expected finite scores and both binary classes")
     order = np.argsort(scores)[::-1]
-    end = np.r_[np.flatnonzero(np.diff(scores[order]) != 0), len(y) - 1]
+    sorted_scores = scores[order]
+    end = np.r_[np.flatnonzero(sorted_scores[1:] != sorted_scores[:-1]), len(y) - 1]
     positives = np.cumsum(y[order], dtype=np.int64)[end]
     negatives = end + 1 - positives
     pos_step = np.diff(positives, prepend=0)
@@ -168,6 +169,31 @@ def verify_rank_cases(path):
     return verified
 
 
+def verify_week3_tables(suite, scores):
+    folder = week2.ROOT / "reports/week3"
+    groups = defaultdict(list)
+    for (entry, _, model), values in scores.items():
+        groups[entry, model].append(values)
+    entries = index_rows(read_rows(folder / f"{suite}-by-entry.csv"),
+                         lambda row: (row["dataset"], row["model"]), groups.keys())
+    for key, rows in groups.items():
+        row = entries[key]
+        require(len(rows) == int(row["n_seeds"]), f"Week 3 summary count {key}")
+        for metric in METRICS:
+            values = [value[metric] for value in rows]
+            close([mean(values), stdev(values)], [float(row[f"{metric}_mean"]), float(row[f"{metric}_sample_sd"])])
+    pairs = index_rows(read_rows(folder / f"{suite}-paired.csv"), lambda row: (row["dataset"], int(row["seed"])),
+                      {(entry, seed) for entry, seed, model in scores if model == PCA_MODEL})
+    for (entry, seed), row in pairs.items():
+        base, candidate = scores[entry, seed, BACKGROUND], scores[entry, seed, PCA_MODEL]
+        for metric in METRICS:
+            close([base[metric], candidate[metric], candidate[metric] - base[metric]],
+                  [float(row[f"{name}_{metric}"]) for name in ("background", "pca", "delta")])
+        delta_ap = candidate["ap"] - base["ap"]
+        expected = "gain" if delta_ap > 1e-12 else "loss" if delta_ap < -1e-12 else "tie"
+        require(row["ap_outcome"] == expected, f"Week 3 AP outcome {entry}/{seed}")
+
+
 def verify_reproduction(path, data_dir):
     trials = week2.ROOT / "artifacts/reproduction-table4/trials.csv"
     source = week2.ROOT / "docs/reproduction-table4.md"
@@ -268,6 +294,8 @@ def audit(historical, reproduction, week4, week4_sources, data_dir, output):
                 if phase != "pca_validation":
                     config["models"] = [model for model in config["models"] if model["name"] != PCA_MODEL]
                 scores, macro = verify_suite(folder, config, phase, validation if phase == "pca_validation" else None)
+                if phase == "pca_validation":
+                    verify_week3_tables(suite, scores)
                 comparisons[f"{phase}_{suite}"] = {"runs": len(scores), "macro": macro,
                     "paired": paired(scores, trial_rows, phase, suite)}
         comparisons["rank_cases"] = verify_rank_cases(historical / "week3-pca-fixed-main6")

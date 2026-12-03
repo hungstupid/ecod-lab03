@@ -9,10 +9,9 @@ theo từng trục. Điểm gốc được giữ để tiếp tục dùng thông
 Đây là phương án nhóm thử nghiệm, không phải công thức ECOD trong paper; điểm
 khớp ví dụ và test chưa chứng minh chất lượng dự đoán tốt hơn.
 
-Issue 18 là đặc tả ưu tiên. Cấu hình PCA/tie theo tài liệu nghiên cứu
-`ECOD_Tai_lieu_nghien_cuu_Background_PCA.pdf` do nhóm cung cấp. Chưa nhận được
-code và artifact pilot của Phúc trong các nhánh đã tìm, nên chưa khẳng định
-điểm khớp pilot trên cùng split; cần đối chiếu khi nhận được pilot.
+Issue 18 ghi đặc tả PCA/tie từ tài liệu nghiên cứu `ECOD_Tai_lieu_nghien_cuu_Background_PCA.pdf`. Pilot có đối chứng chấm trong không gian PCA riêng, ghép 50/50 và ghép với phép xoay ngẫu nhiên. [Pilot và bằng chứng](../reports/week3/README.md#pilot-tuần-3).
+
+Aryal và cộng sự bổ sung đặc trưng theo trục PCA vào bộ chấm histogram nhằm xử lý tương quan. Một nghiên cứu địa hóa so sánh ECOD trên trục PCA và ICA. Thiết kế của nhóm dùng hai detector Background riêng, chuẩn hóa điểm theo số chiều rồi ghép đều hai nhánh để kiểm xem trục PCA có bổ sung tín hiệu cho điểm cột gốc. [SPAD+](https://arxiv.org/abs/1909.12702) · [Nghiên cứu địa hóa](https://researchonline.jcu.edu.au/84276/) · [Kiểm chứng ngoài tập phát triển](../reports/week4/README.md).
 
 ## API và thứ tự xử lý
 

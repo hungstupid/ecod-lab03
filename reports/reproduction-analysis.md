@@ -2,9 +2,9 @@
 
 Đồng bộ ngày 16/11/2026 với [PR #9](https://github.com/hungstupid/ecod-lab03/pull/9),
 commit cuối được Khiêm approve `018abb4e879b5360bb66e20007e327a4ff15191f`.
-[Bản nguồn của Hy](sources/reproduction-table4-khanghy.md),
-[250 dòng trials.csv](sources/reproduction-table4-trials.csv) và
-[checksum bàn giao](sources/reproduction-table4-SHA256SUMS) giữ nguyên byte
+[Bản nguồn của Hy](../docs/reproduction-table4.md),
+[250 dòng trials.csv](../artifacts/reproduction-table4/trials.csv) và
+[checksum bàn giao](../artifacts/reproduction-table4/SHA256SUMS) giữ nguyên byte
 theo revision đó. Trạng thái trong bản nguồn phản ánh lúc tác giả viết.
 
 ## Đã kiểm điều gì, còn giới hạn gì?
@@ -31,6 +31,8 @@ review Khiêm cũng xác nhận checker trên bộ chạy lại của mình. Đ�
 do các thành viên báo cáo, được giữ riêng khỏi kiểm tra CSV của Phúc.
 CSV có thời gian fit/score nhưng báo cáo so paper chỉ dùng ROC-AUC; không suy
 ra AP hoặc gộp runtime với thí nghiệm validation khác môi trường/backend.
+
+Audit ngày 03/12/2026 replay độc lập từ revision `91dce1b` với PyOD 3.6.7. Tính lại AUC từ 250 raw score files mới và đối chiếu đủ 250 AUC bàn giao trong dung sai `1e-12`. Raw scores gốc của Hy vẫn chưa có đủ trong các nguồn đã kiểm. [Kết quả kiểm độc lập](audit/score-audit.json) · [Lệnh replay](../docs/reproducibility.md#đánh-giá-tương-đương-bảng-iv).
 
 ## Giới hạn tái lập LOF/Breastw
 
@@ -86,9 +88,9 @@ Tuần 2 có quy trình kiểm raw scores riêng cho validation và held-out.
 
 ```bash
 PYTHONPATH=src python -m ecod_lab.evaluation.reproduction_handoff \
-  --source reports/sources/reproduction-table4-khanghy.md \
-  --trials reports/sources/reproduction-table4-trials.csv \
-  --checksum reports/sources/reproduction-table4-SHA256SUMS \
+  --source docs/reproduction-table4.md \
+  --trials artifacts/reproduction-table4/trials.csv \
+  --checksum artifacts/reproduction-table4/SHA256SUMS \
   --revision 018abb4e879b5360bb66e20007e327a4ff15191f \
   --output results/reproduction-csv-check
 ```

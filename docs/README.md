@@ -1,4 +1,7 @@
 # Lý thuyết và phương pháp
+
+- [Tái lập và kiểm chứng](reproducibility.md) · [Snapshot lịch sử](history.md) · [Protocol audit bổ sung](audit-protocols.md).
+
 - [`ecod-background-pca.md`](ecod-background-pca.md): hai nhánh Background và PCA,
   API, ví dụ tính tay, giới hạn và smoke test Extended30.
 

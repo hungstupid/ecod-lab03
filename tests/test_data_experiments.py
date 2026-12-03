@@ -15,6 +15,7 @@ from ecod_lab.data.datasets import (
 )
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
 from ecod_lab.data.splits import load_split, make_splits, save_splits, validate_split, split_content_sha256
+from experiments.reproduce_table4 import git_state
 from experiments.run_validation import code_provenance, run_one, validate_config, validate_scores
 
 
@@ -189,10 +190,11 @@ class RunnerContractTests(unittest.TestCase):
     def test_source_archive_does_not_claim_an_ancestor_git_repository(self):
         path = Path(__file__).resolve().parents[1]
         probe = CompletedProcess("git", 0, stdout=f"{path.parent}\nwrong-revision\n")
-        with (patch("experiments.run_validation.shutil.which", return_value="git"),
-              patch("experiments.run_validation.subprocess.run", return_value=probe),
-              patch("experiments.run_validation.subprocess.check_output") as status):
+        with (patch("ecod_lab.evaluation.artifacts.shutil.which", return_value="git"),
+              patch("ecod_lab.evaluation.artifacts.subprocess.run", return_value=probe),
+              patch("ecod_lab.evaluation.artifacts.subprocess.check_output") as status):
             provenance = code_provenance()
+            self.assertEqual(git_state(path), {"git_commit": None, "worktree_dirty": None})
         status.assert_not_called()
         self.assertIsNone(provenance["git_commit"])
         self.assertIsNone(provenance["worktree_dirty"])

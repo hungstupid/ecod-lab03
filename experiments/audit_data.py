@@ -33,14 +33,17 @@ def describe(entry, dataset, ids, unique, groups):
     feature_names = list(dataset.feature_names)
     if set(map(str.lower, feature_names)) & {"id", "outlier", "machine failure", "twf", "hdf", "pwf", "osf", "rnf"}:
         raise ValueError(f"{entry['id']}: target or excluded identifier in X")
+    label_mapping = "Source binary benchmark y, 1=positive"
+    if entry["format"] == "arff_tar":
+        label_mapping = "DAMI Outlier yes=1, no=0"
+    if entry["id"] == "ai4i":
+        label_mapping = "UCI Machine failure 1=positive"
     return {
         "entry": entry["id"], "format": entry["format"], "source_url": source["url"],
         "source_sha256": source["sha256"], "member": entry.get("member"),
         "member_sha256": entry.get("member_sha256"), "source_shape": entry.get("source_shape", list(X.shape)),
         "shape": list(X.shape), "feature_names": feature_names, "sampling": entry.get("sampling"),
-        "label_mapping": "DAMI Outlier yes=1, no=0" if entry["format"] == "arff_tar"
-        else "UCI Machine failure 1=positive" if entry["id"] == "ai4i"
-        else "Source binary benchmark y, 1=positive",
+        "label_mapping": label_mapping,
         "labels": {"normal": int(len(y) - y.sum()), "anomaly": int(y.sum())},
         "missing_cells": int(np.isnan(X).sum()),
         "constant_features": [feature_names[j] for j, column in enumerate(X.T)
@@ -80,7 +83,10 @@ def run(data_dir, output, download):
             unique, groups = np.unique(row_keys(dataset.X), return_inverse=True)
             name = entry["id"]
             inventory.append({"suite": suite, **describe(entry, dataset, ids, unique, groups)})
-            uniqueness[name] = (dataset.X.shape[1], unique)
+            normal = np.bincount(groups, weights=1 - dataset.y) > 0
+            anomaly = np.bincount(groups, weights=dataset.y) > 0
+            # Encode each vector's set of labels: 1 normal, 2 anomaly, 3 both.
+            uniqueness[name] = (dataset.X.shape[1], unique, normal + 2 * anomaly)
             for seed in cfg["seeds"]:
                 split = week2.fold(entry, dataset, ids, seed, data_dir)
                 result = fold_row(suite, entry, dataset, ids, groups, split, seed)
@@ -89,12 +95,15 @@ def run(data_dir, output, download):
                     raise ValueError(f"{name}: test changed across seeds")
                 folds.append(result)
     matching = []
-    for (a, (da, va)), (b, (db, vb)) in combinations(uniqueness.items(), 2):
+    for (a, (da, va, la)), (b, (db, vb, lb)) in combinations(uniqueness.items(), 2):
         if da == db:
-            count = len(np.intersect1d(va, vb, assume_unique=True))
-            if count:
-                matching.append({"left": a, "right": b, "shared_exact_vectors": count,
-                                 "left_unique": len(va), "right_unique": len(vb)})
+            shared, ia, ib = np.intersect1d(va, vb, assume_unique=True, return_indices=True)
+            if len(shared):
+                matching.append({"left": a, "right": b, "shared_exact_vectors": len(shared),
+                                 "left_unique": len(va), "right_unique": len(vb),
+                                 "different_label_sets": int(np.count_nonzero(la[ia] != lb[ib])),
+                                 "left_normal_right_anomaly": int(np.count_nonzero((la[ia] == 1) & (lb[ib] == 2))),
+                                 "left_anomaly_right_normal": int(np.count_nonzero((la[ia] == 2) & (lb[ib] == 1)))})
     output.mkdir(parents=True, exist_ok=False)
     report = {"datasets": inventory, "same_width_ordered_feature_overlap": matching,
               "source_row_id_base": 0, "fixed_test_seed": 2026}

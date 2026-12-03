@@ -37,10 +37,10 @@ Tài liệu công thức: [AP](https://scikit-learn.org/stable/modules/generated
 
 **Đã hỗ trợ schema NPZ thực tế của Hưng** ở branch `feat/hung-data-experiments`:
 `run.json` + `validation_scores.npz`. Đây là đường bàn giao chính; xem
-[`hung-integration.md`](hung-integration.md) để chạy chung và xác nhận API.
+[Hồ sơ tuần 1](history.md) để kiểm quy trình tích hợp và API tại revision gốc.
 Không cần Hưng đổi NPZ sang CSV. Phần CSV dưới đây là định dạng đơn giản cho
 demo hoặc runner khác. Kết quả 120 lượt thật hiện có ở
-[`reports/week1-validation`](../reports/week1-validation/summary.md).
+[Các bảng validation tuần 1](history.md).
 
 Reader hiện đã đối chiếu HEAD `e651dea`: kiểm `metrics.json` với điểm tính lại
 ở tolerance `1e-12`, từ chối status complete thiếu file metrics hoặc tổng
@@ -157,7 +157,7 @@ reporter không có dữ liệu train/test để kiểm chứng lại các đi�
 Trong lần nghiệm thu mới, verifier của Hưng được chạy trong checkout tích hợp
 với raw data/split để kiểm thêm những điều kiện này: đủ 120 NPZ, 30 split,
 test cố định không giao validation, preprocessing và feature mapping đúng.
-Bằng chứng nhỏ ở [`integration-check-hung-head.json`](integration-check-hung-head.json).
+Bằng chứng `integration-check-hung-head.json` nằm trong [snapshot tuần 1](history.md).
 
 Đầu ra:
 
@@ -189,5 +189,5 @@ chứng minh. Không tối ưu ngưỡng/thuật toán dựa trên bốn ví d�
 Kết quả thật được phân tích trong [`reports/validation-analysis.md`](../reports/validation-analysis.md),
 với [đóng góp từng cột của 24 ví dụ](../reports/week1-cases/cases.md).
 Ví dụ chạy trên dữ liệu minh họa được phân tích riêng trong
-[`reports/demo-analysis.md`](../reports/demo-analysis.md). Các con số đó không
+[`reports/demo-analysis.md` trong snapshot](history.md). Các con số đó không
 thay thế sáu bộ dữ liệu tuần 1.

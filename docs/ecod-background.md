@@ -193,9 +193,7 @@ metadata = {
 | `weights_left_`, `weights_right_`, `weight_fallback_` | Vector trọng số và cờ phương án 0.5. |
 | `decision_scores_` | Điểm train theo train cố định. |
 
-Factory `make_model` của baseline chưa đăng ký model này. Hưng có thể gọi lớp
-trực tiếp hoặc thêm entry ở runner/factory do bạn ấy phụ trách. API đã sẵn
-sàng để review; việc Hưng và Hy xác nhận cách gọi vẫn cần thống nhất thực tế.
+Runner gọi `ECODBackground` trực tiếp qua trường `factory` trong cấu hình tuần 2. Factory `make_model` phục vụ ba baseline scikit-learn/PyOD. [Cấu hình Main6](../experiments/week2-background-main6.json).
 
 ## 6. Độ phức tạp của code
 
@@ -236,10 +234,7 @@ tra bằng 0. Pipeline nên chuẩn hóa đặc trưng bằng bước tiền x�
 trên train. Đây là giới hạn số học hiện có, không được che bằng cách tự đổi
 quy tắc `gamma == 0` của tài liệu thành một tolerance khác.
 
-Validation chính thức so sánh ECODBackground với ECODPaper. Macro AP và
-ROC-AUC tăng trên cả hai bộ. Một số entry giảm điểm. Kết quả phản ánh mọi
-khác biệt về smoothing, cách tạo nhóm và tổng hợp điểm. Xem [IEEE PDF](../reports/ieee/main.pdf)
-và [kết quả theo entry](../reports/week2/deltas.json). Final test thuộc issue #12.
+Validation và held-out chính thức so sánh ECODBackground với ECODPaper trong từng split. Đối chứng bổ sung đo riêng tác dụng của làm trơn, cách gộp đuôi và việc học trọng số trên cùng các fold. [Kết quả, phản ví dụ và độ nhạy](../reports/audit/experimental-analysis.md).
 
 EC-GKDE của Wang và cộng sự cũng gán trọng số cho hai đuôi thực nghiệm, dùng
 ước lượng mật độ Gaussian cho dữ liệu truy vấn kho. ECODBackground học trọng

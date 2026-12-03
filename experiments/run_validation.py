@@ -11,8 +11,6 @@ import os
 from pathlib import Path
 import platform
 import re
-import shutil
-import subprocess
 import time
 import traceback
 
@@ -21,6 +19,7 @@ import numpy as np
 from ecod_lab.data.datasets import SOURCES, load_dataset, sha256_file, sha256_source_file
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
 from ecod_lab.data.splits import SPLIT_SEEDS, load_split, split_content_sha256
+from ecod_lab.evaluation.artifacts import git_state
 from ecod_lab.models import ECODPaper
 
 
@@ -109,19 +108,9 @@ def capture_fit_state(model, directory, train_row_ids=None):
 
 def code_provenance():
     root = Path(__file__).resolve().parents[1]
-    head = dirty = None
-    if shutil.which("git"):
-        git = ["git", "-C", str(root)]
-        revision = subprocess.run([*git, "rev-parse", "--show-toplevel", "HEAD"],
-                                  capture_output=True, text=True, check=False)
-        if revision.returncode == 0:
-            toplevel, candidate = revision.stdout.splitlines()
-            if Path(toplevel).resolve() == root:
-                head = candidate
-                dirty = bool(subprocess.check_output([*git, "status", "--porcelain"], text=True).strip())
     paths = [Path(__file__), *sorted((root / "src/ecod_lab/data").glob("*.py"))]
     return {
-        "git_commit": head, "worktree_dirty": dirty,
+        **git_state(root),
         "source_hash_rule": "sha256_source_lf_v1",
         "source_sha256": {str(path.resolve().relative_to(root)): sha256_source_file(path) for path in paths},
     }

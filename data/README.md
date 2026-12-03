@@ -1,5 +1,7 @@
 # Dữ liệu — phần Hưng, issue #3
 
+[Kiểm kê Main6 và Extended30](../reports/audit/data-inventory.json) · [Overlap theo split](../reports/audit/split-overlap.csv) · [Snapshot HTRU2/PageBlocks](../reports/week4/README.md).
+
 Đã tải và kiểm tra sáu artifact dưới đây. Thống kê là của **phiên bản thực sự
 đọc**, không phải mọi bản gốc cùng tên. X và nhãn y luôn tách riêng;
 `y=1` là ngoại lệ/hỏng, `y=0` là bình thường theo nhãn benchmark.

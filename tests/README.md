@@ -151,7 +151,7 @@ python -m compileall -q src experiments tests
 ```
 
 Kết quả sau khi tích hợp main `861f797` vào nhánh PR #8 được ghi trong
-[proof tích hợp](../docs/pr8-main-integration-check.json), gồm tổng tests,
+[proof tích hợp trong snapshot](../docs/history.md), gồm tổng tests,
 kiểm hash code/config/kết quả tuần 1 và build PDF. Không chạy lại toàn bộ
 benchmark nếu đường chạy tuần 1 và artifacts vẫn giữ nguyên.
 
