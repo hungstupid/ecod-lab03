@@ -13,3 +13,11 @@ Dùng tất cả 30 split Main6 validation đã khóa. Giữ train, preprocessin
 ## Độ nhạy với các vector trùng
 
 Thử Breastw và Mammography do số vector trùng nhiều. Dùng cùng 80% development pool, giữ ngoài toàn bộ test tuần 2. Với từng seed 0–4 lấy fold đầu của StratifiedGroupKFold 4-fold có shuffle, phân tầng theo nhãn và gán chung nhóm cho các vector X nguồn giống hệt nhau. Giữ các dòng mâu thuẫn nhãn chung một nhóm. Từ cùng train và validation trong mỗi lần, fit train-only rồi chấm ECODPaper, ECODBackground và ECODBackgroundPCA. Báo tất cả fold, kích thước, tỷ lệ dương, AP/AUC và so sánh theo mô hình với validation row-wise. Hai giao thức có thành phần mẫu khác nhau, nên mức chênh phụ thuộc cả phân bổ mẫu. Đây là thử độ nhạy trên development pool. Không dùng kết quả để chỉnh bất kỳ cấu hình nào.
+
+### Chia nhóm xuyên suốt train, validation và test
+
+Dùng nguyên hai snapshot Breastw và Mammography để đo độ nhạy khi tách vector giống hệt nhau ở cả ba phần. Mỗi vector gốc là một nhóm, kể cả nhóm có cả hai nhãn. Trên toàn bộ snapshot, lấy fold đầu của `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=2026)` làm test chung. Với mỗi seed 0–4, lấy fold đầu của `StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=seed)` trên phần còn lại làm validation. Dùng các fold đã chọn nếu cả ba tập đều có hai lớp và tách nhóm. Nếu điều kiện sai thì ghi lỗi và giữ thiết kế. Cỡ tập phụ thuộc cỡ nhóm, đặc biệt ở Mammography. Cả ba model dùng cùng train và tiền xử lý train-only. Đo AP và ROC-AUC ở validation và test, lưu row IDs và cả ba điểm thô. Không dùng chúng để chọn model hoặc ngưỡng. Protocol này là sensitivity trên dataset đã biết, độc lập về nhóm vector trong từng split nhưng dùng lại test mới giữa các seed. Held-out lịch sử của tuần 2 vẫn ở artifact riêng.
+
+### Đọc lại hiệu quả nhánh PCA trên điểm đã lưu
+
+Giữ nguyên mọi score và nhãn. Dùng hạng trung bình khi hòa để tính tỷ lệ lượt rank của mẫu dương được cải thiện hoặc suy giảm. Đối chiếu số dương ở top 20 và 100 trên hai dataset tuần 4 trước/sau ghép. Trên Extended30, tính macro AP và AUC của riêng nhánh PCA đã chuẩn hóa, đồng thời phân loại số entry có AP ghép tăng/hòa/giảm so với cả hai nhánh. Kiểm độ nhạy khi bỏ đồng thời ODDS Satellite và Satimage-2 do overlap nguồn. Đây là các phân tích mô tả sau khi biết kết quả chính.
