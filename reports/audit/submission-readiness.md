@@ -1,17 +1,28 @@
 # Audit kỹ thuật và mức sẵn sàng nộp
 
-Đối chiếu trực tiếp với **Lab 03 – Machine Learning Research and Practical Application**, mục 3.1–3.4, mục 4 và thang điểm mục 5. Nhóm chọn Option 2 và trình bày hai cải tiến chính thức. Nhánh audit là `audit/submission-readiness`, từ `8e6e161e6b44b8c6311b2d94513f0de95736c866`. [Kết quả hai cải tiến](experimental-analysis.md) · [Lệnh tái lập](../../docs/reproducibility.md).
+Đối chiếu với **Lab 03 – Machine Learning Research and Practical Application**, mục 3.1–3.4, mục 4 và thang điểm mục 5. Nhóm chọn Option 2 với ECODBackground và ECODBackgroundPCA. Lượt này bắt đầu từ `54b16a26005c075a0a0520a6d4872437dae93ec2` trên `audit/submission-readiness`. Mốc kỹ thuật sau sửa và trước cập nhật tài liệu là `1b81a4116c34e0d634b23440f7c5ba3ab047ab50`. Lấy revision của toàn bộ bản đang đọc bằng `git rev-parse HEAD`. [Kết quả hai cải tiến](experimental-analysis.md) · [Lệnh tái lập](../../docs/reproducibility.md).
 
 ## Điểm ước tính trên 100
 
 | Hạng mục mục 5 | Tối đa | Ước tính | Căn cứ và giới hạn |
 | --- | ---: | ---: | --- |
-| Research Paper Understanding | 40 | 37 | Lý thuyết, ví dụ tay, đối chiếu PyOD và phương pháp paper đã kiểm. Chất lượng trình bày và mức hiểu của từng thành viên cần chấm khi demo/vấn đáp. |
-| Implementation and Evaluation | 20 | 19 | Kiểm unit, chạy benchmark thật, đối chiếu raw và replay. Demo của nhóm trong điều kiện nộp còn cần xác nhận. |
-| Experimental Analysis and Discussion | 40 | 36 | Có hai cải tiến, đối chứng cơ chế, kết quả dương/âm, độ nhạy overlap và xác nhận PCA. Khả năng khái quát còn giới hạn bởi dữ liệu chồng lấn, split và thông tin thực thể. Cách nhóm tổng hợp bằng chứng trong bản nộp cần chấm riêng. |
-| **Tổng** | **100** | **92** | Ước tính kỹ thuật, trước mọi khấu trừ truy cập ở mục 4. |
+| Research Paper Understanding | 40 | 38 | Công thức, ví dụ tay và đối chiếu trực tiếp EC-GKDE, SPAD+ và ECOD dùng PCA/ICA đều có tài liệu. Cần chấm khả năng giải thích của nhóm khi demo/vấn đáp. |
+| Implementation and Evaluation | 20 | 19 | 151 unit tests, demo, benchmark thật, replay và kiểm raw đã chạy. Còn thiếu raw của 250 trial Bảng IV ban đầu. |
+| Experimental Analysis and Discussion | 40 | 37 | Có đối chứng từng cơ chế, kết quả dương/âm, phân tích thứ hạng và độ nhạy khi tách nhóm. Ngoại suy hạn chế do nguồn trùng, test dùng chung qua seed và thiếu ID thực thể. Kết luận demo/vấn đáp cần giảng viên chấm. |
+| **Tổng** | **100** | **94** | Ước tính kỹ thuật trước điều kiện truy cập ở mục 4, không tính bonus. |
 
 Mức ước tính trên dùng ba hạng mục chính thức. Rubric chấp nhận cải tiến có kết quả âm nếu thiết kế và phân tích đủ chặt. `PASS` chỉ áp dụng cho phạm vi có bằng chứng. `PARTIAL` ghi phần còn thiếu, `FAIL` là kiểm tra thực tế chưa đạt, và `NOT VERIFIED` là phần chưa xác minh.
+
+### Chất lượng repository
+
+| Tiêu chí nội bộ | Điểm /100 | Bằng chứng và giới hạn |
+| --- | ---: | --- |
+| Source Code Architecture | 98 | Model, data và evaluation có thể import riêng. Runner điều phối theo protocol. Native reader còn cần adapter để đọc schema bàn giao cũ. |
+| Module Organization | 97 | Hợp nhất nạp factory và cách ghi hash nguồn. Giữ module riêng cho từng model và các điểm vào Issue 19/20 để truy lịch sử. |
+| Testing | 95 | Tăng từ 125 lên 151 test, có trường hợp verifier từ chối checksum, split hoặc proof giả. Coverage nhánh đo được 61% trên tập module chọn, và workflow benchmark đầy đủ chưa chạy trên Windows. |
+| Maintainability | 96 | Sửa đầu vào số học và các lỗi import/ZIP. Đọc được artifact nhiều đời vẫn đòi hỏi giữ logic kiểm schema và môi trường lịch sử. |
+| Repository Cleanliness | 98 | Toàn bộ tracked files có phân loại. Gộp lệnh chuẩn bị tuần 4 ở một nguồn. Giữ binary nghiên cứu và bằng chứng lịch sử cần cho kiểm tra. |
+| README and Onboarding | 96 | Chạy lệnh demo, tải dữ liệu, benchmark và verifier từ checkout và ZIP. Người đọc cần nhận riêng raw archive riêng tư để tự kiểm lịch sử. |
 
 ## Đối chiếu mục 3.1–3.3
 
@@ -39,7 +50,7 @@ Mức ước tính trên dùng ba hạng mục chính thức. Rubric chấp nh�
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Xác định hạn chế của phương pháp gốc | [`ECODBackground`](../../docs/ecod-background.md), [`ECODBackgroundPCA`](../../docs/ecod-background-pca.md) | Background nhắm ưu tiên đuôi có tăng tương đối so nền, PCA nhắm ngoại lệ ở tổ hợp tuyến tính | PASS | Điểm biên không mô tả mọi phụ thuộc | Giải thích hai hạn chế và trường hợp minh họa riêng |
 | 2 | Giả thuyết và lý do cải tiến | [Phương pháp hai cải tiến](../../docs/README.md), [protocol ghi trước](../../docs/audit-protocols.md) | Kiểm smoothing, cách gộp, fixed/learned; original-only, PCA-only, ghép, xoay đối chứng | PASS | Week 4 lúc đầu chỉ có kế hoạch | Hoàn tất đúng hai split, ghi ECODPaper/PCA-only trước lượt chấm |
-| 3 | Mô tả và triển khai phương án | `ECODBackground.fit/explain`, `ECODBackgroundPCA.fit/explain` | Regression state bất biến, ties, rank và batch; ví dụ tay cả hai | PASS | Source PCA và Week 2 lock nhạy với refactor | Hai model giữ nguyên byte và SHA của nguồn tham chiếu được kiểm |
+| 3 | Mô tả và triển khai phương án | `ECODBackground.fit/explain`, `ECODBackgroundPCA.fit/explain` | Regression state bất biến, ties, rank và batch, cùng ví dụ tay | PASS | Source PCA và Week 2 lock nhạy với sửa đổi | Dùng SHA nguồn lịch sử cho artifact cũ và provenance riêng cho replay hiện hành |
 | 4 | So sánh công bằng, có baseline và báo định lượng | [CSV ghép cặp](paired.csv), [tuần 4](../week4/summary.csv) | Ba thế hệ trên cùng fold khi đối chiếu; Main6, Extended30 và HTRU2/PageBlocks có kết quả | PASS | Timing giữa PCA mới và đối chứng tái sử dụng đo ở lượt khác | Báo tách thời gian, thêm đo Week 4 cùng máy và giữ raw từng dòng |
 | 5 | Giải thích ca tăng, hòa, giảm dựa trên bằng chứng | [Phân tích hai cải tiến](experimental-analysis.md) | Ablations, Satimage-2, ca thay đổi thứ hạng, tiêu chí xác nhận âm trên cả hai bộ | PASS | Chưa thể quy mọi mức tăng cho trọng số đã học hoặc PCA | Tách từng chênh lệch và nêu giới hạn của các đối chứng |
 | 6 | Trade-off, giới hạn và hướng kiểm tiếp | [Phân tích](experimental-analysis.md), [Week 4](../week4/README.md) | Chi phí SVD, A/N nhạy với điểm mồi, độ nhạy duplicate và thiếu ID tài liệu | PASS | Khả năng tổng quát ngoài nguồn đã đo chưa xác định | Ưu tiên phép thử ngoài mới và chia theo thực thể khi có định danh |
@@ -65,15 +76,19 @@ Mục 4 quy định trừ **50% tổng điểm** nếu link dataset hoặc sourc
 | [`baselines.py`](../../src/ecod_lab/models/baselines.py), `LOFBaseline.fit` | `n_neighbors=40.5` bị cắt lặng lẽ xuống 4 trên train 5 hàng; train một hàng đi qua bước cắt thành 0. | Kiểm tham số trước khi cắt và yêu cầu ít nhất hai mẫu. Giá trị hợp lệ vẫn lưu `n_neighbors_used_` thật. |
 | [`benchmark.py`](../../src/ecod_lab/data/benchmark.py), `load_entry` | Nhãn `0.2`, `1.8` thành `0`, `1` trước kiểm. Sai chiều X có thể thành `IndexError`; ma trận nhãn bị ravel. | Kiểm nhãn gốc, shape, empty/Inf/complex, format và sau đó cast. Giữ NaN feature để imputation trên train. Kiểm lại 36 entry qua loader mới. |
 | [`artifacts.py`](../../src/ecod_lab/evaluation/artifacts.py), `git_state`; demo, runner validation, Issue 20 và Bảng IV | ZIP có thể thiếu Git hoặc nằm bên trong một repo khác, dẫn tới lỗi khi lấy HEAD hoặc ghi nhầm revision của thư mục cha. Demo gặp lỗi này khi chạy từ ZIP. | Kiểm Git root trước khi ghi revision. Với ZIP, runner ghi revision null và demo ghi SHA của script trong trường nguồn. Regression và kiểm chạy từ ZIP. |
+| [`ecod_paper.py`](../../src/ecod_lab/models/ecod_paper.py), [`ecod_background_pca.py`](../../src/ecod_lab/models/ecod_background_pca.py) | Complex mất phần ảo. Cột hằng có thể có skewness khác 0, moment tràn ở cỡ `1e180` và rounding PCA có thể làm hỏng tọa độ vẫn hữu hạn. | Kiểm số thực và hạng, nhận diện cột hằng, co giãn moment có điều kiện, bảo vệ tọa độ hữu hạn và chỉ cập nhật trạng thái sau fit thành công. |
+| [`baselines.py`](../../src/ecod_lab/models/baselines.py) | NumPy HBOS trả vô cực với alpha dương cực nhỏ, dùng sai độ rộng ở biên phải khi bin không đều. LOF và Isolation Forest chấm trước fit trả `AttributeError`. | Dùng log trực tiếp khi alpha dưới miền chuẩn, dùng đúng bin biên và báo `RuntimeError` đồng nhất. |
+| [`audit_scores.py`](../../experiments/audit_scores.py), [`verify_reproduction_scores.py`](../../experiments/verify_reproduction_scores.py), [`hung_artifacts.py`](../../src/ecod_lab/evaluation/hung_artifacts.py) | Rehash provenance tuần 4 có thể làm một số thay đổi lọt qua verifier cũ. Checker Bảng IV đọc argv khi import. Adapter native không xử lý revision null của ZIP. | Neo SHA của artifact đã công bố, kiểm model, split, row ID, nhãn, metric và fusion. Checker xác minh toàn ma trận, reader dùng dấu vết SHA từ source ZIP. |
 
-- macOS 14.6.1 arm64 với Python 3.14.0, môi trường không PyOD, **125/125 unittest**. Môi trường 3.12.6 với PyOD 3.6.7 cũng **125/125**. `pip check`, import, `compileall`, ví dụ tính tay Paper/Background/PCA và demo tổng hợp được kiểm. ZIP chạy lại cả hai bảng điểm tuần 4 khớp từng byte. Kho CA hệ thống cần thiết với Python 3.14.0 trên máy audit khi tải dữ liệu. CI Linux đã thêm, kết quả job GitHub chờ branch được push. Windows của branch hiện tại chưa chạy.
+- Trên macOS 14.6.1 arm64, Python 3.14.0 với lock và Python 3.12.6 với PyOD 3.6.7 đều đạt **151/151 unittest**. `pip check`, import, `compileall` và ví dụ tay đều qua. Coverage chạy với Python 3.12.15 cho model Paper 98%, Background 100%, PCA 92%, baseline 95%, preprocessing 100%, metrics 93% và runner tuần 4 82%. Ba module audit lần lượt đạt 32% (data), 32% (mechanisms) và 35% (scores) ở unit suite. Tổng của tập module đo là 61% có tính nhánh. Có thêm lượt integration chạy script trên artifact thật. [GitHub Actions Linux và Windows tại mốc kỹ thuật](https://github.com/hungstupid/ecod-lab03/actions/runs/47091263498).
 - AI4I seed 0, 6.000 train và 2.000 validation, **6/6**. AP/AUC lần lượt ECODPaper 0,07641/0,76197, Background 0,13376/0,81639, PCA 0,23056/0,84714. Score, nhãn, row IDs và hai nhánh PCA khớp từng giá trị với gói tuần 3 trên cả sáu model trong lần smoke dùng dependency lock. [Kết quả smoke](ai4i-smoke.csv) · [Lệnh chạy lại](../../docs/reproducibility.md#demo-và-benchmark-mới).
-- Kiểm 150 + 600 validation, 150 + 600 held-out tuần 2 và 180 + 900 dòng tuần 3, trong đó 30 + 300 PCA mới và 750 đối chứng dùng lại. Kiểm 250 raw replay Bảng IV và 4.659 dòng đánh giá tuần 4. Week 4 đủ cả hai dataset, tiêu chí cải thiện không đạt. [File số và chênh lệch](score-audit.json).
-- Giữ nguyên `experiments/week2-lock.json`, `experiments/week4-pca-plan.json`, các bảng tuần 2 và tuần 3 đã khóa, ba file Bảng IV bản chính, ba model ECOD, video và toàn bộ `reports/ieee/`. Source cũ kiểm ở `7992bc3` và `7a1ff16`, phù hợp hai verifier lịch sử. [Revision và lệnh](../../docs/reproducibility.md#kiểm-lịch-sử-tuần-2-và-tuần-3).
+- Kiểm bằng verifier gốc tại `7992bc3` và `7a1ff16`, đối chiếu độc lập **2.580 dòng** gồm 750 validation và 750 held-out tuần 2, cùng 1.080 validation tuần 3. Tuần 3 dùng lại 750 đối chứng. Hai replay Bảng IV tạo 250 raw mỗi lượt, đủ 250 ROC-AUC khớp trial CSV. Cả source lịch sử `511733d` và source hiện tại replay tuần 4 khớp từng byte hai CSV điểm và bảng metric, trên 4.659 mẫu. Tiêu chí PCA tuần 4 không đạt. [Kết quả lịch sử](score-audit.json) · [Hash verifier mới](verification-provenance.json).
+- So diff theo Git cho lock, plan, bảng và điểm lịch sử, Bảng IV, video và `reports/ieee/`. File model Background giữ SHA cũ, với xử lý skewness sửa ở lớp cha. Hai source được chỉnh là Paper và PCA. Kiểm độc lập 36 entry/330 split, tái lập 150 dòng ablation và bài thử độ nhạy cũ, xác minh 60 lượt mới tách nhóm ở cả ba phần. [Cách tái lập](../../docs/reproducibility.md) · [CSV phép thử mới](group-holdout-per-run.csv).
+- Clean checkout và ZIP mở trong môi trường Python 3.12 mới, tải dữ liệu từ cache trống. Workflow gồm 20 lượt demo, AI4I 6/6, native validation và report trên 5 seed, Extended30 Arrhythmia 3/3 và hai chế độ kiểm tuần 4 trong môi trường lock. Với ZIP, provenance lưu content hash của source. Hai lượt chạy tuần 4 dùng cùng thư viện đã khóa để so số chính xác. [Lệnh chạy](../../docs/reproducibility.md).
 
 ## Cấu trúc nguồn và phân loại file
 
-Số file tracked giảm từ **223 xuống 184**. Có 160 file gốc tiếp tục ở cây chính và 24 file bổ sung. Số đo bao gồm bằng chứng và không tính môi trường, cache dữ liệu hay output cục bộ.
+Lượt audit đầu giảm từ 223 xuống 184 file. Lượt này có 188 file, gồm thêm một module regression test, CSV độ nhạy và hai bản provenance. Dung lượng blob tracked là khoảng 5,89 MiB tại `8e6e161`, 3,18 MiB tại `54b16a2` và 3,26 MiB ở bản hiện tại. Môi trường, cache và output tự sinh nằm ngoài phép đo.
 
 ```text
 Trước 8e6e161
@@ -85,14 +100,13 @@ src/ecod_lab/{models,data,evaluation} · tests · experiments · data · results
 .github/workflows · artifacts/reproduction-table4 · docs · reports/{audit,week1-cases,week2,week3,week4,ieee,sources}
 ```
 
-- `KEEP` giữ code, cấu hình, test, ba nguồn canonical Bảng IV, bằng chứng và báo cáo phân tích cốt lõi. Giữ video rà và tài liệu tuần 2/3 để truy đúng raw provenance.
-- `CONSOLIDATE` gộp ba cặp cùng Git blob. Canonical là `artifacts/reproduction-table4/{trials.csv,SHA256SUMS}` và `docs/reproduction-table4.md`. Bản canonical, nội dung và checksum giữ nguyên.
-- `ARCHIVE` giữ 60 file lịch sử tại Git `8e6e161` và bản ZIP độc lập đã đối chiếu byte. Gồm demo-validation, week1-validation, handoff, runtime và proof tích hợp cũ. [Đường dẫn lịch sử](../../docs/history.md).
-- `REMOVE` không có file bị bỏ khỏi cả cây chính lẫn lịch sử. [Danh sách file và lý do](file-inventory.csv).
+- `KEEP` giữ code, cấu hình, test, ba nguồn canonical Bảng IV, bằng chứng và báo cáo phân tích cốt lõi. Hai file `__init__.py` rỗng dùng cho hai package riêng.
+- `CONSOLIDATE` ở lượt đầu gộp ba cặp cùng Git blob về `artifacts/reproduction-table4/{trials.csv,SHA256SUMS}` và `docs/reproduction-table4.md`. Lượt này gộp hướng dẫn chạy lại tuần 4 vào trang tái lập, lưu đường dẫn đến bản chuẩn bị trước khi chấm.
+- `ARCHIVE` ở lượt đầu giữ 60 file tại Git `8e6e161` và ZIP lịch sử đã đối chiếu byte. Gồm demo-validation, week1-validation, handoff, runtime và proof tích hợp cũ. [Đường dẫn lịch sử](../../docs/history.md).
+- `REMOVE` có 0 file trong lượt này. [Kiểm kê từng file](file-inventory.csv).
 
-## Việc còn lại trước khi nộp
+## Phần còn cần xác nhận
 
-1. Đại diện nhóm ghép thư mục source từ ZIP đã kiểm, PDF IEEE final và video bản nộp (≤30 phút) vào `[Group-ID].zip`. Dùng Group-ID đã cấp trong Moodle.
-2. Kiểm link và file với một người ngoài nhóm. Nếu dùng dữ liệu lớn qua server ngoài, owner giữ link công khai đủ hai năm theo rubric. Với raw releases lịch sử, chia sẻ archive đến người chấm theo phạm vi phù hợp.
-3. Nhóm duyệt phần trình bày cả hai cải tiến. Cần nói rõ kết quả âm tuần 4, hai điều kiện xác nhận, khác biệt giữa PyOD/paper và phạm vi kết luận do dataset overlap. Phiên audit không thay thế buổi demo/vấn đáp.
-4. Nếu còn giữ 250 raw scores Bảng IV của lượt gốc, bổ sung cùng checksum để đối chiếu bên cạnh replay. Đánh giá tương đương đã đáp ứng bằng replay và CSV hiện có.
+- Raw của 250 trial Bảng IV ban đầu cần gói từ người chạy. Audit đã rà Git, PR #9, draft releases và hồ sơ local. Hai replay có nguồn và score được lưu riêng.
+- Các raw archive tuần 2/3 nằm ở draft release riêng tư. Owner đã tải được bản có checksum. Giảng viên cần bản sao các archive và snapshot tương ứng nếu muốn tự kiểm raw. Demo, benchmark mới và tuần 4 chạy được từ ZIP với nguồn dữ liệu công khai.
+- Giảng viên cần chấm demo/vấn đáp của nhóm về công thức, hai cải tiến, kết quả âm tuần 4, khác biệt PyOD/ECODPaper, giới hạn dữ liệu chồng lấn và các mục của bản nộp.

@@ -20,6 +20,7 @@ Chạy các lệnh ở repo root.
 ```bash
 gh repo clone hungstupid/ecod-lab03
 cd ecod-lab03
+git checkout --detach 7992bc3d3f6a6aa437b6b8fd0638a1eda356b0a5
 python3.14 -m venv .venv-week2
 source .venv-week2/bin/activate
 python -m pip install -r requirements-week2.lock

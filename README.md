@@ -8,7 +8,7 @@
 
 ## Cài đặt và chạy
 
-Từ thư mục gốc của checkout hoặc ZIP mã nguồn. Audit đã chạy trên macOS arm64 với Python 3.12 và 3.14. Các lệnh shell dùng được với bash/zsh. Hướng dẫn PowerShell nằm trong workflow. PyOD là dependency tùy chọn của phép đánh giá Bảng IV. [Môi trường và lệnh theo protocol](docs/reproducibility.md).
+Chạy từ thư mục gốc của checkout hoặc ZIP mã nguồn. Dùng Python 3.12 cho demo và benchmark mới, Python 3.14.0 với lock để kiểm lịch sử. PyOD chỉ cần khi replay Bảng IV. Các lệnh dưới đây dùng bash/zsh. [PowerShell](docs/reproducibility.md#demo-và-benchmark-mới) · [GitHub Actions](https://github.com/hungstupid/ecod-lab03/actions/workflows/unit-tests.yml).
 
 ```bash
 python3.12 -m venv .venv
@@ -21,7 +21,7 @@ python -m experiments.demo_evaluation --output results/demo-raw
 python -m ecod_lab.evaluation.report --input results/demo-raw --output results/demo-report
 ```
 
-Demo sinh 20 lượt trên dữ liệu tổng hợp. Lệnh sau tải AI4I từ UCI, kiểm SHA-256, tạo split cố định rồi fit cả sáu mô hình trên split seed 0. Output phải là thư mục mới. [Nguồn Main6 và cách dựng dữ liệu](data/README.md).
+Demo sinh 20 lượt trong `results/demo-raw` và bảng trong `results/demo-report`. Lệnh sau tải AI4I từ UCI, kiểm SHA-256, tạo split cố định rồi fit sáu mô hình trên split seed 0. `verification.json` xác nhận đủ 6 lượt và chỉ chấm validation. Mỗi lượt chạy dùng một thư mục output mới. [Nguồn Main6 và dữ liệu](data/README.md).
 
 Nếu CPython trên macOS báo lỗi xác thực chứng chỉ khi tải dữ liệu, dùng kho CA hệ thống qua `export SSL_CERT_FILE=/etc/ssl/cert.pem` rồi chạy lại bước tải.
 

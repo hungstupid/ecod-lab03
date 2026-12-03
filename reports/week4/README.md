@@ -18,6 +18,8 @@ Lượt đánh giá ngày 03/12/2026 dùng HTRU2 và PageBlocks theo plan đã k
 
 Hạng 1 là điểm cao nhất. Giữ nguyên nhãn UCI/ADBench của các hàng được chọn và dùng hạng trung bình khi hòa. Các ca dưới đây mô tả cách điểm PCA làm thay đổi thứ hạng sau khi ghép.
 
+So với Background, điểm ghép làm 278/328 mẫu dương HTRU2 tụt hạng, 49 tăng và 1 giữ nguyên. Trung vị tụt 66 hạng. PageBlocks có 53/102 tụt, 47 tăng và 2 giữ nguyên, trung vị tụt 1 hạng. Số mẫu dương PageBlocks trong 100 hạng đầu tăng từ 43 lên 45, trong khi giảm trong 20 hạng đầu. AP phản ánh thay đổi precision ở mọi mốc recall. Hạng tại biên top-k dùng phần đều của nhóm đồng điểm nếu có. [Phép tính từ raw](../../experiments/audit_scores.py).
+
 - **HTRU2, dòng 2074, nhãn pulsar.** Background xếp 92, PCA-only xếp 558 và ghép xếp 212. Điểm gốc chia theo số chiều là 2,3849, điểm PCA chia theo số trục là 1,2262. Điểm ghép là 1,8056. Trong 100 hạng đầu, Background thu được 92 pulsar, điểm ghép thu được 67. Nhánh PCA làm suy giảm tín hiệu tập trung ở đầu bảng.
 - **PageBlocks, dòng 4369, nhãn non-text.** Background xếp 217, PCA-only xếp 21 và ghép xếp 89. Điểm gốc chia theo số chiều là 1,1627, điểm PCA chia theo số trục là 2,0158. Điểm ghép là 1,5892. Dòng 4925 rơi từ hạng 32 xuống 94 khi điểm PCA-only xếp hạng 133. Trong 20 hạng đầu, Background có 13 dương và điểm ghép có 10. AP tính trên toàn bộ thứ hạng.
 

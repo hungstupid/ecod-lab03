@@ -71,8 +71,11 @@ O(x) = max(O_left(x), O_right(x), O_auto(x))
 độ lệch bằng 0 có thể phá hòa theo một hướng; bản triển khai này chọn đuôi
 phải. Nếu xác suất đuôi bằng 0, log không hữu hạn. Với tập tham chiếu hữu hạn,
 bản triển khai chặn xác suất nhỏ nhất ở `1/n_reference`; quy tắc này không
-đổi các xác suất của hàng nằm trong lô huấn luyện, nhưng giữ điểm của mẫu cần
-chấm ngoài miền tham chiếu hữu hạn.
+đổi các xác suất của hàng nằm trong lô huấn luyện, nhưng giữ điểm hữu hạn khi
+chấm mẫu ngoài miền. Cột hằng chính xác cho `gamma = 0`. Nếu thang dữ liệu làm
+phép tính moment thông thường không biểu diễn được, code tính lại cột đó sau
+khi co giãn bằng lũy thừa dương của 2. Tỷ số moment bất biến trước phép co
+giãn dương, và quy tắc chọn đuôi vẫn dùng dấu của skewness.
 
 Bài báo giả định các đặc trưng độc lập để tích các phân phối biên và phân
 tích chi phí ECOD là `O(n d)` thời gian và bộ nhớ. Bản NumPy này sắp xếp tập

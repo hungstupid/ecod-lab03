@@ -13,7 +13,7 @@ ECODPaper chọn đuôi theo skewness trong nhánh tự động, rồi so ba t�
 | Extended30 validation | 0,50940 → 0,57375 | 0,78465 → 0,82082 | +0,04217 | 22 / 1 / 7 |
 | Extended30 held-out | 0,50950 → 0,55938 | 0,77886 → 0,80602 | +0,02470 | 18 / 2 / 10 |
 
-Trên Main6 held-out, Isolation Forest đạt AP 0,62059 và AUC 0,90715, so với 0,62501 và 0,87895 của Background. Trên Extended30 held-out, Background giảm AP 0,32000 trên ODDS Wine và 0,20500 trên DAMI WDBC. Hai bản Lympho/Lymphography hòa AP. Satimage-2 có mức tăng lớn và ảnh hưởng nhiều đến macro, kể cả khi loại entry này mức tăng vẫn dương. [Bảng Main6 held-out](../week2/heldout-main6-summary.csv) · [Bảng Extended30 held-out](../week2/heldout-extended30-summary.csv).
+Trên Main6 held-out, Isolation Forest đạt AP 0,62059 và AUC 0,90715, so với 0,62501 và 0,87895 của Background. Trên Extended30 held-out, Background giảm AP 0,32000 trên ODDS Wine và 0,20500 trên DAMI WDBC. Hai bản Lympho/Lymphography hòa AP. Satimage-2 kéo macro lên đáng kể. Bỏ cả ODDS Satimage-2 lẫn ODDS Satellite, ΔAP Background − Paper held-out Extended30 còn **+0,01483**, và ΔROC-AUC **+0,02065** trên 28 entry. Đây là đối chiếu độ nhạy cho hai nguồn trùng vector. [Bảng Main6 held-out](../week2/heldout-main6-summary.csv) · [Bảng Extended30 held-out](../week2/heldout-extended30-summary.csv).
 
 ### Đối chứng cơ chế
 
@@ -43,11 +43,13 @@ Cột riêng lẻ có thể nằm trong vùng thường dù tổ hợp giữa c�
 | Extended30 | PCA − Background | −0,01059 | +0,00387 | −0,01474 | 11 / 1 / 18 |
 | Extended30 | PCA − Paper | +0,05376 | +0,04004 | +0,02744 | 20 / 1 / 9 |
 
-Main6 đã dùng trong pilot. Trên Extended30, PCA cải thiện AP mạnh trên DAMI Ionosphere (+0,22950) nhưng giảm trên ODDS Wine (−0,22065) và DAMI KDDCup99 (−0,14435). PCA tăng nhẹ ROC-AUC macro và hạ AP macro, phù hợp với việc thứ hạng dương ở đầu danh sách có thể xấu đi dù nhiều cặp dương–âm được xếp đúng hơn. Dòng AI4I 1123 hạng 145 → 50, còn dòng Mammography 2229 hạng 38 → 68. Cả hai đều có nhãn dương và nhánh PCA-only lần lượt xếp hạng 40 và 138. [Điểm và hạng hai ca](../week3/rank-cases.csv).
+Main6 đã dùng trong pilot. Trên Extended30, PCA cải thiện AP mạnh trên DAMI Ionosphere (+0,22950, SD 0,03897) nhưng giảm trên ODDS Wine (−0,22065) và DAMI KDDCup99 (−0,14435, SD 0,03363). Bỏ cả Satimage-2 và Satellite, ba ΔAP Extended30 theo thứ tự trong bảng là +0,03361, −0,01624 và +0,01737. Dòng AI4I 1123 hạng 145 → 50, còn dòng Mammography 2229 hạng 38 → 68. Cả hai đều có nhãn dương và nhánh PCA-only lần lượt xếp hạng 40 và 138. [Điểm và hạng hai ca](../week3/rank-cases.csv).
 
-Trong pilot Main6, macro AP original-only 0,59700, PCA-only 0,53958, ghép PCA 0,65552 và ghép phép xoay ngẫu nhiên 0,59035. Phép xoay cố định dùng cùng số trục mục tiêu. Audit tính lại 72 nhóm từ 360 dòng pilot và đối chiếu 60 điểm AP/AUC theo cặp model–split với kết quả chính thức. Mô phỏng của Hy cho thấy ở kịch bản lệch cấu trúc phụ thuộc, AP Background → PCA là 0,10854 → 0,23731. Với kịch bản dịch một cột, AP tăng từ 0,63646 lên 0,93346. Mô phỏng minh họa khả năng khai thác các tổ hợp tuyến tính. Kết quả Main6 đã quan sát khi phát triển và một phép xoay đối chứng có phạm vi suy luận hạn chế. [Pilot](../week3/pilot/per-dataset.csv) · [Hai mô phỏng 10 seed](../week3/hy-simulation-replay.csv).
+Tách điểm của hai nhánh từ raw cùng split cho thấy trên Main6, AP macro của original-only, PCA-only và ghép lần lượt là 0,59700, 0,53958 và 0,65552. Ghép thắng nhánh đơn tốt hơn ở 3/6 bộ. Trên Extended30, ba AP tương ứng là 0,57375, 0,46554 và 0,56315. Ghép thắng/hòa/thua nhánh đơn tốt hơn ở 6/1/23 entry. Tuy vậy, ghép đạt ROC-AUC macro 0,82469 so với 0,82082 của original-only. Kết quả phù hợp với trường hợp các cặp dương–âm tổng thể được sắp xếp tốt hơn dù thứ hạng dương đầu danh sách giảm. So sánh nhánh tốt nhất dùng nhãn sau khi chấm để mô tả dữ liệu. Một cách chọn nhánh để triển khai sẽ cần tập đánh giá riêng. [Provenance kiểm raw](verification-provenance.json).
 
-Trên hai snapshot độc lập đã khóa, PCA giảm AP, mạnh nhất ở HTRU2. HTRU2 PCA-only đạt AP 0,33338 so với original-only 0,74658. PageBlocks PCA-only đạt 0,41487 so với 0,46388. Điều này hỗ trợ cách giải thích rằng phép xoay có thể làm loãng cực trị hữu ích của cột gốc khi ghép 50/50. Bằng chứng từ hai split chưa xác định cơ chế phổ quát. Chi phí thêm từ SVD `O(nd min(n,d))`, chiếu `O(mdr)` và ECDF của `r` trục. Thời gian lịch sử tuần 3 ghi riêng PCA mới và đối chứng tái sử dụng. Tuần 4 đo cùng máy trong một lượt. Các bước nghiên cứu tiếp theo có thể kiểm giả thuyết theo cấu trúc phụ thuộc trên tập ngoài mới và thu thập document ID cho PageBlocks trước khi chia nhóm. [Kết luận, điểm và thời gian tuần 4](../week4/README.md).
+Trong pilot Main6, ghép PCA đạt macro AP 0,65552 và ghép phép xoay ngẫu nhiên đạt 0,59035. Phép xoay cố định dùng cùng số trục mục tiêu. Audit tính lại 72 nhóm từ 360 dòng pilot và đối chiếu 60 điểm AP/AUC theo cặp model–split với kết quả chính thức. Mô phỏng của Hy cho thấy ở kịch bản lệch cấu trúc phụ thuộc, AP Background → PCA là 0,10854 → 0,23731. Với kịch bản dịch một cột, AP tăng từ 0,63646 lên 0,93346. Mô phỏng minh họa khả năng khai thác các tổ hợp tuyến tính. Kết quả Main6 đã quan sát khi phát triển và một phép xoay đối chứng có phạm vi suy luận hạn chế. [Pilot](../week3/pilot/per-dataset.csv) · [Hai mô phỏng 10 seed](../week3/hy-simulation-replay.csv).
+
+Trên hai snapshot ngoài phát triển đã khóa, PCA giảm AP, mạnh nhất ở HTRU2. PCA-only đạt AP 0,33338 so với original-only 0,74658 trên HTRU2 và 0,41487 so với 0,46388 trên PageBlocks. Dữ liệu thứ hạng cho thấy điểm PCA làm giảm lượng mẫu dương ở đầu bảng. Khi ghép cứng 50/50, nhánh chiếu có thể lấn át tín hiệu mạnh theo từng cột. Vai trò riêng của phép xoay, chuẩn hóa và trọng số chưa được cô lập trên hai split. Chi phí thêm từ SVD `O(nd min(n,d))`, phép chiếu `O(ndr + mdr)` và ECDF của `r` trục. Tuần 3 ghi riêng thời gian PCA mới và đối chứng tái sử dụng. Tuần 4 đo cả ba model cùng máy trong một lượt. [Kết luận, điểm và thời gian tuần 4](../week4/README.md).
 
 ## Dữ liệu, leakage và độ nhạy
 
@@ -62,9 +64,22 @@ Trên hai snapshot độc lập đã khóa, PCA giảm AP, mạnh nhất ở HTR
 | Dataset | Split | AP Paper | AP Background | AP PCA | ROC-AUC Paper / Background / PCA |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Breastw | Row-wise | 0,97984 | 0,98756 | 0,99081 | 0,98839 / 0,99391 / 0,99513 |
-| Breastw | Group-disjoint | 0,98751 | 0,99071 | 0,99403 | 0,99331 / 0,99541 / 0,99682 |
+| Breastw | Nhóm tách giữa train/validation | 0,98751 | 0,99071 | 0,99403 | 0,99331 / 0,99541 / 0,99682 |
 | Mammography | Row-wise | 0,42811 | 0,45174 | 0,42076 | 0,90910 / 0,91367 / 0,90326 |
-| Mammography | Group-disjoint | 0,01769 | 0,34343 | 0,57593 | 0,06538 / 0,39231 / 0,62692 |
+| Mammography | Nhóm tách giữa train/validation | 0,01769 | 0,34343 | 0,57593 | 0,06538 / 0,39231 / 0,62692 |
+
+### Độ nhạy khi tách cả ba phần
+
+Audit tiếp theo đăng ký trước phép chia theo vector trên toàn snapshot của hai bộ đã dùng phát triển. Test nhóm mới cố định qua năm seed. Mười tệp điểm qua kiểm checksum, ID không giao, vector không giao giữa cả ba phần, nhãn và AP/ROC-AUC tính lại độc lập. Bảng là mean ± sample SD của AP và mean của ROC-AUC. [Thiết kế](../../docs/audit-protocols.md#chia-nhóm-xuyên-suốt-train-validation-và-test) · [60 dòng theo seed](group-holdout-per-run.csv) · [Hash và trạng thái tiền xử lý](group-holdout-provenance.json).
+
+| Dataset | Phần | AP Paper | AP Background | AP PCA | ROC-AUC Paper / Background / PCA |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Breastw | Validation | 0,97650 ± 0,00670 | 0,98943 ± 0,00729 | 0,98695 ± 0,00622 | 0,98500 / 0,99464 / 0,99328 |
+| Breastw | Test | 0,97086 ± 0,00079 | 0,97927 ± 0,00058 | 0,98772 ± 0,00131 | 0,98188 / 0,99012 / 0,99359 |
+| Mammography | Validation | 0,30125 ± 0,10764 | 0,47861 ± 0,10367 | 0,34597 ± 0,10282 | 0,84898 / 0,90217 / 0,87965 |
+| Mammography | Test | 0,02724 ± 0,00000 | 0,34553 ± 0,02901 | 0,58226 ± 0,00000 | 0,08654 / 0,40577 / 0,64423 |
+
+Mammography có 52/1.953 mẫu dương ở validation và 52/3.374 ở test. Nhóm vector lớn nhất có 3.329 dòng đi cùng nhau vào test, chiếm 98,7% số dòng test. ΔAP ghép cặp PCA − Background đổi dấu từ −0,13264 ± 0,01031 ở validation (giảm cả 5 seed) sang +0,23673 ± 0,02901 ở test (tăng cả 5 seed). Breastw có 48/137 dương ở test, và mọi model giữ AP trên 0,97. Kết quả Mammography phản ánh độ nhạy với cấu trúc nhóm và tần suất lớp của các phần đã chia. Năm seed dùng chung test và hai snapshot đã phục vụ phát triển. Vì vậy kết luận ở mức độ nhạy theo split, với dữ liệu ở cấp vector thay cho entity ID.
 
 ## Đánh giá tương đương Bảng IV
 

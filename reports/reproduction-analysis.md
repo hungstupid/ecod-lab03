@@ -32,7 +32,7 @@ do các thành viên báo cáo, được giữ riêng khỏi kiểm tra CSV củ
 CSV có thời gian fit/score nhưng báo cáo so paper chỉ dùng ROC-AUC; không suy
 ra AP hoặc gộp runtime với thí nghiệm validation khác môi trường/backend.
 
-Audit ngày 03/12/2026 replay độc lập từ revision `91dce1b` với PyOD 3.6.7. Tính lại AUC từ 250 raw score files mới và đối chiếu đủ 250 AUC bàn giao trong dung sai `1e-12`. Raw scores gốc của Hy vẫn chưa có đủ trong các nguồn đã kiểm. [Kết quả kiểm độc lập](audit/score-audit.json) · [Lệnh replay](../docs/reproducibility.md#đánh-giá-tương-đương-bảng-iv).
+Audit ngày 03/12/2026 chạy lại với PyOD 3.6.7 ở hai revision `91dce1b` và `1b81a41`. Từng lượt tạo 250 raw score files mới. Tính lại ROC-AUC của cả hai lượt và đối chiếu đủ 250 AUC bàn giao trong dung sai `1e-12`. Các nguồn đã rà gồm Git, PR #9, draft release và thư mục bàn giao local. Chưa tìm được bộ raw scores của lần chạy ban đầu. [Kết quả kiểm độc lập](audit/score-audit.json) · [Lệnh replay](../docs/reproducibility.md#đánh-giá-tương-đương-bảng-iv).
 
 ## Giới hạn tái lập LOF/Breastw
 
@@ -80,7 +80,7 @@ thống kê từ SD. Không nhận chênh lệch giữa hai protocol là hiệu 
 
 Phần III và VII của [IEEE report tuần 2](ieee/main.pdf) tóm tắt thí nghiệm
 gốc và phân tích giới hạn của đối chiếu tương đương. Bảng ở đây dựng lại
-từ 250 trial đã lưu; mức kiểm chứng của reproduction là CSV/checksum.
+từ 250 trial đã lưu. Đối chiếu raw ở trên áp dụng cho hai lượt replay.
 Tuần 2 có quy trình kiểm raw scores riêng cho validation và held-out.
 [Validation](week2/artifacts.md) · [Held-out](week2/heldout-artifacts.md).
 

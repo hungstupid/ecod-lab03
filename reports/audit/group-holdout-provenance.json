@@ -1,0 +1,546 @@
+{
+  "source": {
+    "git_commit": "1b81a4116c34e0d634b23440f7c5ba3ab047ab50",
+    "worktree_dirty": false,
+    "source_hash_rule": "sha256_source_lf_v1",
+    "source_sha256": {
+      "experiments/audit_data.py": "232551334ddd3f4c39ca12ee251a8b903af77c583f1a367c019e72778f97b7e6",
+      "experiments/audit_mechanisms.py": "e3fe7b6d99af5921e7b5c0b6fb1fc33101d87ddd56dd211bdb16007ad951053a",
+      "experiments/run_validation.py": "11430d47c3c4569c0b2216278f13cb645e6b5461ee7f618ec2f1595a030d8fc4",
+      "experiments/week2.py": "e6a80fa04bc4a6412d242c0e08661cba1bf1034849a39a383b8c9579c696cf83",
+      "src/ecod_lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/ecod_lab/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/ecod_lab/data/benchmark.py": "f18bd2165be618670933c64565f4d0431953f4004987131a4e0e4640e0591e56",
+      "src/ecod_lab/data/datasets.py": "1aa2a6d98364d9336261fad7568b88e2298b2139c41a664f3eeb93f9198eeb1c",
+      "src/ecod_lab/data/prepare.py": "10c97770f2f9be6c962f01ab178283168f75d330454cdc1e75a94a56664fede8",
+      "src/ecod_lab/data/preprocessing.py": "4b610696fd82936292c095d568a40a860fe0fa53aca5c05973fbdba26ecb5d22",
+      "src/ecod_lab/data/splits.py": "30b5ae89b8a5e340c8f4d344ee4452293f59be7ae8e56a3f88166aaa32dd8020",
+      "src/ecod_lab/evaluation/__init__.py": "a844b1dc8bd5a7def6786f9e0d5ead18344d39d5028a9aa3fef239c04c8426bf",
+      "src/ecod_lab/evaluation/artifacts.py": "cc8729b6cbc9778f56fb9dd46f057e58ab91bc4ab385838cc6cd36bb56cfd137",
+      "src/ecod_lab/evaluation/explanations.py": "d7668435fae3484ca96c086dd5d205e19d0f2521a757cd299c2f01559561aa49",
+      "src/ecod_lab/evaluation/hung_artifacts.py": "f523f70cc5412e4941cc3b6c1b65f8896f254daf4dce8626f3f4814c6771a50d",
+      "src/ecod_lab/evaluation/metrics.py": "0d42dfbe9ce921a9eb4f0e079e9c2d229ed92b56ff81a31a7b265d67b4ea0e0b",
+      "src/ecod_lab/evaluation/report.py": "62a78bde1991aadde566f16ca30f18d176b0ab980e4500c7ad5c8e6fe8b4030e",
+      "src/ecod_lab/evaluation/reproduction_handoff.py": "b032739e92255a2b9a8a579fa2f87e80bd9e7383bd451733ced713f0a852203b",
+      "src/ecod_lab/models/__init__.py": "fd05cf2b84985cbe99c4500fd24afc2e8102fab55b18745782b5337e03841fcd",
+      "src/ecod_lab/models/baselines.py": "08e2cfd5a85f7e72e5b8b6f6a7fcb62005d8bf71456bc28fad43370ffbc54de6",
+      "src/ecod_lab/models/ecod_background.py": "c73b04405389f4e5a841d1f49a9ef09571cf9df3d810d07042d65486c28996e9",
+      "src/ecod_lab/models/ecod_background_pca.py": "5d6ffdfa9da58df86c271faffe0694e4edda77d597bc8207937b7f8ca3339c32",
+      "src/ecod_lab/models/ecod_paper.py": "ad14a66fcae3b6507a94716b3138af2ba2b0b434b101aae13f6a8d77850912ba"
+    }
+  },
+  "environment": {
+    "python": "3.14.0",
+    "platform": "macOS-14.6.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pyod": null
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "config_sha256": "ede959c223c4be6ae688b2788b7885fce59f4d408e7cde57fecdf3be231e41b0",
+  "protocol": "group_holdout_sensitivity",
+  "test_scored": true,
+  "historical_test_protocol": false,
+  "folds": {
+    "breastw/seed_0": {
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "preprocessing": {
+        "order": [
+          "train_median_imputation",
+          "drop_train_constants",
+          "standard_scale"
+        ],
+        "imputer_statistics": [
+          4.0,
+          1.0,
+          1.0,
+          1.0,
+          2.0,
+          1.0,
+          2.0,
+          1.0,
+          1.0
+        ],
+        "kept_feature_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "scaler_mean": [
+          4.548780487804878,
+          3.153658536585366,
+          3.226829268292683,
+          2.9073170731707316,
+          3.2390243902439027,
+          3.4390243902439024,
+          3.324390243902439,
+          2.973170731707317,
+          1.6902439024390243
+        ],
+        "scaler_scale": [
+          2.728139002182446,
+          3.067262031716171,
+          3.0056470745422432,
+          2.929445984740696,
+          2.221060837371988,
+          3.5794043685439423,
+          2.4384401739341564,
+          3.1825380568102886,
+          1.8397116526515356
+        ]
+      }
+    },
+    "breastw/seed_1": {
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "preprocessing": {
+        "order": [
+          "train_median_imputation",
+          "drop_train_constants",
+          "standard_scale"
+        ],
+        "imputer_statistics": [
+          4.0,
+          1.0,
+          2.0,
+          1.0,
+          2.0,
+          1.0,
+          3.0,
+          1.0,
+          1.0
+        ],
+        "kept_feature_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "scaler_mean": [
+          4.442542787286063,
+          3.1149144254278727,
+          3.2102689486552567,
+          2.8753056234718826,
+          3.154034229828851,
+          3.447432762836186,
+          3.41320293398533,
+          2.8924205378973107,
+          1.6405867970660146
+        ],
+        "scaler_scale": [
+          2.769418992097931,
+          3.0270173099328295,
+          2.9502462996163756,
+          2.9130179893625434,
+          2.0997705332313936,
+          3.576314299895988,
+          2.4530648980460383,
+          3.1042468361463937,
+          1.8182491505614995
+        ]
+      }
+    },
+    "breastw/seed_2": {
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "preprocessing": {
+        "order": [
+          "train_median_imputation",
+          "drop_train_constants",
+          "standard_scale"
+        ],
+        "imputer_statistics": [
+          4.0,
+          1.0,
+          1.0,
+          1.0,
+          2.0,
+          1.0,
+          2.0,
+          1.0,
+          1.0
+        ],
+        "kept_feature_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "scaler_mean": [
+          4.594132029339853,
+          3.163814180929095,
+          3.254278728606357,
+          2.958435207823961,
+          3.19559902200489,
+          3.508557457212714,
+          3.3276283618581908,
+          2.84841075794621,
+          1.6577017114914425
+        ],
+        "scaler_scale": [
+          2.7131058884662713,
+          3.067307082456435,
+          3.014859293235289,
+          3.009477043383589,
+          2.1668496383249733,
+          3.636348705006216,
+          2.439536710752184,
+          3.081057143616693,
+          1.782884012622949
+        ]
+      }
+    },
+    "breastw/seed_3": {
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "preprocessing": {
+        "order": [
+          "train_median_imputation",
+          "drop_train_constants",
+          "standard_scale"
+        ],
+        "imputer_statistics": [
+          4.0,
+          1.0,
+          2.0,
+          1.0,
+          2.0,
+          1.0,
+          2.0,
+          1.0,
+          1.0
+        ],
+        "kept_feature_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "scaler_mean": [
+          4.481662591687042,
+          3.15158924205379,
+          3.1882640586797066,
+          2.9266503667481665,
+          3.1687041564792175,
+          3.528117359413203,
+          3.3447432762836184,
+          2.8728606356968216,
+          1.6014669926650367
+        ],
+        "scaler_scale": [
+          2.7726010443611075,
+          3.0411205738551934,
+          2.9421910516742016,
+          2.8958276667149243,
+          2.1252696726357496,
+          3.6570348358509994,
+          2.4566616175790443,
+          3.112946682652507,
+          1.6812202459565442
+        ]
+      }
+    },
+    "breastw/seed_4": {
+      "source_sha256": "4f37ce07dbc25ddad8178fdc6d664ab46d2d0000ee28c2787c3c7ff3c03ef9f6",
+      "preprocessing": {
+        "order": [
+          "train_median_imputation",
+          "drop_train_constants",
+          "standard_scale"
+        ],
+        "imputer_statistics": [
+          4.0,
+          1.0,
+          2.0,
+          1.0,
+          2.0,
+          1.0,
+          2.0,
+          1.0,
+          1.0
+        ],
+        "kept_feature_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "scaler_mean": [
+          4.506112469437653,
+          3.1662591687041566,
+          3.2224938875305624,
+          2.9511002444987775,
+          3.21760391198044,
+          3.5256723716381417,
+          3.334963325183374,
+          2.877750611246944,
+          1.687041564792176
+        ],
+        "scaler_scale": [
+          2.7147314855608404,
+          3.0945548741720352,
+          2.9941887710466593,
+          2.9440678430156244,
+          2.1448940062114974,
+          3.6335775981267155,
+          2.474866336787308,
+          3.111571404104673,
+          1.8815416091926385
+        ]
+      }
+    },
+    "mammography/seed_0": {
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "preprocessing": {
+        "order": [
+          "train_median_imputation",
+          "drop_train_constants",
+          "standard_scale"
+        ],
+        "imputer_statistics": [
+          0.116278965,
+          -0.26670963,
+          -0.0055711987,
+          0.53961477,
+          -0.37786573,
+          0.83378658
+        ],
+        "kept_feature_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "scaler_mean": [
+          0.3354092064864627,
+          0.21317340543963453,
+          0.25165389465920424,
+          0.3545831882949283,
+          0.14295416709860997,
+          0.39353910571557377
+        ],
+        "scaler_scale": [
+          1.0022642908924493,
+          1.1569078495902998,
+          1.0683207930935286,
+          0.985121241843371,
+          1.1333507507803366,
+          0.9407430865704804
+        ]
+      }
+    },
+    "mammography/seed_1": {
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "preprocessing": {
+        "order": [
+          "train_median_imputation",
+          "drop_train_constants",
+          "standard_scale"
+        ],
+        "imputer_statistics": [
+          0.10840266,
+          -0.27555684,
+          -0.0055711987,
+          0.53244172,
+          -0.37786573,
+          0.83683369
+        ],
+        "kept_feature_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "scaler_mean": [
+          0.3342868132210563,
+          0.19932245428254786,
+          0.261607866176349,
+          0.3518544566329576,
+          0.1486750827698839,
+          0.3926430814054645
+        ],
+        "scaler_scale": [
+          0.9951608511432738,
+          1.1334423244425307,
+          1.1686518112234463,
+          0.9799554994934544,
+          1.1036168138038571,
+          0.9400938236661558
+        ]
+      }
+    },
+    "mammography/seed_2": {
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "preprocessing": {
+        "order": [
+          "train_median_imputation",
+          "drop_train_constants",
+          "standard_scale"
+        ],
+        "imputer_statistics": [
+          0.1109434,
+          -0.26670963,
+          -0.0055711987,
+          0.556281575,
+          -0.37786573,
+          0.853592775
+        ],
+        "kept_feature_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "scaler_mean": [
+          0.32753263950672573,
+          0.20851940730729168,
+          0.2550257736475922,
+          0.3680869912318306,
+          0.1486580745205328,
+          0.4089702824251024
+        ],
+        "scaler_scale": [
+          1.0242242577384186,
+          1.1523322410095087,
+          1.0246739822758917,
+          0.9771289390550222,
+          1.1031714638385188,
+          0.9375429047176231
+        ]
+      }
+    },
+    "mammography/seed_3": {
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "preprocessing": {
+        "order": [
+          "train_median_imputation",
+          "drop_train_constants",
+          "standard_scale"
+        ],
+        "imputer_statistics": [
+          0.11653304,
+          -0.27113323,
+          -0.0055711987,
+          0.54594394,
+          -0.37786573,
+          0.8429279
+        ],
+        "kept_feature_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "scaler_mean": [
+          0.3369253226931123,
+          0.20151914726268788,
+          0.2516000061802937,
+          0.3632253370007343,
+          0.14823280606986683,
+          0.3964550859947917
+        ],
+        "scaler_scale": [
+          1.0541511869759905,
+          1.1365853393566527,
+          1.1049256058687003,
+          0.9913368985000955,
+          1.1160463479568234,
+          0.9407743323816112
+        ]
+      }
+    },
+    "mammography/seed_4": {
+      "source_sha256": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+      "preprocessing": {
+        "order": [
+          "train_median_imputation",
+          "drop_train_constants",
+          "standard_scale"
+        ],
+        "imputer_statistics": [
+          0.10865673,
+          -0.27555684,
+          -0.0055711987,
+          0.53117589,
+          -0.37786573,
+          0.844451455
+        ],
+        "kept_feature_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "scaler_mean": [
+          0.3261119168944707,
+          0.19429226861600069,
+          0.26846709913994193,
+          0.3469642689285007,
+          0.1186759753503313,
+          0.397021215012039
+        ],
+        "scaler_scale": [
+          1.0250420213785163,
+          1.1301161382280518,
+          1.1475314936336218,
+          0.9659168505640455,
+          1.0173292953287671,
+          0.9420400820117154
+        ]
+      }
+    }
+  },
+  "output_sha256": {
+    "per-run.csv": "709d4fe9a0c9ad99f501f341a58d849a7dada1aa1aac85819ffe72c337709594",
+    "raw/breastw-seed0.npz": "3448ec340cf312f5da3f2998fdc5d0a72d7c67c9b1f7e78c14e0bf125aca0362",
+    "raw/breastw-seed1.npz": "e0d28f35e6bee39d74bf4bbfdbcf18d926bd2049441a50cebe2f6b5c39686ced",
+    "raw/breastw-seed2.npz": "e103809af59f666731a5f1ecbb24d92083f3304c5ba0e629f12cbf4fddcf9a51",
+    "raw/breastw-seed3.npz": "682351779e96c752e3c60397220b3e8e46865c99dd0ffea64abae9d9e9c7ff90",
+    "raw/breastw-seed4.npz": "d8ebcc967c6e16579868a0829f13246558eac0161782b2d33762664249f4b104",
+    "raw/mammography-seed0.npz": "c3d7a9fe17d72e3d1a6eb17cf236d355854b43009e9a068b745c53bc20a06b14",
+    "raw/mammography-seed1.npz": "9633bed9bdb00428301725a7daae2aa237c8b516e55d32614bfe901d59da1e3f",
+    "raw/mammography-seed2.npz": "fd14a221119710d43a4993118a24a99bc873b33f99eb6f5860980f7446b9c838",
+    "raw/mammography-seed3.npz": "9f76e711f4859f6b5e54d2ae1b7c9b131ba7b26174672996c7f32732326c7b1f",
+    "raw/mammography-seed4.npz": "46a25ba4ff04dba0e5a71cea44176c040b08325bb60839dc8e85ca81bdde484a"
+  }
+}
