@@ -14,7 +14,8 @@ import time
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
 
 from experiments import week2
 from experiments.run_validation import (
@@ -67,14 +68,20 @@ def configuration(suite):
     return {**baseline, "models": [*baseline["models"], PCA_SPEC]}
 
 
-def factory_pins(cfg):
-    require(sha256_source_file(ROOT / PCA_SOURCE) == PCA_SHA256,
-            f"Checkout PCA differs from the pinned revision {PCA_REVISION}")
+def factory_pins(cfg, *, frozen=False):
+    digest = sha256_source_file(ROOT / PCA_SOURCE)
+    if frozen:
+        require(digest == PCA_SHA256,
+                f"Checkout PCA differs from the pinned revision {PCA_REVISION}")
     baselines = [spec for spec in cfg["models"] if spec["name"] != PCA_MODEL]
     return {**week2.factory_pins({"models": baselines}), PCA_MODEL: {
         "factory": PCA_SPEC["factory"], "source": PCA_SOURCE,
-        "sha256": PCA_SHA256, "git_revision": PCA_REVISION,
+        "sha256": digest, "git_revision": PCA_REVISION if digest == PCA_SHA256 else None,
     }}
+
+
+def pca_input_status(pin):
+    return PCA_INPUT_STATUS if pin["git_revision"] else "current-pca-checkout"
 
 
 def requested_parameters(spec, seed):
@@ -302,7 +309,7 @@ def selected_matrix(cfg, dataset, seed):
 
 def run(suite_name, data_dir, output, *, download=False, baseline=None, dataset=None, seed=None):
     cfg = configuration(suite_name)
-    pins = factory_pins(cfg)
+    pins = factory_pins(cfg, frozen=baseline is not None)
     pca_factory = load_callable(PCA_SPEC["factory"])
     require(Path(inspect.getfile(pca_factory)).resolve() == (ROOT / PCA_SOURCE).resolve(),
             "Imported PCA factory is outside the pinned source")
@@ -313,17 +320,19 @@ def run(suite_name, data_dir, output, *, download=False, baseline=None, dataset=
     lock, suite = locked_suite(cfg)
     output.mkdir(parents=True, exist_ok=False)
     proof = baseline_source(baseline, cfg, output) if baseline is not None else None
+    provenance = code_provenance()
     dump(output / "run_manifest.json", {
         "issue": 20,
         "suite": cfg["suite"],
         "protocol": cfg["protocol"],
         "week2_config_sha256": cfg["config_sha256"],
         "extended_manifest_sha256": cfg.get("data_manifest_sha256"),
-        "pca_input_status": PCA_INPUT_STATUS,
+        "pca_input_status": pca_input_status(pins[PCA_MODEL]),
         "score_batch": "one-full-validation-fold",
         "model_sources": pins,
         "code_hashes": benchmark_sources(),
-        "runner_revision": code_provenance()["git_commit"],
+        "runner_revision": provenance["git_commit"],
+        "runner_worktree_dirty": provenance["worktree_dirty"],
         "environment": environment(),
         "week2_lock_sha256": lock["lock_sha256"],
         "week2_verification_sha256": suite["verification_sha256"] if proof is not None else None,

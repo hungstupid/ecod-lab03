@@ -1,3 +1,4 @@
+import builtins
 import copy
 import json
 from pathlib import Path
@@ -11,15 +12,28 @@ import numpy as np
 
 from ecod_lab.data.benchmark import load_entry
 from ecod_lab.data.datasets import (
-    AI4I_FEATURES, Dataset, SOURCES, download_dataset, read_ai4i_csv, sha256_file,
+    AI4I_FEATURES, Dataset, SOURCES, download_dataset, load_dataset, read_ai4i_csv, sha256_file,
 )
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
 from ecod_lab.data.splits import load_split, make_splits, save_splits, validate_split, split_content_sha256
-from experiments.reproduce_table4 import git_state
+from ecod_lab.evaluation.artifacts import git_state
 from experiments.run_validation import code_provenance, run_one, validate_config, validate_scores
 
 
 class DataPreparationTests(unittest.TestCase):
+    def test_main6_reader_validates_arrays_before_deriving_feature_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            path = raw / "breastw.npz"
+            for X, y, error in (([1, 2, 3, 4], [0, 1, 0, 1], "feature matrix"),
+                                ([[1j], [2], [3], [4]], [0, 1, 0, 1], "complex"),
+                                ([[1], [2], [3], [4]], [[0, 1], [0, 1]], "binary label")):
+                np.savez(path, X=X, y=y)
+                spec = {"filename": path.name, "sha256": sha256_file(path), "shape": (4, 1), "anomalies": 2}
+                with (patch.dict(SOURCES, {"breastw": spec}), self.subTest(error=error),
+                      self.assertRaisesRegex(ValueError, error)):
+                    load_dataset("breastw", raw)
+
     def test_ai4i_uses_only_five_operating_features_and_separate_target(self):
         header = ["UDI", "Product ID", "Type", *AI4I_FEATURES,
                   "Machine failure", "TWF", "HDF", "PWF", "OSF", "RNF"]
@@ -264,13 +278,32 @@ class RunnerContractTests(unittest.TestCase):
     def test_hbos_logs_numpy_after_real_optional_dependency_fallback(self):
         model_config = {"name": "hbos", "factory": "ecod_lab.models.baselines:HBOSBaseline",
                         "parameters": {"use_pyod": True}, "score_direction": "higher"}
-        with tempfile.TemporaryDirectory() as tmp, patch.dict(
-                "sys.modules", {"pyod": None, "pyod.models.hbos": None}):
+        original_import = builtins.__import__
+
+        def without_pyod(name, *args, **kwargs):
+            if name == "pyod.models.hbos":
+                raise ModuleNotFoundError("No module named 'pyod'", name="pyod")
+            return original_import(name, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmp, patch("builtins.__import__", side_effect=without_pyod):
             record = run_one(model_config, np.array([[0], [1], [2], [3]]), np.array([[1], [99]]),
                              np.array([0, 1]), np.array([4, 5]), 0, Path(tmp) / "run", {}, None)
             self.assertEqual(record["status"], "scores_only")
             self.assertIs(record["requested_parameters"]["use_pyod"], True)
             self.assertEqual(record["model_backend"], "numpy")
+
+    def test_incomplete_pyod_install_does_not_silently_use_numpy(self):
+        from ecod_lab.models.baselines import HBOSBaseline
+
+        original_import = builtins.__import__
+
+        def broken_pyod(name, *args, **kwargs):
+            if name == "pyod.models.hbos":
+                raise ModuleNotFoundError("No module named 'numba'", name="numba")
+            return original_import(name, *args, **kwargs)
+
+        with (patch("builtins.__import__", side_effect=broken_pyod), self.assertRaisesRegex(ModuleNotFoundError, "numba")):
+            HBOSBaseline().fit([[0], [1]])
 
     def test_missing_metric_dependency_keeps_real_scores_without_claiming_complete(self):
         with tempfile.TemporaryDirectory() as tmp:

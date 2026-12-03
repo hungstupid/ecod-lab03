@@ -43,6 +43,19 @@ def git_state(root):
     return state
 
 
+def source_identifier(code):
+    commit = code.get("git_commit")
+    if commit:
+        return commit + ("+dirty" if code.get("worktree_dirty") else "")
+    hashes = code.get("source_sha256")
+    if not isinstance(hashes, dict) or not hashes or any(
+            not isinstance(path, str) or not isinstance(digest, str)
+            or re.fullmatch("[0-9a-f]{64}", digest) is None for path, digest in hashes.items()
+    ):
+        raise ValueError("Archived runs must record a source fingerprint.")
+    return "sha256:" + hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
+
+
 def validate_metadata(meta):
     if meta.get("schema_version") != 1:
         raise ValueError("Expected schema_version=1.")
@@ -80,7 +93,7 @@ def load_run(path):
     meta = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(meta.get("model"), dict):
         from .hung_artifacts import load_hung_run
-        run = load_hung_run(path, meta, file_sha256)
+        run = load_hung_run(path, meta, file_sha256, source_identifier)
         if run is not None:
             validate_metadata(run["meta"])
         return run

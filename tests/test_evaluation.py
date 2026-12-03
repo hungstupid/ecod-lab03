@@ -48,6 +48,12 @@ class RankingMetricsTest(unittest.TestCase):
             with self.subTest(labels=labels, scores=scores), self.assertRaises(ValueError):
                 ranking_metrics(labels, scores)
 
+    def test_complex_inputs_cannot_be_coerced_into_scores_or_labels(self):
+        with self.assertRaisesRegex(ValueError, "real"):
+            ranking_metrics([0, 1], np.array([0, 2 + 1j]))
+        with self.assertRaisesRegex(ValueError, "binary|both 0"):
+            ranking_metrics(np.array([0, 1], dtype=complex), [0.1, 0.2])
+
 
 class ArtifactReportingTest(unittest.TestCase):
     def setUp(self):
@@ -168,6 +174,18 @@ class ArtifactReportingTest(unittest.TestCase):
         with path.with_name("validation_scores.npz").open("ab") as stream:
             stream.write(b"tampered")
         with self.assertRaisesRegex(ValueError, "checksum"):
+            load_runs(self.root / "hung")
+
+    def test_native_reader_uses_source_fingerprint_instead_of_missing_commit(self):
+        path = self.write_hung()
+        record = json.loads(path.read_text(encoding="utf-8"))
+        code = {"git_commit": None, "source_sha256": {"src/model.py": "a" * 64}}
+        record["code"] = code
+        path.write_text(json.dumps(record), encoding="utf-8")
+        self.assertRegex(load_runs(self.root / "hung")[0]["meta"]["source_commit"], r"^sha256:[0-9a-f]{64}$")
+        code["source_sha256"]["src/model.py"] = "false hash"
+        path.write_text(json.dumps(record), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "source fingerprint"):
             load_runs(self.root / "hung")
 
     def test_unavailable_native_run_is_reported(self):

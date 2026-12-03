@@ -8,18 +8,19 @@ Không phải tái hiện y hệt paper: xem bảng khác biệt trong docs.
 """
 import argparse
 import csv
-import importlib
 import json
-import platform
+import sys
 import time
-from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import numpy as np
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
 
-from ecod_lab.evaluation.artifacts import git_state
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from experiments.run_validation import code_provenance, environment, load_callable, validate_scores
 
 # Phần dữ liệu ngoài test cố định = 80% số dòng (test 20%, seed 2026 theo protocol nhóm).
 POOL_FRACTION = 0.8
@@ -56,11 +57,6 @@ CSV_FIELDS = ["dataset", "trial", "model", "status", "roc_auc", "fit_seconds",
               "effective_parameters", "error"]
 
 
-def load_callable(spec):
-    module_name, attribute = spec.split(":", 1)
-    return getattr(importlib.import_module(module_name), attribute)
-
-
 def split_trial(y_pool, trial, train_fraction):
     """Chia phân tầng trong pool; seed = số thứ tự lần chạy."""
     return train_test_split(np.arange(len(y_pool)), train_size=train_fraction,
@@ -91,11 +87,11 @@ def run_dataset(name, X, y, pool, models, trials, train_fraction,
                 start = time.perf_counter()
                 model.fit(X_train.copy())  # không có nhãn, không có dòng đánh giá
                 record["fit_seconds"] = time.perf_counter() - start
+                if cfg["name"] == "hbos" and model.backend_ != "pyod":
+                    raise ValueError("The Table IV HBOS run requires the PyOD backend.")
                 start = time.perf_counter()
-                scores = np.asarray(model.decision_function(X_eval.copy()), dtype=np.float64)
+                scores = validate_scores(model.decision_function(X_eval.copy()), len(eval_idx))
                 record["score_seconds"] = time.perf_counter() - start
-                if scores.shape != (len(eval_idx),) or not np.isfinite(scores).all():
-                    raise ValueError("decision_function phải trả một điểm hữu hạn cho mỗi dòng")
                 record["roc_auc"] = float(roc_auc_score(y_eval, scores))
                 record["backend"] = getattr(model, "backend_", "")
                 directory = Path(out_dir) / "scores" / name / f"trial_{trial}"
@@ -140,26 +136,25 @@ def comparison_markdown(summary, trials, train_fraction):
 
 
 def versions():
-    out = {"python": platform.python_version()}
-    for name in ("numpy", "scipy", "scikit-learn", "pyod"):
-        try:
-            out[name] = version(name)
-        except PackageNotFoundError:
-            out[name] = None
-    return out
+    actual = environment()
+    return {"python": actual["python"], **actual["packages"]}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--datasets", nargs="+", choices=DATASETS, default=DATASETS)
-    parser.add_argument("--models", nargs="+", help="Tập con tên mô hình trong MODELS")
+    parser.add_argument("--models", nargs="+", choices=[model["name"] for model in MODELS])
     parser.add_argument("--trials", type=int, default=10)
     parser.add_argument("--train-fraction", type=float, default=0.6)
     parser.add_argument("--preprocess", choices=["repo", "none"], default="repo",
                         help="repo = bộ tiền xử lý của nhóm (fit trên train); none = dữ liệu thô")
     parser.add_argument("--output", type=Path, required=True, help="Thư mục MỚI")
     args = parser.parse_args(argv)
+    if args.trials < 1 or not 0 < args.train_fraction < 1:
+        parser.error("Use at least one trial and a train fraction strictly between 0 and 1.")
+    if len(set(args.datasets)) != len(args.datasets):
+        parser.error("Each dataset can be selected once.")
 
     from ecod_lab.data.datasets import load_dataset
     from ecod_lab.data.preprocessing import make_preprocessor
@@ -191,11 +186,11 @@ def main(argv=None):
     summary = summarise(records)
     (args.output / "comparison.md").write_text(
         comparison_markdown(summary, args.trials, args.train_fraction), encoding="utf-8")
-    root = Path(__file__).resolve().parents[1]
     (args.output / "run.json").write_text(json.dumps({
         "protocol": "equivalent_to_paper_table4_pool_only", "test_scored": False,
         "args": {k: str(v) for k, v in vars(args).items()}, "pool_sizes": pools,
-        "models": models, "environment": versions(), "code": git_state(root)}, indent=2) + "\n",
+        "models": models, "environment": versions(),
+        "code": code_provenance("experiments/reproduce_table4.py")}, indent=2) + "\n",
         encoding="utf-8")
     errors = [r for r in records if r["status"] != "ok"]
     print(json.dumps({"output": str(args.output), "runs": len(records), "errors": len(errors),

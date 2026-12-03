@@ -4,7 +4,8 @@ from unittest.mock import patch
 import numpy as np
 
 from experiments.issue20_benchmark import (
-    PCA_MODEL, PCA_REVISION, configuration, factory_pins, validate_components, validate_raw,
+    PCA_MODEL, PCA_REVISION, PCA_SHA256, configuration, factory_pins, pca_input_status,
+    validate_components, validate_raw,
 )
 from experiments.issue20_handoff import compare_scores
 
@@ -32,10 +33,15 @@ class Issue20ArtifactTests(unittest.TestCase):
 
     def test_restored_factory_rejects_mismatched_source_hash(self):
         cfg = configuration("main6")
-        self.assertEqual(factory_pins(cfg)[PCA_MODEL]["git_revision"], PCA_REVISION)
-        with patch("experiments.issue20_benchmark.PCA_SHA256", "0" * 64):
+        with patch("experiments.issue20_benchmark.sha256_source_file", return_value=PCA_SHA256):
+            self.assertEqual(factory_pins(cfg, frozen=True)[PCA_MODEL]["git_revision"], PCA_REVISION)
+        with patch("experiments.issue20_benchmark.sha256_source_file", return_value="0" * 64):
             with self.assertRaisesRegex(ValueError, "Checkout PCA differs"):
-                factory_pins(cfg)
+                factory_pins(cfg, frozen=True)
+            pin = factory_pins(cfg)[PCA_MODEL]
+            self.assertIsNone(pin["git_revision"])
+            self.assertEqual(pin["sha256"], "0" * 64)
+            self.assertEqual(pca_input_status(pin), "current-pca-checkout")
 
     def test_revision_comparison_counts_rank_and_tie_changes(self):
         same = {

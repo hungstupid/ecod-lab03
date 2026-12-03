@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import inspect
 import json
 from hashlib import sha256
 from pathlib import Path
@@ -13,17 +14,41 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 
 from ecod_lab.data.benchmark import array_hash
-from ecod_lab.data.datasets import sha256_file, sha256_source_file
+from ecod_lab.data.datasets import sha256_file, validate_arrays
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
 from ecod_lab.evaluation.metrics import ranking_metrics
 from ecod_lab.models import ECODBackground, ECODBackgroundPCA, ECODPaper
-from experiments.run_validation import environment
+from experiments.run_validation import code_provenance, environment, write_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "experiments/week4-pca-plan.json"
 PLAN_SHA256 = "27bdc2097ef12a46f2f628a7425f1737ce90bf5e653e2670241e7947e6a657f9"
 METHODS = ("paper", "background", "pca", "pca_only")
+SOURCE_CALLABLES = (ECODPaper, ECODBackground, ECODBackgroundPCA, make_preprocessor, ranking_metrics)
+
+
+def load_plan():
+    text = PLAN.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    if sha256(text).hexdigest() != PLAN_SHA256:
+        raise ValueError("Week 4 plan differs from its frozen contents")
+    return json.loads(text)
+
+
+def frozen_sources(plan, lock):
+    paths = ("src/ecod_lab/models/ecod_paper.py", "src/ecod_lab/models/ecod_background.py",
+             "src/ecod_lab/data/preprocessing.py", "src/ecod_lab/evaluation/metrics.py")
+    pins = {path: lock["code_hashes"][path] for path in paths}
+    pins["src/ecod_lab/models/ecod_background_pca.py"] = plan["models"]["candidate"]["source_sha256"]
+    return pins
+
+
+def verify_source_location():
+    for callable_ in SOURCE_CALLABLES:
+        module = callable_.__module__
+        path = ROOT / "src" / Path(*module.split(".")).with_suffix(".py")
+        if Path(inspect.getfile(callable_)).resolve() != path:
+            raise ValueError(f"Week 4 imported source is outside this checkout: {module}")
 
 
 def load_split(entry, partition, data_dir, download):
@@ -47,13 +72,12 @@ def load_split(entry, partition, data_dir, download):
         X, y = table[:, :-1], table[:, -1]
     else:
         with np.load(path, allow_pickle=False) as dataset:
-            X, y = dataset["X"], dataset["y"].reshape(-1)
+            X, y = dataset["X"], dataset["y"]
+    X, y = validate_arrays(X, y, entry["id"])
     if (list(X.shape) != entry["shape"] or not np.isfinite(X).all()
-            or np.any(np.ptp(X, axis=0) == 0) or y.shape != (len(X),)
-            or not np.isin(y, (0, 1)).all() or y.sum() != entry["positives"]
+            or np.any(X.min(axis=0) == X.max(axis=0)) or y.sum() != entry["positives"]
             or len(np.unique(X, axis=0)) != len(X)):
         raise ValueError(f"{entry['id']}: invalid snapshot contents")
-    y = y.astype(np.int64)
     rows = np.arange(len(y), dtype=np.int64)
     train, evaluation = train_test_split(
         rows, test_size=partition["evaluation_fraction"],
@@ -103,34 +127,38 @@ def evaluate(X, train, evaluation, plan):
     return scores, state
 
 
-def run(data_dir, output, download):
-    if sha256_source_file(PLAN) != PLAN_SHA256:
-        raise ValueError("Week 4 plan differs from its frozen contents")
-    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+def confirmation(gains, minimum):
+    mean_gain = float(np.mean(list(gains.values())))
+    return {"delta_ap": gains, "mean_delta_ap": mean_gain, "min_mean_delta_ap": minimum,
+            "passes": all(gain > 0 for gain in gains.values()) and mean_gain >= minimum}
+
+
+def run(data_dir, output, download, *, current_source=False):
+    if output.exists():
+        raise FileExistsError(output)
+    plan = load_plan()
     lock = json.loads((ROOT / "experiments/week2-lock.json").read_text(encoding="utf-8"))
     actual = environment()
     if actual["packages"] != lock["environment"]["packages"]:
         raise ValueError("Use the dependencies in requirements-week2.lock without optional PyOD")
-    paths = [Path(__file__).relative_to(ROOT), Path("experiments/run_validation.py"),
-             Path("src/ecod_lab/data/benchmark.py")]
-    models = Path("src/ecod_lab/models")
-    pins = {path.as_posix(): lock["code_hashes"][path.as_posix()] for path in (
-        models / "ecod_paper.py", models / "ecod_background.py",
-        Path("src/ecod_lab/data/preprocessing.py"), Path("src/ecod_lab/evaluation/metrics.py"),
-    )}
-    pins[(models / "ecod_background_pca.py").as_posix()] = plan["models"]["candidate"]["source_sha256"]
-    for path, digest in pins.items():
-        if sha256_source_file(ROOT / path) != digest:
-            raise ValueError(f"Frozen Week 4 source differs: {path}")
+    verify_source_location()
+    code = code_provenance("experiments/week4_pca.py")
+    hashes = code["source_sha256"]
+    mismatches = [path for path, digest in frozen_sources(plan, lock).items() if hashes[path] != digest]
+    if mismatches and not current_source:
+        raise ValueError("Frozen Week 4 source differs; use revision 511733d or --current-source for a replay: "
+                         + ", ".join(mismatches))
     provenance = {
         "plan_sha256_lf": PLAN_SHA256, "environment": actual,
-        "source_hashes_lf": {**pins, **{path.as_posix(): sha256_source_file(ROOT / path) for path in paths}},
-        "datasets": {}, "confirmation": {},
+        "source_hashes_lf": hashes,
+        "git_commit": code["git_commit"], "worktree_dirty": code["worktree_dirty"],
+        "current_source_replay": current_source, "changed_frozen_sources": mismatches,
+        "datasets": {},
     }
     datasets = [(entry, load_split(entry, plan["partition"], data_dir, download))
                 for entry in plan["datasets"]]
     output.mkdir(parents=True, exist_ok=False)
-    rows, gains, score_paths = [], [], []
+    rows, gains, score_paths = [], {}, []
     for entry, (X, y, train, evaluation) in datasets:
         name = entry["id"]
         labels = y[evaluation]
@@ -143,27 +171,21 @@ def run(data_dir, output, download):
             writer.writerows(zip(evaluation, labels, *(scores[key] for key in METHODS)))
         metrics = {key: ranking_metrics(labels, values) for key, values in scores.items()}
         rows.extend({"dataset": name, "method": key, **metrics[key]} for key in METHODS)
-        gains.append(metrics["pca"][plan["primary_metric"]] - metrics["background"][plan["primary_metric"]])
+        gains[name] = metrics["pca"][plan["primary_metric"]] - metrics["background"][plan["primary_metric"]]
         provenance["datasets"][name] = {
             "snapshot": entry, "n_train": len(train), "n_eval": len(evaluation),
             "train_positives": int(y[train].sum()), "eval_positives": int(labels.sum()),
             "train_ids": "Complement of row_id in the score file, in increasing source order",
             **state,
         }
-    mean_gain = float(np.mean(gains))
-    minimum = plan["min_mean_ap_gain"]
-    provenance["confirmation"] = {
-        "delta_ap": dict(zip(provenance["datasets"], gains)),
-        "mean_delta_ap": mean_gain, "min_mean_delta_ap": minimum,
-        "passes": all(gain > 0 for gain in gains) and mean_gain >= minimum,
-    }
+    provenance["confirmation"] = confirmation(gains, plan["min_mean_ap_gain"])
     summary = output / "summary.csv"
     with summary.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     metadata = output / "provenance.json"
-    metadata.write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+    write_json(metadata, provenance)
     (output / "SHA256SUMS").write_text(
         "".join(f"{sha256_file(path)}  {path.name}\n" for path in (*score_paths, summary, metadata)),
         encoding="utf-8",
@@ -176,5 +198,6 @@ if __name__ == "__main__":
     parser.add_argument("--data-dir", type=Path, default=Path("data/week4"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--download", action="store_true")
+    parser.add_argument("--current-source", action="store_true", help="Replay the plan with current code in a new output")
     args = parser.parse_args()
-    run(args.data_dir, args.output, args.download)
+    run(args.data_dir, args.output, args.download, current_source=args.current_source)

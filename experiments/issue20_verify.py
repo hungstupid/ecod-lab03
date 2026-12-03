@@ -10,13 +10,13 @@ from ecod_lab.data.benchmark import load_entry
 from ecod_lab.data.datasets import sha256_file
 from experiments.issue20_benchmark import (
     BACKGROUND,
-    PCA_INPUT_STATUS,
     PCA_MODEL,
     benchmark_sources,
     dump,
     configuration,
     factory_pins,
     locked_suite,
+    pca_input_status,
     read_json,
     requested_parameters,
     require,
@@ -139,12 +139,12 @@ def verify(suite_name, data_dir, output):
     manifest_path = output / "run_manifest.json"
     manifest = read_json(manifest_path)
     matrix = selected_matrix(cfg, **manifest["selection"])
-    pins = factory_pins(cfg)
+    pins = factory_pins(cfg, frozen=manifest["week2_verification_sha256"] is not None)
     require(manifest["suite"] == cfg["suite"] and manifest["protocol"] == cfg["protocol"] and
             manifest["week2_config_sha256"] == cfg["config_sha256"] and
             manifest["extended_manifest_sha256"] == cfg.get("data_manifest_sha256") and
             manifest["score_batch"] == "one-full-validation-fold" and
-            manifest["pca_input_status"] == PCA_INPUT_STATUS and
+            manifest["pca_input_status"] == pca_input_status(pins[PCA_MODEL]) and
             manifest["week2_lock_sha256"] == lock["lock_sha256"] and
             manifest["model_sources"] == pins and manifest["test_scored"] is False and
             manifest["code_hashes"] == benchmark_sources(),

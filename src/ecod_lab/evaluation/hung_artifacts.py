@@ -7,7 +7,7 @@ import numpy as np
 from .metrics import ranking_metrics
 
 
-def load_hung_run(path, original, sha256):
+def load_hung_run(path, original, sha256, identify_source):
     if (original.get("schema_version") != 1 or original.get("protocol") != "fixed_train_validation_only"
             or original.get("test_scored") is not False):
         raise ValueError(f"{path}: expected fixed train / validation-only artifact.")
@@ -56,7 +56,7 @@ def load_hung_run(path, original, sha256):
         "schema_version": 1, "dataset": original["dataset"], "model": names.get(model, model),
         "seed": original["seed"], "split": "validation", "protocol": "fixed_train", "is_demo": False,
         "split_id": original["split_sha256"], "dataset_source": original["source_sha256"],
-        "source_commit": code["git_commit"] + ("+dirty" if code.get("worktree_dirty") else ""),
+        "source_commit": identify_source(code),
         "backend": original.get("model_backend", "unrecorded"),
         "params": original["effective_parameters"], "versions": env,
         "requested_params": original.get("requested_parameters", original["model"].get("parameters", {})),

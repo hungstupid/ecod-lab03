@@ -9,7 +9,7 @@ import urllib.request
 import numpy as np
 from scipy.io import arff, loadmat
 
-from .datasets import Dataset, load_dataset, sha256_file
+from .datasets import Dataset, load_dataset, sha256_file, validate_arrays
 
 
 def array_hash(*arrays):
@@ -75,17 +75,7 @@ def load_entry(entry, root, download=False):
             else:
                 with np.load(path, allow_pickle=False) as arrays:
                     X, y = arrays["X"], arrays["y"]
-    y = np.asarray(y)
-    if y.ndim == 2 and 1 in y.shape:
-        y = y.reshape(-1)
-    if np.iscomplexobj(X):
-        raise ValueError(f"{entry['id']}: complex features are unsupported")
-    X = np.asarray(X, dtype=float)
-    if X.ndim != 2 or not X.size or np.isinf(X).any():
-        raise ValueError(f"{entry['id']}: expected a nonempty feature matrix without infinity")
-    if y.shape != (len(X),) or y.dtype.kind not in "biuf" or not np.isin(y, [0, 1]).all():
-        raise ValueError(f"{entry['id']}: expected exactly one binary label per row")
-    y = y.astype(np.int64)
+        X, y = validate_arrays(X, y, entry["id"])
     if file_format in {"mat", "npz"}:
         features = tuple(f"feature_{j}" for j in range(X.shape[1]))
     ids = np.arange(len(y), dtype=np.int64)

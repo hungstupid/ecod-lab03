@@ -30,27 +30,50 @@ class ECODBackgroundPCA:
             raise ValueError("At least 2 training samples are required.")
         if np.all(X == X[0]):
             raise ValueError("PCA numerical rank is 0; train has no varying axis.")
-        self.n_samples_, self.n_features_in_ = X.shape
-        self.pca_ = PCA(svd_solver="full").fit(X)
-        singular = self.pca_.singular_values_
-        self.rank_threshold_ = float(singular[0] * max(X.shape) * np.finfo(X.dtype).eps)
-        self.n_components_ = int(np.count_nonzero(singular > self.rank_threshold_))
-        if self.n_components_ == 0:
+        n_samples, n_features = X.shape
+        try:
+            with np.errstate(over="raise", invalid="raise", divide="raise"):
+                pca = PCA(svd_solver="full").fit(X)
+        except FloatingPointError as exc:
+            raise ValueError("PCA fit exceeds float64 range; scale training features.") from exc
+        singular = pca.singular_values_
+        threshold = float(singular[0] * max(X.shape) * np.finfo(X.dtype).eps)
+        rank = int(np.count_nonzero(singular > threshold))
+        if rank == 0:
             raise ValueError("PCA numerical rank is 0; train has no varying axis.")
-        self.pca_scales_ = singular[:self.n_components_] / np.sqrt(X.shape[0] - 1)
-        self.components_ = self.pca_.components_[:self.n_components_].copy()
-        self.original_model_ = ECODBackground(reference_mode="train").fit(X)
-        self.pca_model_ = ECODBackground(reference_mode="train").fit(self._project(X))
+        scales = singular[:rank] / np.sqrt(n_samples - 1)
+        components = pca.components_[:rank].copy()
+        projected = self._project(X, pca.mean_, components, scales)
+        original_model = ECODBackground(reference_mode="train").fit(X)
+        pca_model = ECODBackground(reference_mode="train").fit(projected)
+        self.n_samples_, self.n_features_in_ = n_samples, n_features
+        self.pca_, self.rank_threshold_, self.n_components_ = pca, threshold, rank
+        self.pca_scales_, self.components_ = scales, components
+        self.original_model_, self.pca_model_ = original_model, pca_model
         self.backend_ = "numpy+sklearn"
-        self.decision_scores_ = self.decision_function(X)
+        self.decision_scores_ = (
+            0.5 * (original_model.decision_scores_ / n_features)
+            + 0.5 * (pca_model.decision_scores_ / rank)
+        )
         return self
 
-    def _project(self, X):
+    @staticmethod
+    def _project(X, mean, components, scales):
         # Keep the per-row summation order independent of batch size and layout.
         # Dividing by a small valid scale can amplify BLAS rounding enough to undo ties.
-        centered = np.subtract(X, self.pca_.mean_, order="C")
-        coordinates = np.einsum("ij,kj->ik", centered, self.components_, optimize=False)
-        return np.round(coordinates / self.pca_scales_, decimals=12)
+        try:
+            with np.errstate(over="raise", invalid="raise", divide="raise"):
+                centered = np.subtract(X, mean, order="C")
+                coordinates = np.einsum("ij,kj->ik", centered, components, optimize=False) / scales
+        except FloatingPointError as exc:
+            raise ValueError("PCA projection exceeds float64 range.") from exc
+        if not np.isfinite(coordinates).all():
+            raise ValueError("PCA projection exceeds float64 range.")
+        # At this magnitude 12 decimals have no effect, but np.round scales
+        # by 1e12 internally and could overflow an otherwise finite coordinate.
+        safe_to_round = np.abs(coordinates) < np.finfo(coordinates.dtype).max / 2e12
+        coordinates[safe_to_round] = np.round(coordinates[safe_to_round], decimals=12)
+        return coordinates
 
     def explain(self, X):
         """Return branch scores, standardized PCA coordinates and contributions."""
@@ -59,7 +82,7 @@ class ECODBackgroundPCA:
         X = ECODPaper._as_2d_finite_array(X, "X_query")
         if X.shape[1] != self.n_features_in_:
             raise ValueError("X_query must have the same number of features as train.")
-        coordinates = self._project(X)
+        coordinates = self._project(X, self.pca_.mean_, self.components_, self.pca_scales_)
         original = self.original_model_.explain(X)
         pca = self.pca_model_.explain(coordinates)
         original_normalized = original["scores"] / self.n_features_in_

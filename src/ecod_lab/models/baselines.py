@@ -22,6 +22,12 @@ def _as_2d(X):
     return check_array(X, dtype=float)
 
 
+def _sklearn_anomaly_scores(model, X):
+    if model is None:
+        raise RuntimeError("Call fit before decision_function.")
+    return -model.score_samples(_as_2d(X))
+
+
 class IForestBaseline:
     """sklearn.IsolationForest. score_samples nhỏ = bất thường -> đảo dấu."""
 
@@ -34,7 +40,7 @@ class IForestBaseline:
         return self
 
     def decision_function(self, X):
-        return -self.model_.score_samples(_as_2d(X))
+        return _sklearn_anomaly_scores(getattr(self, "model_", None), X)
 
 
 class LOFBaseline:
@@ -48,7 +54,7 @@ class LOFBaseline:
         if len(X) < 2:
             raise ValueError("LOF requires at least 2 training samples.")
         n_neighbors = self.params["n_neighbors"]
-        if not isinstance(n_neighbors, Integral) or n_neighbors < 1:
+        if not isinstance(n_neighbors, Integral) or isinstance(n_neighbors, bool) or n_neighbors < 1:
             raise ValueError("n_neighbors must be a positive integer.")
         # n_neighbors có thể bị cắt nếu tập train nhỏ hơn tham số yêu cầu;
         # lưu giá trị THỰC TẾ đã dùng để ghi đúng vào báo cáo/cấu hình.
@@ -58,7 +64,7 @@ class LOFBaseline:
         return self
 
     def decision_function(self, X):
-        return -self.model_.score_samples(_as_2d(X))
+        return _sklearn_anomaly_scores(getattr(self, "model_", None), X)
 
 
 class HBOSBaseline:
@@ -80,11 +86,11 @@ class HBOSBaseline:
         if self.use_pyod:
             try:
                 from pyod.models.hbos import HBOS
-                model = HBOS(n_bins=self.n_bins, alpha=self.alpha, tol=self.tol).fit(X)
-            except ImportError:
-                pass
+            except ModuleNotFoundError as exc:
+                if exc.name != "pyod":
+                    raise
             else:
-                self.model_ = model
+                self.model_ = HBOS(n_bins=self.n_bins, alpha=self.alpha, tol=self.tol).fit(X)
                 self.backend_ = "pyod"
                 self.n_features_in_ = X.shape[1]
                 return self
@@ -94,7 +100,11 @@ class HBOSBaseline:
             raise ValueError("tol must be finite and nonnegative.")
         histograms, edges = [], []
         for j in range(X.shape[1]):
-            h, e = np.histogram(X[:, j], bins=self.n_bins, density=True)
+            with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+                h, e = np.histogram(X[:, j], bins=self.n_bins, density=True)
+                widths = np.diff(e)
+            if not h.size or not np.isfinite(h).all() or not np.isfinite(widths).all() or np.any(widths <= 0):
+                raise ValueError("HBOS requires finite histogram densities and positive bin widths.")
             histograms.append(h / h.max() if h.max() > 0 else h)
             edges.append(e)
         self.hist_, self.edges_ = histograms, edges
@@ -113,13 +123,19 @@ class HBOSBaseline:
             # KHÔNG đảo dấu ở đây (khác với IForest/LOF phía trên).
             return np.asarray(self.model_.decision_function(X))
         score = np.zeros(len(X))
+        subnormal_alpha = self.alpha < np.finfo(float).tiny
         for j, (h, e) in enumerate(zip(self.hist_, self.edges_)):
             idx = np.clip(np.searchsorted(e, X[:, j], side="right") - 1, 0, len(h) - 1)
             dens = h[idx].copy()
-            width = e[1] - e[0]
-            outside = (X[:, j] < e[0] - self.tol * width) | (X[:, j] > e[-1] + self.tol * width)
+            with np.errstate(over="ignore"):
+                lower = e[0] - self.tol * (e[1] - e[0])
+                upper = e[-1] + self.tol * (e[-1] - e[-2])
+            outside = (X[:, j] < lower) | (X[:, j] > upper)
             dens[outside] = 0.0
-            score += np.log(1.0 / (dens + self.alpha))
+            if subnormal_alpha:
+                score -= np.log(dens + self.alpha)
+            else:
+                score += np.log(1.0 / (dens + self.alpha))
         return score
 
 

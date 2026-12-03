@@ -49,7 +49,7 @@ class BaselineDirectionTest(unittest.TestCase):
         self.assertEqual(model.n_neighbors_used_, 4)  # min(20, 5-1)
 
     def test_lof_rejects_invalid_neighbors_even_when_train_is_smaller(self):
-        for n_neighbors in (100.5, 0, -1, "20"):
+        for n_neighbors in (100.5, 0, -1, "20", True):
             with self.subTest(n_neighbors=n_neighbors), self.assertRaisesRegex(ValueError, "positive integer"):
                 make_model("lof", n_neighbors=n_neighbors).fit(self.train[:5])
         with self.assertRaisesRegex(ValueError, "at least 2 training samples"):
@@ -87,6 +87,31 @@ class BaselineDirectionTest(unittest.TestCase):
         a = make_model("iforest", random_state=1).fit(self.train).decision_function(self.outlier)
         b = make_model("iforest", random_state=1).fit(self.train).decision_function(self.outlier)
         np.testing.assert_array_equal(a, b)
+
+    def test_baselines_reject_unfitted_and_handle_refit(self):
+        for name in BASELINES:
+            with self.subTest(name=name):
+                model = make_model(name)
+                with self.assertRaisesRegex(RuntimeError, "Call fit"):
+                    model.decision_function(self.inlier)
+                model.fit(self.train).fit(self.train[:, :2])
+                with self.assertRaises(ValueError):
+                    model.decision_function(self.inlier)
+                with self.assertRaises(ValueError):
+                    model.decision_function(np.array([[0 + 1j, 0]]))
+                fresh = make_model(name).fit(self.train[:, :2])
+                np.testing.assert_array_equal(model.decision_function(self.outlier[:, :2]),
+                                              fresh.decision_function(self.outlier[:, :2]))
+
+    def test_numpy_hbos_edge_tolerance_and_subnormal_alpha(self):
+        model = HBOSBaseline(use_pyod=False, n_bins=[0, 1, 10]).fit([[0.2], [0.4], [5.0]])
+        within, outside = model.decision_function([[12], [15]])
+        self.assertLess(within, outside)
+        smallest = np.nextafter(0.0, 1.0)
+        model = HBOSBaseline(use_pyod=False, alpha=smallest).fit([[1], [2]])
+        self.assertAlmostEqual(model.decision_function([[100]])[0], -np.log(smallest))
+        with self.assertRaisesRegex(ValueError, "positive bin widths"):
+            HBOSBaseline(use_pyod=False, n_bins=[0, 1, 1]).fit([[0.5], [1]])
 
 
 if __name__ == "__main__":

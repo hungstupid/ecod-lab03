@@ -40,7 +40,7 @@ def validate_split(split, n_rows):
 
 def make_splits(y):
     y = np.asarray(y)
-    if y.ndim != 1 or not np.array_equal(np.unique(y), [0, 1]):
+    if y.ndim != 1 or y.dtype.kind not in "biuf" or not np.array_equal(np.unique(y), [0, 1]):
         raise ValueError("Stratification requires a one-dimensional binary label vector")
     remaining, test = train_test_split(
         np.arange(len(y)), test_size=0.2, random_state=TEST_SEED, stratify=y,

@@ -9,6 +9,12 @@ protocol, fit only on training data and keep that fitted object unchanged.
 import numpy as np
 
 
+def _skewness_moments(centered):
+    third_moment = np.mean(centered ** 3, axis=0)
+    sample_variance = np.sum(centered ** 2, axis=0) / (len(centered) - 1)
+    return third_moment, sample_variance ** 1.5
+
+
 class ECODPaper:
     """Paper-formula ECOD with an explicit empirical reference dataset.
 
@@ -34,18 +40,22 @@ class ECODPaper:
         if X_ref.shape[0] < 2:
             raise ValueError("At least 2 reference samples are required.")
 
-        self.X_ref_ = X_ref.copy()
-        self.n_samples_, self.n_features_in_ = self.X_ref_.shape
-        self.sorted_X_ref_ = np.sort(self.X_ref_, axis=0)
-        self.skewness_ = self._compute_skewness(self.X_ref_)
+        reference = X_ref.copy()
+        sorted_reference = np.sort(reference, axis=0)
+        skewness = self._compute_skewness(reference)
+        self.X_ref_, self.sorted_X_ref_, self.skewness_ = reference, sorted_reference, skewness
+        self.n_samples_, self.n_features_in_ = reference.shape
         return self
 
     @staticmethod
     def _as_2d_finite_array(X, name):
         try:
-            X = np.asarray(X, dtype=np.float64)
-        except (TypeError, ValueError) as exc:
-            raise ValueError(f"{name} must contain only numeric values.") from exc
+            X = np.asarray(X)
+            if np.iscomplexobj(X) or (X.dtype.kind == "O" and any(np.iscomplexobj(value) for value in X.flat)):
+                raise ValueError("Complex features are unsupported.")
+            X = X.astype(np.float64, copy=False)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError(f"{name} must contain only real numeric values.") from exc
         if X.ndim != 2:
             raise ValueError(f"{name} must be a two-dimensional array.")
         if X.shape[0] == 0 or X.shape[1] == 0:
@@ -57,15 +67,29 @@ class ECODPaper:
     @staticmethod
     def _compute_skewness(X_ref):
         """Compute the skewness coefficient defined in the paper, by column."""
-        centered = X_ref - np.mean(X_ref, axis=0)
-        third_moment = np.mean(centered ** 3, axis=0)
-        sample_variance = np.sum(centered ** 2, axis=0) / (X_ref.shape[0] - 1)
-        denominator = sample_variance ** 1.5
+        constant = X_ref.min(axis=0) == X_ref.max(axis=0)
+        with np.errstate(over="ignore", under="ignore", invalid="ignore"):
+            centered = X_ref - np.mean(X_ref, axis=0)
+            third_moment, denominator = _skewness_moments(centered)
+        unstable = ~constant & (
+            ~np.isfinite(third_moment) | ~np.isfinite(denominator)
+            | (denominator < np.finfo(denominator.dtype).tiny)
+        )
+        if unstable.any():
+            # Skewness is invariant to positive scaling. Rescale only columns
+            # whose raw moments overflow or underflow to preserve normal fits.
+            columns = X_ref[:, unstable]
+            exponents = np.frexp(np.abs(columns).max(axis=0))[1]
+            scaled = np.ldexp(columns, -exponents)
+            shifted = scaled - scaled[0]
+            third_moment[unstable], denominator[unstable] = _skewness_moments(
+                shifted - shifted.mean(axis=0)
+            )
         return np.divide(
             third_moment,
             denominator,
             out=np.zeros(X_ref.shape[1], dtype=np.float64),
-            where=denominator > 0,
+            where=~constant & (denominator > 0),
         )
 
     def _compute_tail_probabilities(self, X_query):
