@@ -11,6 +11,7 @@ import numpy as np
 from scipy.stats import rankdata
 
 from ecod_lab.data.datasets import load_dataset, sha256_file
+from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
 from ecod_lab.data.splits import load_split
 from ecod_lab.evaluation.reproduction_handoff import parse_reported_table, verify_trial_csv
 from experiments import week2
@@ -300,6 +301,48 @@ def verify_reproduction(path, data_dir):
                             for key, vals in diffs.items() if max(vals) > 1e-12}}
 
 
+def verify_week4_state(X_train, state, dataset):
+    preprocessor = make_preprocessor()
+    training = preprocessor.fit_transform(X_train)
+    expected_preprocessing = preprocessing_state(preprocessor)
+    preprocessing = state["preprocessing"]
+    require(preprocessing.keys() == expected_preprocessing.keys()
+            and preprocessing["order"] == expected_preprocessing["order"],
+            f"Wrong Week 4 preprocessing provenance: {dataset}")
+    for key in ("imputer_statistics", "kept_feature_indices", "scaler_mean", "scaler_scale"):
+        close(preprocessing[key], expected_preprocessing[key])
+
+    n_train, d = training.shape
+    center = training.mean(axis=0)
+    centered = training - center
+    singular = np.linalg.svd(centered, compute_uv=False)
+    threshold = singular[0] * max(training.shape) * np.finfo(training.dtype).eps
+    rank = int(np.count_nonzero(singular > threshold))
+    axes = np.asarray(state["pca_components"], dtype=float)
+    scales = np.asarray(state["pca_scales"], dtype=float)
+    require(type(state["n_features"]) is int and state["n_features"] == d
+            and type(state["pca_rank"]) is int and state["pca_rank"] == rank > 0
+            and axes.shape == (rank, d) and scales.shape == (rank,)
+            and np.isclose(state["pca_threshold"], threshold, rtol=1e-12, atol=0)
+            and np.isfinite(axes).all() and np.isfinite(scales).all() and (scales > 0).all(),
+            f"Wrong Week 4 PCA state: {dataset}")
+    close(state["pca_mean"], center)
+    close(axes @ axes.T, np.eye(rank))
+    close(scales, singular[:rank] / np.sqrt(n_train - 1))
+    projected = centered @ axes.T
+    close(projected.T @ projected / (n_train - 1), np.diag(scales ** 2))
+
+    for branch, width in (("original", d), ("pca", rank)):
+        weights = np.asarray(state[f"{branch}_weights_left"], dtype=float)
+        counts = state[f"{branch}_group_counts"]
+        require(weights.shape == (width,) and np.isfinite(weights).all()
+                and ((0 <= weights) & (weights <= 1)).all()
+                and counts.keys() == {"A", "N"}
+                and all(type(count) is int and count >= 0 for count in counts.values())
+                and sum(counts.values()) == n_train, f"Wrong Week 4 {branch} background state: {dataset}")
+    return d
+
+
 def verify_week4(path, sources, *, replay=False):
     plan = load_plan()
     metadata = read_json(path / "provenance.json")
@@ -342,12 +385,12 @@ def verify_week4(path, sources, *, replay=False):
         np.testing.assert_array_equal(values[:, 0], evaluation)
         np.testing.assert_array_equal(values[:, 1], y[evaluation])
         data_provenance = metadata["datasets"][name]
-        d = data_provenance["n_features"]
         require(data_provenance["snapshot"] == entry and data_provenance["n_train"] == len(train)
                 and data_provenance["n_eval"] == len(evaluation)
                 and data_provenance["train_positives"] == int(y[train].sum())
-                and data_provenance["eval_positives"] == int(y[evaluation].sum())
-                and type(d) is int and 0 < d <= X.shape[1], f"Wrong Week 4 dataset provenance: {name}")
+                and data_provenance["eval_positives"] == int(y[evaluation].sum()),
+                f"Wrong Week 4 dataset provenance: {name}")
+        d = verify_week4_state(X[train], data_provenance, name)
         close(values[:, 4], 0.5 * (values[:, 3] / d + values[:, 5]))
         metrics = {}
         for index, key in enumerate(METHODS, 2):

@@ -134,6 +134,24 @@ class WeekFourArtifactTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             self.verify()
 
+    def test_rehashed_week4_state_still_has_to_match_training_data(self):
+        self.generate()
+        path = self.output / "provenance.json"
+        for field, replacement, error in (
+            ("pca_rank", 1, ValueError),
+            ("pca_scales", [2.0, 2.0], AssertionError),
+            ("pca_components", [[1.0, 0.0], [0.0, 1.0]], AssertionError),
+            ("pca_group_counts", {"A": 1, "N": 1}, ValueError),
+        ):
+            with self.subTest(field=field):
+                original = audit_scores.read_json(path)
+                changed = {**original["datasets"]["sample"], field: replacement}
+                write_json(path, {**original, "datasets": {**original["datasets"], "sample": changed}})
+                self.refresh_manifest()
+                with self.assertRaises(error):
+                    self.verify()
+                write_json(path, original)
+
     def test_rehashed_metrics_and_false_confirmation_are_rejected(self):
         self.generate()
         meta_path, summary = self.output / "provenance.json", self.output / "summary.csv"
