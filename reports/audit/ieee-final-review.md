@@ -75,7 +75,7 @@ dòng. Trang là số thứ tự trong PDF.
   cuối sạch lỗi, tham chiếu thiếu, glyph thiếu và ô tràn.
   Build từ cây nguồn Git giải nén khớp PDF đã lưu từng byte.
   SHA-256 PDF là
-  `44c304e6b3b84763c1c213b4ab4842847626a1d517ee2d8d71ed10ffbf56afa0`.
+  `2deaa72ee60b108097c6b1af162bce7c85c879400c58745f1c7f166dc6a3fd74`.
   Kiểm
   `pdfinfo`, `pdffonts`, `pdftotext -enc UTF-8` (Xpdf 4.06)
   và render bằng PyMuPDF. 28 tài nguyên font đều nhúng và có
