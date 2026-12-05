@@ -2,6 +2,8 @@
 
 Đối chiếu với **Lab 03 – Machine Learning Research and Practical Application**, mục 3.1–3.4, mục 4 và thang điểm mục 5. Nhóm chọn Option 2 với ECODBackground và ECODBackgroundPCA. Lượt này bắt đầu từ `54b16a26005c075a0a0520a6d4872437dae93ec2` trên `audit/submission-readiness`. Mốc kỹ thuật sau sửa và trước cập nhật tài liệu là `1b81a4116c34e0d634b23440f7c5ba3ab047ab50`. Lấy revision của toàn bộ bản đang đọc bằng `git rev-parse HEAD`. [Kết quả hai cải tiến](experimental-analysis.md) · [Lệnh tái lập](../../docs/reproducibility.md).
 
+Kiểm lại nhánh tích hợp và bàn giao được ghi trong [nghiệm thu Issue #20](issue20-acceptance.md).
+
 ## Điểm ước tính trên 100
 
 | Hạng mục mục 5 | Tối đa | Ước tính | Căn cứ và giới hạn |

@@ -44,9 +44,10 @@ remote và PR #22/#23). Soát dữ liệu gốc của Main6/Extended30 không th
 vector HTRU2 trùng chính xác với hai entry cùng 8 cột (ODDS Pima, DAMI
 Pima). Các entry hiện có đều khác số chiều so với PageBlocks. Tài liệu
 nhóm ghi pilot trên Main6 validation với 5 seed. Hai bộ ngoài xuất hiện
-ở mục dự kiến tuần 4. Trong lượt audit, nhóm xác nhận chưa xem điểm hoặc chỉ
-số của Background hay PCA trên cả hai bộ trước lượt chấm này. Đối chiếu
-nguồn và vector vẫn có giới hạn khi các collection có thông tin xuất xứ thiếu.
+ở mục dự kiến tuần 4. Hồ sơ Git và PR đã rà ghi kế hoạch và chuẩn bị split.
+Lịch sử làm việc ngoài repository trước lượt chấm cần từng thành viên xác
+nhận. Đối chiếu nguồn và vector vẫn có giới hạn khi các collection có thông
+tin xuất xứ thiếu.
 [Main6](../experiments/week2-background-main6.json) ·
 [Extended30](../experiments/extended30-manifest.json) · [Pilot Main6](../reports/week3/README.md#pilot-tuần-3).
 
