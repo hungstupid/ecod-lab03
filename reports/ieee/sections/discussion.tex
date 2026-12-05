@@ -1,0 +1,114 @@
+\section{Thảo luận}
+\label{sec:discussion}
+\textit{Hiệu chỉnh nền.}
+Bằng chứng rõ nhất là mức tăng AP của Background so với Paper
+trong các so sánh ghép cặp và trên cả hai tập kiểm tra giữ
+riêng. Cùng lúc, Satimage-2 chiếm khoảng 67\% tổng phần tăng AP
+ở Main6 giữ riêng và hai nguồn ảnh vệ tinh có giao lớn về
+vector. Phép bỏ mục cho thấy mức tăng vẫn dương, với độ lớn
+nhỏ hơn. Chuỗi đối chứng định vị thay đổi lớn nhất ở phép
+gộp. So với lấy cực đại của ba tổng, gộp hai đuôi làm trơn
+lấy bằng chứng từ hai phía ở từng cột. Cách này có thể hợp
+với dữ liệu mà các mẫu hiếm nằm rải ở hai phía. Bảng ablation
+theo một thứ tự thay thế đã chọn, nên mức tăng của bước đó
+được hiểu trong chuỗi đã đo. Trọng số $A/N$ tăng AP trên Main6
+nhưng ROC-AUC macro giảm từ $0{,}89224$ với trọng số đều xuống
+$0{,}88045$. Việc cải thiện ưu tiên mẫu ở đầu danh sách có thể
+đi cùng giảm chất lượng sắp xếp trên toàn bộ cặp dương--âm.
+
+\textit{Hai không gian biểu diễn.}
+Mô phỏng bảo toàn phân phối biên trong nhóm đã hoán vị cho
+thấy trục hiệu có thể bổ sung tín hiệu mà từng cột bỏ sót.
+Phép ghép gán cùng hệ số $0{,}5$ cho hai điểm đã chuẩn hóa.
+Một mẫu dương xếp cao ở nhánh gốc có thể tụt hạng nếu nhánh
+chiếu xếp mẫu đó dưới các mẫu khác đủ xa để đảo thứ tự sau ghép.
+Các ca tụt hạng ở HTRU2 và đối chứng chỉ PCA phù hợp với
+giải thích này. Dữ liệu hiện có chưa tách riêng ảnh hưởng
+của phép xoay, chuẩn hóa tọa độ và học trọng số trên hai bộ
+ngoài. Khác biệt giữa Main6 đã dùng phát triển và các phép
+đánh giá rộng hơn giới hạn mức suy luận từ kết quả ban đầu.
+
+\textit{Hàng đợi kiểm tra.}
+Khi một nhóm vận hành chỉ đọc 20 hoặc 100 cảnh báo, số mẫu
+dương ở đúng ngân sách đó trực tiếp hơn một số macro. PageBlocks
+minh họa hai ngân sách có thể ưu tiên hai mô hình khác nhau.
+Ở AI4I, phân tích theo đặc trưng giúp giải thích mẫu nào
+được ưu tiên, nhưng kiểm tra nguyên nhân hỏng cần thêm thông
+tin vận hành. Một quy tắc chọn mô hình hoặc ngưỡng cho hàng
+đợi thực tế cần được đánh giá trên tập riêng phù hợp ngân
+sách và tỷ lệ sự cố của hệ thống.
+
+\subsection{Hạn chế và hướng phát triển}
+\label{sec:limitations}
+Trọng số hiệu chỉnh dựa trên nhóm tạo từ điểm mồi. Nhóm nhỏ,
+tỷ lệ bất thường thay đổi hoặc nhiều điểm bằng nhau có thể
+làm tương phản $A/N$ thiếu ổn định. Cả hai phiên bản
+Background dùng các phân phối biên trong biểu diễn tương
+ứng. PCA mô tả hướng tuyến tính, còn các hướng gần suy biến
+nhạy với sai số số học. Việc dùng full SVD và hai tham chiếu
+làm tăng chi phí. Tỷ lệ 50/50 được giữ cố định theo thiết kế
+và kết quả chỉ mô tả tỷ lệ đó.
+
+Các seed chia sẻ hàng và tập kiểm tra, và các mục benchmark
+còn chồng lấn nguồn. Độ lệch chuẩn mẫu mô tả mức dao động
+theo các seed quan sát được. Vector trùng, nhãn mâu thuẫn và
+tiền xử lý từ nguồn giới hạn cách diễn giải độ nhạy. Chia theo
+vector tách được các hàng giống nhau nhưng không xác lập được
+ID thực thể. Hai bộ ngoài có một split mỗi bộ. PageBlocks
+gốc có $5\,473$ khối từ 54 tài liệu, nhưng bản nhị phân đánh
+giá thiếu ID tài liệu~\cite{pageblocks,adbenchdata}. Khối
+cùng tài liệu có thể nằm ở hai phần. Lịch sử sử dụng hai bộ
+ngoài phạm vi hồ sơ Git chưa được xác minh đầy đủ.
+
+Bước tiếp theo là khóa thiết kế trên các quần thể độc lập
+và chia theo thực thể khi có định danh. Có thể đánh giá độ ổn
+định của trọng số qua các mức tạp nhiễm, đăng ký trước cách
+so sánh tỷ lệ ghép và khảo sát thêm quan hệ phi tuyến. Đo thời
+gian lặp trên cùng phần cứng sẽ giúp lượng hóa dao động, đặc
+biệt với dữ liệu nhiều chiều. Sự khác biệt LOF giữa nền
+tảng và việc thiếu bộ điểm thô lần đầu vẫn giới hạn đối
+chiếu với Bảng IV.
+
+\section{Kết luận}
+\label{sec:conclusion}
+Phép đánh giá tương đương tái hiện ROC-AUC gần bài gốc ở
+một số bộ và cho thấy chênh lệch đáng kể ở những bộ khác.
+Trên giao thức tham chiếu huấn luyện cố định, ECODBackground
+cải thiện AP và ROC-AUC macro của Main6 và Extended30 ở cả
+xác thực và kiểm tra giữ riêng. Phần tăng lớn nhất trong
+chuỗi đối chứng đến từ cách gộp đuôi. Lợi ích thêm của trọng
+số học khác nhau theo bộ và theo chỉ số.
+
+PCA hỗ trợ xếp hạng ở một số mục xác thực và hai mô phỏng.
+Phép ghép 50/50 giảm AP ở cả HTRU2 lẫn PageBlocks và không
+đạt tiêu chí xác nhận. Kết quả theo nhóm vector cũng cho
+thấy lợi ích có thể đổi dấu theo thành phần tập chấm. Vì
+vậy ECODBackground là cải tiến chính có bằng chứng trong
+thiết kế này. Các phép thử PCA giúp xác định điều kiện mà
+một nhánh chiếu có thể giúp hoặc làm yếu tín hiệu xếp hạng.
+
+\section*{Khả năng tái lập}
+\label{sec:reproducibility}
+\href{https://github.com/hungstupid/ecod-lab03}{Kho mã ECOD Lab03}
+ghim hồ sơ nghiên cứu tại \texttt{eace8e8}. Hướng dẫn
+\path{reports/ieee/README.md} nêu cách build IEEEtran, sinh
+bảng và hình, chạy demo AI4I, kiểm chỉ số và replay theo đúng
+revision. Validation và kiểm tra giữ riêng dùng nguồn kiểm
+\texttt{7992bc3}; xác thực PCA dùng \texttt{7a1ff16}.
+Điểm, nhãn, mã hàng, dữ liệu tham chiếu và trạng thái mô
+hình đi kèm bản kê hoặc gói bàn giao. Cấu hình khóa lưu nguồn
+và SHA-256 của hai snapshot ngoài. Kho mã lưu điểm theo hàng,
+bảng chỉ số và checksum của đánh giá này. Các bảng
+và hình trong báo cáo build được từ source với các tệp sinh
+sẵn. Đọc lại raw scores lịch sử cần các archive bàn giao
+tương ứng.
+
+\section*{Đóng góp của thành viên}
+Tiết Trọng Khiêm triển khai các mô hình ECOD, hiệu chỉnh nền,
+PCA và ví dụ tính tay. Nguyễn Khang Hy triển khai các đối
+chứng và thực hiện phép đối chiếu Bảng IV, mô phỏng, kiểm
+chứng độc lập. Nguyễn Đức
+Hưng tích hợp dữ liệu, tiền xử lý, runner và provenance,
+thực hiện đánh giá ngoài và audit kỹ thuật. Trần Thiên Phúc
+thiết kế pilot PCA, kiểm chứng và phân tích thứ hạng, tích
+hợp kết quả vào báo cáo.

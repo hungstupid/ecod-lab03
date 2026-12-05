@@ -1,0 +1,157 @@
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!58, rounded corners=1pt,
+    align=center, inner ysep=4pt, inner xsep=3pt},
+  flow/.style={-{Stealth[length=4pt,width=4pt]}, semithick, draw=black!72}
+]
+\node[box, fill=black!6, text width=43mm] (input)
+  {Đặc trưng huấn luyện và truy vấn};
+\node[box, below=3.6mm of input, text width=43mm] (prep)
+  {Tiền xử lý học từ tập huấn luyện};
+\node[box, text width=31mm] (original) at (-1.83,-1.9)
+  {$d$ cột sau tiền xử lý\\ECODBackground};
+\node[box, text width=31mm] (pca) at (1.83,-1.9)
+  {$r$ trục PCA đã học\\ECODBackground};
+\node[box, fill=black!6, text width=43mm, below=7mm of pca.south, xshift=-18.3mm] (fusion)
+  {Ghép điểm 50/50\\$S_{\mathrm{goc}}/d,\ S_{\mathrm{PCA}}/r$};
+\node[below=1.5mm of fusion] (rank) {Xếp hạng theo điểm giảm dần};
+\draw[flow] (input) -- (prep);
+\draw[semithick, draw=black!72] (prep.south) -- ++(0,-2.3mm) coordinate (branch);
+\draw[flow] (branch) -| (original.north);
+\draw[flow] (branch) -| (pca.north);
+\draw[flow] (original.south) -- ++(0,-2mm) -| ([xshift=-9mm]fusion.north);
+\draw[flow] (pca.south) -- ++(0,-2mm) -| ([xshift=9mm]fusion.north);
+\draw[flow] (fusion) -- (rank);
+\end{tikzpicture}
+\caption{Hai nhánh ECODBackground được khớp riêng trên hai biểu diễn
+của tập huấn luyện. Mỗi mẫu truy vấn đi qua các phép biến đổi và
+tham chiếu đã cố định trước khi ghép điểm.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Thiết kế thực nghiệm}
+\label{sec:experiments}
+
+\subsection{Dữ liệu và phép chia}
+\DatasetTable
+\begin{table*}[!t]
+\centering\small
+\caption{Các phép đánh giá của nhóm. Số ở cột cuối đếm bản ghi
+mô hình và phần đánh giá theo seed; mỗi phép so sánh dùng chung
+tiền xử lý khớp trên tập huấn luyện.}
+\label{tab:protocols}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}r@{}}
+\toprule
+Phép đánh giá & Dữ liệu & Phép chia, mô hình và chỉ số & Số bản ghi\\
+\midrule
+Đối chiếu Bảng IV & 5 bộ benchmark & Chia 60/40 trong pool 80\%, seed 0--9. Hai bản ECOD, Isolation Forest, LOF, HBOS PyOD. ROC-AUC. & 250\\
+Xác thực Background & Main6 / Extended30 & Xác thực trong pool phát triển. 5/2 mô hình, 5/10 seed. AP, ROC-AUC. & 150 / 600\\
+Kiểm tra giữ riêng & Main6 / Extended30 & Giữ chung test khoảng 20\% trong từng bộ. Cùng 5/2 mô hình và 5/10 seed. AP, ROC-AUC. & 150 / 600\\
+Xác thực PCA & Main6 / Extended30 & Cùng split xác thực. Thêm PCA 50/50, thành 6/3 mô hình. AP, ROC-AUC. & 180 / 900\\
+Loại bỏ thành phần & Main6 & Giữ 30 fold xác thực, bốn cách tính điểm. AP, ROC-AUC. & 120\\
+Độ nhạy theo nhóm & Hai bộ có vector trùng & 5 seed, 3 mô hình. Chia nhóm train/xác thực, rồi tách nhóm cả ba phần ở phép thử riêng. AP, ROC-AUC. & 30 / 60\\
+Mô phỏng cơ chế & Gaussian hai chiều & 2 kịch bản, seed 0--9, Background và bản ghép. AP, ROC-AUC. & 40\\
+Đánh giá ngoài & HTRU2, PageBlocks & Một split 80/20 mỗi bộ, seed 2026. Paper, Background, ghép 50/50, PCA-only từ nhánh ghép. AP chính, ROC-AUC phụ. & 8\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Main6 gồm năm mục benchmark đã xuất hiện trong bài ECOD và AI4I,
+một bộ dữ liệu bảo trì dự đoán tổng hợp ngoài danh sách gốc
+~\cite{ai4i,adbenchdata,pyoddata}. AI4I cung cấp $10\,000$ mẫu và
+339 hàng mang nhãn sự cố (Bảng~\ref{tab:datasets}). Nhóm giữ nhiệt
+độ không khí, nhiệt độ quá trình, tốc độ quay, mô-men xoắn và độ
+mòn dụng cụ. Các trường UDI, Product
+ID, Type, Machine failure và năm cờ nguyên nhân hỏng nằm ngoài
+ma trận đặc trưng. Machine failure xác định nhãn dương. Trong
+fold seed 0 có $6\,000/2\,000/2\,000$ mẫu huấn luyện, xác thực
+và kiểm tra, với 68 mẫu dương ở mỗi tập đánh giá.
+
+Extended30 ánh xạ 30 mục của Bảng I sang 14 bản ODDS qua các
+snapshot PyOD hoặc ADBench và 16 bản DAMI
+~\cite{ecod2022,adbench,adbenchdata,pyoddata,dami}. Một tên
+có thể có nhiều biến thể. Kích thước bốn mục ODDS WBC, DAMI
+Ionosphere, DAMI KDDCup99 và DAMI Shuttle lệch so với bảng gốc.
+Manifest lưu kích thước và nguồn cụ thể. ODDS Shuttle lấy
+$10\,000/49\,097$ hàng không hoàn lại với seed 2026 và giữ mã hàng
+nguồn. Năm bộ Main6 ngoài AI4I dùng cùng snapshot với Extended30.
+
+Với Main6 và Extended30, nhóm giữ riêng khoảng 20\% theo nhãn
+bằng seed 2026.
+Mỗi seed tiếp tục chia pool còn lại theo nhãn, tỷ lệ 3:1 cho huấn
+luyện và xác thực. Tỷ lệ toàn bộ xấp xỉ 60/20/20. Main6 dùng seed
+0--4, Extended30 dùng seed 0--9. Mỗi phép so sánh theo cặp dùng
+cùng mã hàng và biến đổi. Thực nghiệm kiểm tra giữ riêng khớp lại
+các mô hình trên phần huấn luyện tương ứng, đối chiếu trạng thái
+học và điểm xác thực với lock rồi mới chấm phần giữ riêng.
+Các seed của cùng mục dữ liệu dùng chung hàng kiểm tra.
+
+HTRU2 từ UCI gán nhãn dương cho tín hiệu pulsar~\cite{htru2}.
+PageBlocks lấy bản nhị phân ADBench tại \texttt{3dac822}, nhãn dương
+là khối phi văn bản~\cite{adbenchdata,pageblocks}. Với mỗi bộ,
+phép chia phân tầng dùng seed 2026 và dành khoảng 20\% cho đánh
+giá. HTRU2 có $14\,318/3\,580$ hàng huấn luyện/đánh giá, gồm
+$1\,311/328$ dương. PageBlocks có $4\,314/1\,079$, gồm $408/102$
+dương. Hai snapshot không có vector lặp chính xác, cả mã hàng
+và vector đều tách giữa hai phần.
+
+\subsection{Tiền xử lý và đối chứng}
+Loader giữ vị trí nguồn làm mã hàng bắt đầu từ 0. MAT/NPZ dùng
+\texttt{X} và \texttt{y} nguồn. Loader ARFF bỏ ID và cột đích
+\texttt{Outlier}, rồi ánh xạ \texttt{yes} thành 1. Nhóm chưa
+thấy ô thiếu trong các snapshot đã khóa. Pipeline vẫn khớp trung
+vị để xử lý ô thiếu, bỏ cột hằng và chuẩn hóa theo trung bình,
+độ lệch chuẩn của tập huấn luyện. Học ECDF, trọng số và PCA đều
+nằm sau bước này. Các bản DAMI đã qua xử lý từ bên cung cấp, nên
+phạm vi kiểm soát của nhóm là các biến đổi thực hiện trong runner.
+
+Main6 so sánh ECODPaper, ECODBackground, Isolation Forest, LOF
+và HBOS. Isolation Forest và LOF dùng scikit-learn. Isolation
+Forest có 100 cây, lấy tối đa 256 mẫu mỗi cây theo
+\texttt{max\_samples=auto} và dùng seed của fold.
+LOF chấm mẫu mới với 20 láng giềng. HBOS NumPy có 10 bin,
+$\alpha=0{,}1$ và dung sai biên $0{,}5$. Phép đối chiếu Bảng IV
+dùng HBOS PyOD với các tham số tương ứng và thêm ECOD PyOD theo
+mặc định phiên bản dùng khi chạy lại~\cite{pyod,pyodecod}.
+Extended30 so sánh các mô hình họ ECOD. Các tham số đặc thù của
+ECODBackground và PCA giữ như Mục~\ref{sec:method}.
+
+Mã trong \path{src/ecod_lab/data} tải dữ liệu, kiểm nhãn và mã
+hàng, sinh split rồi biến đổi các ma trận. Runner \texttt{week2}
+và \texttt{issue20\_benchmark} gọi \texttt{fit} trên đặc trưng
+huấn luyện, \texttt{decision\_function} trên tập đánh giá. Các
+lớp ở \path{src/ecod_lab/models} giữ tham chiếu và trả điểm.
+Phần \path{ecod_lab/evaluation} tính chỉ số, lưu score, nhãn,
+mã hàng, trạng thái PCA và cấu hình. Ở các ca giải thích, hàm
+\texttt{explain} cho biết đóng góp cộng vào điểm. Học mô hình ở
+đây là ước lượng thống kê từ tập tham chiếu, không tối ưu hàm mất
+mát theo nhãn.
+
+\subsection{Các phép đánh giá}
+\label{sec:protocols}
+Bảng~\ref{tab:protocols} đặt các phép so sánh vào đúng phạm vi.
+Trong so sánh PCA trên tập xác thực, 330 lần khớp mô hình PCA
+dùng lại đúng split của ECODBackground. 750 đối chứng được đọc
+từ gói điểm xác thực đã khóa, sau khi đối chiếu snapshot, mã
+hàng, tiền xử lý, cấu hình và hash. Tổng $2\,580$ là số bản ghi
+của các đánh giá chính trên Main6/Extended30, gồm điểm tái sử
+dụng và các lượt chia có hàng trùng nhau giữa seed.
+
+Cấu hình 50/50, snapshot và phép chia được khóa ở \texttt{7a1ff16}.
+Mô-đun PCA dùng revision \texttt{f0cb6f2}. Trước khi chấm, runner
+\texttt{511733d} ghi Paper và PCA-only làm đối chứng phụ.
+Nhóm công bố điểm theo hàng tại \texttt{5f8d729} ngày 03/12/2026.
+Đối chứng chính là ECODBackground. Tiêu chí
+xác nhận yêu cầu hai $\Delta\mathrm{AP}$ của bản ghép đều
+dương và trung bình cộng của chúng đạt ít nhất $+0{,}01$.
+
+Các lượt chính thức Main6/Extended30 và lượt đánh giá ngoài
+dùng macOS 14.6.1 arm64, CPython 3.14.0, NumPy 2.3.5, SciPy
+1.18.1 và scikit-learn 1.9.1. Replay đánh giá ngoài dùng lock
+này, với provenance riêng cho nguồn lịch sử và nguồn hiện
+hành. Lượt replay Bảng IV dùng môi trường PyOD riêng
+(Mục~\ref{sec:reproduction}).
+
+\input{sections/metrics.tex}

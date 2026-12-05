@@ -1,0 +1,304 @@
+\section{Kết quả thực nghiệm}
+\label{sec:results}
+
+\subsection{Đối chiếu với kết quả ECOD gốc}
+\label{sec:reproduction}
+\ReproductionTable
+Bài gốc dùng 30 mục ODDS và DAMI, từ 80 đến $11\,183$ hàng
+và từ 6 đến $1\,555$ đặc trưng theo Bảng I. Phép chia
+60/40 huấn luyện/kiểm tra được lặp mười lượt. Tác giả lấy
+ngẫu nhiên $10\,000$ hàng ở mỗi bản Shuttle. So sánh với
+11 bộ phát hiện được thực hiện bằng
+PyOD một tiến trình trên máy Windows, Intel i5-8265U 4 nhân
+$1{,}60$ GHz và 8 GB RAM. Mục thiết lập chưa nêu seed từng lượt,
+phiên bản thư viện, chi tiết tiền xử lý và toàn bộ siêu tham số
+của các đối chứng
+~\cite{ecod2022}. Bảng IV--V báo ROC-AUC/AP trung bình
+$0{,}825/0{,}565$ cho ECOD và $0{,}809/0{,}538$ cho Isolation
+Forest. ECOD đạt AUC $0{,}994$ ở Breastw và $0{,}985$ ở
+Satimage-2. Trên Ionosphere bản ODDS, ECOD đạt $0{,}831$ trong khi
+KNN đạt $0{,}927$. Trên Speech, ECOD đạt $0{,}485$ còn ABOD
+đạt $0{,}627$. Tác giả dùng hình chiếu t-SNE để minh họa sự chồng
+lấn của mẫu bình thường và bất thường ở hai trường hợp khó.
+
+Bài gốc cũng so sánh thời gian trên dữ liệu thật và khả năng mở
+rộng trên dữ liệu tổng hợp. Ở Bảng VII, ECOD có thời gian trung
+bình $0{,}228$ giây, sau HBOS và LODA trong thiết lập đo đó.
+Ở Bảng VI, bài gốc báo khoảng $5\,377$ giây với $10^6$ hàng và
+$10^4$ chiều~\cite{ecod2022}. Các số đo này thuộc triển khai,
+dữ liệu và phần cứng của tác giả.
+
+Nhóm đánh giá tương đương năm bộ trong Bảng~\ref{tab:reproduction}.
+Mỗi seed 0--9 chia 60/40 theo nhãn \emph{trong} pool 80\%.
+Tương ứng khoảng 48\% huấn luyện, 32\% đánh giá trên toàn
+snapshot. Hai bản ECOD dùng chung tập dữ liệu của từng lượt và
+giữ quy tắc chấm riêng ở Mục~\ref{sec:ecod}. Tất cả 25 cặp bộ
+dữ liệu--mô hình có đủ mười lượt. ROC-AUC của ECODPaper gần mốc
+công bố ở Breastw ($0{,}988$ so với $0{,}994$) và Mammography
+($0{,}899$ so với $0{,}894$). Khoảng cách lớn hơn ở Ionosphere
+($0{,}738$ so với $0{,}831$) và Satimage-2 ($0{,}883$ so với
+$0{,}985$). Trên Satimage-2, ECOD PyOD đạt $0{,}964$ trên cùng
+split của nhóm. Khác biệt về pool, snapshot, tiền xử lý và cách
+chấm khiến việc quy các chênh lệch với bài gốc cho một yếu tố là
+không khả thi.
+
+Replay từ \texttt{91dce1b} và nguồn audit đều tạo 250 tệp
+điểm mới mỗi lượt. Trên macOS arm64 với
+CPython 3.12.6, NumPy 2.5.4, SciPy 1.18.1, scikit-learn 1.9.1
+và PyOD 3.6.7, ROC-AUC tính từ điểm thô khớp cả 250 giá trị
+CSV bàn giao trong dung sai $10^{-12}$. Bộ điểm thô của lượt
+ban đầu chưa tìm lại được. Lượt kiểm chéo Windows ghi chênh
+ở 9/10 lượt LOF trên Breastw, lớn nhất khoảng $0{,}00375$ AUC.
+
+\subsection{ECODBackground trên xác thực và kiểm tra giữ riêng}
+\label{sec:background-results}
+\BackgroundTable
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{generated/main6-deltas.pdf}
+\caption{Chênh AP theo cặp trên Main6, trung bình qua năm seed
+của từng bộ. Điểm kiểm tra giữ riêng dùng cùng hàng qua các seed.}
+\label{fig:deltas}
+\end{figure}
+Bảng~\ref{tab:background} cho thấy ECODBackground cải thiện
+AP và ROC-AUC macro trên cả hai bộ ở cả hai phần đánh giá.
+Bảng dùng Paper cho ECODPaper và Nền cho ECODBackground.
+Theo AP trung bình của từng mục, số tăng/hòa/giảm ở Main6 là 6/0/0 trên
+cả hai tập. Extended30 có 22/1/7 ở xác thực và 18/2/10 ở
+kiểm tra giữ riêng. Chênh lệch có trị tuyệt đối tối đa $10^{-12}$
+được tính là hòa.
+
+Các đối chứng ngoài ECOD làm rõ sự khác nhau giữa chỉ số. Trong
+so sánh năm mô hình trên Main6 xác thực, Isolation Forest dẫn cả
+AP và ROC-AUC macro ($0{,}60679$ và $0{,}90722$). Trên tập giữ riêng, Background
+đạt AP $0{,}62501$ so với $0{,}62059$ của Isolation Forest,
+trong khi ROC-AUC của Isolation Forest là $0{,}90715$ so với
+$0{,}87895$ của Background. LOF và HBOS giữ riêng lần lượt
+đạt AP/ROC-AUC $0{,}28370/0{,}70125$ và $0{,}50035/0{,}83491$.
+Ở riêng AI4I giữ riêng, Isolation Forest có AP $0{,}249$, cao
+hơn Background ($0{,}236$); AP của Paper, LOF và HBOS lần lượt
+là $0{,}096$, $0{,}202$ và $0{,}158$. Tại Cardio giữ riêng,
+AP tăng khoảng $0{,}099$ dù AUC giảm khoảng $0{,}003$.
+
+Hình~\ref{fig:deltas} cho thấy Satimage-2 kéo macro Main6 lên
+đáng kể. Mỗi tập chấm có 14 mẫu dương trong $1\,161$ hàng.
+Trong 14 vị trí đầu, Background thu được 9--11 dương ở xác thực
+và 10--11 ở kiểm tra giữ riêng qua năm seed. Paper thu được
+0--1 và 1 tương ứng. Khi bỏ Satimage-2 khỏi phép tổng hợp,
+$\Delta\mathrm{AP}$ Main6 vẫn là $+0{,}04562$ trên xác thực
+và $+0{,}07791$ trên kiểm tra giữ riêng. Độ lệch chuẩn mẫu AP
+của Background trên Satimage-2 từ $0{,}047$ ở xác thực xuống
+$0{,}002$ ở kiểm tra giữ riêng. Ở tập sau, hàng đánh giá cố định
+nên dao động chỉ phản ánh thay đổi tập huấn luyện trên các
+seed đã chọn.
+
+Ở Extended30 giữ riêng, AP giảm $0{,}32000$ ở ODDS Wine và
+$0{,}20500$ ở DAMI WDBC. ODDS Wine có hai mẫu dương trong 26
+hàng giữ riêng nên vị trí của một mẫu ảnh hưởng rõ đến AP.
+ROC-AUC của ODDS Speech giảm từ $0{,}510$ xuống $0{,}459$, với
+AP từ $0{,}018$ xuống $0{,}015$. Các trường hợp này cùng với
+Cardio chỉ ra rủi ro khi dùng một trung bình macro để dự đoán
+thứ hạng của mô hình trên một bộ dữ liệu cụ thể.
+
+\subsection{Đóng góp của từng thành phần Background}
+\label{sec:ablation-results}
+\AblationTable
+Ở Bảng~\ref{tab:ablation}, hai bước đầu giữ nguyên ba nhánh của
+ECODPaper, chỉ đổi xác suất sang dạng làm trơn ở bước hai.
+Tiếp theo, nhóm gộp hai đuôi đã làm trơn với trọng số $0{,}5$,
+rồi thay bằng trọng số học từ $A/N$. Bài ECOD đã thử cách lấy
+trung bình hai tổng điểm đuôi trong biến thể ECOD-B
+~\cite{ecod2022}. Đối chứng của chúng tôi giữ xác suất làm
+trơn và tham chiếu huấn luyện cố định để kiểm phần thay đổi
+phép gộp trong pipeline hiện tại.
+
+Làm trơn riêng giảm AP macro $0{,}00125$. Bước đổi phép gộp đem
+lại mức tăng lớn nhất trong chuỗi, khoảng $+0{,}12845$. Học
+trọng số bổ sung $+0{,}02525$ AP trên sáu bộ và $+0{,}00107$
+khi bỏ Satimage-2. Trọng số đều còn cho AP cao hơn trọng số
+học ở AI4I ($0{,}17018$ so với $0{,}16406$) và Mammography
+($0{,}46310$ so với $0{,}45174$). Trong pilot cùng Main6,
+A-only chuẩn hóa trung bình điểm đuôi của $A$ mà không chia
+cho điểm nền $N$. AP macro của A-only là $0{,}59946$ so với
+$0{,}59700$ của $A/N$. Có lợi ích thêm ở một số bộ, nhưng
+trọng số học chỉ giải thích một phần mức tăng của phương pháp.
+Cỡ nhóm, sai lệch của điểm mồi và độ đại diện của $N$ là các
+giải thích cần thử riêng.
+
+\subsection{Phép ghép PCA trên tập xác thực}
+\label{sec:pca-results}
+\PCATable
+Main6 từng dùng ở giai đoạn phát triển. Ở Bảng~\ref{tab:pca},
+phép ghép tăng AP trên 5/6 bộ, nổi bật ở Ionosphere
+($+0{,}18502$), Satimage-2 ($+0{,}11749$) và AI4I
+($+0{,}06652$). Mammography giảm $0{,}03098$ và giảm ở cả
+năm seed. Đánh giá mở rộng cho 11/1/18 mục tăng/hòa/giảm AP,
+tương ứng 107/27/166 trong 300 cặp mục--seed. DAMI Ionosphere
+tăng $0{,}22950$. ODDS Wine và DAMI KDDCup99 giảm
+$0{,}22065$ và $0{,}14435$. DAMI InternetAds là ví dụ hai
+chỉ số đổi ngược chiều, AP giảm $0{,}04583$ trong khi AUC tăng
+$0{,}01426$.
+
+Khi dùng riêng từng nhánh, AP macro của nhánh PCA thấp hơn
+nhánh gốc ở cả hai bộ. Điểm ghép vượt nhánh đơn có AP cao hơn
+ở 3/6 bộ Main6, và thắng/hòa/thua 6/1/23 mục Extended30.
+Đối chiếu theo AP trung bình của từng mục với nhánh tốt nhất là
+phân tích mô tả sau khi chấm, dùng nhãn tập đánh giá.
+Trong pilot Main6, thay PCA bằng một phép xoay trực
+giao ngẫu nhiên lấy cùng số trục cho AP macro $0{,}59035$,
+so với $0{,}59700$ của nhánh gốc và $0{,}65552$ của ghép PCA.
+Đối chứng này khảo sát vai trò của cách chọn trục trên một
+phép xoay cụ thể.
+
+Trong hai mô phỏng, mỗi seed dùng $1\,000$ hàng huấn luyện
+Gaussian hai chiều, tương quan $0{,}95$, và 500 hàng đánh giá
+gồm 50 bất thường. Cả hai mô hình nhận cùng dữ liệu. Hoán vị
+cột thứ hai trong nhóm bất thường bảo toàn tập giá trị biên
+của chính nhóm đó nhưng phá quan hệ ghép cặp. Qua mười seed,
+AP trung bình tăng từ $0{,}10854$ lên $0{,}23731$ khi ghép
+PCA. Nếu dịch cột thứ nhất của mẫu bất thường thêm 5 đơn vị,
+AP tăng từ $0{,}63646$ lên $0{,}93346$. Hai kết quả minh họa
+vai trò của tổ hợp tuyến tính trong các thiết lập tương quan
+mạnh đã kiểm soát.
+
+\subsection{Đánh giá trên HTRU2 và PageBlocks}
+\label{sec:external-results}
+\ExternalTable
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.94\textwidth]{generated/external-pr.pdf}
+\caption{Đường precision--recall tính từ điểm thô trên hai tập
+đánh giá ngoài. Các ngưỡng gộp toàn bộ điểm bằng nhau. Đường
+ngang mảnh là tỷ lệ mẫu dương của từng tập.}
+\label{fig:external-pr}
+\end{figure*}
+Bảng~\ref{tab:external} báo cả bốn cách tính điểm. Background
+tăng AP so với Paper $0{,}08343$ ở HTRU2 và $0{,}17133$ ở
+PageBlocks. So với Background, phép ghép có
+$\Delta\mathrm{AP}=-0{,}175795$ và $-0{,}019394$, trung bình
+$-0{,}097595$. \textbf{PCA 50/50 không đạt tiêu chí xác nhận
+đặt trước.} ROC-AUC cũng giảm trên cả hai tập. Hạng PCA được
+giữ là 8 và 10, tương ứng toàn bộ số chiều còn hạng số. Từ cùng
+mô hình, nhánh PCA riêng có AP thấp hơn nhánh gốc trên cả hai
+bộ.
+
+Sau khi chấm, nhóm đọc lại thứ hạng để mô tả cơ chế.
+Hình~\ref{fig:external-pr} cho thấy khác biệt rõ ở phần đầu
+đường cong HTRU2. Trong 100 hạng đầu, số dương giảm từ 92 xuống
+67 sau ghép. Xét hết 328 mẫu dương, có 278 tụt, 49 tăng và 1
+giữ hạng. Trung vị tụt 66 bậc. PageBlocks có 53/102 mẫu dương
+tụt, 47 tăng và 2 giữ hạng. Tăng từ 43 lên 45 dương trong 100
+vị trí đầu đi cùng mức giảm từ 13 xuống 10 trong 20 vị trí
+đầu. Vì AP dùng nhiều ngưỡng, ưu thế ở một ngân sách kiểm tra
+cụ thể vẫn có thể đi cùng AP thấp hơn.
+
+\subsection{Ca giải thích theo hạng và theo đặc trưng}
+\label{sec:cases}
+\RankTable
+Trên xác thực AI4I seed 0, AP của Paper, Background và
+ghép lần lượt là $0{,}076413$, $0{,}133761$ và $0{,}230564$.
+ROC-AUC lần lượt là $0{,}761973$, $0{,}816390$ và $0{,}847141$. Hai ca
+xác thực ở Bảng~\ref{tab:ranks} dùng cùng quy tắc ghép. Tọa độ
+PCA đưa AI4I dòng 1123 từ hạng 145 lên 50. Mammography dòng
+2229 tụt từ 38 xuống 68 vì nhánh PCA xếp mẫu này thấp hơn.
+Ở đánh giá ngoài, dòng HTRU2 2074 từ 92 xuống 212, còn
+PageBlocks 4369 từ 217 lên 89. Dòng PageBlocks 4925 tụt
+từ 32 xuống 94. Hạng trung bình với điểm bằng nhau và cùng mã
+hàng giúp đối chiếu các dịch chuyển, vốn là quan sát về cách
+mô hình ưu tiên mẫu.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{AI4I xác thực, seed 0. Cảnh báo của Background dùng
+phân vị 95\% điểm huấn luyện, xấp xỉ $7{,}262$.}
+\label{tab:feature-cases}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Nhãn/cảnh báo & Dòng & Điểm & Đóng góp lớn nhất \\
+\midrule
+1/1 (TP) & 1391 & $9{,}804$ & Tốc độ quay ($3{,}843$) \\
+0/1 (FP) & 400  & $7{,}673$ & Mô-men xoắn ($2{,}476$) \\
+1/0 (FN) & 207  & $4{,}984$ & Mô-men xoắn ($1{,}889$) \\
+0/0 (TN) & 3    & $4{,}671$ & Độ mòn dụng cụ ($1{,}555$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+Bảng~\ref{tab:feature-cases} dùng dòng lưu đầu tiên thuộc mỗi
+ô của ma trận nhầm lẫn trên xác thực. Ở dòng 1391, chỉ khoảng
+$0{,}05$\% hàng huấn luyện có tốc độ quay từ $2\,737$ vòng/phút
+trở lên và đóng góp của tốc độ là $3{,}843$. Dòng 400 có
+mô-men xoắn thấp hiếm gặp nhưng mang nhãn 0. Dòng 207 có
+mô-men xoắn đáng chú ý, song tổng điểm vẫn dưới ngưỡng. Tổng
+đóng góp giải thích vì sao mô hình xếp một quan sát cao hoặc
+thấp trong biểu diễn đã chọn. Nhãn sự cố và đóng góp điểm
+cung cấp hai loại thông tin khác nhau khi đọc cảnh báo.
+Ở tập kiểm tra giữ riêng của cùng seed, Background phát
+hiện 22/68 mẫu dương và có 97 cảnh báo sai theo ngưỡng huấn
+luyện. Paper phát hiện 12/68 và có 104 cảnh báo sai theo
+ngưỡng của chính nó. Đây là phép đếm trên tập giữ riêng,
+tách khỏi bốn ca xác thực trong bảng.
+
+\subsection{Trùng vector và độ nhạy khi chia theo nhóm}
+\label{sec:duplicates}
+Kiểm kê 36 mục Main6/Extended30 và 330 lần chia xác minh hash
+snapshot và mã hàng giữa ba phần. Mã hàng tách biệt vẫn có thể
+ứng với vector giống nhau. Breastw có 234 hàng dư khi đếm mỗi
+vector một lần. Qua các seed Main6, 24--31 vector chung giữa
+huấn luyện và xác thực, và 24--26 vector chung giữa huấn luyện
+và kiểm tra. Mammography có $3\,335$ hàng dư và một nhóm mang
+cả hai nhãn. Chỉ 1--3 vector chung giữa huấn luyện và xác thực
+đã chiếm 642--693 hàng xác thực. DAMI Cardiotocography có hai
+nhóm vector mâu thuẫn nhãn. Mỗi dòng được giữ trong kết quả
+lịch sử vì trùng đặc trưng chưa đủ để xác định dòng ghi nhầm.
+
+Toàn bộ $5\,801$ vector phân biệt của Satimage-2 xuất hiện
+trong ODDS Satellite. Trong số vector chung, có $1\,333$ vector
+mang nhãn 0 ở Satimage-2 và nhãn 1 ở Satellite. Khi bỏ đồng
+thời cả hai mục, $\Delta\mathrm{AP}$ và $\Delta$ROC-AUC của
+Background trên Extended30 giữ riêng còn $+0{,}01483$ và
+$+0{,}02065$ trên 28 mục. Mức tăng ở bảng chính vì thế chịu
+ảnh hưởng của cách đếm các nguồn có liên hệ.
+
+\GroupTable
+Bảng~\ref{tab:groups} báo độ nhạy của Breastw và Mammography.
+Phép thử đầu giữ nguyên tập kiểm tra cũ và chia
+pool phát triển theo nhóm vector giống hệt. Với mỗi seed 0--4,
+nhóm lấy fold đầu của StratifiedGroupKFold bốn phần. Phép chia
+cố gắng cân đối tỷ lệ nhãn trong ràng buộc giữ hàng cùng vector
+ở cùng phần. Từ
+cùng train, ba mô hình được chấm trên xác thực, tổng cộng 30
+kết quả. Breastw tương đối ổn định. Ở Mammography, cỡ xác thực
+tăng từ $2\,237$ lên $2\,697$ trong khi vẫn có 52 dương. AP
+của cả ba mô hình đổi rõ rệt so với cách chia theo hàng.
+
+Phép thử thứ hai tách nhóm vector ở cả ba phần. Nhóm dùng
+fold đầu của StratifiedGroupKFold năm phần với seed 2026 lấy
+một tập kiểm tra mới, rồi dùng phép chia bốn phần như trên
+trong pool còn lại. Có 30 lần khớp mô hình, mỗi lần chấm hai
+tập, cho 60 bản ghi. Ở Mammography, chênh AP ghép trừ Background
+là $-0{,}13264\pm0{,}01031$ trên xác thực và
+$+0{,}23673\pm0{,}02901$ trên kiểm tra. Một nhóm gồm $3\,329$
+hàng đi cùng nhau vào test, chiếm $98{,}7$\% trong $3\,374$
+hàng. Cả hai phần có 52 mẫu dương với tỷ lệ tương ứng
+$2{,}66$\% và $1{,}54$\%. Sự đổi dấu phản ánh độ nhạy với
+phân bổ nhóm và thành phần tập chấm. Thiết kế này thay đổi
+cả hai yếu tố cùng lúc.
+
+\subsection{Thời gian và chi phí mô hình}
+\label{sec:runtime}
+\TimingTable
+Trong xác thực Main6, thời gian khớp trung bình theo mục
+tăng từ $1{,}70$ lên $10{,}46$ ms với Background. Trên
+Extended30, hai số là $4{,}55$ và $20{,}48$ ms. Thời gian
+chấm lần lượt khoảng $2{,}76/3{,}03$ và $5{,}87/5{,}52$ ms
+(Paper/Background). Chi phí học thêm xuất phát từ tính điểm
+đuôi trên tập huấn luyện và ước lượng trọng số. Điểm xác
+thực PCA tái sử dụng thời gian của đối chứng ở lượt trước.
+
+Bảng~\ref{tab:timing} tách thời gian khớp và chấm trên hai
+split ngoài, ngoài thời gian tiền xử lý. Nhánh ghép thực hiện
+SVD và khớp hai bộ phát hiện nên có chi phí bổ sung phù hợp
+với Mục~\ref{sec:method}. Đây là số đo một lượt cho từng bộ trên
+cùng máy. Khi chiều tăng, full SVD và việc giữ tham chiếu
+của nhánh thứ hai cần được tính vào tài nguyên triển khai.
