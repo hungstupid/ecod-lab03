@@ -1,20 +1,6 @@
-# Lý thuyết và phương pháp
+# Tài liệu
 
-- [Tái lập và kiểm chứng](reproducibility.md) · [Snapshot lịch sử](history.md) · [Protocol audit bổ sung](audit-protocols.md).
-
-- [`ecod-background-pca.md`](ecod-background-pca.md): hai nhánh Background và PCA,
-  API, ví dụ tính tay, giới hạn và smoke test Extended30.
-
-- [`ecod-paper.md`](ecod-paper.md): thông tin bài báo, công thức, giới hạn,
-  ví dụ tính tay, khác biệt với PyOD và hướng dẫn tái hiện theo lô hoặc dùng
-  tập huấn luyện làm tham chiếu cố định.
-
-- [`ecod-background.md`](ecod-background.md): phương pháp hiệu chỉnh nền hai
-  đuôi, nguồn công thức, API tích hợp, trường hợp đặc biệt và độ phức tạp.
-- [`ecod-background-example.md`](ecod-background-example.md): ví dụ 10 × 2 không
-  đơn điệu, tính từng bước từ skewness/số đếm đến A/N, trọng số và điểm cuối.
-
-Hai quy trình của `ECODPaper` dùng cùng công thức nhưng tập tham chiếu ECDF/độ lệch khác nhau.
-Không gộp điểm của chúng. Trong mọi thực nghiệm, mô hình chỉ nhận đặc trưng;
-nhãn được giữ riêng để đánh giá. Chỉ khớp bước tiền xử lý trên tập huấn luyện;
-không dùng tập kiểm tra để chọn ngưỡng hoặc tham số.
+- [Tái lập và kiểm chứng](reproducibility.md) · [Nguồn dữ liệu và split](../data/README.md) · [Lịch sử và đóng góp](history.md).
+- [ECODPaper và ví dụ tính tay](ecod-paper.md) · [ECODBackground](ecod-background.md) · [Ví dụ tính tay ECODBackground](ecod-background-example.md) · [ECODBackgroundPCA](ecod-background-pca.md).
+- [Mô hình đối chứng](baselines.md) · [Đánh giá và chỉ số](evaluation.md) · [Giao thức tái lập Bảng IV](reproduction-table4.md) · [Protocol audit bổ sung](audit-protocols.md).
+- [Bàn giao tuần 2](week2-handoff.md) · [Bàn giao tuần 3](week3-handoff.md) · [Giao thức xác nhận tuần 4](week4-pca-protocol.md).

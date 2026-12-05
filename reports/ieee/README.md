@@ -18,7 +18,7 @@ chỉ cần các tệp nêu trên.
 ieee_build="$(mktemp -d)"
 (
   cd reports/ieee
-  SOURCE_DATE_EPOCH=1796467337 FORCE_SOURCE_DATE=1 \
+  LC_ALL=C SOURCE_DATE_EPOCH=1796467337 FORCE_SOURCE_DATE=1 \
     latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$ieee_build" main.tex
 )
 ```
@@ -27,8 +27,7 @@ PDF build mới nằm trong `$ieee_build/main.pdf`. Mốc
 `SOURCE_DATE_EPOCH` là thời gian commit hồ sơ nghiên cứu
 `eace8e8`, dùng để giữ metadata ổn định giữa các lần build.
 Với Overleaf, đưa bốn mục trên vào thư mục gốc dự án và chọn
-pdfLaTeX. Các tệp `week2-*`, `week3-*` và `generate_week2.py`
-lưu đầu ra và cách dựng bảng của bản lịch sử.
+pdfLaTeX. [Cách dựng bản IEEE tuần 2 và tuần 3 từ revision gốc](../../docs/history.md#báo-cáo-và-bản-rà).
 
 ## Sinh lại bảng và hình
 
