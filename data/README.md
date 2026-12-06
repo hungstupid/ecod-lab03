@@ -1,6 +1,6 @@
-# Dữ liệu — phần Hưng, issue #3
+# Nguồn dữ liệu và split
 
-[Kiểm kê Main6 và Extended30](../reports/audit/data-inventory.json) · [Overlap theo split](../reports/audit/split-overlap.csv) · [Snapshot HTRU2/PageBlocks](../reports/week4/README.md).
+[Ánh xạ Extended30](../reports/week2/datasets.md) · [Kiểm kê Main6 và Extended30](../reports/audit/data-inventory.json) · [Kích thước và overlap từng split](../reports/audit/split-overlap.csv) · [Snapshot HTRU2/PageBlocks](../reports/week4/README.md).
 
 Đã tải và kiểm tra sáu artifact dưới đây. Thống kê là của **phiên bản thực sự
 đọc**, không phải mọi bản gốc cùng tên. X và nhãn y luôn tách riêng;
@@ -58,7 +58,7 @@ URL tải và SHA-256 đầy đủ nằm trong
 [Audit nhỏ](../docs/data-audit.json) ghi số đo thật, nguồn, phiên bản môi trường
 và mô tả các lần chia; dữ liệu và vector chỉ số lưu cục bộ.
 
-## Chất lượng nguồn kiểm tra bổ sung ngày 14/11/2026
+## Vector đặc trưng trùng
 
 | Bộ | Hàng dư do vector X trùng | Vector X có cả hai nhãn |
 | --- | ---: | ---: |
@@ -88,10 +88,10 @@ paper. Đây là mở rộng lựa chọn dữ liệu, không phải cải tiế
 
 ## Tải và lưu chỉ số dòng
 
-Xem [cài/chạy](../experiments/README.md). Lệnh chuẩn bị:
+Chạy từ gốc repository trong [môi trường đã cài](../README.md#cài-đặt-và-chạy). Dùng `--datasets ai4i` để chỉ tải một bộ.
 
 ```bash
-PYTHONPATH=src python3 -m ecod_lab.data.prepare --download
+PYTHONPATH=src python -m ecod_lab.data.prepare --download
 ```
 
 Đầu ra cục bộ, đã bị `.gitignore` loại khỏi Git:
@@ -112,3 +112,5 @@ Hash byte của NPZ bảo vệ toàn vẹn file, nhưng có thể đổi do head
 Runner còn ghi `split_content_sha256` từ tên tập, độ dài và vector int64
 little-endian, giữ nguyên thứ tự hàng. Dùng hash này để đối chiếu nội dung
 qua cách đóng gói khác nhau; không thay thuật toán chia hoặc ghi đè manifest.
+
+[Luồng từ split đến bảng kết quả](../docs/week2-handoff.md#luồng-từ-dữ-liệu-đến-bảng) · [Bàn giao dữ liệu của Hưng và revision gốc](../docs/history.md#đóng-góp).

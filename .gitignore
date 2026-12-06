@@ -61,7 +61,7 @@ secrets.*
 .idea/
 .vscode/
 
-# Đầu ra báo cáo cục bộ; bộ minh họa đã chọn ở reports/demo-validation được giữ
+# Đầu ra báo cáo cục bộ từ các runner
 /reports/demo-local/
 /reports/validation/
 /reports/validation-final/

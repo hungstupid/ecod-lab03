@@ -14,7 +14,7 @@ và hash của các mô hình đối chứng khớp lock tuần 2.
 PR #24 khôi phục nguyên nội dung đã merge ở `7d57268`. Benchmark tuần 3
 chấm mỗi validation fold trong một batch để đối chiếu với lịch sử. Tính
 nhất quán theo batch được kiểm riêng bằng regression. Benchmark đã được
-tích hợp vào main qua PR #25. [Nghiệm thu Issue #20 và kiểm chéo](../reports/audit/issue20-acceptance.md).
+tích hợp vào main qua PR #25. [Nghiệm thu Issue #20 và kiểm chéo tại `78b511f`](https://github.com/hungstupid/ecod-lab03/blob/78b511f308946d1174405f99cc219b669d3225f2/reports/audit/issue20-acceptance.md).
 
 Main6 dùng 6 bộ × 5 seed × 6 phương pháp. Extended30 dùng 30 entry × 10 seed
 × 3 phương pháp. Cả hai kế thừa split, preprocessing và đối chứng từ tuần 2.

@@ -1,7 +1,6 @@
 # Tuần 3 · Bàn giao Issue #21 của Phúc
 
-[IEEE PDF](../ieee/main.pdf) · [LaTeX](../ieee/main.tex) ·
-[Video bản rà có phụ đề](week3-review.mp4) · [Dàn ý và checklist](video-checklist.md)
+[IEEE PDF](../ieee/main.pdf) · [Bản rà video trong lịch sử](../../docs/history.md#báo-cáo-và-bản-rà).
 
 ## Kết quả validation
 
@@ -54,14 +53,18 @@ kiểm chứng từ artifacts. Hưng đã chạy verifier từ nguồn dữ li�
 trường khóa trên macOS.
 [Provenance](provenance.json) · [Verifier của Hưng](https://github.com/hungstupid/ecod-lab03/blob/7a1ff16c09ba3c0bfa68c3fde8b69e0dede0585b/docs/week3-handoff.md).
 
-Giải nén hai file suite của release đã đối chiếu SHA-256 rồi chạy:
+Giải nén hai gói đã đối chiếu SHA-256 vào `results/`, sau đó ghi
+bảng kiểm và LaTeX lịch sử vào hai thư mục mới.
 
 ```bash
 PYTHONPATH=src python reports/week3/build_results.py \
   --main6 results/week3-pca-fixed-main6 \
-  --extended30 results/week3-pca-fixed-extended30
-(cd reports/ieee && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
+  --extended30 results/week3-pca-fixed-extended30 \
+  --output results/week3-review-csv \
+  --latex results/week3-review-tex
 ```
+
+[Sinh bảng, hình và build IEEE hiện hành](../ieee/README.md).
 
 ## Pilot tuần 3
 
@@ -80,7 +83,7 @@ cho script sinh bảng để tái tạo phần so với pilot trong provenance.
 
 ## Mốc tuần 4
 
-Phúc thống nhất dùng HTRU2 và PageBlocks, split cố định gần 80/20, seed
+Trong bàn giao tuần 3, Phúc đề xuất dùng HTRU2 và PageBlocks, split cố định gần 80/20, seed
 2026, cấu hình PCA 50/50 và mốc ECODBackground. AP là chỉ số chính.
 Đề xuất đưa PCA vào kết quả chính nếu ΔAP dương trên cả hai bộ và trung
 bình đều đạt ≥ 0,01. Các trường hợp còn lại trình bày PCA như khảo sát
@@ -88,5 +91,5 @@ có điều kiện. Pilot của Phúc dùng Main6 và dữ liệu mô phỏng. N
 xác nhận lịch sử sử dụng ngoài repo trước khi chấm hai bộ. Chạy lại
 khối kiểm dữ liệu/split của Hưng cho thấy HTRU2 có 14.318/3.580 dòng
 train/đánh giá và PageBlocks có 4.314/1.079. Checksum snapshot, nhãn, tỷ lệ
-chia và split đều khớp protocol. Các bước đã thực hiện dừng ở chuẩn bị split.
-[Protocol và checksum của Hưng](https://github.com/hungstupid/ecod-lab03/blob/7a1ff16c09ba3c0bfa68c3fde8b69e0dede0585b/docs/week4-pca-protocol.md).
+chia và split đều khớp protocol. [Protocol tại `7a1ff16`](https://github.com/hungstupid/ecod-lab03/blob/7a1ff16c09ba3c0bfa68c3fde8b69e0dede0585b/docs/week4-pca-protocol.md) ·
+[Kết quả xác nhận tuần 4](../week4/README.md).
