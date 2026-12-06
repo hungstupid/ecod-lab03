@@ -1,23 +1,8 @@
 # Hướng dẫn đóng góp
 
-Chạy [unit tests và demo](README.md#cài-đặt-và-chạy) trước khi đề xuất thay đổi. Ghi revision, dữ liệu và môi trường của mỗi lượt thực nghiệm.
+Tạo nhánh từ `main` đã cập nhật. Nếu thay đổi phụ thuộc vào một PR đang mở, lấy nhánh của PR đó làm gốc và chọn nó làm base để review đúng phần thay đổi. Mô tả mục đích, revision, lệnh đã chạy và giới hạn trong PR. Nhờ một thành viên khác kiểm tra trước khi merge.
 
-## Nhánh và pull request
-
-1. Cập nhật `main` bằng `git switch main` và `git pull --ff-only origin main`.
-2. Tạo nhánh bằng `git switch -c <loai>/<mo-ta-ngan>`, ví dụ `docs/ecod-theory` hoặc `feat/data-loading`. Khi đã có issue, có thể thêm số issue vào tên nhánh.
-3. Chỉ sửa phần thuộc công việc đã thống nhất; commit với thông điệp nêu rõ thay đổi.
-4. Push nhánh bằng `git push -u origin <ten-nhanh>` rồi mở PR vào `main`.
-5. Mô tả mục đích, thay đổi, cách kiểm tra thực tế và giới hạn còn lại; liên kết issue nếu đã có. Không ghi là đã kiểm tra hoặc đã chạy khi chưa thực hiện.
-6. Nhờ ít nhất một thành viên khác kiểm tra chéo, xử lý góp ý rồi mới merge. Tiếp tục công việc mới trên nhánh mới từ `main` đã cập nhật.
-
-## Kiểm tra chéo
-
-- Kiểm tra nội dung có đúng phạm vi, đường dẫn tài liệu có tồn tại và báo cáo có phản ánh đúng code hay không.
-- Với thay đổi thuật toán, dùng ví dụ tính tay và các trường hợp có ý nghĩa. Ghi lệnh và kết quả kiểm tra.
-- Phân biệt PyOD nguyên bản, bản sát paper và cải tiến; sửa lệch giữa paper và implementation không được nhận là ý tưởng mới.
-- Mô tả riêng quy trình tái hiện và quy trình tham chiếu train cố định; so sánh trên cùng dữ liệu, cách chia và chỉ số.
-- Không đưa nhãn vào detector, không dùng test để chọn tham số. Kiểm tra nguồn và giấy phép của mọi đoạn code tái sử dụng.
-- Không commit dữ liệu, kết quả lớn, môi trường ảo hoặc thông tin bí mật. Ghi nguồn tải và cách tạo lại thay vì đưa các tệp lớn lên Git.
-
-Mỗi thành viên cập nhật phần báo cáo mình phụ trách trong [reports/](reports/README.md). Các nguyên tắc chung nằm trong [README.md](README.md).
+- Chạy [test và demo](tests/README.md) trên thay đổi có liên quan. Khi sửa thuật toán, đối chiếu cả ví dụ tính tay và hành vi trên dữ liệu biên.
+- Với thực nghiệm mới, ghi dataset, split, seed, môi trường, nguồn code và checksum. Dùng cùng giao thức cho mô hình và đối chứng. Fit trên train, giữ nhãn ngoài detector và giữ test ngoài bước chọn tham số.
+- Lưu dữ liệu tải về và lượt chạy mới trong `data/` và `results/`. Đưa lên Git bằng chứng nghiên cứu cần chia sẻ cùng cách tái lập và nguồn trích dẫn. Giữ thông tin xác thực và môi trường ảo ở máy chạy.
+- Nếu sửa báo cáo, kiểm đường dẫn tài liệu, bảng, hình và [bản build IEEE](reports/ieee/README.md).

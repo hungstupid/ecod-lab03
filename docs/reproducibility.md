@@ -1,6 +1,6 @@
 # Tái lập và kiểm chứng
 
-Mọi lệnh chạy từ thư mục gốc. Dùng output mới cho mỗi lượt fit. Nhãn `1` biểu thị lớp bất thường và điểm lớn hơn biểu thị mẫu đáng nghi hơn. Với Main6/Extended30, test 20% cố định (seed 2026). Các seed chia riêng development pool thành train/validation. Median, lọc cột hằng, scaler, ECDF, trọng số và PCA đều học từ train. [Cách runner chuyển dữ liệu thành score và metric](week2-handoff.md#luồng-từ-dữ-liệu-đến-bảng).
+Chạy từ gốc repository với output mới cho mỗi lượt fit. Dùng Python 3.12 cho demo và benchmark mới, CPython 3.14.0 với lock cho thực nghiệm lịch sử, và một môi trường Python 3.12 có PyOD cho Bảng IV. [Luồng dữ liệu đến score và metric](week2-handoff.md#luồng-từ-dữ-liệu-đến-bảng) · [Bản IEEE và cách build](../reports/ieee/README.md).
 
 ## Demo và benchmark mới
 
@@ -55,7 +55,7 @@ Các lệnh trên chạy với source hiện tại. Để dùng source bàn giao
 | Tuần 3 validation PCA đã phục hồi | `7a1ff16c09ba3c0bfa68c3fde8b69e0dede0585b` | [Bàn giao và SHA-256](week3-handoff.md#tải-kiểm-chứng-và-dựng-bảng) |
 | Mã PCA của tuần 3 và tuần 4 | `f0cb6f2f465fcffabd7ef2cd82d06eab6abddf05` | `ecod_background_pca.py`, SHA-256 LF `a0358b3eb281ba8141bb33a19e7c275ca9470f51ef0980c57a93d0264f40f1c1` |
 
-Dùng CPython 3.14.0 và `pip install -r requirements-week2.lock` trong venv mới. Verifier held-out kiểm cả macOS 14.6.1 arm64 và ba biến luồng `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` đều unset. Để kiểm metric/CSV, dùng `audit_scores` ở cuối trang trên dữ liệu đã giải nén. Giữ các SHA-256 khóa và source snapshots trong `experiments/week2-lock.json` cùng raw releases. Các bản sửa loader và baseline hiện tại có source hash khác. Nhóm có thể tạo worktree chỉ đọc từ các SHA ở trên. Giảng viên có thể giải nén các snapshot nguồn tương ứng và đọc file archive đã tải sẵn.
+Dùng CPython 3.14.0 và `pip install -r requirements-week2.lock` trong venv mới. Verifier held-out kiểm cả macOS 14.6.1 arm64 và ba biến luồng `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` đều unset. Để kiểm metric/CSV, dùng `audit_scores` ở cuối trang với dữ liệu đã giải nén. Kiểm SHA-256 trong [lock](../experiments/week2-lock.json) và dùng worktree hoặc ZIP mã nguồn của đúng revision ở trên. Các bản sửa loader và baseline hiện tại có source hash khác. [Nguồn và báo cáo lịch sử](history.md#báo-cáo-và-bản-rà).
 
 Chuẩn bị cả hai suite bằng `python -m ecod_lab.data.prepare --download` và `python -m experiments.audit_data --download --output results/data-audit-local`. Nếu macOS báo lỗi xác thực TLS, dùng CA tin cậy hiện có như `export SSL_CERT_FILE=/etc/ssl/cert.pem` rồi thử lại. Thành viên có quyền đọc draft có thể tải archive bằng `gh release download` theo liên kết bảng. Đối chiếu `shasum -a 256 -c SHA256SUMS` trong từng thư mục tải và giải nén các file `.tar.gz` vào thư mục làm việc mới. Verifier lịch sử tuần 3 ghi lại `verification.json` trong thư mục giải nén. Người chấm chỉ cần các file đã được chia sẻ với họ để chạy verifier.
 
@@ -72,7 +72,7 @@ python -m experiments.issue20_benchmark verify --suite main6 --output "$ECOD_RAW
 python -m experiments.issue20_benchmark verify --suite extended30 --output "$ECOD_RAW/week3-pca-fixed-extended30" --data-dir "$ECOD_DATA"
 ```
 
-Để kiểm held-out bằng verifier gốc, đặt cache `raw/`, `splits/`, `extended/` dưới `data/` của nguồn `7992bc3`. Đặt hai thư mục validation `week2-background-main6-20261122` và `week2-background-extended30-20261122` dưới `results/` theo chính `output` trong lock. Có thể symlink thư mục trong checkout riêng trên macOS/Linux. Từ gốc nguồn lịch sử, chạy `PYTHONPATH=src python reports/week2/verify_confirmed_test.py --input "$ECOD_RAW/week2-background-test-20261122"`. Verifier đọc lại điểm có sẵn. Lượt audit dùng verifier không kèm `--latex`.
+Để kiểm held-out bằng verifier gốc, đặt cache `raw/`, `splits/`, `extended/` dưới `data/` của nguồn `7992bc3`. Đặt hai thư mục validation `week2-background-main6-20261122` và `week2-background-extended30-20261122` dưới `results/` theo chính `output` trong lock. Có thể dùng symlink trong checkout riêng trên macOS/Linux. Từ gốc nguồn lịch sử, chạy `PYTHONPATH=src python reports/week2/verify_confirmed_test.py --input "$ECOD_RAW/week2-background-test-20261122"`. Tùy chọn `--latex` chỉ dùng khi dựng bản IEEE lịch sử trong checkout riêng vì ghi các tệp `week2-heldout-*.tex` vào cây mã nguồn.
 
 ## Tuần 4 và audit bổ sung
 

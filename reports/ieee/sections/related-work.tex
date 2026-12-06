@@ -1,0 +1,35 @@
+\section{Các nghiên cứu liên quan}
+\label{sec:related}
+
+Các phương pháp lân cận đánh giá độ khác thường trong không gian nhiều
+chiều. KNN dùng khoảng cách tới láng giềng thứ $k$~\cite{knnoutliers}, LOF
+so sánh mật độ tiếp cận cục bộ với mật độ của lân cận~\cite{lof}, còn ABOD
+đo độ biến thiên của góc có trọng số khoảng cách~\cite{abod}. CBLOF dựa
+vào cụm lớn và cụm nhỏ để đánh giá mức độ tách biệt~\cite{cblof}.
+One-Class SVM ước lượng miền hỗ trợ trong không gian đặc trưng
+kernel~\cite{ocsvm}. Isolation Forest dùng các phép chia ngẫu nhiên trên
+cây và ưu tiên những điểm có đường đi đến nút cô lập ngắn~\cite{iforest}.
+Các cơ chế này có thể phản ứng với cấu trúc nhiều biến theo cách khác với
+phép chấm từng cột.
+
+HBOS biểu diễn độ hiếm bằng histogram một chiều~\cite{hbos}. ECOD dùng xác
+suất đuôi từ hàm phân phối tích lũy thực nghiệm và giữ thông tin thứ tự
+giữa các giá trị trong cùng khoảng mà histogram có thể gộp
+lại~\cite{ecod2022}. Cả hai có thể bỏ sót mẫu có giá trị thường gặp
+trên từng cột nhưng tổ hợp hiếm. Bài gốc còn so với LODA, LSCP, SUOD và bộ
+phát hiện dựa trên PCA~\cite{ecod2022}. Chẳng hạn, bộ phân loại thành phần
+chính của Shyu và cộng sự dùng khoảng cách trên các trục phương sai lớn
+và nhỏ~\cite{shyupca}. Nhóm chọn Isolation Forest, LOF và HBOS để đối chiếu
+ba cơ chế cách ly, mật độ cục bộ và độ hiếm theo histogram.
+
+Hai hướng cải tiến có tiền lệ trực tiếp. EC-GKDE trong ACOD dùng ước lượng
+mật độ hạt nhân Gaussian để xác định trọng số hai đuôi khi nhận diện truy
+vấn bất thường~\cite{wangacod2025}. ECODBackground ước lượng trọng số từ
+tương phản điểm đuôi giữa hai nhóm hình thành trên tập huấn luyện rồi
+cộng đóng góp của cả hai đuôi. Bản tiền ấn phẩm SPAD+ nối đặc trưng gốc
+với các thành phần chính để chấm bằng histogram~\cite{aryal2019spad}. Trong
+dữ liệu địa hóa, Shahrestani và Sanislav áp dụng ECOD trên các biểu diễn
+PCA và ICA để so sánh cách chọn trục~\cite{shahrestani2025ecod}.
+ECODBackgroundPCA khớp hai bộ chấm điểm riêng, sau đó ghép điểm đã chia
+theo số chiều của từng biểu diễn. So sánh với nhánh gốc, nhánh PCA riêng
+và đối chứng xoay giúp đánh giá phần thông tin do biểu diễn bổ sung.

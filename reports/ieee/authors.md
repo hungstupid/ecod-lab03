@@ -22,3 +22,7 @@ Tương ứng Khoa Công nghệ Thông tin, Trường Đại học Khoa học T�
 Đại học Quốc gia Thành phố Hồ Chí Minh (HCMUS). Không thêm MSSV/email khi
 người dùng chưa yêu cầu. Bản tiếng Anh dùng tên không dấu để tương thích với
 pdfLaTeX/IEEEtran; nhóm rà lại lần cuối trước bản nộp chính thức.
+
+Bản tiếng Việt dùng Tiết Trọng Khiêm, Nguyễn Khang Hy, Nguyễn Đức Hưng
+và Trần Thiên Phúc theo cùng thứ tự. Font T5 cho phép giữ đầy đủ dấu
+trong phần hiển thị và metadata của PDF.
