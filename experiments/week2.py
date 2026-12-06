@@ -18,7 +18,8 @@ import traceback
 import numpy as np
 from sklearn.model_selection import train_test_split
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiments.run_validation import (run_one, load_callable, code_provenance,
                                          environment, fitted_model_metadata, validate_scores, capture_fit_state)
 from ecod_lab.data.benchmark import load_entry, array_hash

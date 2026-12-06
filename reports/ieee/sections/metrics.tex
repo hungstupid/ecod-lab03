@@ -1,0 +1,32 @@
+\subsection{Chỉ số và cách tổng hợp}
+\label{sec:metrics}
+Với mỗi ngưỡng điểm, precision là $P=TP/(TP+FP)$ và recall là
+$R=TP/(TP+FN)$. Khi hạ ngưỡng, nhóm đưa các mẫu bằng điểm vào
+cùng một bước. Average precision (AP) là
+\begin{equation}
+ \mathrm{AP}=\sum_{k}(R_k-R_{k-1})P_k,\qquad R_0=0.
+ \label{eq:average-precision}
+\end{equation}
+Cách cộng này gán precision ở cuối mỗi bước tăng recall. Tích
+phân hình thang trên đường precision--recall dùng quy tắc nội suy
+khác~\cite{sklearnmetrics}. ROC-AUC là diện tích dưới đường ROC.
+Với $s^+$ và $s^-$ là điểm của một mẫu
+dương và một mẫu âm chọn đều trong tập đánh giá,
+\begin{equation}
+ \mathrm{ROC\!-\!AUC}=\Pr(s^+>s^-)+\tfrac{1}{2}\Pr(s^+=s^-).
+ \label{eq:roc-auc}
+\end{equation}
+Khi mẫu dương hiếm, một số cảnh báo sai ở đầu danh sách có thể
+làm precision giảm rõ. AP phản ánh mức giảm đó qua các bước tăng
+recall. ROC-AUC tính đồng đều trên các cặp dương--âm, nên có thể
+tăng nếu nhiều cặp ở phần còn lại được sắp đúng hơn.
+
+Gọi $M_{es}$ là chỉ số của mục dữ liệu $e$ ở seed $s$. Mỗi mục báo
+trung bình $\bar M_e$ qua $K_e$ seed và độ lệch chuẩn mẫu
+$s_e=\sqrt{\sum_s{(M_{es}-\bar M_e)}^2/(K_e-1)}$ khi $K_e\ge2$.
+Trung bình macro gán trọng số bằng nhau cho $E$ mục dữ liệu,
+$\bar M_{\mathrm{macro}}=E^{-1}\sum_e\bar M_e$. Các chênh lệch
+theo cặp dùng cùng mục dữ liệu và cùng lần chia, tính trước khi làm
+tròn. Độ lệch chuẩn mẫu mô tả dao động trên các lần chia tập đã
+có. Các lần chia chồng lấn và tập kiểm tra dùng chung hạn chế
+việc dùng dao động này để suy luận thống kê.

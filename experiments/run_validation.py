@@ -11,7 +11,6 @@ import os
 from pathlib import Path
 import platform
 import re
-import subprocess
 import time
 import traceback
 
@@ -20,6 +19,7 @@ import numpy as np
 from ecod_lab.data.datasets import SOURCES, load_dataset, sha256_file, sha256_source_file
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
 from ecod_lab.data.splits import SPLIT_SEEDS, load_split, split_content_sha256
+from ecod_lab.evaluation.artifacts import git_state
 from ecod_lab.models import ECODPaper
 
 
@@ -59,7 +59,10 @@ def validate_config(config):
 
 
 def validate_scores(raw_scores, n_rows):
-    scores = np.asarray(raw_scores, dtype=np.float64)
+    scores = np.asarray(raw_scores)
+    if np.iscomplexobj(scores):
+        raise ValueError("decision_function must return real scores")
+    scores = scores.astype(np.float64, copy=False)
     if scores.shape != (n_rows,) or not np.isfinite(scores).all():
         raise ValueError("decision_function must return one finite score per validation row")
     return scores
@@ -106,16 +109,16 @@ def capture_fit_state(model, directory, train_row_ids=None):
     return {}
 
 
-def code_provenance():
+def code_provenance(*experiment_sources):
+    """Hash the package and the experiment entry points in this workflow."""
     root = Path(__file__).resolve().parents[1]
-    head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
-    dirty = bool(subprocess.check_output(
-        ["git", "-C", str(root), "status", "--porcelain"], text=True).strip())
-    paths = [Path(__file__), *sorted((root / "src/ecod_lab/data").glob("*.py"))]
+    paths = {Path(__file__).resolve(), *(root / "src/ecod_lab").rglob("*.py"),
+             *((root / path).resolve() for path in experiment_sources)}
     return {
-        "git_commit": head, "worktree_dirty": dirty,
+        **git_state(root),
         "source_hash_rule": "sha256_source_lf_v1",
-        "source_sha256": {str(path.resolve().relative_to(root)): sha256_source_file(path) for path in paths},
+        "source_sha256": {path.relative_to(root).as_posix(): sha256_source_file(path)
+                          for path in sorted(paths)},
     }
 
 

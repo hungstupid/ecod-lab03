@@ -1,7 +1,7 @@
 # Phân tích thực nghiệm validation — ECOD 2022
 
-Nguồn số duy nhất là [bảng tự sinh](week1-validation/summary.md) và
-[`per_run.csv`](week1-validation/per_run.csv), đủ **120 lượt** = 6 dataset × 4
+Nguồn số là bảng tự sinh và `per_run.csv` của 120 lượt validation tuần 1,
+đủ **120 lượt** = 6 dataset × 4
 phương pháp × 5 lần chia. Tham số trong `experiments/validation.json`.
 Đây là lần chạy tích hợp của Phúc trên mã dữ liệu/chia tập của Hưng tại commit
 `e651deaa9d041e01d7760036e571696657ed4c19`; không nhận là artifact Hưng tự bàn giao
@@ -12,8 +12,8 @@ hợp trước với sai khác điểm lớn nhất **0.0**. 30 content hash spl
 `docs/validation-check.json` của Hưng; file SHA vẫn dùng để bảo vệ NPZ. Bảng
 và hình đã tạo lại từ native runner mới; thời gian là phép đo mới trên Windows,
 không giả định bằng lượt cũ hoặc thời gian trên macOS. Xem
-[`runtime-update.csv`](runtime-update.csv) và
-[proof](../docs/integration-check-hung-head.json).
+`runtime-update.csv` và bằng chứng tích hợp.
+[Đường dẫn snapshot](../docs/history.md).
 
 ## ECOD tốt và kém ở đâu?
 

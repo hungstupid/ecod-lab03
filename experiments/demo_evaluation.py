@@ -6,7 +6,6 @@ anomalies demonstrate the distinction between ranking and semantic labels.
 
 import argparse
 import platform
-import subprocess
 from pathlib import Path
 from time import perf_counter
 
@@ -15,17 +14,20 @@ import numpy as np
 import scipy
 import sklearn
 
-from ecod_lab.evaluation.artifacts import write_run
+from ecod_lab.evaluation.artifacts import file_sha256, git_state, write_run
 from ecod_lab.models import ECODPaper
 from ecod_lab.models.baselines import make_model
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("results/demo-raw"))
-    args = parser.parse_args()
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip())
+    args = parser.parse_args(argv)
+    script = Path(__file__).resolve()
+    state = git_state(script.parents[1])
+    source = state["git_commit"] or f"sha256:{file_sha256(script)}"
+    if state["worktree_dirty"]:
+        source += "+dirty"
     for seed in range(5):
         rng = np.random.default_rng(seed)
         train = rng.normal(size=(300, 2))
@@ -49,7 +51,7 @@ def main():
                 "dataset_source": "experiments/demo_evaluation.py; generated demonstration",
                 "model": name, "seed": seed, "split": "validation", "protocol": "fixed_train",
                 "split_id": f"synthetic-demo-v1-seed-{seed}", "score_direction": "higher",
-                "source_commit": commit + ("+dirty" if dirty else ""),
+                "source_commit": source,
                 "backend": getattr(model, "backend_", "numpy" if name == "ecod" else "sklearn"),
                 "params": getattr(model, "params", {}), "preprocessing": "none; numeric synthetic features",
                 "hardware": platform.platform() + " / " + platform.machine(),

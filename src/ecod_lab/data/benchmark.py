@@ -9,7 +9,7 @@ import urllib.request
 import numpy as np
 from scipy.io import arff, loadmat
 
-from .datasets import Dataset, load_dataset, sha256_file
+from .datasets import Dataset, load_dataset, sha256_file, validate_arrays
 
 
 def array_hash(*arrays):
@@ -37,14 +37,17 @@ def artifact(source, root, download=False):
 
 
 def load_entry(entry, root, download=False):
-    if entry["format"] == "week1":
+    file_format = entry["format"]
+    if file_format not in {"week1", "arff_tar", "mat", "npz"}:
+        raise ValueError(f"{entry['id']}: unsupported format {file_format!r}")
+    if file_format == "week1":
         data = load_dataset(entry["base_name"], Path(root) / "raw")
         X, y, features = data.X, data.y, data.feature_names
         source_hash = data.source_sha256
     else:
         path = artifact(entry["source"], root, download)
         source_hash = entry["source"]["sha256"]
-        if entry["format"] == "arff_tar":
+        if file_format == "arff_tar":
             cache = Path(root) / "extended/raw/members" / (entry["id"] + ".arff")
             if cache.exists():
                 content = cache.read_bytes()
@@ -66,16 +69,15 @@ def load_entry(entry, root, download=False):
                 raise ValueError("Unexpected ARFF outlier labels")
             y = (labels == "yes").astype(int)
         else:
-            if entry["format"] == "mat":
+            if file_format == "mat":
                 arrays = loadmat(path)
-                X, y = arrays["X"], arrays["y"].ravel()
+                X, y = arrays["X"], arrays["y"]
             else:
                 with np.load(path, allow_pickle=False) as arrays:
-                    X, y = arrays["X"].copy(), arrays["y"].ravel().copy()
-            features = tuple(f"feature_{j}" for j in range(X.shape[1]))
-    X, y = np.asarray(X, dtype=float), np.asarray(y, dtype=np.int64)
-    if X.ndim != 2 or y.shape != (len(X),) or not np.isin(y, [0, 1]).all() or np.isinf(X).any():
-        raise ValueError("Invalid numerical dataset or labels")
+                    X, y = arrays["X"], arrays["y"]
+        X, y = validate_arrays(X, y, entry["id"])
+    if file_format in {"mat", "npz"}:
+        features = tuple(f"feature_{j}" for j in range(X.shape[1]))
     ids = np.arange(len(y), dtype=np.int64)
     if "source_shape" in entry and list(X.shape) != entry["source_shape"]:
         raise ValueError("Original source dimensions differ")

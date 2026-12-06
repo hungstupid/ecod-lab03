@@ -3,10 +3,39 @@ import unittest
 
 import numpy as np
 
-from ecod_lab.models import ECODPaper
+from ecod_lab.models import ECODBackground, ECODPaper
 
 
 class ECODPaperTests(unittest.TestCase):
+    def test_nonzero_constant_has_exactly_zero_skewness(self):
+        train = np.full((3, 1), 0.1)
+        for factory in (ECODPaper, ECODBackground):
+            model = factory().fit(train)
+            np.testing.assert_array_equal(model.skewness_, [0.0])
+            np.testing.assert_array_equal(model.decision_function(train), [0.0] * 3)
+
+    def test_skewness_and_scores_survive_extreme_scale(self):
+        train = np.array([[-1., 2.], [1., -1.], [1., -1.], [0.5, -1.]])
+        query = np.array([[-0.75, 1.5], [1.25, -0.5]])
+        for factory in (ECODPaper, ECODBackground):
+            reference = factory().fit(train)
+            for factor in (1e180, 1e-180):
+                with self.subTest(factory=factory, factor=factor):
+                    model = factory().fit(train * factor)
+                    np.testing.assert_allclose(model.skewness_, reference.skewness_, atol=1e-14, rtol=0)
+                    np.testing.assert_array_equal(model.decision_function(query * factor),
+                                                  reference.decision_function(query))
+
+    def test_complex_arrays_fail_without_discarding_the_imaginary_part(self):
+        for factory in (ECODPaper, ECODBackground):
+            fitted = factory().fit([[0], [1]])
+            for dtype in (complex, object):
+                X = np.array([[np.complex128(0 + 1j)], [np.complex128(1 + 1j)]], dtype=dtype)
+                with self.subTest(factory=factory, dtype=dtype), self.assertRaisesRegex(ValueError, "real numeric"):
+                    factory().fit(X)
+                with self.assertRaisesRegex(ValueError, "real numeric"):
+                    fitted.decision_function(X)
+
     def test_hand_example_uses_per_dimension_skew_and_max_of_total_scores(self):
         X = np.array([
             [0, -100],

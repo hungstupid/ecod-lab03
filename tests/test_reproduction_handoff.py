@@ -11,9 +11,9 @@ class ReproductionHandoffTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.source = (Path(__file__).resolve().parents[1] /
-                      "reports/sources/reproduction-table4-khanghy.md").read_text(encoding="utf-8")
+                      "docs/reproduction-table4.md").read_text(encoding="utf-8")
         cls.trials = (Path(__file__).resolve().parents[1] /
-                      "reports/sources/reproduction-table4-trials.csv").read_text(encoding="utf-8")
+                      "artifacts/reproduction-table4/trials.csv").read_text(encoding="utf-8")
 
     def changed_csv(self, mutate):
         reader = csv.DictReader(io.StringIO(self.trials))

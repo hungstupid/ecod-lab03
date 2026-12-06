@@ -1,0 +1,172 @@
+\section{Cơ sở lý thuyết}
+\label{sec:ecod}
+
+\subsection{Hai đuôi thực nghiệm}
+Gọi $X\in\mathbb{R}^{n\times d}$ là ma trận tham chiếu gồm $n$ mẫu
+và $d$ đặc trưng. Bộ phát hiện học từ $X$ và gán cho mỗi mẫu $x$ một
+điểm bất thường. Điểm càng cao thì mẫu càng được ưu tiên kiểm tra.
+Nhãn chỉ dùng bên ngoài bộ phát hiện để chia tập và đánh giá.
+
+Với giá trị $z$ của đặc trưng $j$, đặt
+$c_j^L(z)=\#\{i:X_{ij}\le z\}$ và $c_j^R(z)=\#\{i:X_{ij}\ge z\}$.
+ECOD ước lượng xác suất đuôi trái và đuôi phải bằng hàm phân phối
+tích lũy thực nghiệm (ECDF)~\cite{ecodjournal,ecod2022}
+\begin{equation}
+ p_j^L(z)=c_j^L(z)/n,\qquad p_j^R(z)=c_j^R(z)/n.
+ \label{eq:ecod-tails}
+\end{equation}
+Cả hai phép đếm đều tính các hàng bằng $z$. Vì vậy hai xác suất có
+thể có tổng lớn hơn 1. Điểm đuôi $u_j^t(z)=-\ln p_j^t(z)$, với
+$t\in\{L,R\}$, tăng khi vùng đuôi chứa ít mẫu. Cộng các điểm này tương
+ứng với lấy âm logarit của tích xác suất biên. Cách diễn giải tích
+đó như xác suất đồng thời dựa trên giả định độc lập giữa các cột.
+Điểm thu được định lượng độ hiếm để xếp hạng. Mô hình chỉ dùng phân
+phối biên có thể bỏ sót các mẫu bất thường theo tổ hợp đặc trưng.
+
+\subsection{Ba nhánh tính điểm ECOD}
+Hệ số bất đối xứng của cột $j$ dùng moment bậc ba và phương sai mẫu.
+Với $\delta_{ij}=X_{ij}-\bar X_j$ và $\bar X_j=n^{-1}\sum_i X_{ij}$,
+\begin{equation}
+ \gamma_j=
+ \frac{\frac{1}{n}\sum_i\delta_{ij}^3}
+      {{\bigl(\frac{1}{n-1}\sum_i\delta_{ij}^2\bigr)}^{3/2}}.
+ \label{eq:ecod-skew}
+\end{equation}
+Hai nhánh dùng một phía cho mọi cột, với tổng
+$O_L(x)=\sum_j u_j^L(x_j)$ cho đuôi trái và
+$O_R(x)=\sum_j u_j^R(x_j)$ cho đuôi phải.
+Nhánh tự chọn $O_A(x)=\sum_j u_j^{t_j}(x_j)$ dùng $t_j=L$ khi
+$\gamma_j<0$ và $t_j=R$ khi $\gamma_j\ge 0$. Điểm cuối là
+\begin{equation}
+ O(x)=\max\bigl\{O_L(x),\,O_R(x),\,O_A(x)\bigr\}.
+ \label{eq:ecod-score}
+\end{equation}
+Từng số hạng của nhánh đạt cực đại cho biết mức đóng góp của
+mỗi đặc trưng vào điểm của mẫu.
+
+\subsection{Triển khai tham chiếu cố định}
+ECODPaper thực thi~\eqref{eq:ecod-score} với ECDF và $\gamma_j$ học
+từ tập huấn luyện. Khi giá trị truy vấn nằm ngoài miền tham chiếu,
+bản triển khai chặn xác suất ở mức $1/n$ để điểm vẫn hữu hạn.
+Cột hằng có $\gamma_j=0$. Mã hiện hành co giãn cột bằng một hệ số
+dương nếu phép tính moment bị tràn hoặc hụt số, vì tỷ số
+trong~\eqref{eq:ecod-skew} bất biến với phép co giãn này.
+Chấm các mẫu mới giữ nguyên mọi thống kê của tập huấn luyện.
+
+Trong ví dụ kiểm tay, hai cột tham chiếu là
+$(0,\ldots,6,100)$ và $(-100,0,\ldots,6)$.
+Cột đầu có $\gamma_1>0$, cột sau có $\gamma_2<0$.
+Tại mẫu $(100,6)$, mỗi cột có $p_j^L=1$ và $p_j^R=1/8$.
+Ba tổng lần lượt bằng $0$, $2\ln 8$ và $\ln 8$.
+Do đó mẫu có điểm $2\ln 8\approx 4{,}159$ nhờ nhánh đuôi phải.
+
+PyOD 3.6.7 dùng trong phép đối chiếu Bảng IV tính lại ECDF và độ
+bất đối xứng trên tập huấn luyện ghép với lô cần chấm. Mô hình này
+lấy điểm lớn nhất trong ba nhánh ở từng cột rồi mới cộng theo
+cột. Tại cột có hệ số bất đối xứng bằng 0, nhánh tự chọn cộng cả
+hai điểm đuôi~\cite{pyodecod}. Với cách chấm này, điểm của một mẫu
+có thể phụ thuộc vào các mẫu khác trong cùng lô.
+
+\section{Phương pháp}
+\label{sec:method}
+
+\subsection{ECODBackground}
+ECODBackground học một cặp trọng số cho hai đuôi của từng cột. Để
+tạo điểm đuôi có làm trơn, phương pháp dùng chung các phép đếm
+trong~\eqref{eq:ecod-tails}
+\begin{equation}
+ \widetilde p_j^t(z)=\frac{c_j^t(z)+1}{n+1},\qquad
+ b_j^t(z)=-\ln\widetilde p_j^t(z).
+ \label{eq:background-smoothing}
+\end{equation}
+Khi số đếm bằng 0, xác suất đuôi vẫn dương. Trên tập huấn luyện,
+mỗi hàng được tính vào tham chiếu của chính nó. Đặt
+$\ell_{ij}=b_j^L(X_{ij})$ và $r_{ij}=b_j^R(X_{ij})$. Điểm mồi của
+hàng $i$ là
+\begin{equation}
+ e_i=\sum_{j=1}^d
+ \begin{cases}
+ \ell_{ij}+r_{ij}, & \gamma_j=0,\\
+ \max(\ell_{ij},r_{ij}), & \gamma_j\ne 0.
+ \end{cases}
+ \label{eq:background-seed}
+\end{equation}
+Phân vị $0{,}9$ của $\{e_i\}$ được tính bằng nội suy tuyến tính.
+Các hàng có $e_i$ bằng hoặc lớn hơn phân vị vào nhóm nghi ngờ $A$.
+Phần còn lại tạo nhóm nền $N$. Nhiều hàng cùng điểm ở ngưỡng có
+thể làm $A$ lớn hơn 10\%. Cả hai nhóm hình thành từ đặc trưng nên
+có thể chứa cả mẫu bình thường lẫn mẫu bất thường.
+
+Gọi $\mu_{Gj}^t=|G|^{-1}\sum_{i\in G}b_j^t(X_{ij})$ là điểm đuôi
+trung bình của nhóm $G\in\{A,N\}$. Với $\epsilon=10^{-12}$, mô hình
+tính tương phản giữa hai nhóm và chuẩn hóa trọng số theo từng cột
+\begin{align}
+ \alpha_j^t &= \frac{\mu_{Aj}^t+\epsilon}{\mu_{Nj}^t+\epsilon},
+ \label{eq:background-contrast}\\
+ w_j^L &= \frac{\alpha_j^L}{\alpha_j^L+\alpha_j^R},\qquad
+ w_j^R=1-w_j^L.
+ \label{eq:background-weights}
+\end{align}
+Nếu $|A|<2$ hoặc $|N|<3$, mô hình dùng $w_j^L=w_j^R=1/2$.
+Một đuôi được tăng trọng số khi điểm trung bình ở $A$ lớn so
+với nền $N$. Tương phản này là một quy tắc kinh nghiệm. Nó có thể
+kém ổn định nếu nhóm nhỏ, nhiều giá trị bằng nhau hoặc điểm mồi
+xếp các mẫu thường lên cao. Điểm mẫu mới là
+\begin{equation}
+ S_{\mathrm{goc}}(x)=\sum_{j=1}^d
+          \bigl(w_j^L b_j^L(x_j)+w_j^R b_j^R(x_j)\bigr).
+ \label{eq:background-score}
+\end{equation}
+Mỗi số hạng là đóng góp của một đặc trưng. Trong các so sánh chính,
+trọng số và ECDF giữ nguyên từ tập huấn luyện.
+
+\subsection{ECODBackgroundPCA}
+Với hai biến đã chuẩn hóa có tương quan dương mạnh, trục tổng mô tả
+chuyển động cùng chiều, còn trục hiệu biểu diễn độ lệch giữa chúng.
+Một mẫu có hai giá trị riêng lẻ thường gặp vẫn có thể rất hiếm
+trên trục hiệu. Vì vậy, phương pháp giữ cả hướng phương sai thấp
+còn hạng số.
+
+PCA được khớp bằng phân rã giá trị kỳ dị đầy đủ (full SVD) trên
+ma trận huấn luyện đã tiền xử lý và trừ trung bình $\mu$. Gọi
+$\sigma_k$ và $v_k$ là giá trị kỳ dị và hướng phải tương ứng.
+Giữ $r$ trục thỏa $\sigma_k>\sigma_1\max(n,d)\epsilon_{\mathrm{mach}}$,
+với $\epsilon_{\mathrm{mach}}$ là epsilon của số dấu phẩy động 64 bit.
+Tọa độ truy vấn trên mỗi trục được chia cho độ lệch chuẩn của
+trục đó trên tập huấn luyện
+\begin{equation}
+ z_k(x)=\operatorname{round}_{12}\!
+ \left(\frac{v_k^{\mathsf{T}}(x-\mu)}{\sigma_k/\sqrt{n-1}}\right).
+ \label{eq:pca-coordinate}
+\end{equation}
+Làm tròn 12 chữ số thập phân và tính tích vô hướng theo thứ tự cố
+định giúp hạn chế sai khác số học khi đổi kích thước lô truy vấn.
+Trường hợp $r=0$ được từ chối vì tập huấn luyện thiếu hướng biến thiên.
+
+Hình~\ref{fig:pipeline} tóm tắt hai nhánh. Một ECODBackground học
+trên $d$ cột gốc sau tiền xử lý, và một ECODBackground học trên
+$r$ tọa độ PCA. Mỗi nhánh tự khớp ECDF, chia nhóm $A/N$ và học
+trọng số từ biểu diễn huấn luyện của mình. Hai điểm chuẩn hóa là
+$S_{\mathrm{goc}}(x)/d$ và $S_{\mathrm{PCA}}(z(x))/r$. Phép ghép
+cố định lấy trung bình hai đại lượng này
+\begin{equation}
+ S_{\mathrm{ghep}}(x)=\frac{1}{2}\frac{S_{\mathrm{goc}}(x)}{d}
+         +\frac{1}{2}\frac{S_{\mathrm{PCA}}(z(x))}{r}.
+ \label{eq:pca-fusion}
+\end{equation}
+Phép chia theo bề rộng cho điểm trung bình trên một chiều của
+mỗi nhánh. Hai điểm vẫn là độ hiếm theo các phân phối đã học. Hệ
+số tải của PCA mô tả tổ hợp tuyến tính tạo nên trục. Mức bất thường
+trên trục còn phụ thuộc tọa độ của mẫu và hai đuôi tham chiếu.
+
+\subsection{Chi phí tính toán}
+Bài gốc báo thời gian và bộ nhớ $O(nd)$ cho ECOD theo lô
+~\cite{ecod2022}. Với mã tham chiếu cố định của nhóm, sắp xếp $d$ cột
+mất $O(nd\log n)$, lưu tham chiếu tốn $O(nd)$ và chấm $m$ mẫu bằng
+tìm kiếm nhị phân mất $O(md\log n)$, với bộ nhớ tạm $O(md)$.
+Việc học nhóm và trọng số Background cần chấm hai đuôi trên $n$
+hàng huấn luyện rồi tính trung bình nhóm, nằm trong cùng bậc chi phí.
+Nhánh PCA thêm full SVD với thời gian $O(nd\min(n,d))$ và phép
+chiếu huấn luyện, truy vấn với thời gian $O((n+m)dr)$. Nó lưu thêm
+$O(dr+nr)$ cho các hướng giữ lại và tham chiếu trong không gian
+chiếu, đồng thời xây dựng và truy vấn ECDF trên $r$ trục.

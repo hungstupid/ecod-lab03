@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
-import importlib
 import inspect
 import json
 from datetime import datetime, timezone
@@ -18,12 +17,14 @@ import traceback
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
 
 from experiments import week2
 from experiments.run_validation import (
     environment,
     fitted_model_metadata,
+    load_callable,
     validate_scores,
 )
 from ecod_lab.data.benchmark import load_entry, array_hash
@@ -58,11 +59,6 @@ def dump(path, value):
         json.dumps(value, indent=2, allow_nan=False, default=json_default) + "\n",
         encoding="utf-8",
     )
-
-
-def load_callable(spec):
-    module_name, attr = spec.split(":", 1)
-    return getattr(importlib.import_module(module_name), attr)
 
 
 def load_config(path):

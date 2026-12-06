@@ -1,0 +1,33 @@
+{
+  "source": {
+    "git_commit": "4ce5690d5864eb3d7347e11094621a18511e5c35",
+    "worktree_dirty": false,
+    "source_hash_rule": "sha256_source_lf_v1",
+    "source_sha256": {
+      "experiments/run_validation.py": "831d707a7d15251c51fb068f90ac60330e14278f3557b2e7c67e747a69899ff3",
+      "src/ecod_lab/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/ecod_lab/data/benchmark.py": "7fe04e56018ca410e0bdc16b8b7cc346ef44c613a2ad40488b49c49b590e8ce2",
+      "src/ecod_lab/data/datasets.py": "539d6c87ccf9455863d77c84657d8f0e7f8553b1f22641b890c1d26e4df58c3e",
+      "src/ecod_lab/data/prepare.py": "10c97770f2f9be6c962f01ab178283168f75d330454cdc1e75a94a56664fede8",
+      "src/ecod_lab/data/preprocessing.py": "4b610696fd82936292c095d568a40a860fe0fa53aca5c05973fbdba26ecb5d22",
+      "src/ecod_lab/data/splits.py": "fd6ea900079901f042b178a9920d3ddce347b1f2a6d27aa2ed9e7590156fdc7f"
+    }
+  },
+  "environment": {
+    "python": "3.14.0",
+    "platform": "macOS-14.6.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pyod": null
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "config_sha256": "ede959c223c4be6ae688b2788b7885fce59f4d408e7cde57fecdf3be231e41b0",
+  "test_scored": false
+}

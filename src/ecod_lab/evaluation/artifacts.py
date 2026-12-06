@@ -7,6 +7,8 @@ import csv
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +23,37 @@ TEXT_FIELDS = ("dataset", "model", "protocol", "split_id", "dataset_source",
 
 def file_sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def git_state(root):
+    """Record Git provenance only when the given directory is the checkout root."""
+    state = {"git_commit": None, "worktree_dirty": None}
+    executable = shutil.which("git")
+    if executable is None:
+        return state
+    root = Path(root).resolve()
+    git = [executable, "-C", str(root)]
+    revision = subprocess.run([*git, "rev-parse", "--show-toplevel", "HEAD"],
+                              capture_output=True, text=True, check=False)
+    if revision.returncode == 0:
+        toplevel, head = revision.stdout.splitlines()
+        if Path(toplevel).resolve() == root:
+            dirty = subprocess.check_output([*git, "status", "--porcelain"], text=True)
+            state = {"git_commit": head, "worktree_dirty": bool(dirty.strip())}
+    return state
+
+
+def source_identifier(code):
+    commit = code.get("git_commit")
+    if commit:
+        return commit + ("+dirty" if code.get("worktree_dirty") else "")
+    hashes = code.get("source_sha256")
+    if not isinstance(hashes, dict) or not hashes or any(
+            not isinstance(path, str) or not isinstance(digest, str)
+            or re.fullmatch("[0-9a-f]{64}", digest) is None for path, digest in hashes.items()
+    ):
+        raise ValueError("Archived runs must record a source fingerprint.")
+    return "sha256:" + hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
 
 
 def validate_metadata(meta):
@@ -60,7 +93,7 @@ def load_run(path):
     meta = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(meta.get("model"), dict):
         from .hung_artifacts import load_hung_run
-        run = load_hung_run(path, meta, file_sha256)
+        run = load_hung_run(path, meta, file_sha256, source_identifier)
         if run is not None:
             validate_metadata(run["meta"])
         return run

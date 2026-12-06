@@ -1,43 +1,71 @@
-# IEEE report tuần 3
+# Báo cáo nghiên cứu IEEE · ECOD Lab03, Nhóm 4
 
-Tuần 3 bổ sung mô hình PCA, hai bảng validation và hai ví dụ đổi hạng.
-Phần held-out tuần 2 ở mục riêng. Bảng Main6 và Extended30 sinh từ raw
-scores của PR #25. Đọc nguồn và cách tính lại trong [bàn giao](../week3/README.md).
-Các file week3-*.tex đã được sinh cùng PDF và cần có khi build hoặc dùng Overleaf.
+Bản tiếng Việt gồm đối chiếu Bảng IV, đánh giá ECODBackground,
+phân tích thành phần và độ nhạy, cùng phép kiểm PCA trên HTRU2
+và PageBlocks. [PDF](main.pdf) · [LaTeX](main.tex) ·
+[Tác giả](authors.md) · [Nghiệm thu theo đề gốc](../audit/ieee-final-review.md).
 
-## Nguồn và hướng dẫn tái sinh số liệu tuần 2
+## Build bản thảo
 
-Bản hiện tại dùng IEEEtran conference, pdfLaTeX và BibTeX. Đọc
-[PDF đã build](main.pdf), [nguồn LaTeX](main.tex) và
-[đối chiếu tác giả](authors.md). Tuần 1 được giữ tại commit
-[91dce1b](https://github.com/hungstupid/ecod-lab03/tree/91dce1bde54edfb4f4c0b7f971c9dbb3b7748fd4/reports/ieee).
-Số liệu reproduction xem [báo cáo riêng](../reproduction-analysis.md).
-
-Từ repo root, dùng cùng venv và giải nén raw artifacts tại đúng hai thư mục
-mà lock chỉ định. Chuẩn bị [dữ liệu và môi trường](../../docs/week2-handoff.md)
-rồi tải [gói validation](../week2/artifacts.md) và
-[gói held-out](../week2/heldout-artifacts.md) theo đường dẫn trong các lệnh tải.
-Sinh bảng và hình cho cả hai giai đoạn trước khi build PDF:
+Dùng TeX Live với IEEEtran, pdfLaTeX, BibTeX, latexmk, hỗ trợ
+tiếng Việt T5 (VNTeX và babel-vietnamese), TeX Gyre Termes,
+PGF/TikZ, booktabs, xurl và hyperref. Build từ checkout hoặc
+gói source đã giải nén với `main.tex`, `references.bib`, `sections/`
+và `generated/`. Bảng và hình đã sinh sẵn, nên build PDF
+chỉ cần các tệp nêu trên.
 
 ```bash
-PYTHONPATH=src python reports/ieee/generate_week2.py --lock experiments/week2-lock.json
-PYTHONPATH=src python reports/week2/verify_confirmed_test.py --input results/heldout-audit/week2-background-test-20261122 --latex
-(cd reports/ieee && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
+ieee_build="$(mktemp -d)"
+(
+  cd reports/ieee
+  LC_ALL=C SOURCE_DATE_EPOCH=1796467337 FORCE_SOURCE_DATE=1 \
+    latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$ieee_build" main.tex
+)
 ```
 
-Generator kiểm checksum của các đầu vào được khóa, đọc mean và sample SD
-từ summary đã kiểm, rồi tái tạo feature contributions AI4I từ train và xác
-minh với raw scores validation. Các bảng/hình nhỏ đã có sẵn trong repo,
-nên có thể build LaTeX trực tiếp, hoặc đưa main.tex, references.bib và
-các file week2-*.tex, week2-deltas.pdf lên Overleaf.
+PDF build mới nằm trong `$ieee_build/main.pdf`. Mốc
+`SOURCE_DATE_EPOCH` là thời gian commit hồ sơ nghiên cứu
+`eace8e8`, dùng để giữ metadata ổn định giữa các lần build.
+Với Overleaf, đưa bốn mục trên vào thư mục gốc dự án và chọn
+pdfLaTeX. [Cách dựng bản IEEE tuần 2 và tuần 3 từ revision gốc](../../docs/history.md#báo-cáo-và-bản-rà).
 
-Phân tích Satimage-2 sắp raw scores giảm dần trong từng seed và kiểm điểm
-ở hai phía của hạng 14 trước khi đếm nhãn dương. Để đối chiếu mức ảnh hưởng
-lên macro AP, lấy chênh lệch AP giữa hai model từ mean chưa làm tròn cho
-từng entry, rồi lấy trung bình đều có và không có entry Satimage-2.
-[Validation Main6](../week2/main6-summary.csv) · [Validation Extended30](../week2/extended30-summary.csv) ·
-[Held-out Main6](../week2/heldout-main6-summary.csv) · [Held-out Extended30](../week2/heldout-extended30-summary.csv).
+## Sinh lại bảng và hình
 
-Fit và score times trong bảng validation là số đo từ lượt chính thức. PDF
-gồm validation tuần 2–3 và held-out tuần 2. Source archive của release validation
-giữ PDF tại revision bàn giao. [Gói held-out](../week2/heldout-artifacts.md).
+Chạy từ gốc repository. Trình sinh bảng đọc CSV và JSON đã
+lưu bằng thư viện chuẩn Python, tính lại thống kê Bảng IV,
+điểm ghép, hạng và chỉ số cho hai bộ ngoài. Trình sinh hình dùng
+NumPy, scikit-learn và Matplotlib từ `requirements.txt`.
+[Inputs của bảng](generate_tables.py) · [Inputs của hình](generate_figures.py).
+
+```bash
+ieee_generated="$(mktemp -d)"
+python reports/ieee/generate_tables.py --check
+python reports/ieee/generate_tables.py --output "$ieee_generated/tables.tex"
+python reports/ieee/generate_figures.py --output-dir "$ieee_generated"
+```
+
+`generated/pca-branches.json` lưu số liệu dẫn xuất tính từ
+raw scores validation của hai suite tuần 3, cùng revision
+verifier và hash gói nguồn. Khi đã chạy kiểm raw tuần 3,
+thêm `--branch-audit <output>/score-audit.json` vào
+`generate_tables.py --check` để đối chiếu số liệu từng nhánh.
+Giữ các output dựng lại trong thư mục mới khi so với bản đã lưu.
+
+## Kiểm chỉ số và chạy lại nghiên cứu
+
+| Việc cần làm | Nguồn và lệnh |
+| --- | --- |
+| Cài dependencies, demo và một fold AI4I | [README gốc](../../README.md#cài-đặt-và-chạy) |
+| Main6/Extended30 và kiểm validation, held-out | [Snapshot, nhãn và biến thể](../week2/datasets.md) · [Archive xác thực](../week2/artifacts.md) · [Archive giữ riêng](../week2/heldout-artifacts.md) · [Verifier đúng revision](../../docs/reproducibility.md#kiểm-lịch-sử-tuần-2-và-tuần-3) |
+| So sánh PCA trên cùng fold | [Nguồn, mã hàng, PCA state và raw scores](../../docs/week3-handoff.md) · [Bảng theo từng mục](../week3/README.md#kết-quả-validation) |
+| HTRU2 và PageBlocks | [Plan, seed và SHA-256 nguồn](../../experiments/week4-pca-plan.json) · [Chỉ số, raw scores, provenance và hai replay](../week4/README.md) |
+| Tái lập Bảng IV | [CSV bàn giao và giới hạn LOF](../reproduction-analysis.md) · [Môi trường PyOD và lệnh replay](../../docs/reproducibility.md#đánh-giá-tương-đương-bảng-iv) |
+| Cơ chế và độ nhạy khi tách nhóm | [Thiết kế](../../docs/audit-protocols.md) · [Kết quả và phân tích](../audit/experimental-analysis.md) |
+
+Các archive lịch sử, cấu hình và đầu ra mang source revision
+riêng. Kiểm checksum sau khi tải rồi giải nén vào thư mục
+làm việc mới. Hướng dẫn tái lập ghi rõ môi trường lock và
+cách dùng nguồn gốc ở `7992bc3`, `7a1ff16`, `511733d` và
+`91dce1b`. Current replay ghi trạng thái và hash source riêng.
+Việc truy cập archive draft và source của người chấm cần
+được nhóm kiểm tra khi chuẩn bị nộp.

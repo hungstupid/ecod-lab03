@@ -6,16 +6,15 @@ một trên các cột gốc và một trên các trục PCA còn hạng số. C
 `0.5 × (S_gốc/d) + 0.5 × (S_PCA/r)`. [Phương pháp của Khiêm](ecod-background-pca.md).
 
 [Issue #20](https://github.com/hungstupid/ecod-lab03/issues/20) chạy với mã PCA tại
-`f0cb6f2f465fcffabd7ef2cd82d06eab6abddf05` từ checkout hiện tại. SHA-256 chuẩn LF là
+`f0cb6f2f465fcffabd7ef2cd82d06eab6abddf05` trong checkout lịch sử `7a1ff16`. SHA-256 chuẩn LF là
 `a0358b3eb281ba8141bb33a19e7c275ca9470f51ef0980c57a93d0264f40f1c1`. Khi chạy cùng gói đối chứng khóa, runner còn kiểm hash
 của file export đã phục hồi vì file này thêm PCA vào package. Phần cài đặt
 và hash của các mô hình đối chứng khớp lock tuần 2.
 
-PR #24 khôi phục nguyên nội dung đã merge ở `7d57268`. Benchmark mới
+PR #24 khôi phục nguyên nội dung đã merge ở `7d57268`. Benchmark tuần 3
 chấm mỗi validation fold trong một batch để đối chiếu với lịch sử. Tính
-nhất quán theo batch được kiểm riêng bằng regression. Kết quả mới đã qua
-verifier, đang chờ review, tích hợp vào main và kiểm chéo.
-[PR khôi phục PCA](https://github.com/hungstupid/ecod-lab03/pull/24).
+nhất quán theo batch được kiểm riêng bằng regression. Benchmark đã được
+tích hợp vào main qua PR #25. [Nghiệm thu Issue #20 và kiểm chéo tại `78b511f`](https://github.com/hungstupid/ecod-lab03/blob/78b511f308946d1174405f99cc219b669d3225f2/reports/audit/issue20-acceptance.md).
 
 Main6 dùng 6 bộ × 5 seed × 6 phương pháp. Extended30 dùng 30 entry × 10 seed
 × 3 phương pháp. Cả hai kế thừa split, preprocessing và đối chứng từ tuần 2.
@@ -25,10 +24,11 @@ Held-out tuần 2 là phép đánh giá riêng. Runner tuần 3 chỉ chấm val
 
 ## Cài đặt và chạy một split
 
-Từ repo root, dùng Python 3.14.0. Môi trường đã chạy là macOS 14.6.1 arm64.
-Dùng checkout `feat/hung-week3-issue20` hoặc giải nén ZIP mã nguồn.
-Module PCA đã nằm trong `src/ecod_lab/models/` ở cả hai trường hợp.
-[Nhánh của Hưng](https://github.com/hungstupid/ecod-lab03/tree/feat/hung-week3-issue20).
+Các lệnh trong tài liệu này dùng Python 3.14.0 và source bàn giao `7a1ff16`.
+Tạo worktree bằng `git worktree add --detach ../ecod-week3-frozen 7a1ff16`, rồi
+chạy từ gốc worktree hoặc gốc ZIP mã nguồn của release bên dưới. Môi trường
+đã dùng là macOS 14.6.1 arm64. Với source hiện hành, dùng quy trình chạy
+mới ở [hướng dẫn tái lập](reproducibility.md#demo-và-benchmark-mới).
 
 ```bash
 python3.14 -m venv .venv-week3
@@ -68,8 +68,8 @@ python experiments/issue20_benchmark.py run --suite extended30 --download \
   --reuse-week2 results/week2-background-extended30-20261122
 ```
 
-Bỏ `--reuse-week2` để chạy bằng các nguồn dữ liệu công khai khi thiếu quyền
-tải artifacts. Khi dùng đối chứng cũ, timing fit/score của đối chứng
+Bỏ `--reuse-week2` để fit lại đối chứng từ dữ liệu công khai khi thiếu quyền
+đọc artifacts. Chế độ reuse đòi hỏi source đã ghim. Timing fit/score của đối chứng
 phản ánh lượt tuần 2. So sánh tốc độ cần đo lại trong cùng điều kiện.
 Để chạy verifier tuần 2 nguyên bản, mở checkout ở revision
 `7992bc3d3f6a6aa437b6b8fd0638a1eda356b0a5` có đủ source hashes lịch sử.
@@ -93,7 +93,8 @@ tar -xzf results/week3-download/week3-pca-fixed-handoff.tar.gz -C results
 Chuẩn bị cả Main6 và Extended30 theo [hướng dẫn dữ liệu](week2-handoff.md#kiểm-chứng-từ-checkout-sạch)
 trước khi verify. Gói tải về có proof và metadata từng run tái dùng.
 Verifier kiểm source hash trong checkout, kiểm provenance và tính lại
-metrics từ raw scores. Input đã có đủ bằng chứng về các run tuần 2.
+metrics từ raw scores. Dùng bản giải nén riêng để chạy verifier vì lệnh
+ghi `verification.json` vào thư mục suite. Gói chứa proof của các run tuần 2.
 
 ```bash
 python experiments/issue20_benchmark.py verify --suite main6 \

@@ -122,6 +122,21 @@ def read_ai4i_csv(content):
     return X, y, AI4I_FEATURES
 
 
+def validate_arrays(X, y, name):
+    """Validate source arrays before label casting, preserving missing features."""
+    X, y = np.asarray(X), np.asarray(y)
+    if np.iscomplexobj(X):
+        raise ValueError(f"{name}: complex features are unsupported")
+    X = X.astype(np.float64, copy=False)
+    if X.ndim != 2 or not X.size or np.isinf(X).any():
+        raise ValueError(f"{name}: expected a nonempty feature matrix without infinity")
+    if y.ndim == 2 and 1 in y.shape:
+        y = y.reshape(-1)
+    if y.shape != (len(X),) or y.dtype.kind not in "biuf" or not np.isin(y, (0, 1)).all():
+        raise ValueError(f"{name}: expected exactly one binary label per row")
+    return X, y.astype(np.int64)
+
+
 def load_dataset(name, raw_dir):
     source = SOURCES[name]
     path = Path(raw_dir) / source["filename"]
@@ -137,13 +152,11 @@ def load_dataset(name, raw_dir):
         else:
             arrays = loadmat(path)
             X, y = arrays["X"], arrays["y"]
+    X, y = validate_arrays(X, y, name)
+    if X.shape != source["shape"]:
+        raise ValueError(f"{name}: unexpected feature matrix dimensions")
+    if name != "ai4i":
         features = tuple(f"feature_{j}" for j in range(X.shape[1]))
-    X = np.asarray(X, dtype=np.float64)
-    y = np.asarray(y).reshape(-1)
-    if X.shape != source["shape"] or y.shape != (len(X),):
-        raise ValueError(f"{name}: unexpected X/y shape")
-    if np.isinf(X).any() or not np.isin(y, [0, 1]).all():
-        raise ValueError(f"{name}: invalid feature infinity or nonbinary label")
     if np.sum(y == 1) != source["anomalies"]:
         raise ValueError(f"{name}: unexpected anomaly count")
-    return Dataset(name, X, y.astype(np.int64), features, source["sha256"])
+    return Dataset(name, X, y, features, source["sha256"])

@@ -28,7 +28,8 @@ Quy ước:
 - `decision_function(X)` trả về mảng điểm một chiều, có một điểm cho mỗi mẫu.
 - Điểm càng lớn biểu thị mẫu càng bất thường.
 - Sau khi fit, mô hình có thể chấm điểm dữ liệu mới.
-- Đầu vào phải là ma trận hai chiều `(n_samples, n_features)`.
+- Đầu vào phải là ma trận số thực hữu hạn `(n_samples, n_features)`. Chấm
+  trước khi fit báo `RuntimeError`. Số cột query phải khớp train.
 
 Có thể khởi tạo trực tiếp bằng các lớp `IForestBaseline`, `LOFBaseline`, `HBOSBaseline`, hoặc thông qua `make_model()`.
 
@@ -68,15 +69,23 @@ Nếu số mẫu train nhỏ hơn `n_neighbors + 1`, implementation giảm số 
 
 HBOS ước lượng mật độ phân phối của từng đặc trưng bằng histogram, sau đó tổng hợp mức độ hiếm của các giá trị theo từng chiều.
 
-Implementation ưu tiên `pyod.models.hbos.HBOS`. Nếu không import được PyOD, mô hình sử dụng backend NumPy dự phòng. Việc chuyển sang NumPy diễn ra âm thầm, không có cảnh báo, kể cả khi `use_pyod=True`.
+Implementation ưu tiên `pyod.models.hbos.HBOS`. Khi thiếu gói `pyod`, model
+dùng backend NumPy dự phòng. Lỗi từ một bản PyOD đã cài được báo để người chạy
+thấy đúng lỗi môi trường. Với tùy chọn `use_pyod=False`, model luôn dùng NumPy.
 
 Hai backend có cách triển khai riêng; không giả định kết quả giống nhau tuyệt đối. Sau khi fit, model có thuộc tính `backend_` (`"pyod"` hoặc `"numpy"`) để nhận biết backend thực tế.
+
+Backend NumPy chia mật độ từng bin cho mật độ lớn nhất trong cột rồi cộng
+`−ln(density + alpha)` qua các cột. Query ngoài khoảng histogram thuộc bin
+biên khi cách biên không quá `tol × độ_rộng_bin_biên`, và dùng mật độ 0 khi
+xa hơn. Hai đầu dùng độ rộng bin tương ứng. Tính log trực tiếp tránh tràn
+nghịch đảo khi `alpha` là số dương rất nhỏ.
 
 Native runner PR #6 tại HEAD `e651dea` đã ghi backend thực sau fit vào
 `model_backend` trong `run.json`, cùng requested/effective parameters. Reader
 Phúc đối chiếu trường này khi tổng hợp; HBOS của mốc validation hiện tại cố
 định NumPy (`use_pyod=false`). Bảng tương đương PR #9 của Khang Hy báo backend
-PyOD riêng, không gộp vào cùng kết quả. Xem `docs/hung-integration.md`.
+PyOD riêng theo [workflow tái lập](reproducibility.md).
 
 `use_pyod` điều khiển lựa chọn backend, không phải tham số thuật toán được lưu trong `params`.
 

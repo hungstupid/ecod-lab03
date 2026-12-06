@@ -7,7 +7,7 @@ Kết quả này dùng train làm tham chiếu cố định. Reproduction tuần
 protocol riêng ở [báo cáo reproduction](../reports/reproduction-analysis.md).
 
 Tài liệu [phương pháp](ecod-background.md), [dữ liệu Main6](../data/README.md),
-[ánh xạ 30 entry](../reports/week2/datasets.md), [nghiệm thu](../reports/week2/acceptance.md)
+[ánh xạ 30 entry](../reports/week2/datasets.md), [hồ sơ rà tuần 2 tại `8e6e161`](https://github.com/hungstupid/ecod-lab03/blob/8e6e161e6b44b8c6311b2d94513f0de95736c866/reports/week2/acceptance.md)
 và [IEEE report](../reports/ieee/README.md).
 
 ## Kiểm chứng từ checkout sạch
@@ -20,6 +20,7 @@ Chạy các lệnh ở repo root.
 ```bash
 gh repo clone hungstupid/ecod-lab03
 cd ecod-lab03
+git checkout --detach 7992bc3d3f6a6aa437b6b8fd0638a1eda356b0a5
 python3.14 -m venv .venv-week2
 source .venv-week2/bin/activate
 python -m pip install -r requirements-week2.lock
@@ -67,6 +68,11 @@ Source hash chuẩn LF. File dữ liệu và artifacts dùng SHA-256 theo byte.
 | Đánh giá | [`ranking_metrics`](../src/ecod_lab/evaluation/metrics.py) | Điểm hướng cao-là-bất-thường và nhãn thật → AP/ROC-AUC. Cutoff minh họa AI4I lấy phân vị 0.95 từ điểm train, dùng riêng để tạo TP/FP/FN/TN cho phần giải thích. |
 | Tổng hợp | [`summarize` và `verify`](../experiments/week2.py) | Lưu điểm, nhãn, ID, seed, phiên bản, trạng thái fit và thời gian. Verifier kiểm checksum và tính lại metrics trước khi đối chiếu bảng. |
 
+Imputer điền 0 cho cột toàn thiếu. Bước lọc loại cột hằng sau khi điền
+và báo lỗi nếu mọi cột đều hằng. Chuẩn hóa đưa các đơn vị
+về cùng thang cho phương pháp dùng khoảng cách như LOF. Kiểm tra tuần 1
+giữ đủ số chiều gốc trong cả 30 train folds Main6. [Kết quả kiểm train folds](validation-check.json).
+
 Để theo dõi một lượt chạy trong buổi demo, dùng ví dụ tám dòng với
 [`ECODPaper`](ecod-paper.md) và ví dụ tính độc lập cho
 [`ECODBackground`](ecod-background-example.md). Hai ví dụ cho thấy bước
@@ -82,8 +88,7 @@ SHA hiện hành: `6b508e119d7ae51be769bfb94e7275bc9297763764bb2edbdf460efea72bc
 
 Verifier chỉ ghi proof một lần, các lần sau tính lại và đối chiếu. Lock
 bàn giao chỉ định đúng đường dẫn hai gói validation. [Lock chính thức](../experiments/week2-lock.json).
-Các lệnh sinh bảng, hình và build PDF dùng cùng thư mục đầu vào.
-[Nguồn và bảng IEEE](../reports/ieee/README.md).
+Các lệnh sinh bản IEEE hiện hành đọc bảng và JSON đã kiểm. [Nguồn và bảng IEEE](../reports/ieee/README.md).
 
 Hưng xác nhận trực tiếp nhóm đã duyệt SHA đã khóa và không cần đăng
 comment. Lượt chạy này xác minh tài khoản admin và đúng SHA qua wrapper

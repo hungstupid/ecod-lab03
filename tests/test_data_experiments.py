@@ -1,6 +1,8 @@
+import builtins
 import copy
 import json
 from pathlib import Path
+from subprocess import CompletedProcess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -8,15 +10,30 @@ import zipfile
 
 import numpy as np
 
+from ecod_lab.data.benchmark import load_entry
 from ecod_lab.data.datasets import (
-    AI4I_FEATURES, Dataset, SOURCES, download_dataset, read_ai4i_csv, sha256_file,
+    AI4I_FEATURES, Dataset, SOURCES, download_dataset, load_dataset, read_ai4i_csv, sha256_file,
 )
 from ecod_lab.data.preprocessing import make_preprocessor, preprocessing_state
 from ecod_lab.data.splits import load_split, make_splits, save_splits, validate_split, split_content_sha256
-from experiments.run_validation import run_one, validate_config, validate_scores
+from ecod_lab.evaluation.artifacts import git_state
+from experiments.run_validation import code_provenance, run_one, validate_config, validate_scores
 
 
 class DataPreparationTests(unittest.TestCase):
+    def test_main6_reader_validates_arrays_before_deriving_feature_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            path = raw / "breastw.npz"
+            for X, y, error in (([1, 2, 3, 4], [0, 1, 0, 1], "feature matrix"),
+                                ([[1j], [2], [3], [4]], [0, 1, 0, 1], "complex"),
+                                ([[1], [2], [3], [4]], [[0, 1], [0, 1]], "binary label")):
+                np.savez(path, X=X, y=y)
+                spec = {"filename": path.name, "sha256": sha256_file(path), "shape": (4, 1), "anomalies": 2}
+                with (patch.dict(SOURCES, {"breastw": spec}), self.subTest(error=error),
+                      self.assertRaisesRegex(ValueError, error)):
+                    load_dataset("breastw", raw)
+
     def test_ai4i_uses_only_five_operating_features_and_separate_target(self):
         header = ["UDI", "Product ID", "Type", *AI4I_FEATURES,
                   "Machine failure", "TWF", "HDF", "PWF", "OSF", "RNF"]
@@ -44,6 +61,43 @@ class DataPreparationTests(unittest.TestCase):
         summary = dataset.summary()
         self.assertEqual(summary["missing_per_feature"], [0, 1])
         self.assertEqual(summary["constant_feature_indices"], [0])
+
+
+class BenchmarkLoaderTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.path = self.root / "extended/raw/example.npz"
+        self.path.parent.mkdir(parents=True)
+
+    def load(self, X, y):
+        np.savez(self.path, X=X, y=y)
+        entry = {"id": "example", "format": "npz",
+                 "source": {"filename": self.path.name, "sha256": sha256_file(self.path)}}
+        return load_entry(entry, self.root)
+
+    def test_validates_label_values_and_shape_before_casting(self):
+        for labels in ([0.2, 1.8], [0, np.nan], [0, np.inf], [0, -1]):
+            with self.subTest(labels=labels), self.assertRaisesRegex(ValueError, "binary label"):
+                self.load([[1], [2]], labels)
+        with self.assertRaisesRegex(ValueError, "binary label"):
+            self.load([[1], [2], [3], [4]], [[0, 1], [0, 1]])
+
+    def test_accepts_vector_or_singleton_label_axes_with_missing_features(self):
+        for labels in ([0, 1], [[0, 1]], [[0], [1]]):
+            dataset, ids = self.load([[np.nan], [2]], labels)
+            self.assertEqual(dataset.feature_names, ("feature_0",))
+            self.assertTrue(np.isnan(dataset.X[0, 0]))
+            np.testing.assert_array_equal(dataset.y, [0, 1])
+            np.testing.assert_array_equal(ids, [0, 1])
+
+    def test_rejects_empty_malformed_and_nonreal_features(self):
+        for X in ([1, 2], np.empty((2, 0)), [[1], [np.inf]], [[1j], [2]]):
+            with self.subTest(X=X), self.assertRaisesRegex(ValueError, "feature"):
+                self.load(X, [0, 1])
+        with self.assertRaisesRegex(ValueError, "unsupported format"):
+            load_entry({"id": "example", "format": "misspelled"}, self.root)
 
 
 class SplitTests(unittest.TestCase):
@@ -147,6 +201,19 @@ class TrainOnlyPreprocessingTests(unittest.TestCase):
 
 
 class RunnerContractTests(unittest.TestCase):
+    def test_source_archive_does_not_claim_an_ancestor_git_repository(self):
+        path = Path(__file__).resolve().parents[1]
+        probe = CompletedProcess("git", 0, stdout=f"{path.parent}\nwrong-revision\n")
+        with (patch("ecod_lab.evaluation.artifacts.shutil.which", return_value="git"),
+              patch("ecod_lab.evaluation.artifacts.subprocess.run", return_value=probe),
+              patch("ecod_lab.evaluation.artifacts.subprocess.check_output") as status):
+            provenance = code_provenance()
+            self.assertEqual(git_state(path), {"git_commit": None, "worktree_dirty": None})
+        status.assert_not_called()
+        self.assertIsNone(provenance["git_commit"])
+        self.assertIsNone(provenance["worktree_dirty"])
+        self.assertIn("experiments/run_validation.py", provenance["source_sha256"])
+
     def setUp(self):
         self.config = json.loads(Path("experiments/validation.json").read_text())
 
@@ -211,13 +278,32 @@ class RunnerContractTests(unittest.TestCase):
     def test_hbos_logs_numpy_after_real_optional_dependency_fallback(self):
         model_config = {"name": "hbos", "factory": "ecod_lab.models.baselines:HBOSBaseline",
                         "parameters": {"use_pyod": True}, "score_direction": "higher"}
-        with tempfile.TemporaryDirectory() as tmp, patch.dict(
-                "sys.modules", {"pyod": None, "pyod.models.hbos": None}):
+        original_import = builtins.__import__
+
+        def without_pyod(name, *args, **kwargs):
+            if name == "pyod.models.hbos":
+                raise ModuleNotFoundError("No module named 'pyod'", name="pyod")
+            return original_import(name, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmp, patch("builtins.__import__", side_effect=without_pyod):
             record = run_one(model_config, np.array([[0], [1], [2], [3]]), np.array([[1], [99]]),
                              np.array([0, 1]), np.array([4, 5]), 0, Path(tmp) / "run", {}, None)
             self.assertEqual(record["status"], "scores_only")
             self.assertIs(record["requested_parameters"]["use_pyod"], True)
             self.assertEqual(record["model_backend"], "numpy")
+
+    def test_incomplete_pyod_install_does_not_silently_use_numpy(self):
+        from ecod_lab.models.baselines import HBOSBaseline
+
+        original_import = builtins.__import__
+
+        def broken_pyod(name, *args, **kwargs):
+            if name == "pyod.models.hbos":
+                raise ModuleNotFoundError("No module named 'numba'", name="numba")
+            return original_import(name, *args, **kwargs)
+
+        with (patch("builtins.__import__", side_effect=broken_pyod), self.assertRaisesRegex(ModuleNotFoundError, "numba")):
+            HBOSBaseline().fit([[0], [1]])
 
     def test_missing_metric_dependency_keeps_real_scores_without_claiming_complete(self):
         with tempfile.TemporaryDirectory() as tmp:

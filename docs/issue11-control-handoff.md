@@ -184,10 +184,9 @@ source CRLF thực tế trên macOS. Chưa chạy Windows OS.
 
 Các pin và số liệu ở trên mô tả snapshot 150 lượt lịch sử. Xem
 [hướng dẫn tuần 2](week2-handoff.md) cho benchmark chính thức và lock mới.
-CSV reproduction 250 lượt ở reports/sources giữ đúng checksum gốc dù tên
-file nhập vào repo là reproduction-table4-trials.csv. Sai khác LOF/Breastw
-giữa các môi trường vẫn được ghi trong
-[phân tích reproduction](../reports/reproduction-analysis.md).
+CSV reproduction 250 lượt giữ đúng checksum gốc. Tệp mang tên
+`reproduction-table4-trials.csv` trong snapshot bàn giao. [CSV và checksum hiện hành](../artifacts/reproduction-table4/) ·
+[Tên tệp trong lịch sử](history.md) · [Sai khác LOF/Breastw theo môi trường](../reports/reproduction-analysis.md).
 
 Khiêm chạy 250 lượt reproduction trên Windows tại PR #9, kiểm lại ROC-AUC
 từ raw scores và xác nhận đã xử lý lỗi UTF-8. Tại PR #15, Khiêm kiểm

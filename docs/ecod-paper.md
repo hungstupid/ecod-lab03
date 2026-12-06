@@ -10,7 +10,7 @@ số 12, trang 12181–12193, 2023. DOI:
 Bản preprint được đăng trên arXiv ngày 2/1/2022:
 [arXiv:2201.00382v3](https://arxiv.org/abs/2201.00382v3). Trang arXiv ghi danh sách
 tác giả, tóm tắt và nội dung. DOI xác định bản xuất bản đã qua phản biện.
-SCImago xếp IEEE TKDE hạng Q1 năm 2023 trong hạng mục Information Systems.
+Hồ sơ SCImago ghi IEEE TKDE ở Q1 và SJR 2,867 cho năm 2023.
 [Hồ sơ tạp chí trên SCImago](https://www.scimagojr.com/journalsearch.php?q=17362&tip=sid).
 
 Mục IV của paper dùng 30 bộ dữ liệu và biến thể ODDS/DAMI, 11 baseline,
@@ -21,6 +21,10 @@ của ECOD là 0.825/0.565, so với 0.809/0.538 của Isolation Forest. ECOD
 riêng khác biệt về scoring so với PyOD và protocol của nhóm.
 [Paper gốc, mục IV](https://arxiv.org/html/2201.00382v3#S4).
 
+Tác giả dùng PyOD chạy một tiến trình trên Windows, Intel i5-8265U bốn nhân 1,60 GHz và RAM 8 GB. Bảng I nêu số dòng, số chiều và tỷ lệ ngoại lệ. Hai bản Shuttle được lấy mẫu 10.000 dòng. Mục IV không ghi mã seed, phiên bản PyOD, pipeline tiền xử lý chi tiết hoặc toàn bộ tham số baseline cho Bảng IV. [Paper, mục IV-A](https://arxiv.org/html/2201.00382v3#S4.SS1).
+
+Các đối chứng đại diện gồm cách ly bằng cây (Isolation Forest), mật độ lân cận cục bộ (LOF), histogram biên (HBOS), góc hoặc khoảng cách lân cận (ABOD, KNN), phân cụm (CBLOF), biên một lớp (OCSVM), phép chiếu (PCA, LODA) và ensemble (LSCP, SUOD). AP cộng precision theo từng mức tăng recall, nhạy với chất lượng ở đầu bảng xếp hạng khi ngoại lệ hiếm. ROC-AUC đo xác suất xếp một điểm dương cao hơn một điểm âm với nửa điểm cho cặp hòa. Hai metric dùng toàn bộ thứ hạng. [Related work của paper](https://arxiv.org/html/2201.00382v3#S2) · [Cài đặt metrics](../src/ecod_lab/evaluation/metrics.py).
+
 ## Bài toán, đầu vào và đầu ra
 
 ECOD giải bài toán phát hiện ngoại lệ không giám sát trên ma trận số
@@ -28,6 +32,8 @@ ECOD giải bài toán phát hiện ngoại lệ không giám sát trên ma tr�
 trả một điểm thực cho từng hàng; điểm cao hơn biểu thị quan sát bất thường
 hơn. Điểm không phải xác suất và bản này không tự đặt ngưỡng hoặc nhãn nhị
 phân. Nhãn thật, nếu có, chỉ được dùng ở bước đánh giá bên ngoài detector.
+
+ECDF học từ phân phối đặc trưng nên nhóm có thể xếp hạng mẫu khi nhãn lỗi hiếm và các biến có thang đo khác nhau. ECOD được chọn vì các phép đếm đuôi có thể kiểm tra bằng tay, có đối chứng công khai để tái lập và có giới hạn rõ khi các cột phụ thuộc nhau.
 
 ## Ý tưởng và công thức
 
@@ -65,12 +71,16 @@ O(x) = max(O_left(x), O_right(x), O_auto(x))
 độ lệch bằng 0 có thể phá hòa theo một hướng; bản triển khai này chọn đuôi
 phải. Nếu xác suất đuôi bằng 0, log không hữu hạn. Với tập tham chiếu hữu hạn,
 bản triển khai chặn xác suất nhỏ nhất ở `1/n_reference`; quy tắc này không
-đổi các xác suất của hàng nằm trong lô huấn luyện, nhưng giữ điểm của mẫu cần
-chấm ngoài miền tham chiếu hữu hạn.
+đổi các xác suất của hàng nằm trong lô huấn luyện, nhưng giữ điểm hữu hạn khi
+chấm mẫu ngoài miền. Cột hằng chính xác cho `gamma = 0`. Nếu thang dữ liệu làm
+phép tính moment thông thường không biểu diễn được, code tính lại cột đó sau
+khi co giãn bằng lũy thừa dương của 2. Tỷ số moment bất biến trước phép co
+giãn dương, và quy tắc chọn đuôi vẫn dùng dấu của skewness.
 
 Bài báo giả định các đặc trưng độc lập để tích các phân phối biên và phân
 tích chi phí ECOD là `O(n d)` thời gian và bộ nhớ. Bản NumPy này sắp xếp tập
-tham chiếu theo từng cột để hỗ trợ chấm mẫu ngoài lô. ECOD dễ giải thích theo
+tham chiếu theo từng cột với chi phí `O(nd log n)` và chấm `m` mẫu bằng tìm kiếm
+nhị phân với chi phí `O(md log n)`. ECOD dễ giải thích theo
 từng đặc trưng, không cần tham số thuật toán, nhưng vẫn có các giới hạn:
 
 - Ngoại lệ chỉ lệch theo tổ hợp nhiều chiều nhưng không nằm ở đuôi của bất kỳ

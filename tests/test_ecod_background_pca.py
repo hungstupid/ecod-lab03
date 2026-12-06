@@ -12,6 +12,26 @@ from ecod_lab.models.ecod_background_pca import ECODBackgroundPCA
 
 
 class ECODBackgroundPCATests(unittest.TestCase):
+    def test_large_finite_coordinates_survive_rounding_and_saturate(self):
+        model = ECODBackgroundPCA().fit([[-1], [0], [1]])
+        details = model.explain([[1e300]])
+        assert_allclose(np.abs(details["pca_coordinates"]), [[1e300]])
+        assert_array_equal(details["scores"], model.decision_function([[10]]))
+        assert_array_equal(model.decision_scores_, model.decision_function([[-1], [0], [1]]))
+        with self.assertRaisesRegex(ValueError, "real numeric"):
+            model.explain(np.array([[1 + 2j]]))
+
+    def test_failed_refit_does_not_mix_old_and_new_state(self):
+        model = ECODBackgroundPCA().fit([[-1], [0], [1]])
+        before = model.decision_function([[10]])
+        with self.assertRaisesRegex(ValueError, "exceeds float64 range"):
+            model.fit([[-1e180, 0], [1e180, 1]])
+        self.assertEqual(model.n_features_in_, 1)
+        assert_array_equal(model.decision_function([[10]]), before)
+        model.fit([[0, 1], [1, 0], [2, 1]])
+        self.assertEqual(model.n_features_in_, 2)
+        assert_array_equal(model.decision_scores_, model.decision_function([[0, 1], [1, 0], [2, 1]]))
+
     def setUp(self):
         self.train = np.array([
             [-3.4, -3], [1.2, 1.1], [-1.7, -2.1], [4.2, 3.8],

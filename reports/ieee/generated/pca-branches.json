@@ -1,0 +1,60 @@
+{
+  "source_verifier": "experiments/audit_scores.py",
+  "source_verifier_revision": "eace8e8d64e08ff8a213324777b108e1fcc00e09",
+  "source_verifier_sha256_lf": "4e57a90c9e77f3585d4b6788dd82999a445f42408b58b568dc888164a1b8c08c",
+  "scope": "Recomputed from frozen validation_scores.npz, report-derived data",
+  "suites": {
+    "main6": {
+      "runs": 180,
+      "run_manifest_sha256": "093b9896922abe486eb5a4da2bbee814ef86777c1e8b4de9f533ff084f52190f",
+      "verification_sha256": "fdf5c75d1fe9a2a02991280c4ba527172c18b50eed34acc86d0e968ee246e28d",
+      "branch_analysis": {
+        "macro": {
+          "pca_only": {
+            "ap": 0.539579683092049,
+            "roc_auc": 0.9173983992002326
+          },
+          "original_only": {
+            "ap": 0.5970027772417054,
+            "roc_auc": 0.8804514741995886
+          },
+          "combined": {
+            "ap": 0.6555157876466551,
+            "roc_auc": 0.9187989051093366
+          }
+        },
+        "combined_vs_better_single_branch_ap": {
+          "gain": 3,
+          "tie": 0,
+          "loss": 3
+        }
+      }
+    },
+    "extended30": {
+      "runs": 900,
+      "run_manifest_sha256": "dbfdf798f2c20d418b05a314b197727dcd1ca306b523aef1bd7d449c9a302349",
+      "verification_sha256": "37d6676bdb16d8a2fb23edc84d8724dd313ad81e5cb9e0318a081b274b050c91",
+      "branch_analysis": {
+        "macro": {
+          "pca_only": {
+            "ap": 0.4655414400174025,
+            "roc_auc": 0.7910623439253193
+          },
+          "original_only": {
+            "ap": 0.5737471299113575,
+            "roc_auc": 0.820820313989254
+          },
+          "combined": {
+            "ap": 0.5631538995831235,
+            "roc_auc": 0.8246893428995747
+          }
+        },
+        "combined_vs_better_single_branch_ap": {
+          "gain": 6,
+          "tie": 1,
+          "loss": 23
+        }
+      }
+    }
+  }
+}

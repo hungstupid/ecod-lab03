@@ -11,10 +11,13 @@ def ranking_metrics(y_true, scores, *, score_direction="higher"):
     averaging NaNs or assigning an artificial score to a one-class split.
     """
     y = np.asarray(y_true)
-    s = np.asarray(scores, dtype=float)
+    s = np.asarray(scores)
+    if np.iscomplexobj(s):
+        raise ValueError("Scores must be real.")
+    s = s.astype(float, copy=False)
     if y.ndim != 1 or s.ndim != 1 or y.shape != s.shape or not y.size:
         raise ValueError("Labels and scores must be nonempty matching 1D arrays.")
-    if not np.isin(y, [0, 1]).all() or len(np.unique(y)) != 2:
+    if y.dtype.kind not in "biuf" or not np.array_equal(np.unique(y), [0, 1]):
         raise ValueError("Labels must contain both 0 (normal) and 1 (anomaly).")
     if not np.isfinite(s).all():
         raise ValueError("Scores must be finite.")

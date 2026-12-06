@@ -9,10 +9,24 @@ theo từng trục. Điểm gốc được giữ để tiếp tục dùng thông
 Đây là phương án nhóm thử nghiệm, không phải công thức ECOD trong paper; điểm
 khớp ví dụ và test chưa chứng minh chất lượng dự đoán tốt hơn.
 
-Issue 18 là đặc tả ưu tiên. Cấu hình PCA/tie theo tài liệu nghiên cứu
-`ECOD_Tai_lieu_nghien_cuu_Background_PCA.pdf` do nhóm cung cấp. Chưa nhận được
-code và artifact pilot của Phúc trong các nhánh đã tìm, nên chưa khẳng định
-điểm khớp pilot trên cùng split; cần đối chiếu khi nhận được pilot.
+Issue 18 ghi đặc tả PCA/tie từ tài liệu nghiên cứu `ECOD_Tai_lieu_nghien_cuu_Background_PCA.pdf`. Pilot có đối chứng chấm trong không gian PCA riêng, ghép 50/50 và ghép với phép xoay ngẫu nhiên. [Pilot và bằng chứng](../reports/week3/README.md#pilot-tuần-3).
+
+### Đối chiếu phương pháp trước
+
+SPAD+ của Aryal và cộng sự nối `d` cột gốc với `d` thành phần PCA để chấm
+trên `2d` đặc trưng. Phương trình (5) cộng các log khối lượng histogram
+`log((count+1)/(n+b))`, với `b` là số bin. Trọng số log bằng nhau và
+khối lượng ước lượng theo bin. Nghiên cứu địa hóa của Shahrestani và
+Sanislav biến đổi dữ liệu thành phần bằng centered log-ratio, chọn bảy
+trục theo scree plot và so sánh chạy ECOD trên dữ liệu gốc, PCA và ICA như
+các phương án riêng. [SPAD+, §3, phương trình 5](https://arxiv.org/html/1909.12702#S3) · [Nghiên cứu địa hóa, phần ECOD và PCA/ICA](https://researchonline.jcu.edu.au/84276/).
+
+Nhóm dùng hai bộ ECDF Background học riêng, có trọng số trái/phải từ A/N
+riêng. Hai nhánh được chia theo `d` và theo hạng số `r` rồi ghép 50/50, nên
+trọng số cấp nhánh giữ cố định khi số trục thay đổi. PCA là phép đổi trục
+tuyến tính. Các trục mất tương quan tuyến tính trên train vẫn có thể phụ
+thuộc nhau. Điểm mới trong phạm vi đồ án là công thức ghép hai bộ chấm A/N,
+với đối chứng từng nhánh và phép xoay ngẫu nhiên. [Đánh giá ngoài tập phát triển](../reports/week4/README.md).
 
 ## API và thứ tự xử lý
 
@@ -68,7 +82,10 @@ Cho train đã tiền xử lý có `n` dòng và `d` cột. PCA dùng scikit-lea
 mọi trục thỏa `s_k > s_1 * max(n, d) * eps(float64)`, kể cả trục phương sai
 nhỏ còn trên ngưỡng; số trục giữ là `r`. Trên từng trục, trừ trung bình PCA
 train, chiếu vào vector trục rồi chia cho `s_k / sqrt(n - 1)`. Làm tròn cả
-train lẫn query tới 12 chữ số thập phân trước khi chấm ECDF; các tọa độ bằng
+train lẫn query tới 12 chữ số thập phân trước khi chấm ECDF. Ở độ lớn mà
+`float64` đã mất độ phân giải dưới 1, code giữ tọa độ hữu hạn nếu thao tác
+làm tròn có thể tràn. Fit hoặc chiếu vượt miền biểu diễn báo `ValueError`.
+Các tọa độ bằng
 nhau sau làm tròn được xem là tie theo ECODBackground. Làm tròn có thể gộp
 những giá trị rất gần nhau. Code cộng tích theo cùng thứ tự cho từng dòng
 để tránh phép chiếu phụ thuộc kích thước batch. Sai số rất nhỏ có thể
@@ -155,12 +172,19 @@ trục, các xác suất trái/phải tương ứng đổi chỗ; điểm ví d�
 
 Với `n` dòng train, `d` cột sau xử lý, `r` trục và `m` query: full SVD cần
 khoảng `O(n*d*min(n,d))` phép tính và lưu ít nhất ma trận train cùng các ma
-trận SVD; phần PCA chiếu query là `O(m*d*r)`. Hai ECODBackground phải sắp xếp
+trận SVD. Phần chiếu là `O(n*d*r)` khi fit và `O(m*d*r)` khi chấm.
+Hai ECODBackground phải sắp xếp
 train và tính ECDF theo `d+r` chiều, khoảng `O((d+r)*n*log(n))` khi fit và
-`O((d+r)*m*log(n))` khi chấm; bộ nhớ còn phụ thuộc thư viện SVD và mảng tạm.
-Phép xoay PCA chỉ nắm quan hệ tuyến tính; hai nhánh không đảm bảo làm tăng
-AP/ROC-AUC và trọng số 50/50 chưa được tối ưu. Trục phương sai rất thấp hợp lệ
-có thể khuếch đại sai số. Nếu dữ liệu quá lớn cần đo thực tế trước khi chạy.
+`O((d+r)*m*log(n))` khi chấm. Bộ nhớ còn phụ thuộc thư viện SVD và mảng tạm.
+
+Chia theo số chiều cân bằng số hạng trong tổng. Phân phối điểm giữa hai nhánh
+vẫn có thể lệch về độ phân tán hoặc độ hiếm ở phần đỉnh. Nhánh PCA giúp khi
+điểm cao trên các tổ hợp tuyến tính bổ sung được những mẫu dương bị xếp thấp
+trên cột gốc. Nhánh này có thể đẩy các mẫu dương đang ở đầu danh sách xuống,
+như trên HTRU2. Trục phương sai nhỏ có thể đưa nhiễu hoặc sai số lên thang
+đáng kể sau khi chuẩn hóa. Dữ liệu tuần 4 cho biết nhánh nào xếp hạng kém hơn
+trên các snapshot đó. Vai trò riêng của phép xoay, chuẩn hóa và trọng số cần
+đối chứng khác để nhận diện. [Kết quả ba nhánh](../reports/audit/experimental-analysis.md#cải-tiến-2--ecodbackgroundpca).
 
 Smoke thực tế: `odds-arrhythmia` trong Extended30, SHA-256 nguồn
 `e4d47e499591ae31e5d7f0cd983367092353eac240f48e14c9b36457edb3460d`,

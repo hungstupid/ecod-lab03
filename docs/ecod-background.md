@@ -193,9 +193,7 @@ metadata = {
 | `weights_left_`, `weights_right_`, `weight_fallback_` | Vector trọng số và cờ phương án 0.5. |
 | `decision_scores_` | Điểm train theo train cố định. |
 
-Factory `make_model` của baseline chưa đăng ký model này. Hưng có thể gọi lớp
-trực tiếp hoặc thêm entry ở runner/factory do bạn ấy phụ trách. API đã sẵn
-sàng để review; việc Hưng và Hy xác nhận cách gọi vẫn cần thống nhất thực tế.
+Runner gọi `ECODBackground` trực tiếp qua trường `factory` trong cấu hình tuần 2. Factory `make_model` phục vụ ba baseline scikit-learn/PyOD. [Cấu hình Main6](../experiments/week2-background-main6.json).
 
 ## 6. Độ phức tạp của code
 
@@ -230,21 +228,32 @@ chưa mô hình hóa đầy đủ phụ thuộc giữa cột. Ngưỡng 90%, eps
 nhóm tối thiểu là các lựa chọn của phương án. Điểm thô giữa các model có thang
 khác nhau, không dùng việc điểm của model này lớn hơn để kết luận tốt hơn.
 
-Skewness kế thừa phép tính moment bằng `float64`. Với thang giá trị cực lớn
-hoặc cực nhỏ, moment bậc ba/mẫu số có thể tràn hoặc hụt số, làm sai nhánh kiểm
-tra bằng 0. Pipeline nên chuẩn hóa đặc trưng bằng bước tiền xử lý chỉ fit
-trên train. Đây là giới hạn số học hiện có, không được che bằng cách tự đổi
-quy tắc `gamma == 0` của tài liệu thành một tolerance khác.
+Skewness kế thừa phép tính moment bằng `float64` của ECODPaper. Cột hằng thật
+được nhận diện trực tiếp. Khi trị tuyệt đối làm phép tính moment có nguy cơ
+tràn hoặc hụt số, chỉ cột bị ảnh hưởng được co giãn bằng lũy thừa dương của
+2 trước khi tính lại. Điểm mồi vẫn áp dụng `gamma == 0` theo công thức.
+Pipeline benchmark chuẩn hóa đặc trưng bằng tham số học riêng từ train.
 
-Validation chính thức so sánh ECODBackground với ECODPaper. Macro AP và
-ROC-AUC tăng trên cả hai bộ. Một số entry giảm điểm. Kết quả phản ánh mọi
-khác biệt về smoothing, cách tạo nhóm và tổng hợp điểm. Xem [IEEE PDF](../reports/ieee/main.pdf)
-và [kết quả theo entry](../reports/week2/deltas.json). Final test thuộc issue #12.
+Validation và held-out chính thức so sánh ECODBackground với ECODPaper trong từng split. Đối chứng bổ sung đo riêng tác dụng của làm trơn, cách gộp đuôi và việc học trọng số trên cùng các fold. [Kết quả, phản ví dụ và độ nhạy](../reports/audit/experimental-analysis.md).
 
-EC-GKDE của Wang và cộng sự cũng gán trọng số cho hai đuôi thực nghiệm, dùng
-ước lượng mật độ Gaussian cho dữ liệu truy vấn kho. ECODBackground học trọng
-số theo từng đặc trưng từ trung bình điểm đuôi ở hai nhóm A/N của train.
-[Bài ACOD, §2.2](https://doi.org/10.1145/3725472.3725480).
+**Đối chiếu EC-GKDE.** ACOD của Wang và cộng sự dùng hai ECDF bao gồm giá trị
+hòa, với xác suất `count/n`. Sau chuẩn hóa min–max từng cột, tác giả đánh giá
+KDE Gaussian tại các giá trị quan sát với băng thông
+`h = (4/(3n))^(1/5) × σ`. Vị trí chuẩn hóa của giá trị có mật độ cực đại cho
+`W_j`, và đuôi kia có trọng số `1 − W_j`. Điểm cuối lấy max của tổng trái,
+tổng phải và tổng có trọng số. Mode của phân phối biên vì thế trực tiếp
+quyết định hướng ưu tiên của một cột. [Wang và cộng sự, §2.2, phương trình 1–8](https://doi.org/10.1145/3725472.3725480).
+
+ECODBackground kế thừa đếm đuôi và điểm log của ECOD. Phần nhóm đề xuất gồm
+làm trơn `(count+1)/(n+1)`, dùng điểm mồi train để tạo A/N, lấy tỷ số trung
+bình hai nhóm cho từng đuôi rồi chuẩn hóa thành cặp trọng số cộng bằng 1.
+Tổng log có trọng số là điểm cuối duy nhất. Cách này học được độ tương phản
+giữa nhóm nghi vấn và nền bằng các phép đếm và trung bình, với chi phí fit
+chủ yếu ở bước sắp xếp. A bị nhiễm hoặc N có trung bình gần 0 có thể làm lệch
+trọng số dù có epsilon. EC-GKDE chịu ảnh hưởng của vị trí mode và băng thông.
+Đóng góp của nhóm nằm ở quy tắc ước lượng A/N và cách tổng hợp này. Ablation
+định lượng riêng hai lựa chọn, vì riêng ý tưởng gán trọng số hai đuôi đã có
+tiền lệ. [Code](../src/ecod_lab/models/ecod_background.py) · [Ablation](../reports/audit/experimental-analysis.md#cải-tiến-1--ecodbackground).
 
 Nguồn:
 
