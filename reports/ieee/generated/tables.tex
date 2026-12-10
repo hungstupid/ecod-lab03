@@ -2,24 +2,24 @@
 
 \newcommand{\DatasetTable}{%
 \begin{table}[!t]
-\caption{Quy mô các bộ trong Main6 (trên) và hai bộ ngoài (dưới). Số đặc trưng tính trên đầu vào đã chọn, trước khi tiền xử lý từng lượt.}
+\caption{Dataset sizes for Main6 (top) and the two external datasets (bottom). Feature counts reflect the selected inputs before preprocessing on individual splits.}
 \label{tab:datasets}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
-Dữ liệu & Nguồn & Mẫu & Chiều & Dương & \% dương \\
+Dataset & Source & Rows & Features & Positives & \% Positive \\
 \midrule
-Breastw & ADBench & \(683\) & \(9\) & \(239\) & \(34{,}99\) \\
-Cardio & ODDS & \(1\,831\) & \(21\) & \(176\) & \(9{,}61\) \\
-Mammography & ADBench & \(11\,183\) & \(6\) & \(260\) & \(2{,}32\) \\
-Satimage-2 & ODDS & \(5\,803\) & \(36\) & \(71\) & \(1{,}22\) \\
-Ionosphere & ODDS & \(351\) & \(33\) & \(126\) & \(35{,}90\) \\
-AI4I & UCI & \(10\,000\) & \(5\) & \(339\) & \(3{,}39\) \\
+Breastw & ADBench & \(683\) & \(9\) & \(239\) & \(34.99\) \\
+Cardio & ODDS & \(1\,831\) & \(21\) & \(176\) & \(9.61\) \\
+Mammography & ADBench & \(11\,183\) & \(6\) & \(260\) & \(2.32\) \\
+Satimage-2 & ODDS & \(5\,803\) & \(36\) & \(71\) & \(1.22\) \\
+Ionosphere & ODDS & \(351\) & \(33\) & \(126\) & \(35.90\) \\
+AI4I & UCI & \(10\,000\) & \(5\) & \(339\) & \(3.39\) \\
 \midrule
-HTRU2 & UCI & \(17\,898\) & \(8\) & \(1\,639\) & \(9{,}16\) \\
-PageBlocks & ADBench & \(5\,393\) & \(10\) & \(510\) & \(9{,}46\) \\
+HTRU2 & UCI & \(17\,898\) & \(8\) & \(1\,639\) & \(9.16\) \\
+PageBlocks & ADBench & \(5\,393\) & \(10\) & \(510\) & \(9.46\) \\
 \bottomrule
 \end{tabular}
 \end{table}%
@@ -27,25 +27,25 @@ PageBlocks & ADBench & \(5\,393\) & \(10\) & \(510\) & \(9{,}46\) \\
 
 \newcommand{\ReproductionTable}{%
 \begin{table*}[!t]
-\caption{Đối chiếu ROC-AUC với Bảng IV. Mỗi cặp dòng gồm kết quả nhóm (trung bình và độ lệch chuẩn mẫu của mười lượt) và trung bình công bố. Hai cột ECOD dùng chung mốc ECOD của bài gốc.}
+\caption{ROC-AUC comparison with Table IV of the ECOD paper. Each pair of rows shows our mean and sample standard deviation across ten runs and the published mean. Both ECOD columns use the same published ECOD value.}
 \label{tab:reproduction}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
-Dữ liệu & Nguồn & ECODPaper & ECOD PyOD & Isolation Forest & LOF & HBOS PyOD \\
+Dataset & Source & ECODPaper & ECOD PyOD & Isolation Forest & LOF & HBOS PyOD \\
 \midrule
-Breastw & Nhóm & \(0{,}988\pm 0{,}006\) & \(0{,}991\pm 0{,}004\) & \(0{,}989\pm 0{,}007\) & \(0{,}470\pm 0{,}048\) & \(0{,}981\pm 0{,}009\) \\
- & Bài gốc & \(0{,}994\) & \(0{,}994\) & \(0{,}987\) & \(0{,}470\) & \(0{,}983\) \\
-Cardio & Nhóm & \(0{,}874\pm 0{,}016\) & \(0{,}928\pm 0{,}010\) & \(0{,}926\pm 0{,}015\) & \(0{,}610\pm 0{,}029\) & \(0{,}823\pm 0{,}030\) \\
- & Bài gốc & \(0{,}897\) & \(0{,}897\) & \(0{,}923\) & \(0{,}574\) & \(0{,}835\) \\
-Mammography & Nhóm & \(0{,}899\pm 0{,}012\) & \(0{,}904\pm 0{,}011\) & \(0{,}851\pm 0{,}013\) & \(0{,}721\pm 0{,}025\) & \(0{,}825\pm 0{,}016\) \\
- & Bài gốc & \(0{,}894\) & \(0{,}894\) & \(0{,}860\) & \(0{,}729\) & \(0{,}834\) \\
-Satimage-2 & Nhóm & \(0{,}883\pm 0{,}026\) & \(0{,}964\pm 0{,}017\) & \(0{,}994\pm 0{,}006\) & \(0{,}410\pm 0{,}071\) & \(0{,}976\pm 0{,}017\) \\
- & Bài gốc & \(0{,}985\) & \(0{,}985\) & \(0{,}995\) & \(0{,}458\) & \(0{,}980\) \\
-Ionosphere & Nhóm & \(0{,}738\pm 0{,}033\) & \(0{,}780\pm 0{,}031\) & \(0{,}876\pm 0{,}024\) & \(0{,}906\pm 0{,}027\) & \(0{,}587\pm 0{,}039\) \\
- & Bài gốc & \(0{,}831\) & \(0{,}831\) & \(0{,}847\) & \(0{,}875\) & \(0{,}561\) \\
+Breastw & Our runs & \(0.988\pm 0.006\) & \(0.991\pm 0.004\) & \(0.989\pm 0.007\) & \(0.470\pm 0.048\) & \(0.981\pm 0.009\) \\
+ & Original paper & \(0.994\) & \(0.994\) & \(0.987\) & \(0.470\) & \(0.983\) \\
+Cardio & Our runs & \(0.874\pm 0.016\) & \(0.928\pm 0.010\) & \(0.926\pm 0.015\) & \(0.610\pm 0.029\) & \(0.823\pm 0.030\) \\
+ & Original paper & \(0.897\) & \(0.897\) & \(0.923\) & \(0.574\) & \(0.835\) \\
+Mammography & Our runs & \(0.899\pm 0.012\) & \(0.904\pm 0.011\) & \(0.851\pm 0.013\) & \(0.721\pm 0.025\) & \(0.825\pm 0.016\) \\
+ & Original paper & \(0.894\) & \(0.894\) & \(0.860\) & \(0.729\) & \(0.834\) \\
+Satimage-2 & Our runs & \(0.883\pm 0.026\) & \(0.964\pm 0.017\) & \(0.994\pm 0.006\) & \(0.410\pm 0.071\) & \(0.976\pm 0.017\) \\
+ & Original paper & \(0.985\) & \(0.985\) & \(0.995\) & \(0.458\) & \(0.980\) \\
+Ionosphere & Our runs & \(0.738\pm 0.033\) & \(0.780\pm 0.031\) & \(0.876\pm 0.024\) & \(0.906\pm 0.027\) & \(0.587\pm 0.039\) \\
+ & Original paper & \(0.831\) & \(0.831\) & \(0.847\) & \(0.875\) & \(0.561\) \\
 \bottomrule
 \end{tabular}
 \end{table*}%
@@ -53,23 +53,23 @@ Ionosphere & Nhóm & \(0{,}738\pm 0{,}033\) & \(0{,}780\pm 0{,}031\) & \(0{,}876
 
 \newcommand{\BackgroundTable}{%
 \begin{table}[!t]
-\caption{Trung bình macro của ECODPaper và ECODBackground. AUC là ROC-AUC và độ chênh tính theo Nền trừ Paper.}
+\caption{Macro averages for ECODPaper and ECODBackground. AUC denotes ROC-AUC, and the difference is Background minus Paper.}
 \label{tab:background}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrrr@{}}
 \toprule
-Bộ và tập chấm & Chỉ số & Paper & Nền & \(\Delta\) \\
+Suite and split & Metric & Paper & Background & \(\Delta\) \\
 \midrule
-Main6 xác thực & AP & \(0{,}44456\) & \(0{,}59700\) & \(+0{,}15244\) \\
- & AUC & \(0{,}84795\) & \(0{,}88045\) & \(+0{,}03250\) \\
-Main6 kiểm tra & AP & \(0{,}42990\) & \(0{,}62501\) & \(+0{,}19510\) \\
- & AUC & \(0{,}85280\) & \(0{,}87895\) & \(+0{,}02615\) \\
-Extended30 xác thực & AP & \(0{,}50940\) & \(0{,}57375\) & \(+0{,}06435\) \\
- & AUC & \(0{,}78465\) & \(0{,}82082\) & \(+0{,}03617\) \\
-Extended30 kiểm tra & AP & \(0{,}50950\) & \(0{,}55938\) & \(+0{,}04988\) \\
- & AUC & \(0{,}77886\) & \(0{,}80602\) & \(+0{,}02716\) \\
+Main6 validation & AP & \(0.44456\) & \(0.59700\) & \(+0.15244\) \\
+ & AUC & \(0.84795\) & \(0.88045\) & \(+0.03250\) \\
+Main6 test & AP & \(0.42990\) & \(0.62501\) & \(+0.19510\) \\
+ & AUC & \(0.85280\) & \(0.87895\) & \(+0.02615\) \\
+Extended30 validation & AP & \(0.50940\) & \(0.57375\) & \(+0.06435\) \\
+ & AUC & \(0.78465\) & \(0.82082\) & \(+0.03617\) \\
+Extended30 test & AP & \(0.50950\) & \(0.55938\) & \(+0.04988\) \\
+ & AUC & \(0.77886\) & \(0.80602\) & \(+0.02716\) \\
 \bottomrule
 \end{tabular}
 \end{table}%
@@ -77,19 +77,19 @@ Extended30 kiểm tra & AP & \(0{,}50950\) & \(0{,}55938\) & \(+0{,}04988\) \\
 
 \newcommand{\AblationTable}{%
 \begin{table}[!t]
-\caption{Loại bỏ thành phần trên cùng 30 lần chia xác thực của Main6.}
+\caption{Component ablation on the same 30 Main6 validation splits.}
 \label{tab:ablation}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Biến thể & AP macro & \shortstack{AP macro\\(bỏ Satimage-2)} \\
+Variant & Macro AP & \shortstack{Macro AP\\(excl. Satimage-2)} \\
 \midrule
-ECODPaper & \(0{,}44456\) & \(0{,}51851\) \\
-Chỉ làm trơn & \(0{,}44331\) & \(0{,}51760\) \\
-Làm trơn, trọng số \(0{,}5\) & \(0{,}57176\) & \(0{,}56306\) \\
-Làm trơn, học trọng số A/N & \(0{,}59700\) & \(0{,}56412\) \\
+ECODPaper & \(0.44456\) & \(0.51851\) \\
+Smoothing only & \(0.44331\) & \(0.51760\) \\
+Smoothing, equal weights & \(0.57176\) & \(0.56306\) \\
+Smoothing, learned A/N weights & \(0.59700\) & \(0.56412\) \\
 \bottomrule
 \end{tabular}
 \end{table}%
@@ -97,19 +97,19 @@ Làm trơn, học trọng số A/N & \(0{,}59700\) & \(0{,}56412\) \\
 
 \newcommand{\PCATable}{%
 \begin{table}[!t]
-\caption{Đối chiếu hai nhánh và điểm ghép trên tập xác thực. AUC là ROC-AUC và độ chênh tính theo Ghép trừ Gốc.}
+\caption{Validation results for the individual branches and their fusion. AUC denotes ROC-AUC, and the difference is Fusion minus Original.}
 \label{tab:pca}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
-Bộ & Chỉ số & Gốc & Chỉ PCA & Ghép & \(\Delta\) \\
+Suite & Metric & Original & PCA only & Fusion & \(\Delta\) \\
 \midrule
-Main6 & AP & \(0{,}59700\) & \(0{,}53958\) & \(0{,}65552\) & \(+0{,}05851\) \\
- & AUC & \(0{,}88045\) & \(0{,}91740\) & \(0{,}91880\) & \(+0{,}03835\) \\
-Extended30 & AP & \(0{,}57375\) & \(0{,}46554\) & \(0{,}56315\) & \(-0{,}01059\) \\
- & AUC & \(0{,}82082\) & \(0{,}79106\) & \(0{,}82469\) & \(+0{,}00387\) \\
+Main6 & AP & \(0.59700\) & \(0.53958\) & \(0.65552\) & \(+0.05851\) \\
+ & AUC & \(0.88045\) & \(0.91740\) & \(0.91880\) & \(+0.03835\) \\
+Extended30 & AP & \(0.57375\) & \(0.46554\) & \(0.56315\) & \(-0.01059\) \\
+ & AUC & \(0.82082\) & \(0.79106\) & \(0.82469\) & \(+0.00387\) \\
 \bottomrule
 \end{tabular}
 \end{table}%
@@ -117,26 +117,26 @@ Extended30 & AP & \(0{,}57375\) & \(0{,}46554\) & \(0{,}56315\) & \(-0{,}01059\)
 
 \newcommand{\ExternalTable}{%
 \begin{table}[!t]
-\caption{Đánh giá ngoài trên một lần chia phân tầng cho mỗi bộ, seed 2026. \(\Delta\) so sánh điểm ghép với ECODBackground.}
+\caption{External evaluation on one stratified split per dataset at seed 2026. \(\Delta\) is the difference between fusion and ECODBackground.}
 \label{tab:external}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrr@{}}
 \toprule
-Dữ liệu & Mô hình & AP & ROC-AUC \\
+Dataset & Model & AP & ROC-AUC \\
 \midrule
-HTRU2 & Paper & \(0{,}663148\) & \(0{,}929371\) \\
- & Nền & \(0{,}746575\) & \(0{,}948849\) \\
- & Ghép 50/50 & \(0{,}570780\) & \(0{,}926073\) \\
- & Chỉ PCA & \(0{,}333380\) & \(0{,}861125\) \\
- & \(\Delta\) ghép--nền & \(-0{,}175795\) & \(-0{,}022777\) \\
+HTRU2 & Paper & \(0.663148\) & \(0.929371\) \\
+ & Background & \(0.746575\) & \(0.948849\) \\
+ & 50/50 fusion & \(0.570780\) & \(0.926073\) \\
+ & PCA only & \(0.333380\) & \(0.861125\) \\
+ & \(\Delta\) fusion--Background & \(-0.175795\) & \(-0.022777\) \\
 \midrule
-PageBlocks & Paper & \(0{,}292550\) & \(0{,}822666\) \\
- & Nền & \(0{,}463881\) & \(0{,}908875\) \\
- & Ghép 50/50 & \(0{,}444487\) & \(0{,}906416\) \\
- & Chỉ PCA & \(0{,}414872\) & \(0{,}892869\) \\
- & \(\Delta\) ghép--nền & \(-0{,}019394\) & \(-0{,}002459\) \\
+PageBlocks & Paper & \(0.292550\) & \(0.822666\) \\
+ & Background & \(0.463881\) & \(0.908875\) \\
+ & 50/50 fusion & \(0.444487\) & \(0.906416\) \\
+ & PCA only & \(0.414872\) & \(0.892869\) \\
+ & \(\Delta\) fusion--Background & \(-0.019394\) & \(-0.002459\) \\
 \bottomrule
 \end{tabular}
 \end{table}%
@@ -144,21 +144,21 @@ PageBlocks & Paper & \(0{,}292550\) & \(0{,}822666\) \\
 
 \newcommand{\RankTable}{%
 \begin{table*}[!t]
-\caption{Các mẫu dương có đổi hạng. Số dòng bắt đầu từ 0 trong snapshot. Hai điểm nhánh đã chia theo số chiều. Hạng 1 là điểm cao nhất và các điểm bằng nhau nhận hạng trung bình.}
+\caption{Rank changes for selected positive rows. Row IDs are zero-based within each snapshot. Branch scores are divided by their respective numbers of dimensions. Rank 1 is the highest score, and tied scores receive their average rank.}
 \label{tab:ranks}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
-Dữ liệu & Tập chấm & Dòng & Điểm gốc & Điểm PCA & Điểm ghép & Hạng gốc & Hạng PCA & Hạng ghép \\
+Dataset & Split & Row & Original score & PCA score & Fused score & Original rank & PCA rank & Fused rank \\
 \midrule
-AI4I & Xác thực & 1123 & \(1{,}4070\) & \(1{,}8242\) & \(1{,}6156\) & \(145\) & \(40\) & \(50\) \\
-Mammography & Xác thực & 2229 & \(2{,}1031\) & \(1{,}7445\) & \(1{,}9238\) & \(38\) & \(138\) & \(68\) \\
+AI4I & Validation & 1123 & \(1.4070\) & \(1.8242\) & \(1.6156\) & \(145\) & \(40\) & \(50\) \\
+Mammography & Validation & 2229 & \(2.1031\) & \(1.7445\) & \(1.9238\) & \(38\) & \(138\) & \(68\) \\
 \midrule
-HTRU2 & Ngoài & 2074 & \(2{,}3849\) & \(1{,}2262\) & \(1{,}8056\) & \(92\) & \(558\) & \(212\) \\
-PageBlocks & Ngoài & 4369 & \(1{,}1627\) & \(2{,}0158\) & \(1{,}5892\) & \(217\) & \(21\) & \(89\) \\
-PageBlocks & Ngoài & 4925 & \(1{,}7114\) & \(1{,}4088\) & \(1{,}5601\) & \(32\) & \(133\) & \(94\) \\
+HTRU2 & External & 2074 & \(2.3849\) & \(1.2262\) & \(1.8056\) & \(92\) & \(558\) & \(212\) \\
+PageBlocks & External & 4369 & \(1.1627\) & \(2.0158\) & \(1.5892\) & \(217\) & \(21\) & \(89\) \\
+PageBlocks & External & 4925 & \(1.7114\) & \(1.4088\) & \(1.5601\) & \(32\) & \(133\) & \(94\) \\
 \bottomrule
 \end{tabular}
 \end{table*}%
@@ -166,24 +166,24 @@ PageBlocks & Ngoài & 4925 & \(1{,}7114\) & \(1{,}4088\) & \(1{,}5601\) & \(32\)
 
 \newcommand{\GroupTable}{%
 \begin{table}[!t]
-\caption{AP qua năm seed. Khối trên so sánh cách chia xác thực trong cùng pool. Khối dưới tách nhóm vector cả ba tập, báo trung bình và độ lệch chuẩn mẫu.}
+\caption{AP across five seeds. The upper block compares validation splits within the same pool. The lower block separates vector groups across all three splits and gives means and sample standard deviations.}
 \label{tab:groups}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrrr@{}}
 \toprule
-Dữ liệu & Cách chia/tập & Paper & Nền & Ghép \\
+Dataset & Split & Paper & Background & Fusion \\
 \midrule
-Breastw & Theo dòng & \(0{,}97984\) & \(0{,}98756\) & \(0{,}99081\) \\
- & Theo nhóm & \(0{,}98751\) & \(0{,}99071\) & \(0{,}99403\) \\
-Mammography & Theo dòng & \(0{,}42811\) & \(0{,}45174\) & \(0{,}42076\) \\
- & Theo nhóm & \(0{,}01769\) & \(0{,}34343\) & \(0{,}57593\) \\
+Breastw & By row & \(0.97984\) & \(0.98756\) & \(0.99081\) \\
+ & By group & \(0.98751\) & \(0.99071\) & \(0.99403\) \\
+Mammography & By row & \(0.42811\) & \(0.45174\) & \(0.42076\) \\
+ & By group & \(0.01769\) & \(0.34343\) & \(0.57593\) \\
 \midrule
-Breastw & Xác thực & \shortstack[r]{\(0{,}97650\)\\\(\pm 0{,}00670\)} & \shortstack[r]{\(0{,}98943\)\\\(\pm 0{,}00729\)} & \shortstack[r]{\(0{,}98695\)\\\(\pm 0{,}00622\)} \\
- & Kiểm tra & \shortstack[r]{\(0{,}97086\)\\\(\pm 0{,}00079\)} & \shortstack[r]{\(0{,}97927\)\\\(\pm 0{,}00058\)} & \shortstack[r]{\(0{,}98772\)\\\(\pm 0{,}00131\)} \\
-Mammography & Xác thực & \shortstack[r]{\(0{,}30125\)\\\(\pm 0{,}10764\)} & \shortstack[r]{\(0{,}47861\)\\\(\pm 0{,}10367\)} & \shortstack[r]{\(0{,}34597\)\\\(\pm 0{,}10282\)} \\
- & Kiểm tra & \shortstack[r]{\(0{,}02724\)\\\(\pm 0{,}00000\)} & \shortstack[r]{\(0{,}34553\)\\\(\pm 0{,}02901\)} & \shortstack[r]{\(0{,}58226\)\\\(\pm 0{,}00000\)} \\
+Breastw & Validation & \shortstack[r]{\(0.97650\)\\\(\pm 0.00670\)} & \shortstack[r]{\(0.98943\)\\\(\pm 0.00729\)} & \shortstack[r]{\(0.98695\)\\\(\pm 0.00622\)} \\
+ & Test & \shortstack[r]{\(0.97086\)\\\(\pm 0.00079\)} & \shortstack[r]{\(0.97927\)\\\(\pm 0.00058\)} & \shortstack[r]{\(0.98772\)\\\(\pm 0.00131\)} \\
+Mammography & Validation & \shortstack[r]{\(0.30125\)\\\(\pm 0.10764\)} & \shortstack[r]{\(0.47861\)\\\(\pm 0.10367\)} & \shortstack[r]{\(0.34597\)\\\(\pm 0.10282\)} \\
+ & Test & \shortstack[r]{\(0.02724\)\\\(\pm 0.00000\)} & \shortstack[r]{\(0.34553\)\\\(\pm 0.02901\)} & \shortstack[r]{\(0.58226\)\\\(\pm 0.00000\)} \\
 \bottomrule
 \end{tabular}
 \end{table}%
@@ -191,21 +191,21 @@ Mammography & Xác thực & \shortstack[r]{\(0{,}30125\)\\\(\pm 0{,}10764\)} & \
 
 \newcommand{\TimingTable}{%
 \begin{table}[!t]
-\caption{Thời gian của một lượt đánh giá ngoài (ms), đo riêng huấn luyện và chấm điểm, ngoài chi phí tiền xử lý.}
+\caption{Fit and score times in milliseconds for one external evaluation run per dataset, excluding preprocessing.}
 \label{tab:timing}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrr@{}}
 \toprule
-Dữ liệu & Mô hình & Huấn luyện & Chấm điểm \\
+Dataset & Model & Fit & Score \\
 \midrule
-HTRU2 & Paper & \(5{,}55\) & \(7{,}78\) \\
- & Nền & \(37{,}88\) & \(7{,}38\) \\
- & Ghép 50/50 & \(150{,}64\) & \(15{,}60\) \\
-PageBlocks & Paper & \(1{,}75\) & \(2{,}23\) \\
- & Nền & \(10{,}51\) & \(2{,}31\) \\
- & Ghép 50/50 & \(42{,}44\) & \(4{,}54\) \\
+HTRU2 & Paper & \(5.55\) & \(7.78\) \\
+ & Background & \(37.88\) & \(7.38\) \\
+ & 50/50 fusion & \(150.64\) & \(15.60\) \\
+PageBlocks & Paper & \(1.75\) & \(2.23\) \\
+ & Background & \(10.51\) & \(2.31\) \\
+ & 50/50 fusion & \(42.44\) & \(4.54\) \\
 \bottomrule
 \end{tabular}
 \end{table}%

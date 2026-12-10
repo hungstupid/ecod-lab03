@@ -1,18 +1,20 @@
-# Báo cáo nghiên cứu IEEE · ECOD Lab03, Nhóm 4
+# ECOD Lab 03 IEEE Research Report · Group 4
 
-Bản tiếng Việt gồm đối chiếu Bảng IV, đánh giá ECODBackground,
-phân tích thành phần và độ nhạy, cùng phép kiểm PCA trên HTRU2
-và PageBlocks. [PDF](main.pdf) · [LaTeX](main.tex) ·
-[Tác giả](authors.md) · [Nghiệm thu theo đề gốc](../audit/ieee-final-review.md).
+The report covers the Table IV comparison, ECODBackground,
+component and split sensitivity analyses, and the external PCA
+evaluation on HTRU2 and PageBlocks.
+[PDF](main.pdf) · [LaTeX](main.tex) · [Authors](authors.md) ·
+[Lab 03 rubric review](../audit/ieee-final-review.md).
 
-## Build bản thảo
+## Build the PDF
 
-Dùng TeX Live với IEEEtran, pdfLaTeX, BibTeX, latexmk, hỗ trợ
-tiếng Việt T5 (VNTeX và babel-vietnamese), TeX Gyre Termes,
-PGF/TikZ, booktabs, xurl và hyperref. Build từ checkout hoặc
-gói source đã giải nén với `main.tex`, `references.bib`, `sections/`
-và `generated/`. Bảng và hình đã sinh sẵn, nên build PDF
-chỉ cần các tệp nêu trên.
+Use TeX Live with IEEEtran, pdfLaTeX, BibTeX, latexmk,
+TeX Gyre Termes, PGF/TikZ, booktabs, xurl, and hyperref.
+From the project checkout, run the command below. If using the
+report sources on their own, run the same LaTeX command from the
+directory containing the extracted files. The build uses
+`main.tex`, `references.bib`, `sections/`, and `generated/`,
+which contains the prebuilt tables and figures.
 
 ```bash
 ieee_build="$(mktemp -d)"
@@ -23,19 +25,21 @@ ieee_build="$(mktemp -d)"
 )
 ```
 
-PDF build mới nằm trong `$ieee_build/main.pdf`. Mốc
-`SOURCE_DATE_EPOCH` là thời gian commit hồ sơ nghiên cứu
-`eace8e8`, dùng để giữ metadata ổn định giữa các lần build.
-Với Overleaf, đưa bốn mục trên vào thư mục gốc dự án và chọn
-pdfLaTeX. [Cách dựng bản IEEE tuần 2 và tuần 3 từ revision gốc](../../docs/history.md#báo-cáo-và-bản-rà).
+The built PDF is `$ieee_build/main.pdf`. The
+`SOURCE_DATE_EPOCH` value is the timestamp of research
+record `eace8e8` and keeps the build metadata stable.
+For Overleaf, place the four source items in the project
+root and select pdfLaTeX.
+[Build the historical Week 2 and Week 3 reports](../../docs/history.md#báo-cáo-và-bản-rà).
 
-## Sinh lại bảng và hình
+## Regenerate the Tables and Figures
 
-Chạy từ gốc repository. Trình sinh bảng đọc CSV và JSON đã
-lưu bằng thư viện chuẩn Python, tính lại thống kê Bảng IV,
-điểm ghép, hạng và chỉ số cho hai bộ ngoài. Trình sinh hình dùng
-NumPy, scikit-learn và Matplotlib từ `requirements.txt`.
-[Inputs của bảng](generate_tables.py) · [Inputs của hình](generate_figures.py).
+Run the commands from the repository root. The table generator
+uses the Python standard library to read the saved CSV and JSON
+files and recomputes the Table IV statistics, fused scores, ranks,
+and external evaluation metrics. The figure generator uses NumPy,
+scikit-learn, and Matplotlib from `requirements.txt`.
+[Table inputs](generate_tables.py) · [Figure inputs](generate_figures.py).
 
 ```bash
 ieee_generated="$(mktemp -d)"
@@ -44,28 +48,35 @@ python reports/ieee/generate_tables.py --output "$ieee_generated/tables.tex"
 python reports/ieee/generate_figures.py --output-dir "$ieee_generated"
 ```
 
-`generated/pca-branches.json` lưu số liệu dẫn xuất tính từ
-raw scores validation của hai suite tuần 3, cùng revision
-verifier và hash gói nguồn. Khi đã chạy kiểm raw tuần 3,
-thêm `--branch-audit <output>/score-audit.json` vào
-`generate_tables.py --check` để đối chiếu số liệu từng nhánh.
-Giữ các output dựng lại trong thư mục mới khi so với bản đã lưu.
+`generated/pca-branches.json` records values derived from the
+Week 3 validation scores on both suites, the verifier revision,
+and the source archive hashes. After verifying the Week 3 raw
+scores, pass `--branch-audit <output>/score-audit.json` to
+`generate_tables.py --check` to compare the branch statistics.
+Keep regenerated output in a separate directory for comparison
+with the saved files. The per-entry Extended30 table in
+`sections/results.tex` uses mean paired AP differences across ten
+seeds from [paired.csv](../audit/paired.csv). The ECODBackground
+minus ECODPaper columns use `validation` and `heldout`,
+respectively. The 50/50 PCA fusion minus ECODBackground column
+uses `pca_validation`.
 
-## Kiểm chỉ số và chạy lại nghiên cứu
+## Verify Metrics and Replay the Study
 
-| Việc cần làm | Nguồn và lệnh |
+| Task | Evidence and commands |
 | --- | --- |
-| Cài dependencies, demo và một fold AI4I | [README gốc](../../README.md#cài-đặt-và-chạy) |
-| Main6/Extended30 và kiểm validation, held-out | [Snapshot, nhãn và biến thể](../week2/datasets.md) · [Archive xác thực](../week2/artifacts.md) · [Archive giữ riêng](../week2/heldout-artifacts.md) · [Verifier đúng revision](../../docs/reproducibility.md#kiểm-lịch-sử-tuần-2-và-tuần-3) |
-| So sánh PCA trên cùng fold | [Nguồn, mã hàng, PCA state và raw scores](../../docs/week3-handoff.md) · [Bảng theo từng mục](../week3/README.md#kết-quả-validation) |
-| HTRU2 và PageBlocks | [Plan, seed và SHA-256 nguồn](../../experiments/week4-pca-plan.json) · [Chỉ số, raw scores, provenance và hai replay](../week4/README.md) |
-| Tái lập Bảng IV | [CSV bàn giao và giới hạn LOF](../reproduction-analysis.md) · [Môi trường PyOD và lệnh replay](../../docs/reproducibility.md#đánh-giá-tương-đương-bảng-iv) |
-| Cơ chế và độ nhạy khi tách nhóm | [Thiết kế](../../docs/audit-protocols.md) · [Kết quả và phân tích](../audit/experimental-analysis.md) |
+| Install dependencies and run the demo or one AI4I fold | [Repository README](../../README.md#cài-đặt-và-chạy) |
+| Verify Main6 and Extended30 validation and held-out results | [Snapshots, labels, and variants](../week2/datasets.md) · [Validation archives](../week2/artifacts.md) · [Held-out archives](../week2/heldout-artifacts.md) · [Verifier revisions](../../docs/reproducibility.md#kiểm-lịch-sử-tuần-2-và-tuần-3) |
+| Compare PCA on the same folds | [Source, row IDs, PCA state, and raw scores](../../docs/week3-handoff.md) · [Per-entry tables](../week3/README.md#kết-quả-validation) |
+| Check HTRU2 and PageBlocks | [Plan, seed, and source SHA-256 hashes](../../experiments/week4-pca-plan.json) · [Metrics, raw scores, provenance, and two replays](../week4/README.md) |
+| Replay the Table IV comparison | [Handoff CSV and LOF limitation](../reproduction-analysis.md) · [PyOD environment and replay commands](../../docs/reproducibility.md#đánh-giá-tương-đương-bảng-iv) |
+| Review mechanism tests and grouped-split sensitivity | [Design](../../docs/audit-protocols.md) · [Results and analysis](../audit/experimental-analysis.md) |
 
-Các archive lịch sử, cấu hình và đầu ra mang source revision
-riêng. Kiểm checksum sau khi tải rồi giải nén vào thư mục
-làm việc mới. Hướng dẫn tái lập ghi rõ môi trường lock và
-cách dùng nguồn gốc ở `7992bc3`, `7a1ff16`, `511733d` và
-`91dce1b`. Current replay ghi trạng thái và hash source riêng.
-Việc truy cập archive draft và source của người chấm cần
-được nhóm kiểm tra khi chuẩn bị nộp.
+Historical archives, configurations, and outputs record their
+source revisions. Check the archive hashes before extracting
+the files into a fresh working directory. The reproducibility
+guide describes the locked environments and how to use the original
+sources at `7992bc3`, `7a1ff16`, `511733d`, and `91dce1b`.
+Current replays record their own source state and hashes. Before
+submission, verify that reviewers can open the source and archive
+links with their assigned accounts.

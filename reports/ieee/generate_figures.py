@@ -1,4 +1,4 @@
-"""Rebuild the vector figures in the Vietnamese report from tracked scores."""
+"""Rebuild the vector figures in the IEEE report from tracked scores."""
 
 from __future__ import annotations
 
@@ -63,8 +63,8 @@ def paired_main6_deltas(path):
     }
 
 
-def decimal_comma(value, position):
-    return f"{value:g}".replace(".", ",").replace("-", "−")
+def format_tick(value, _position):
+    return f"{value:g}".replace("-", "−")
 
 
 def plot_main6(output):
@@ -79,14 +79,14 @@ def plot_main6(output):
     ax.axvline(0, color="0.4", linewidth=0.85)
     ax.scatter([validation[e] for e in entries], positions + 0.12,
                s=27, facecolors="white", edgecolors=INK, linewidth=1.1,
-               marker="o", label="Xác thực", zorder=3)
+               marker="o", label="Validation", zorder=3)
     ax.scatter([test[e] for e in entries], positions - 0.12,
-               s=24, color=ORANGE, marker="s", label="Kiểm tra giữ riêng", zorder=3)
+               s=24, color=ORANGE, marker="s", label="Held-out test", zorder=3)
     ax.set_yticks(positions, [ENTRY_NAMES[entry] for entry in entries])
     ax.set_ylim(-0.5, len(entries) - 0.5)
     ax.set_xlim(-0.035, 0.84)
     ax.set_xticks(np.arange(5) / 5)
-    ax.xaxis.set_major_formatter(FuncFormatter(decimal_comma))
+    ax.xaxis.set_major_formatter(FuncFormatter(format_tick))
     ax.set_xlabel("ΔAP (Background − Paper)")
     ax.grid(axis="y", color="0.87", linewidth=0.6)
     ax.legend(loc="lower left", bbox_to_anchor=(-0.26, 1.025), ncol=2,
@@ -104,7 +104,7 @@ def plot_external(output):
     styles = (
         ("paper", "Paper", "#606060", (0, (4, 2))),
         ("background", "Background", INK, "-"),
-        ("pca", "PCA 50/50", ORANGE, (0, (5, 1.6, 1.2, 1.6))),
+        ("pca", "50/50 fusion", ORANGE, (0, (5, 1.6, 1.2, 1.6))),
         ("pca_only", "PCA-only", "#565069", (0, (1, 2))),
     )
 
@@ -128,8 +128,8 @@ def plot_external(output):
         ax.set_ylim(0, 1.02)
         ax.set_xticks(np.linspace(0, 1, 6))
         ax.set_yticks(np.linspace(0, 1, 5))
-        ax.xaxis.set_major_formatter(FuncFormatter(decimal_comma))
-        ax.yaxis.set_major_formatter(FuncFormatter(decimal_comma))
+        ax.xaxis.set_major_formatter(FuncFormatter(format_tick))
+        ax.yaxis.set_major_formatter(FuncFormatter(format_tick))
         ax.grid(color="0.90", linewidth=0.5)
     axes[0].set_ylabel("Precision")
     handles, labels = axes[0].get_legend_handles_labels()

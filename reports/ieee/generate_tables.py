@@ -1,4 +1,4 @@
-"""Build the Vietnamese IEEE tables from the preserved research artifacts."""
+"""Build the IEEE report tables from the preserved research artifacts."""
 
 import argparse
 import csv
@@ -27,8 +27,8 @@ MAIN6 = (
 )
 EXTERNAL = (("htru2", "HTRU2", "UCI", (2074,)),
             ("page-blocks", "PageBlocks", "ADBench", (4369, 4925)))
-EXTERNAL_METHODS = (("paper", "Paper"), ("background", "Nền"),
-                    ("pca", "Ghép 50/50"), ("pca_only", "Chỉ PCA"))
+EXTERNAL_METHODS = (("paper", "Paper"), ("background", "Background"),
+                    ("pca", "50/50 fusion"), ("pca_only", "PCA only"))
 
 
 def read_csv(path):
@@ -42,7 +42,7 @@ def read_json(path):
 
 def decimal(value, places=5, *, signed=False):
     pattern = f"+.{places}f" if signed else f".{places}f"
-    return format(value, pattern).replace(".", r"{,}")
+    return format(value, pattern)
 
 
 def metric(value, places=5, *, signed=False):
@@ -105,8 +105,8 @@ def dataset_table():
         positives = external[key]["positives"]
         rows.append((label, source, count(n), count(d), count(positives), metric(100 * positives / n, 2)))
     return table("DatasetTable", "datasets",
-                 "Quy mô các bộ trong Main6 (trên) và hai bộ ngoài (dưới). Số đặc trưng tính trên đầu vào đã chọn, trước khi tiền xử lý từng lượt.",
-                 "llrrrr", ("Dữ liệu", "Nguồn", "Mẫu", "Chiều", "Dương", r"\% dương"), rows)
+                 "Dataset sizes for Main6 (top) and the two external datasets (bottom). Feature counts reflect the selected inputs before preprocessing on individual splits.",
+                 "llrrrr", ("Dataset", "Source", "Rows", "Features", "Positives", r"\% Positive"), rows)
 
 
 def reproduction_table():
@@ -138,17 +138,17 @@ def reproduction_table():
             require_close(stdev(scores), float(stored["csv_sample_sd"]), key)
             group.append(spread(scores, 3))
             paper.append(metric(float(stored["paper_roc_auc"]), 3))
-        rows.extend(((label, "Nhóm", *group), ("", "Bài gốc", *paper)))
+        rows.extend(((label, "Our runs", *group), ("", "Original paper", *paper)))
     return table("ReproductionTable", "reproduction",
-                 "Đối chiếu ROC-AUC với Bảng IV. Mỗi cặp dòng gồm kết quả nhóm (trung bình và độ lệch chuẩn mẫu của mười lượt) và trung bình công bố. Hai cột ECOD dùng chung mốc ECOD của bài gốc.",
-                 "llrrrrr", ("Dữ liệu", "Nguồn", "ECODPaper", "ECOD PyOD", "Isolation Forest", "LOF", "HBOS PyOD"), rows,
+                 "ROC-AUC comparison with Table IV of the ECOD paper. Each pair of rows shows our mean and sample standard deviation across ten runs and the published mean. Both ECOD columns use the same published ECOD value.",
+                 "llrrrrr", ("Dataset", "Source", "ECODPaper", "ECOD PyOD", "Isolation Forest", "LOF", "HBOS PyOD"), rows,
                  wide=True)
 
 
 def background_table(audit):
     rows = []
-    phases = (("validation_main6", "Main6 xác thực"), ("heldout_main6", "Main6 kiểm tra"),
-              ("validation_extended30", "Extended30 xác thực"), ("heldout_extended30", "Extended30 kiểm tra"))
+    phases = (("validation_main6", "Main6 validation"), ("heldout_main6", "Main6 test"),
+              ("validation_extended30", "Extended30 validation"), ("heldout_extended30", "Extended30 test"))
     for phase, label in phases:
         macro = audit[phase]["macro"]
         paired = audit[phase]["paired"][f"{BACKGROUND} - {PAPER}"]
@@ -159,8 +159,8 @@ def background_table(audit):
             rows.append((label if name == "ap" else "", display, metric(paper),
                          metric(background), metric(delta, signed=True)))
     return table("BackgroundTable", "background",
-                 "Trung bình macro của ECODPaper và ECODBackground. AUC là ROC-AUC và độ chênh tính theo Nền trừ Paper.",
-                 "llrrr", ("Bộ và tập chấm", "Chỉ số", "Paper", "Nền", r"\(\Delta\)"), rows)
+                 "Macro averages for ECODPaper and ECODBackground. AUC denotes ROC-AUC, and the difference is Background minus Paper.",
+                 "llrrr", ("Suite and split", "Metric", "Paper", "Background", r"\(\Delta\)"), rows)
 
 
 def ablation_table(mechanisms):
@@ -169,9 +169,9 @@ def ablation_table(mechanisms):
         if row["protocol"] == "background_ablation":
             by_model[row["model"]][row["dataset"]].append(float(row["ap"]))
     rows = []
-    models = (("paper", "ECODPaper"), ("smoothed_paper", "Chỉ làm trơn"),
-              ("smoothed_fixed", r"Làm trơn, trọng số \(0{,}5\)"),
-              ("smoothed_learned", "Làm trơn, học trọng số A/N"))
+    models = (("paper", "ECODPaper"), ("smoothed_paper", "Smoothing only"),
+              ("smoothed_fixed", r"Smoothing, equal weights"),
+              ("smoothed_learned", "Smoothing, learned A/N weights"))
     for model, label in models:
         entries = by_model[model]
         all_scores = [mean(values) for values in entries.values()]
@@ -179,8 +179,8 @@ def ablation_table(mechanisms):
         if len(entries) != 6 or any(len(values) != 5 for values in entries.values()):
             raise ValueError(f"Incomplete Background ablation: {model}")
         rows.append((label, metric(mean(all_scores)), metric(mean(without_satimage))))
-    return table("AblationTable", "ablation", "Loại bỏ thành phần trên cùng 30 lần chia xác thực của Main6.",
-                 "lrr", ("Biến thể", "AP macro", r"\shortstack{AP macro\\(bỏ Satimage-2)}"), rows)
+    return table("AblationTable", "ablation", "Component ablation on the same 30 Main6 validation splits.",
+                 "lrr", ("Variant", "Macro AP", r"\shortstack{Macro AP\\(excl. Satimage-2)}"), rows)
 
 
 def pca_table(audit, branch_audit):
@@ -210,8 +210,8 @@ def pca_table(audit, branch_audit):
             rows.append((label if name == "ap" else "", display, metric(original), metric(projected),
                          metric(fused), metric(fused - original, signed=True)))
     return table("PCATable", "pca",
-                 "Đối chiếu hai nhánh và điểm ghép trên tập xác thực. AUC là ROC-AUC và độ chênh tính theo Ghép trừ Gốc.",
-                 "llrrrr", ("Bộ", "Chỉ số", "Gốc", "Chỉ PCA", "Ghép", r"\(\Delta\)"), rows)
+                 "Validation results for the individual branches and their fusion. AUC denotes ROC-AUC, and the difference is Fusion minus Original.",
+                 "llrrrr", ("Suite", "Metric", "Original", "PCA only", "Fusion", r"\(\Delta\)"), rows)
 
 
 def ranking(labels, scores):
@@ -267,20 +267,20 @@ def external_tables():
                                 metric(times["fit_seconds"] * 1000, 2), metric(times["score_seconds"] * 1000, 2)))
         deltas = [combined - base for combined, base in zip(metrics["pca"], metrics["background"])]
         require_close(deltas[0], provenance["confirmation"]["delta_ap"][key], key)
-        results.append(("", r"\(\Delta\) ghép--nền", *(metric(delta, 6, signed=True) for delta in deltas)))
+        results.append(("", r"\(\Delta\) fusion--Background", *(metric(delta, 6, signed=True) for delta in deltas)))
         for row_id in rows_to_check:
             position = row_ids.index(row_id)
             if y_true[position] != 1:
                 raise ValueError(f"Expected positive external case: {key}/{row_id}")
             values = (scores["background"][position] / d, scores["pca_only"][position], scores["pca"][position])
             places = [ranks[model][position] for model in ("background", "pca_only", "pca")]
-            rank_cases.append((label, "Ngoài", str(row_id), *format_rank_case(values, places)))
+            rank_cases.append((label, "External", str(row_id), *format_rank_case(values, places)))
     external = table("ExternalTable", "external",
-                     r"Đánh giá ngoài trên một lần chia phân tầng cho mỗi bộ, seed 2026. \(\Delta\) so sánh điểm ghép với ECODBackground.",
-                     "llrr", ("Dữ liệu", "Mô hình", "AP", "ROC-AUC"), results)
+                     r"External evaluation on one stratified split per dataset at seed 2026. \(\Delta\) is the difference between fusion and ECODBackground.",
+                     "llrr", ("Dataset", "Model", "AP", "ROC-AUC"), results)
     timing = table("TimingTable", "timing",
-                   "Thời gian của một lượt đánh giá ngoài (ms), đo riêng huấn luyện và chấm điểm, ngoài chi phí tiền xử lý.",
-                   "llrr", ("Dữ liệu", "Mô hình", "Huấn luyện", "Chấm điểm"), timings)
+                   "Fit and score times in milliseconds for one external evaluation run per dataset, excluding preprocessing.",
+                   "llrr", ("Dataset", "Model", "Fit", "Score"), timings)
     return external, timing, rank_cases
 
 
@@ -295,16 +295,16 @@ def rank_table(external_cases):
     for row in read_csv(REPORTS / "week3/rank-cases.csv"):
         score_keys = "original_score_per_column", "pca_score_per_axis", "combined_score"
         rank_keys = "background_rank", "pca_rank", "combined_rank"
-        goc, pca, ghep = (float(row[key]) for key in score_keys)
-        require_close(ghep, 0.5 * (goc + pca), row["dataset"])
+        original, pca, fused = (float(row[key]) for key in score_keys)
+        require_close(fused, 0.5 * (original + pca), row["dataset"])
         if row["label"] != "1" or row["seed"] != "0":
             raise ValueError("Validation rank examples must be positive rows in seed 0")
         ranks = [float(row[key]) for key in rank_keys]
-        rows.append((datasets[row["dataset"]], "Xác thực", row["row_id"], *format_rank_case((goc, pca, ghep), ranks)))
+        rows.append((datasets[row["dataset"]], "Validation", row["row_id"], *format_rank_case((original, pca, fused), ranks)))
     return table("RankTable", "ranks",
-                 "Các mẫu dương có đổi hạng. Số dòng bắt đầu từ 0 trong snapshot. Hai điểm nhánh đã chia theo số chiều. Hạng 1 là điểm cao nhất và các điểm bằng nhau nhận hạng trung bình.",
-                 "llrrrrrrr", ("Dữ liệu", "Tập chấm", "Dòng", "Điểm gốc", "Điểm PCA", "Điểm ghép",
-                               "Hạng gốc", "Hạng PCA", "Hạng ghép"), [*rows, None, *external_cases], wide=True)
+                 "Rank changes for selected positive rows. Row IDs are zero-based within each snapshot. Branch scores are divided by their respective numbers of dimensions. Rank 1 is the highest score, and tied scores receive their average rank.",
+                 "llrrrrrrr", ("Dataset", "Split", "Row", "Original score", "PCA score", "Fused score",
+                               "Original rank", "PCA rank", "Fused rank"), [*rows, None, *external_cases], wide=True)
 
 
 def sensitivity_table(mechanisms):
@@ -323,17 +323,17 @@ def sensitivity_table(mechanisms):
     methods = "paper", "background", "pca"
     for key, label in (("breastw", "Breastw"), ("mammography", "Mammography")):
         rows.extend([
-            (label, "Theo dòng", *(metric(baseline[key, model]) for model in methods)),
-            ("", "Theo nhóm", *(metric(mean(grouped[key, model])) for model in methods)),
+            (label, "By row", *(metric(baseline[key, model]) for model in methods)),
+            ("", "By group", *(metric(mean(grouped[key, model])) for model in methods)),
         ])
     rows.append(None)
     for key, label in (("breastw", "Breastw"), ("mammography", "Mammography")):
-        for phase, display in (("validation", "Xác thực"), ("test", "Kiểm tra")):
+        for phase, display in (("validation", "Validation"), ("test", "Test")):
             cells = [spread(heldout[key, phase, model], stacked=True) for model in methods]
             rows.append((label if phase == "validation" else "", display, *cells))
     return table("GroupTable", "groups",
-                 "AP qua năm seed. Khối trên so sánh cách chia xác thực trong cùng pool. Khối dưới tách nhóm vector cả ba tập, báo trung bình và độ lệch chuẩn mẫu.",
-                 "llrrr", ("Dữ liệu", "Cách chia/tập", "Paper", "Nền", "Ghép"), rows)
+                 "AP across five seeds. The upper block compares validation splits within the same pool. The lower block separates vector groups across all three splits and gives means and sample standard deviations.",
+                 "llrrr", ("Dataset", "Split", "Paper", "Background", "Fusion"), rows)
 
 
 def render(branch_audit=None):
@@ -348,7 +348,7 @@ def render(branch_audit=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUTPUT)
-    parser.add_argument("--check", action="store_true", help="Compare with the committed tables without writing")
+    parser.add_argument("--check", action="store_true", help="Compare with the saved tables without writing")
     parser.add_argument("--branch-audit", type=Path, help="Compare PCA branch statistics with an audit_scores output JSON")
     args = parser.parse_args()
     rendered = render(read_json(args.branch_audit) if args.branch_audit else None).encode("utf-8")

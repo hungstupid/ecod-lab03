@@ -2,7 +2,7 @@
 
 Đồ án Nhóm 4 nghiên cứu phát hiện ngoại lệ không giám sát trên dữ liệu bảng theo **Option 2 · Model Improvement**, dựa trên ECOD của Li và cộng sự. Đầu vào là ma trận đặc trưng, đầu ra là một điểm bất thường cho mỗi mẫu. Nhãn được giữ riêng để chia tập và tính chỉ số. [Bài báo IEEE TKDE](https://doi.org/10.1109/TKDE.2022.3159580) · [Bản công khai](https://arxiv.org/abs/2201.00382v3).
 
-**[Đọc báo cáo nghiên cứu IEEE (PDF)](reports/ieee/main.pdf)** · [Nguồn LaTeX và cách build](reports/ieee/README.md).
+**[Đọc báo cáo IEEE tiếng Anh (PDF)](reports/ieee/main.pdf)** · [Nguồn LaTeX và cách build](reports/ieee/README.md).
 
 ## Ba mô hình
 
@@ -56,4 +56,4 @@ python -m experiments.issue20_benchmark verify --suite main6 --output results/ai
 
 ## Thành viên
 
-Tiết Trọng Khiêm phát triển các mô hình. Nguyễn Khang Hy phụ trách đối chứng, tái lập Bảng IV và kiểm chứng PCA độc lập. Nguyễn Đức Hưng phụ trách dữ liệu, runner và tái lập. Trần Thiên Phúc phụ trách đánh giá, kiểm tra chéo và tổng hợp IEEE. [Commit và PR theo phần đóng góp](docs/history.md#đóng-góp).
+Tiết Trọng Khiêm phát triển các mô hình. Nguyễn Khang Hy phụ trách đối chứng, tái lập Bảng IV và kiểm chứng PCA độc lập. Nguyễn Đức Hưng phụ trách dữ liệu, runner, tái lập và hoàn thiện báo cáo IEEE tiếng Anh. Trần Thiên Phúc phụ trách đánh giá, kiểm tra chéo và tổng hợp IEEE. [Commit và PR theo phần đóng góp](docs/history.md#đóng-góp).

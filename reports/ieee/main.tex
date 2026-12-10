@@ -1,7 +1,7 @@
 \documentclass[conference]{IEEEtran}
-\usepackage[T1,T5]{fontenc}
+\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[english,vietnamese]{babel}
+\usepackage[english]{babel}
 \usepackage{tgtermes}
 \usepackage{cite}
 \usepackage{amsmath,amssymb}
@@ -13,90 +13,102 @@
 \usepackage{xurl}
 \usepackage[unicode,hidelinks]{hyperref}
 \input{glyphtounicode}
+% Keep scalable math delimiters and operators readable in extracted text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{tildewide}{0303}
 \pdfgentounicode=1
 \pdfinterwordspaceon
 % The default PDF trailer ID depends on the build path.
 \pdftrailerid{}
 
-\newcommand{\reporttitle}{Hiệu chỉnh trọng số đuôi trong ECOD\\
-và đánh giá vai trò của phân tích thành phần chính}
-\newcommand{\reportauthors}{Tiết Trọng Khiêm, Nguyễn Khang Hy,
-Nguyễn Đức Hưng, Trần Thiên Phúc}
+\newcommand{\reporttitle}{Tail Reweighting in ECOD\\
+and an Evaluation of PCA Score Fusion}
+\newcommand{\reportauthors}{Tiet Trong Khiem, Nguyen Khang Hy,
+Nguyen Duc Hung, Tran Thien Phuc}
 \hypersetup{
-  pdftitle={Hiệu chỉnh trọng số đuôi trong ECOD và đánh giá vai trò của phân tích thành phần chính},
+  pdftitle={Tail Reweighting in ECOD and an Evaluation of PCA Score Fusion},
   pdfauthor={\reportauthors},
-  pdfsubject={Phát hiện bất thường không giám sát trên dữ liệu bảng},
-  pdfkeywords={Phát hiện bất thường, ECOD, hiệu chỉnh nền, PCA},
-  pdflang={vi}
-}
-\addto\captionsvietnamese{%
-  \renewcommand{\abstractname}{Tóm tắt}%
-  \renewcommand{\IEEEkeywordsname}{Từ khóa}%
-  \renewcommand{\refname}{Tài liệu tham khảo}%
+  pdfsubject={Unsupervised anomaly detection in tabular data},
+  pdfkeywords={Anomaly detection, ECOD, tail reweighting, PCA},
+  pdflang={en}
 }
 \input{generated/tables.tex}
 \title{\reporttitle}
 \author{\IEEEauthorblockN{\reportauthors}
-\IEEEauthorblockA{Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên\\
-Đại học Quốc gia Thành phố Hồ Chí Minh}}
+\IEEEauthorblockA{Faculty of Information Technology\\
+University of Science, VNU-HCM\\
+Ho Chi Minh City, Vietnam}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-ECOD xếp hạng bất thường bằng độ hiếm ở các đuôi phân phối biên.
-Cách gộp điểm giữa các đuôi có thể làm thay đổi thứ hạng, và độ hiếm ở
-từng cột có thể bỏ sót sai lệch trong quan hệ giữa các cột. Chúng tôi
-khảo sát ECODBackground, mô hình học trọng số đuôi từ tương phản với
-nhóm nền, và một biến thể ghép điểm trên các cột gốc với điểm trong
-không gian phân tích thành phần chính (PCA). Trên tập kiểm tra giữ
-riêng, ECODBackground tăng average precision (AP) macro $0{,}1951$ ở
-Main6 và $0{,}0499$ ở Extended30, đồng thời tăng ROC-AUC macro ở cả
-hai bộ so với ECODPaper. Trong chuỗi đối chứng Main6, mức tăng lớn
-nhất xuất hiện ở bước thay đổi phép gộp hai đuôi. Phép ghép
-PCA 50/50 tăng AP macro $0{,}0585$ ở xác thực Main6 nhưng giảm
-$0{,}0106$ ở Extended30. Với quy trình khóa trước trên HTRU2 và
-PageBlocks, AP của phép ghép giảm trên cả hai bộ, trung bình
-$0{,}0976$ so với ECODBackground. Kết quả ủng hộ ECODBackground
-trong phạm vi đánh giá và cho thấy lợi ích của phép ghép PCA phụ
-thuộc dữ liệu.
+ECOD ranks observations by their rarity in the tails of individual
+feature distributions. The way it combines tail scores affects the
+ranking, and marginal scores can miss unusual relationships between
+features. We study ECODBackground, which learns tail weights by
+contrasting suspected anomalies with a background group, and a variant
+that combines scores from the original features with scores from
+principal component analysis (PCA). On held-out test sets,
+ECODBackground improved macro-average precision (AP) over ECODPaper
+by $0.1951$ on Main6 and $0.0499$ on Extended30. The macro area under
+the receiver operating characteristic curve (ROC-AUC) also increased
+on both suites. Changing the tail aggregation rule produced
+the largest gain in the Main6 ablation. Equal-weight PCA fusion
+increased validation AP by $0.0585$ on Main6 and reduced it by $0.0106$
+on Extended30. Under a protocol fixed in advance, fusion reduced AP
+on both HTRU2 and PageBlocks, with a mean change of $-0.0976$ relative
+to ECODBackground. It missed the prespecified confirmation criterion.
+The experiments support ECODBackground as the main improvement.
 \end{abstract}
 
 \begin{IEEEkeywords}
-phát hiện bất thường, ECOD, hàm phân phối tích lũy thực nghiệm,
-hiệu chỉnh nền, phân tích thành phần chính
+anomaly detection, ECOD, empirical cumulative distribution function,
+tail reweighting, principal component analysis
 \end{IEEEkeywords}
 
-\section{Giới thiệu}
+\section{Introduction}
 \label{sec:intro}
-Một hệ thống giám sát có thể ghi nhận hàng nghìn quan sát trước khi
-có đủ nhãn sự cố. Nếu chỉ kiểm tra được một số ít cảnh báo, điều
-quan trọng là đưa các mẫu đáng xem lên đầu danh sách. Chúng tôi
-xét bài toán phát hiện bất thường không giám sát trên dữ liệu bảng.
-Mô hình học từ ma trận đặc trưng và trả một điểm cho mỗi mẫu truy
-vấn. Nhãn dùng để chia tập và đánh giá thứ hạng.
+A monitoring system can collect thousands of observations before
+enough failures are labeled to train a supervised detector. When
+reviewers can investigate only a few alerts, they need the most
+relevant observations near the top of the list. We study unsupervised anomaly
+detection in tabular data. The detector estimates what is typical
+from an unlabeled reference feature matrix and assigns an anomaly
+score to each new observation. We use labels for splitting the data
+and evaluating the rankings.
 
-Li và cộng sự giới thiệu ECOD trong bài
-\foreignlanguage{english}{\emph{ECOD: Unsupervised Outlier
-Detection Using Empirical Cumulative Distribution Functions}},
-đăng preprint năm 2022 và xuất bản trên \emph{IEEE Transactions
-on Knowledge and Data Engineering}, tập 35, số 12, năm
-2023~\cite{ecod2022,ecodjournal}. SCImago xếp tạp chí ở nhóm
-Q1 ngành Information Systems năm 2023~\cite{scimago}. Nhóm
-chọn ECOD vì phép đếm thực nghiệm tránh phải chọn họ phân phối
-tham số và có thể lần ngược điểm về từng cột.
+Li et al.\ introduced ECOD in \emph{ECOD: Unsupervised Outlier
+Detection Using Empirical Cumulative Distribution Functions},
+first released as a preprint in 2022~\cite{ecod2022}. The peer-reviewed
+article appeared online that year and was published in volume 35,
+issue 12 of \emph{IEEE Transactions on Knowledge and Data Engineering}
+in 2023~\cite{ecodjournal}. SCImago ranked the journal in the first
+quartile for Information Systems in 2023~\cite{scimago}. We chose ECOD
+because it estimates tail probabilities without specifying a
+parametric distribution and lets us trace a score back to its
+individual features.
 
-Chúng tôi đặt hai giả thuyết. Một đuôi có thể đáng chú ý hơn nếu
-điểm đuôi cao tập trung ở các mẫu nghi ngờ so với nền huấn luyện.
-Một mẫu có giá trị thường gặp ở từng cột vẫn có thể hiếm trên một
-tổ hợp tuyến tính của các cột. Từ đó, nhóm xây dựng ECODBackground,
-đối chiếu từng bước thay đổi phép gộp và trọng số, rồi đánh giá
-việc bổ sung PCA bằng cùng dữ liệu và phép chia.
-
-Nghiên cứu đối chiếu kết quả với ECOD gốc, đo lợi ích của
-Background và lượng hóa đóng góp của từng bước. Chúng tôi
-kiểm tra phép ghép PCA trên tập xác thực, trên hai bộ ngoài
-tập phát triển và khi tách các vector trùng theo nhóm.
+We test two hypotheses. First, a tail may be more informative when
+its scores are higher for suspected anomalies than for the training
+background. Second, an observation with typical values on individual
+features may be rare along a linear combination of those features.
+We implement ECODBackground, isolate the changes to tail aggregation
+and weighting in an ablation, and evaluate the addition of PCA on
+the same data and splits.
 
 \input{sections/related-work.tex}
 \input{sections/method.tex}
@@ -104,7 +116,8 @@ tập phát triển và khi tách các vector trùng theo nhóm.
 \input{sections/results.tex}
 \input{sections/discussion.tex}
 
-\IEEEtriggeratref{18}
+% Balance the final reference columns in the English layout.
+\IEEEtriggeratref{14}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

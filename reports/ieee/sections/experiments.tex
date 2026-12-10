@@ -1,157 +1,154 @@
-\begin{figure}[!t]
-\centering
-\begin{tikzpicture}[
-  font=\footnotesize,
-  box/.style={draw=black!58, rounded corners=1pt,
-    align=center, inner ysep=4pt, inner xsep=3pt},
-  flow/.style={-{Stealth[length=4pt,width=4pt]}, semithick, draw=black!72}
-]
-\node[box, fill=black!6, text width=43mm] (input)
-  {Đặc trưng huấn luyện và truy vấn};
-\node[box, below=3.6mm of input, text width=43mm] (prep)
-  {Tiền xử lý học từ tập huấn luyện};
-\node[box, text width=31mm] (original) at (-1.83,-1.9)
-  {$d$ cột sau tiền xử lý\\ECODBackground};
-\node[box, text width=31mm] (pca) at (1.83,-1.9)
-  {$r$ trục PCA đã học\\ECODBackground};
-\node[box, fill=black!6, text width=43mm, below=7mm of pca.south, xshift=-18.3mm] (fusion)
-  {Ghép điểm 50/50\\$S_{\mathrm{goc}}/d,\ S_{\mathrm{PCA}}/r$};
-\node[below=1.5mm of fusion] (rank) {Xếp hạng theo điểm giảm dần};
-\draw[flow] (input) -- (prep);
-\draw[semithick, draw=black!72] (prep.south) -- ++(0,-2.3mm) coordinate (branch);
-\draw[flow] (branch) -| (original.north);
-\draw[flow] (branch) -| (pca.north);
-\draw[flow] (original.south) -- ++(0,-2mm) -| ([xshift=-9mm]fusion.north);
-\draw[flow] (pca.south) -- ++(0,-2mm) -| ([xshift=9mm]fusion.north);
-\draw[flow] (fusion) -- (rank);
-\end{tikzpicture}
-\caption{Hai nhánh ECODBackground được khớp riêng trên hai biểu diễn
-của tập huấn luyện. Mỗi mẫu truy vấn đi qua các phép biến đổi và
-tham chiếu đã cố định trước khi ghép điểm.}
-\label{fig:pipeline}
-\end{figure}
-
-\section{Thiết kế thực nghiệm}
+\section{Experimental Design}
 \label{sec:experiments}
 
-\subsection{Dữ liệu và phép chia}
+\subsection{Datasets and Splits}
 \DatasetTable
 \begin{table*}[!t]
 \centering\small
-\caption{Các phép đánh giá của nhóm. Cột cuối đếm bản ghi theo
-mô hình, phần đánh giá và seed. Trên dữ liệu thật, các mô hình
-cùng lần chia dùng chung tiền xử lý khớp trên tập huấn luyện.}
+\caption{Evaluation protocols. The rightmost column counts records by
+model, evaluation split, and seed. On real data, models on the same
+split share preprocessing fit on the training data.}
 \label{tab:protocols}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}r@{}}
 \toprule
-Phép đánh giá & Dữ liệu & Phép chia, mô hình và chỉ số & Số bản ghi\\
+Evaluation & Data & Splits, models, and metrics & Records\\
 \midrule
-Đối chiếu Bảng IV & 5 bộ benchmark & Chia 60/40 trong pool 80\%, seed 0--9. Hai bản ECOD, Isolation Forest, LOF, HBOS PyOD. ROC-AUC. & 250\\
-Xác thực Background & Main6 / Extended30 & Xác thực trong pool phát triển. 5/2 mô hình, 5/10 seed. AP, ROC-AUC. & 150 / 600\\
-Kiểm tra giữ riêng & Main6 / Extended30 & Giữ chung test khoảng 20\% trong từng bộ. Cùng 5/2 mô hình và 5/10 seed. AP, ROC-AUC. & 150 / 600\\
-Xác thực PCA & Main6 / Extended30 & Cùng split xác thực. Thêm PCA 50/50, thành 6/3 mô hình. AP, ROC-AUC. & 180 / 900\\
-Loại bỏ thành phần & Main6 & Giữ 30 fold xác thực, bốn cách tính điểm. AP, ROC-AUC. & 120\\
-Độ nhạy theo nhóm & Hai bộ có vector trùng & 5 seed, 3 mô hình. Chia nhóm train/xác thực, rồi tách nhóm cả ba phần ở phép thử riêng. AP, ROC-AUC. & 30 / 60\\
-Mô phỏng cơ chế & Gaussian hai chiều & 2 kịch bản, seed 0--9, Background và bản ghép. AP, ROC-AUC. & 40\\
-Đánh giá ngoài & HTRU2, PageBlocks & Một split 80/20 mỗi bộ, seed 2026. Paper, Background, ghép 50/50, PCA-only từ nhánh ghép. AP chính, ROC-AUC phụ. & 8\\
+Table IV comparison & 5 benchmarks & 60/40 split within the 80\% development pool, seeds 0--9. Two ECOD implementations, Isolation Forest, LOF, and PyOD HBOS. ROC-AUC. & 250\\
+Background validation & Main6 / Extended30 & Validation within the development pool. 5/2 models, 5/10 seeds. AP and ROC-AUC. & 150 / 600\\
+Held-out testing & Main6 / Extended30 & Shared test set of roughly 20\% per dataset. Same 5/2 models and 5/10 seeds. AP and ROC-AUC. & 150 / 600\\
+PCA validation & Main6 / Extended30 & Same validation splits. Adding 50/50 PCA fusion gives 6/3 models. AP and ROC-AUC. & 180 / 900\\
+Component ablation & Main6 & Same 30 validation folds, four scoring variants. AP and ROC-AUC. & 120\\
+Group sensitivity & Two datasets with duplicate vectors & 5 seeds, 3 models. Grouped training and validation, plus a separate experiment grouping all three splits. AP and ROC-AUC. & 30 / 60\\
+Mechanism simulations & Bivariate Gaussian & Two scenarios, seeds 0--9, Background and fusion. AP and ROC-AUC. & 40\\
+External evaluation & HTRU2, PageBlocks & One 80/20 split per dataset, seed 2026. Paper, Background, 50/50 fusion, and its PCA-only branch. AP primary, ROC-AUC secondary. & 8\\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Main6 gồm năm mục benchmark đã xuất hiện trong bài ECOD và AI4I,
-một bộ dữ liệu bảo trì dự đoán tổng hợp ngoài danh sách gốc
-~\cite{ai4i,adbenchdata,pyoddata}. AI4I cung cấp $10\,000$ mẫu và
-339 hàng mang nhãn sự cố (Bảng~\ref{tab:datasets}). Nhóm giữ nhiệt
-độ không khí, nhiệt độ quá trình, tốc độ quay, mô-men xoắn và độ
-mòn dụng cụ. Các trường UDI, Product
-ID, Type, Machine failure và năm cờ nguyên nhân hỏng nằm ngoài
-ma trận đặc trưng. Machine failure xác định nhãn dương. Trong
-fold seed 0 có $6\,000/2\,000/2\,000$ mẫu huấn luyện, xác thực
-và kiểm tra, với 68 mẫu dương ở mỗi tập đánh giá.
+Main6 includes five ODDS entries from the ECOD paper using
+snapshots from ADBench and PyOD~\cite{odds,adbenchdata,pyoddata}.
+They cover breast cell features (Breastw), fetal heart signals
+(Cardio), breast imaging (Mammography), satellite imagery
+(Satimage-2), and ionospheric radar signals (Ionosphere). The
+sixth dataset is UCI's synthetic AI4I predictive maintenance
+dataset, which was outside the original benchmark~\cite{ai4i}.
+AI4I has $10\,000$ observations, of which 339 are labeled as
+failures (Table~\ref{tab:datasets}). To apply the same detector
+to numeric inputs, we retain air temperature, process
+temperature, rotational speed, torque, and tool wear. We exclude
+UDI, Product ID, Type, Machine failure, and the five failure
+mode flags from the feature matrix. Machine failure defines
+the positive class. At seed 0, the training, validation, and
+test sets contain $6\,000$, $2\,000$, and $2\,000$ rows,
+with 68 positives in each evaluation set.
 
-Extended30 ánh xạ 30 mục của Bảng I sang 14 bản ODDS qua các
-snapshot PyOD hoặc ADBench và 16 bản DAMI
-~\cite{ecod2022,adbench,adbenchdata,pyoddata,dami}. Một tên
-có thể có nhiều biến thể. Kích thước bốn mục ODDS WBC, DAMI
-Ionosphere, DAMI KDDCup99 và DAMI Shuttle lệch so với bảng gốc.
-Manifest lưu kích thước và nguồn cụ thể. ODDS Shuttle lấy
-$10\,000/49\,097$ hàng không hoàn lại với seed 2026 và giữ mã hàng
-nguồn. Năm bộ Main6 ngoài AI4I dùng cùng snapshot với Extended30.
+Extended30 maps the 30 entries in Table I of the ECOD paper to
+14 ODDS and 16 DAMI versions~\cite{ecod2022,adbench,dami}.
+The snapshots range from 80 to $48\,113$ rows and from 6 to
+$1\,555$ features, with positive rates of
+$0.42$--$45.78$\%. The sizes of ODDS WBC, DAMI Ionosphere,
+DAMI KDDCup99, and DAMI Shuttle differ from those in Table I.
+The dataset manifest records the size, positive count, and
+source of each version. The ODDS Shuttle snapshot contains
+$10\,000$ of the $49\,097$ source rows sampled without
+replacement at seed 2026, retaining the source row IDs. The
+five Main6 entries besides AI4I share snapshots with Extended30.
 
-Với Main6 và Extended30, nhóm giữ riêng khoảng 20\% theo nhãn
-bằng seed 2026.
-Mỗi seed tiếp tục chia pool còn lại theo nhãn, tỷ lệ 3:1 cho huấn
-luyện và xác thực. Tỷ lệ toàn bộ xấp xỉ 60/20/20. Main6 dùng seed
-0--4, Extended30 dùng seed 0--9. Mỗi phép so sánh theo cặp dùng
-cùng mã hàng và biến đổi. Thực nghiệm kiểm tra giữ riêng khớp lại
-các mô hình trên phần huấn luyện tương ứng, đối chiếu trạng thái
-học và điểm xác thực với lock rồi mới chấm phần giữ riêng.
-Các seed của cùng mục dữ liệu dùng chung hàng kiểm tra.
+For Main6 and Extended30, we set aside roughly 20\% of each
+dataset in a stratified split at seed 2026. For each subsequent
+seed, we stratify the remaining data at a 3:1 training-to-validation
+ratio. The overall proportions are approximately 60/20/20.
+Main6 uses seeds 0--4, and Extended30 uses seeds 0--9. Models
+fit on the training data. The validation sets support analysis
+and development, and the held-out test sets evaluate the locked
+configurations. Each paired comparison uses the same row IDs
+and transformations. For held-out evaluation, we refit the
+models on their corresponding training sets, verify the fitted
+state and validation scores against the locked artifacts, then
+score the test rows. The test rows for a given dataset entry
+are shared across seeds.
 
-HTRU2 từ UCI gán nhãn dương cho tín hiệu pulsar~\cite{htru2}.
-PageBlocks lấy bản nhị phân ADBench tại \texttt{3dac822}, nhãn dương
-là khối phi văn bản~\cite{adbenchdata,pageblocks}. Với mỗi bộ,
-phép chia phân tầng dùng seed 2026 và dành khoảng 20\% cho đánh
-giá. HTRU2 có $14\,318/3\,580$ hàng huấn luyện/đánh giá, gồm
-$1\,311/328$ dương. PageBlocks có $4\,314/1\,079$, gồm $408/102$
-dương. Hai snapshot không có vector lặp chính xác, cả mã hàng
-và vector đều tách giữa hai phần.
+In UCI's HTRU2 dataset, confirmed pulsar candidates are positive.
+Its eight features are the mean, standard deviation, skewness,
+and excess kurtosis of the integrated pulse profile and the
+dispersion-measure signal-to-noise curve~\cite{htru2}.
+For PageBlocks we use the binary ADBench snapshot at
+\texttt{3dac822}, with ten features describing block geometry
+and pixel distributions. Non-text blocks are
+positive~\cite{adbenchdata,pageblocks}. For each dataset, we use
+a stratified split at seed 2026 and reserve roughly 20\% for
+evaluation. HTRU2 has $14\,318$ training and $3\,580$ evaluation
+rows, with $1\,311$ and $328$ positives, respectively.
+PageBlocks has $4\,314$ and $1\,079$ rows, with $408$ and
+$102$ positives. Both snapshots contain only distinct feature
+vectors. We verified row-ID and vector separation between
+training and evaluation.
 
-\subsection{Tiền xử lý và đối chứng}
-Loader giữ vị trí nguồn làm mã hàng bắt đầu từ 0. MAT/NPZ dùng
-\texttt{X} và \texttt{y} nguồn. Loader ARFF bỏ ID và cột đích
-\texttt{Outlier}, rồi ánh xạ \texttt{yes} thành 1. Nhóm chưa
-thấy ô thiếu trong các snapshot đã khóa. Pipeline vẫn khớp trung
-vị để xử lý ô thiếu, bỏ cột hằng và chuẩn hóa theo trung bình,
-độ lệch chuẩn của tập huấn luyện. Học ECDF, trọng số và PCA đều
-nằm sau bước này. Các bản DAMI đã qua xử lý từ bên cung cấp, nên
-phạm vi kiểm soát của nhóm là các biến đổi thực hiện trong runner.
+\subsection{Preprocessing and Baselines}
+The loaders retain zero-based source row positions as row IDs.
+For MAT and NPZ files, they read the source \texttt{X} and
+\texttt{y}. For ARFF files, they drop the ID and target
+\texttt{Outlier} columns and map \texttt{yes} to label 1.
+We observed no missing values in the locked snapshots. The
+pipeline still supports median imputation, removes constant
+features, and standardizes the remaining features by their
+means and standard deviations. It learns these statistics
+only on the training split and applies them unchanged at
+evaluation. The ECDFs, tail weights, and PCA also fit the
+transformed training data. The DAMI snapshots come with
+upstream preprocessing, whose observable scope is discussed
+in Section~\ref{sec:limitations}.
 
-Main6 so sánh ECODPaper, ECODBackground, Isolation Forest, LOF
-và HBOS. Isolation Forest và LOF dùng scikit-learn. Isolation
-Forest có 100 cây, lấy tối đa 256 mẫu mỗi cây theo
-\texttt{max\_samples=auto} và dùng seed của fold.
-LOF chấm mẫu mới với 20 láng giềng. HBOS NumPy có 10 bin,
-$\alpha=0{,}1$ và dung sai biên $0{,}5$. Phép đối chiếu Bảng IV
-dùng HBOS PyOD với các tham số tương ứng và thêm ECOD PyOD theo
-mặc định phiên bản dùng khi chạy lại~\cite{pyod,pyodecod}.
-Extended30 so sánh các mô hình họ ECOD. Các tham số đặc thù của
-ECODBackground và PCA giữ như Mục~\ref{sec:method}.
+Main6 compares both ECOD models with Isolation Forest, LOF, and
+HBOS. Isolation Forest and LOF use scikit-learn. We fit
+Isolation Forest with 100 trees and the fold seed. With
+\texttt{max\_samples=auto}, each tree uses up to 256 observations. LOF scores new observations with 20
+neighbors. Our NumPy HBOS uses 10 bins, $\alpha=0.1$, and a
+boundary tolerance of $0.5$. For the Table IV comparison, we
+use PyOD HBOS with matching parameters and add PyOD ECOD with
+the defaults of the replay version~\cite{pyod,pyodecod}.
+Extended30 compares the ECOD variants. Their specific parameters
+are given in Section~\ref{sec:method}.
 
-Mã trong \path{src/ecod_lab/data} tải dữ liệu, kiểm nhãn và mã
-hàng, sinh split rồi biến đổi các ma trận. Runner \texttt{week2}
-và \texttt{issue20\_benchmark} gọi \texttt{fit} trên đặc trưng
-huấn luyện, \texttt{decision\_function} trên tập đánh giá. Các
-lớp ở \path{src/ecod_lab/models} giữ tham chiếu và trả điểm.
-Phần \path{ecod_lab/evaluation} tính chỉ số, lưu score, nhãn,
-mã hàng, trạng thái PCA và cấu hình. Ở các ca giải thích, hàm
-\texttt{explain} cho biết đóng góp cộng vào điểm. Học mô hình ở
-đây là ước lượng thống kê từ tập tham chiếu, không tối ưu hàm mất
-mát theo nhãn.
+The data loaders in \texttt{src/ecod\_lab/data} download the
+datasets, check labels and row IDs, and prepare the split
+feature matrices. The \texttt{week2} and
+\texttt{issue20\_benchmark} runners call \texttt{fit} on the
+training features to estimate the detector's statistics.
+After fitting, \texttt{decision\_function} returns one score
+per evaluation row in input order. Background and the fused
+model also provide an \texttt{explain} method for feature or
+axis contributions. The evaluation code aligns scores and
+labels by row ID, computes the metrics, and saves the
+configuration and outputs, including the fitted PCA state
+when applicable.
 
-\subsection{Các phép đánh giá}
+\subsection{Evaluation Protocols}
 \label{sec:protocols}
-Bảng~\ref{tab:protocols} đặt các phép so sánh vào đúng phạm vi.
-Trong so sánh PCA trên tập xác thực, 330 lần khớp mô hình PCA
-dùng lại đúng split của ECODBackground. 750 đối chứng được đọc
-từ gói điểm xác thực đã khóa, sau khi đối chiếu snapshot, mã
-hàng, tiền xử lý, cấu hình và hash. Tổng $2\,580$ là số bản ghi
-của các đánh giá chính trên Main6/Extended30, gồm điểm tái sử
-dụng và các lượt chia có hàng trùng nhau giữa seed.
+Table~\ref{tab:protocols} summarizes the comparisons. For the
+PCA validation experiment, 330 PCA model fits use the same
+splits as ECODBackground. We read 750 baseline records from
+locked validation artifacts after verifying the snapshots,
+row IDs, preprocessing, configuration, and hashes. The main
+Main6 and Extended30 evaluations account for $2\,580$
+records in total. This count includes reused scores and
+splits that overlap across seeds.
 
-Cấu hình 50/50, snapshot và phép chia được khóa ở \texttt{7a1ff16}.
-Mô-đun PCA dùng revision \texttt{f0cb6f2}. Trước khi chấm, runner
-\texttt{511733d} ghi Paper và PCA-only làm đối chứng phụ.
-Nhóm công bố điểm theo hàng tại \texttt{5f8d729} ngày 03/12/2026.
-Đối chứng chính là ECODBackground. Tiêu chí
-xác nhận yêu cầu hai $\Delta\mathrm{AP}$ của bản ghép đều
-dương và trung bình cộng của chúng đạt ít nhất $+0{,}01$.
+The 50/50 configuration, dataset snapshots, and splits were
+locked in revision \texttt{7a1ff16}. The PCA module came from
+revision \texttt{f0cb6f2}. Before scoring, the runner in
+\texttt{511733d} specified ECODPaper and the PCA-only branch as
+secondary controls. We recorded the row-level scores in
+\texttt{5f8d729} on 3 December 2026. ECODBackground is the
+primary comparator. The prespecified confirmation criterion
+requires positive AP differences for fusion on both datasets
+and an arithmetic mean difference of at least $+0.01$.
 
-Các lượt chính thức Main6/Extended30 và lượt đánh giá ngoài
-dùng macOS 14.6.1 arm64, CPython 3.14.0, NumPy 2.3.5, SciPy
-1.18.1 và scikit-learn 1.9.1. Replay đánh giá ngoài dùng lock
-này, với provenance riêng cho nguồn lịch sử và nguồn hiện
-hành. Lượt replay Bảng IV dùng môi trường PyOD riêng
-(Mục~\ref{sec:reproduction}).
+The recorded Main6, Extended30, and external evaluations used
+macOS 14.6.1 on arm64, CPython 3.14.0, NumPy 2.3.5, SciPy
+1.18.1, and scikit-learn 1.9.1. The external replays use this
+environment lock and record separate provenance for the
+historical and current source revisions. The Table IV replay
+uses a separate PyOD environment (Section~\ref{sec:reproduction}).
 
 \input{sections/metrics.tex}

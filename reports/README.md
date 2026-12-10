@@ -1,6 +1,6 @@
 # Báo cáo và bằng chứng
 
-**[Báo cáo IEEE tiếng Việt (PDF)](ieee/main.pdf)** · [Nguồn và build](ieee/README.md) · [Đối chiếu đề gốc](audit/ieee-final-review.md).
+**[Báo cáo IEEE tiếng Anh (PDF)](ieee/main.pdf)** · [Nguồn và build](ieee/README.md) · [Đối chiếu đề gốc](audit/ieee-final-review.md).
 
 | Phần nghiên cứu | Nguồn kết quả |
 | --- | --- |

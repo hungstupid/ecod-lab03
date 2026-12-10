@@ -1,114 +1,140 @@
-\section{Thảo luận}
+\section{Discussion}
 \label{sec:discussion}
-\textit{Hiệu chỉnh nền.}
-Bằng chứng rõ nhất là mức tăng AP của Background so với Paper
-trong các so sánh ghép cặp và trên cả hai tập kiểm tra giữ
-riêng. Cùng lúc, Satimage-2 chiếm khoảng 67\% tổng phần tăng AP
-ở Main6 giữ riêng và hai nguồn ảnh vệ tinh có giao lớn về
-vector. Phép bỏ mục cho thấy mức tăng vẫn dương, với độ lớn
-nhỏ hơn. Chuỗi đối chứng định vị thay đổi lớn nhất ở phép
-gộp. So với lấy cực đại của ba tổng, gộp hai đuôi làm trơn
-lấy bằng chứng từ hai phía ở từng cột. Cách này có thể hợp
-với dữ liệu mà các mẫu hiếm nằm rải ở hai phía. Bảng ablation
-theo một thứ tự thay thế đã chọn, nên mức tăng của bước đó
-được hiểu trong chuỗi đã đo. Trọng số $A/N$ tăng AP trên Main6
-nhưng ROC-AUC macro giảm từ $0{,}89224$ với trọng số đều xuống
-$0{,}88045$. Việc cải thiện ưu tiên mẫu ở đầu danh sách có thể
-đi cùng giảm chất lượng sắp xếp trên toàn bộ cặp dương--âm.
+\textit{Background weighting.}
+The strongest evidence for ECODBackground is its paired AP
+improvement over ECODPaper on both held-out suites.
+Satimage-2 accounts for about 67\% of the total Main6
+held-out AP gain, and the two satellite datasets share many
+feature vectors. The gain remains positive, at a smaller
+magnitude, after excluding Satimage-2 from Main6. The
+ablation attributes the largest step to changing the
+aggregation rule. Taking the maximum of three sums retains
+one branch for the entire observation. Averaging the
+smoothed tails retains evidence from both sides of each
+feature and may suit data with rare values scattered
+across both tails. The size of the gain is specific to
+the order of changes in the ablation. Learned $A/N$
+weights improve AP on Main6 and reduce macro ROC-AUC from
+$0.89224$ with equal weights to $0.88045$. An improvement
+near the top of the ranking can coincide with fewer
+correctly ordered positive--negative pairs overall.
 
-\textit{Hai không gian biểu diễn.}
-Mô phỏng bảo toàn phân phối biên trong nhóm đã hoán vị cho
-thấy trục hiệu có thể bổ sung tín hiệu mà từng cột bỏ sót.
-Phép ghép gán cùng hệ số $0{,}5$ cho hai điểm đã chuẩn hóa.
-Một mẫu dương xếp cao ở nhánh gốc có thể tụt hạng nếu nhánh
-chiếu xếp mẫu đó dưới các mẫu khác đủ xa để đảo thứ tự sau ghép.
-Các ca tụt hạng ở HTRU2 và đối chứng chỉ PCA phù hợp với
-giải thích này. Dữ liệu hiện có chưa tách riêng ảnh hưởng
-của phép xoay, chuẩn hóa tọa độ và học trọng số trên hai bộ
-ngoài. Khác biệt giữa Main6 đã dùng phát triển và các phép
-đánh giá rộng hơn giới hạn mức suy luận từ kết quả ban đầu.
+\textit{Combining representations.}
+The permutation simulation preserves the marginal values of
+the anomalies and shows how the difference axis can recover
+a signal missed by individual features. Both branches have
+coefficient $0.5$, but score differences between observations
+can be larger in one branch. A positive that ranks highly
+in the original feature space can move down if projection
+places it far enough below other observations to reverse
+their order after fusion. The rank drops on HTRU2 and the
+PCA-only control are consistent with this explanation.
+The external experiments leave the effects of rotation,
+coordinate scaling, and learned weighting entangled. The
+differences between Main6 and the broader evaluations
+limit how far we can generalize the development results.
 
-\textit{Hàng đợi kiểm tra.}
-Khi một nhóm vận hành chỉ đọc 20 hoặc 100 cảnh báo, số mẫu
-dương ở đúng ngân sách đó trực tiếp hơn một số macro. PageBlocks
-minh họa hai ngân sách có thể ưu tiên hai mô hình khác nhau.
-Ở AI4I, phân tích theo đặc trưng giúp giải thích mẫu nào
-được ưu tiên, nhưng kiểm tra nguyên nhân hỏng cần thêm thông
-tin vận hành. Một quy tắc chọn mô hình hoặc ngưỡng cho hàng
-đợi thực tế cần được đánh giá trên tập riêng phù hợp ngân
-sách và tỷ lệ sự cố của hệ thống.
+\textit{Review budgets.}
+For an operations team that can investigate only 20 or 100
+alerts, the number of positives found at that budget is
+more directly relevant than a macro average. PageBlocks
+illustrates how the preferred model can change with the
+budget. In AI4I, individual feature contributions explain
+which observations the detector prioritizes. Investigating
+the cause of a failure requires additional operating
+information. Choosing a model or threshold for a live
+review queue would require a separate evaluation under
+the system's review budget and incident prevalence.
 
-\subsection{Hạn chế và hướng phát triển}
+\subsection{Limitations and Future Work}
 \label{sec:limitations}
-Trọng số hiệu chỉnh dựa trên nhóm tạo từ điểm mồi. Nhóm nhỏ,
-tỷ lệ bất thường thay đổi hoặc nhiều điểm bằng nhau có thể
-làm tương phản $A/N$ thiếu ổn định. Cả hai phiên bản
-Background dùng các phân phối biên trong biểu diễn tương
-ứng. PCA mô tả hướng tuyến tính, còn các hướng gần suy biến
-nhạy với sai số số học. Việc dùng full SVD và hai tham chiếu
-làm tăng chi phí. Tỷ lệ 50/50 được giữ cố định theo thiết kế
-và kết quả chỉ mô tả tỷ lệ đó.
+The weights depend on groups formed from the initial scores.
+Small groups, a changing anomaly rate, and frequent ties can
+make the $A/N$ contrast unstable. Both Background variants
+score marginal distributions in their respective feature
+spaces. PCA captures linear structure, and near-degenerate
+directions are sensitive to numerical error. SVD and two
+reference sets increase cost. The evaluation tests the
+fixed 50/50 mixture specified in the protocol.
 
-Các seed chia sẻ hàng và tập kiểm tra, và các mục benchmark
-còn chồng lấn nguồn. Độ lệch chuẩn mẫu mô tả mức dao động
-theo các seed quan sát được. Vector trùng, nhãn mâu thuẫn và
-tiền xử lý từ nguồn giới hạn cách diễn giải độ nhạy. Chia theo
-vector tách được các hàng giống nhau nhưng không xác lập được
-ID thực thể. Hai bộ ngoài có một split mỗi bộ. PageBlocks
-gốc có $5\,473$ khối từ 54 tài liệu, nhưng bản nhị phân đánh
-giá thiếu ID tài liệu~\cite{pageblocks,adbenchdata}. Khối
-cùng tài liệu có thể nằm ở hai phần. Lịch sử sử dụng hai bộ
-ngoài phạm vi hồ sơ Git chưa được xác minh đầy đủ.
+Benchmark entries share upstream sources and can contain
+duplicate vectors or conflicting labels. For DAMI, we
+control preprocessing only after download. Each external
+dataset uses a single split. The original PageBlocks
+dataset contains $5\,473$ blocks from 54 documents. The
+binary snapshot lacks document identifiers, so blocks
+from the same document may appear in both
+partitions~\cite{pageblocks,adbenchdata}. The prior use of
+the two external datasets outside the Git record remains
+unverified.
 
-Bước tiếp theo là khóa thiết kế trên các quần thể độc lập
-và chia theo thực thể khi có định danh. Có thể đánh giá độ ổn
-định của trọng số qua các mức tạp nhiễm, đăng ký trước cách
-so sánh tỷ lệ ghép và khảo sát thêm quan hệ phi tuyến. Đo thời
-gian lặp trên cùng phần cứng sẽ giúp lượng hóa dao động, đặc
-biệt với dữ liệu nhiều chiều. Sự khác biệt LOF giữa nền
-tảng và việc thiếu bộ điểm thô lần đầu vẫn giới hạn đối
-chiếu với Bảng IV.
+Future work should fix the protocol on independent data,
+split by entity when IDs are available, check the stability
+of the weights across contamination levels, and evaluate
+prespecified fusion weights. Nonlinear dependence and
+repeated runtime measurements on the same hardware also
+warrant study.
 
-\section{Kết luận}
+\section{Conclusion}
 \label{sec:conclusion}
-Phép đánh giá tương đương tái hiện ROC-AUC gần bài gốc ở
-một số bộ và cho thấy chênh lệch đáng kể ở những bộ khác.
-Trên giao thức tham chiếu huấn luyện cố định, ECODBackground
-cải thiện AP và ROC-AUC macro của Main6 và Extended30 ở cả
-xác thực và kiểm tra giữ riêng. Phần tăng lớn nhất trong
-chuỗi đối chứng đến từ cách gộp đuôi. Lợi ích thêm của trọng
-số học khác nhau theo bộ và theo chỉ số.
+ECODBackground improves macro AP and ROC-AUC on Main6
+and Extended30, including on the held-out test sets. Changing
+the tail aggregation rule produces the largest gain in the
+ablation. The benefit of learning tail weights varies by
+dataset and metric.
 
-PCA hỗ trợ xếp hạng ở một số mục xác thực và hai mô phỏng.
-Phép ghép 50/50 giảm AP ở cả HTRU2 lẫn PageBlocks và không
-đạt tiêu chí xác nhận. Kết quả theo nhóm vector cũng cho
-thấy lợi ích có thể đổi dấu theo thành phần tập chấm. Vì
-vậy ECODBackground là cải tiến chính có bằng chứng trong
-thiết kế này. Các phép thử PCA giúp xác định điều kiện mà
-một nhánh chiếu có thể giúp hoặc làm yếu tín hiệu xếp hạng.
+PCA fusion improves ranking on some validation entries and
+in both simulations. It reduces AP on HTRU2 and PageBlocks
+and misses the prespecified confirmation criterion. Grouped
+splits show that the effect also depends on the composition
+of the evaluation set. We retain ECODBackground as the main
+improvement.
 
-\section*{Khả năng tái lập}
+\section*{Reproducibility}
 \label{sec:reproducibility}
-\href{https://github.com/hungstupid/ecod-lab03}{Kho mã ECOD Lab03}
-ghim hồ sơ nghiên cứu tại \texttt{eace8e8}. Hướng dẫn
-\path{reports/ieee/README.md} nêu cách build IEEEtran, sinh
-bảng và hình, chạy demo AI4I, kiểm chỉ số và replay theo đúng
-revision. Validation và kiểm tra giữ riêng dùng nguồn kiểm
-\texttt{7992bc3}; xác thực PCA dùng \texttt{7a1ff16}.
-Điểm, nhãn, mã hàng, hash dữ liệu tham chiếu và trạng thái
-mô hình đi kèm bản kê hoặc gói bàn giao. Cấu hình khóa lưu nguồn
-và SHA-256 của hai snapshot ngoài. Kho mã lưu điểm theo hàng,
-bảng chỉ số và checksum của đánh giá này. Các bảng
-và hình trong báo cáo build được từ source với các tệp sinh
-sẵn. Đọc lại raw scores lịch sử cần các archive bàn giao
-tương ứng.
+The repository provides
+\href{https://github.com/hungstupid/ecod-lab03/blob/main/reports/ieee/README.md}{PDF build and AI4I run instructions}.
+The study record at \texttt{6d3eae0} contains the
+\href{https://github.com/hungstupid/ecod-lab03/blob/6d3eae0/reports/week2/datasets.md}{dataset sources}
+and \href{https://github.com/hungstupid/ecod-lab03/blob/6d3eae0/reports/audit/paired.csv}{per-split differences}.
+The verification code at \texttt{7992bc3} (Background)
+and \texttt{7a1ff16} (PCA) reads the score archives, labels,
+row IDs, and fitted model states. The repository also
+contains per-row scores and SHA-256 verification scripts
+for the two external datasets. The PDF builds from the
+included tables and figures.
 
-\section*{Đóng góp của thành viên}
-Tiết Trọng Khiêm triển khai các mô hình ECOD, hiệu chỉnh nền,
-PCA và ví dụ tính tay. Nguyễn Khang Hy triển khai các đối
-chứng và thực hiện phép đối chiếu Bảng IV, mô phỏng, kiểm
-chứng độc lập. Nguyễn Đức
-Hưng tích hợp dữ liệu, tiền xử lý, runner và provenance,
-thực hiện đánh giá ngoài và audit kỹ thuật. Trần Thiên Phúc
-thiết kế pilot PCA, kiểm chứng và phân tích thứ hạng, tích
-hợp kết quả vào báo cáo.
+\smallskip
+\noindent\begin{minipage}{\columnwidth}
+\section*{Author Contributions}
+The group agreed to rate each member individually on a 100-point scale.
+
+\begingroup
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.56\columnwidth}r@{}}
+\toprule
+Member & Contributions & Rating \\
+\midrule
+Tiet Trong Khiem &
+Implemented ECODPaper, ECODBackground, and the PCA variant.
+Prepared worked examples and tests. & 100\% \\
+\addlinespace[2pt]
+Nguyen Khang Hy &
+Implemented baselines, compared against Table IV, reviewed
+related work, ran simulations, and independently verified PCA. & 100\% \\
+\addlinespace[2pt]
+Nguyen Duc Hung &
+Prepared data and runners, stabilized the PCA projection,
+and ran and verified external evaluations. Completed the
+IEEE report in Vietnamese and English and prepared the
+handoff documentation. & 100\% \\
+\addlinespace[2pt]
+Tran Thien Phuc &
+Implemented metrics, tables, and plots. Ran exploratory PCA
+experiments, cross-checked results, analyzed rank changes,
+and helped assemble the report. & 100\% \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+\end{minipage}\par

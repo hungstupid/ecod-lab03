@@ -1,305 +1,408 @@
-\section{Kết quả thực nghiệm}
+\section{Results}
 \label{sec:results}
 
-\subsection{Đối chiếu với kết quả ECOD gốc}
+\subsection{Comparison with the Original ECOD Results}
 \label{sec:reproduction}
 \ReproductionTable
-Bài gốc dùng 30 mục ODDS và DAMI, từ 80 đến $11\,183$ hàng
-và từ 6 đến $1\,555$ đặc trưng theo Bảng I. Phép chia
-60/40 huấn luyện/kiểm tra được lặp mười lượt. Tác giả lấy
-ngẫu nhiên $10\,000$ hàng ở mỗi bản Shuttle. So sánh với
-11 bộ phát hiện được thực hiện bằng
-PyOD một tiến trình trên máy Windows, Intel i5-8265U 4 nhân
-$1{,}60$ GHz và 8 GB RAM. Mục thiết lập chưa nêu seed từng lượt,
-phiên bản thư viện, chi tiết tiền xử lý và toàn bộ siêu tham số
-của các đối chứng
-~\cite{ecod2022}. Bảng IV--V báo ROC-AUC/AP trung bình
-$0{,}825/0{,}565$ cho ECOD và $0{,}809/0{,}538$ cho Isolation
-Forest. ECOD đạt AUC $0{,}994$ ở Breastw và $0{,}985$ ở
-Satimage-2. Trên Ionosphere bản ODDS, ECOD đạt $0{,}831$ trong khi
-KNN đạt $0{,}927$. Trên Speech, ECOD đạt $0{,}485$ còn ABOD
-đạt $0{,}627$. Tác giả dùng hình chiếu t-SNE để minh họa sự chồng
-lấn của mẫu bình thường và bất thường ở hai trường hợp khó.
+The original study used 30 entries from ODDS and DAMI, with 80
+to $11\,183$ rows and 6 to $1\,555$ features according to its
+Table I. It repeated a 60/40 train/test split ten times and
+averaged ROC-AUC and AP. The authors randomly sampled $10\,000$
+rows from each version of Shuttle to make the baseline runs
+feasible. They compared ECOD with 11 detectors using single-process
+PyOD on a Windows machine with a four-core Intel i5-8265U at
+$1.60$ GHz and 8 GB RAM. The setup leaves the per-run seeds,
+library versions, preprocessing details, and some baseline
+hyperparameters unspecified~\cite{ecod2022}. Tables IV and V
+report mean ROC-AUC and AP of $0.825$ and $0.565$ for ECOD,
+and $0.809$ and $0.538$ for Isolation Forest. ECOD achieves
+ROC-AUC of $0.994$ on Breastw and $0.985$ on Satimage-2.
+On ODDS Ionosphere, ECOD reaches $0.831$ and KNN reaches
+$0.927$. On Speech, ECOD reaches $0.485$ and ABOD reaches
+$0.627$. The authors use two-dimensional t-SNE embeddings to
+illustrate the overlap between normal and anomalous observations
+in two difficult cases. They compare methods across the original
+benchmark with paired Wilcoxon tests and Holm
+correction~\cite{ecod2022}. The authors identify two open
+problems for marginal tail scoring. Dependence between features
+can hide unusual combinations, and a low-density region between
+modes can contain anomalies far from either tail. They suggest
+estimating joint distributions within blocks of related
+features~\cite{ecod2022}.
 
-Bài gốc cũng so sánh thời gian trên dữ liệu thật và khả năng mở
-rộng trên dữ liệu tổng hợp. Ở Bảng VII, ECOD có thời gian trung
-bình $0{,}228$ giây, sau HBOS và LODA trong thiết lập đo đó.
-Ở Bảng VI, bài gốc báo khoảng $5\,377$ giây với $10^6$ hàng và
-$10^4$ chiều~\cite{ecod2022}. Các số đo này thuộc triển khai,
-dữ liệu và phần cứng của tác giả.
+The original paper also compares runtime on real data and scaling
+on synthetic data. In Table VII, ECOD averages $0.228$ seconds,
+behind HBOS and LODA under the reported conditions. In Table VI,
+ECOD takes about $5\,377$ seconds on $10^6$ rows with $10^4$
+features~\cite{ecod2022}. These measurements reflect the
+authors' implementation, datasets, and hardware.
 
-Nhóm đánh giá tương đương năm bộ trong Bảng~\ref{tab:reproduction}.
-Mỗi seed 0--9 chia 60/40 theo nhãn \emph{trong} pool 80\%.
-Tương ứng khoảng 48\% huấn luyện, 32\% đánh giá trên toàn
-snapshot. Hai bản ECOD dùng chung tập dữ liệu của từng lượt và
-giữ quy tắc chấm riêng ở Mục~\ref{sec:ecod}. Tất cả 25 cặp bộ
-dữ liệu--mô hình có đủ mười lượt. ROC-AUC của ECODPaper gần mốc
-công bố ở Breastw ($0{,}988$ so với $0{,}994$) và Mammography
-($0{,}899$ so với $0{,}894$). Khoảng cách lớn hơn ở Ionosphere
-($0{,}738$ so với $0{,}831$) và Satimage-2 ($0{,}883$ so với
-$0{,}985$). Trên Satimage-2, ECOD PyOD đạt $0{,}964$ trên cùng
-split của nhóm. Khác biệt về pool, snapshot, tiền xử lý và cách
-chấm khiến việc quy các chênh lệch với bài gốc cho một yếu tố là
-không khả thi.
+We ran a comparable evaluation on the five datasets in
+Table~\ref{tab:reproduction}. For seeds 0--9, we used a
+stratified 60/40 split within the 80\% development pool.
+This uses roughly 48\% of the full dataset for training and
+32\% for evaluation. We reserve the other 20\% for our
+held-out test protocol. The two ECOD implementations use
+the same data on each run and follow their respective scoring
+rules from Section~\ref{sec:ecod}. All 25 dataset--model pairs
+have ten runs. ECODPaper's ROC-AUC is close to the published
+values for Breastw ($0.988$ versus $0.994$) and Mammography
+($0.899$ versus $0.894$). The gaps are larger on Ionosphere
+($0.738$ versus $0.831$) and Satimage-2 ($0.883$ versus
+$0.985$). On Satimage-2, PyOD ECOD reaches $0.964$ on the
+same splits used for ECODPaper. These are protocol-specific
+results. A direct reproduction would require matching the
+original dataset versions, splits, preprocessing, and scoring.
+Our design leaves their individual effects unresolved.
 
-Replay từ \texttt{91dce1b} và nguồn audit đều tạo 250 tệp
-điểm mới mỗi lượt. Trên macOS arm64 với
-CPython 3.12.6, NumPy 2.5.4, SciPy 1.18.1, scikit-learn 1.9.1
-và PyOD 3.6.7, ROC-AUC tính từ điểm thô khớp cả 250 giá trị
-CSV bàn giao trong dung sai $10^{-12}$. Bộ điểm thô của lượt
-ban đầu chưa tìm lại được. Lượt kiểm chéo Windows ghi chênh
-ở 9/10 lượt LOF trên Breastw, lớn nhất khoảng $0{,}00375$ AUC.
+The replays from \texttt{91dce1b} and from the audit source each
+generated 250 new score files. On macOS arm64 using CPython
+3.12.6, NumPy 2.5.4, SciPy 1.18.1, scikit-learn 1.9.1, and
+PyOD 3.6.7, the ROC-AUC values recomputed from raw scores agree
+with all 250 entries in the handoff CSV within $10^{-12}$.
+The raw scores from the initial run remain unavailable.
+A Windows cross-check differed on 9 of 10 Breastw LOF runs,
+with a maximum gap of about $0.00375$ ROC-AUC.
 
-\subsection{ECODBackground trên xác thực và kiểm tra giữ riêng}
+\subsection{ECODBackground on Validation and Held-Out Test Sets}
 \label{sec:background-results}
 \BackgroundTable
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{generated/main6-deltas.pdf}
-\caption{Chênh AP theo cặp trên Main6, trung bình qua năm seed
-của từng bộ. Điểm kiểm tra giữ riêng dùng cùng hàng qua các seed.}
+\caption{Paired AP differences on Main6, averaged over five
+seeds per dataset. The held-out test rows are shared across seeds.}
 \label{fig:deltas}
 \end{figure}
-Bảng~\ref{tab:background} cho thấy ECODBackground cải thiện
-AP và ROC-AUC macro trên cả hai bộ ở cả hai phần đánh giá.
-Bảng dùng Paper cho ECODPaper và Nền cho ECODBackground.
-Theo AP trung bình của từng mục, số tăng/hòa/giảm ở Main6 là 6/0/0 trên
-cả hai tập. Extended30 có 22/1/7 ở xác thực và 18/2/10 ở
-kiểm tra giữ riêng. Chênh lệch có trị tuyệt đối tối đa $10^{-12}$
-được tính là hòa.
+Table~\ref{tab:background} shows higher macro AP and ROC-AUC
+for ECODBackground on both suites and evaluation phases.
+The tables abbreviate ECODPaper as Paper and ECODBackground
+as Background. Based on mean AP per entry, Background has
+6 wins, 0 ties, and 0 losses on Main6 in both phases.
+On Extended30 it has 22/1/7 on validation and 18/2/10 on
+held-out tests. We count absolute differences of at most
+$10^{-12}$ as ties.
 
-Các đối chứng ngoài ECOD làm rõ sự khác nhau giữa chỉ số. Trong
-so sánh năm mô hình trên Main6 xác thực, Isolation Forest dẫn cả
-AP và ROC-AUC macro ($0{,}60679$ và $0{,}90722$). Trên tập giữ riêng, Background
-đạt AP $0{,}62501$ so với $0{,}62059$ của Isolation Forest,
-trong khi ROC-AUC của Isolation Forest là $0{,}90715$ so với
-$0{,}87895$ của Background. LOF và HBOS giữ riêng lần lượt
-đạt AP/ROC-AUC $0{,}28370/0{,}70125$ và $0{,}50035/0{,}83491$.
-Ở riêng AI4I giữ riêng, Isolation Forest có AP $0{,}249$, cao
-hơn Background ($0{,}236$); AP của Paper, LOF và HBOS lần lượt
-là $0{,}096$, $0{,}202$ và $0{,}158$. Tại Cardio giữ riêng,
-AP tăng khoảng $0{,}099$ dù AUC giảm khoảng $0{,}003$.
+The other baselines show where the metrics disagree. In the
+five-model Main6 validation comparison, Isolation Forest leads
+in macro AP and ROC-AUC ($0.60679$ and $0.90722$). On the
+held-out test sets, Background reaches AP of $0.62501$ versus
+$0.62059$ for Isolation Forest. Isolation Forest leads in
+ROC-AUC with $0.90715$ versus $0.87895$ for Background. LOF
+has held-out AP and ROC-AUC of $0.28370$ and $0.70125$,
+while HBOS has $0.50035$ and $0.83491$. On held-out AI4I,
+the APs for Isolation Forest and Background are $0.249$
+and $0.236$. Paper, LOF, and HBOS reach $0.096$, $0.202$,
+and $0.158$, respectively. On held-out Cardio, AP increases
+by about $0.099$ while ROC-AUC declines by about $0.003$.
+Background's AP increases by $0.125$ on Ionosphere and
+$0.020$ on Mammography. Paper already has high AP on
+Breastw, where the gain is about $0.005$.
 
-Hình~\ref{fig:deltas} cho thấy Satimage-2 kéo macro Main6 lên
-đáng kể. Mỗi tập chấm có 14 mẫu dương trong $1\,161$ hàng.
-Trong 14 vị trí đầu, Background thu được 9--11 dương ở xác thực
-và 10--11 ở kiểm tra giữ riêng qua năm seed. Paper thu được
-0--1 và 1 tương ứng. Khi bỏ Satimage-2 khỏi phép tổng hợp,
-$\Delta\mathrm{AP}$ Main6 vẫn là $+0{,}04562$ trên xác thực
-và $+0{,}07791$ trên kiểm tra giữ riêng. Độ lệch chuẩn mẫu AP
-của Background trên Satimage-2 từ $0{,}047$ ở xác thực xuống
-$0{,}002$ ở kiểm tra giữ riêng. Ở tập sau, hàng đánh giá cố định
-nên dao động chỉ phản ánh thay đổi tập huấn luyện trên các
-seed đã chọn.
+Fig.~\ref{fig:deltas} shows the large contribution of
+Satimage-2 to the Main6 average. Each split evaluated on that
+dataset has 14 positives among $1\,161$ rows. Across the five
+seeds, Background places 9--11 positives in the top 14 on
+validation and 10--11 on held-out tests. Paper places 0--1
+and 1 there, respectively. Excluding Satimage-2 leaves
+Main6 AP gains of $+0.04562$ on validation and $+0.07791$
+on held-out tests. The sample standard deviation of
+Background's AP on Satimage-2 falls from $0.047$ on validation
+to $0.002$ on held-out testing. In the latter case, the fixed
+test rows mean the variation reflects changes in the training
+set across the chosen seeds.
 
-Ở Extended30 giữ riêng, AP giảm $0{,}32000$ ở ODDS Wine và
-$0{,}20500$ ở DAMI WDBC. ODDS Wine có hai mẫu dương trong 26
-hàng giữ riêng nên vị trí của một mẫu ảnh hưởng rõ đến AP.
-ROC-AUC của ODDS Speech giảm từ $0{,}510$ xuống $0{,}459$, với
-AP từ $0{,}018$ xuống $0{,}015$. Các trường hợp này cùng với
-Cardio chỉ ra rủi ro khi dùng một trung bình macro để dự đoán
-thứ hạng của mô hình trên một bộ dữ liệu cụ thể.
+On the Extended30 held-out sets (Table~\ref{tab:extended-deltas}),
+AP falls by $0.32000$ on ODDS Wine and $0.20500$ on DAMI WDBC.
+ODDS Wine has two positives among 26 held-out rows, so moving
+one positive can substantially change AP. On ODDS Speech,
+ROC-AUC falls from $0.510$ to $0.459$, and AP falls from
+$0.018$ to $0.015$. For both Lympho and Lymphography, Paper
+and Background tie on held-out AP. The two Arrhythmia versions
+yield AP differences of opposite signs. Results for individual
+entries can therefore depend on the choice of dataset version.
 
-\subsection{Đóng góp của từng thành phần Background}
+% Paired means over ten seeds per entry from reports/audit/paired.csv.
+\begin{table}[!t]
+\caption{Mean paired AP differences across ten splits for each
+Extended30 entry. Background columns subtract ECODPaper from
+ECODBackground. Fusion subtracts ECODBackground from 50/50 PCA
+fusion. Val.\ denotes validation, and Test denotes held-out testing.
+Differences are rounded after averaging.}
+\label{tab:extended-deltas}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Source & Dataset & \shortstack{Background\\Val.} & \shortstack{Background\\Test} & \shortstack{Fusion\\Val.} \\
+\midrule
+ODDS & Arrhythmia & \(+0.0844\) & \(-0.0014\) & \(-0.0587\) \\
+ & Breastw & \(+0.0071\) & \(+0.0046\) & \(+0.0019\) \\
+ & Cardio & \(+0.1128\) & \(+0.1033\) & \(+0.0106\) \\
+ & Ionosphere & \(+0.0189\) & \(+0.1196\) & \(+0.1932\) \\
+ & Lympho & \(-0.0333\) & \(0\) & \(0\) \\
+ & Mammography & \(+0.0252\) & \(+0.0191\) & \(-0.0369\) \\
+ & Optdigits & \(-0.0066\) & \(-0.0058\) & \(-0.0077\) \\
+ & Pima & \(+0.1294\) & \(+0.1006\) & \(-0.0378\) \\
+ & Satellite & \(+0.2821\) & \(+0.3010\) & \(+0.0272\) \\
+ & Satimage-2 & \(+0.7074\) & \(+0.7802\) & \(+0.1096\) \\
+ & Shuttle & \(+0.0872\) & \(+0.0345\) & \(-0.0309\) \\
+ & Speech & \(+0.0134\) & \(-0.0024\) & \(+0.0016\) \\
+ & WBC & \(+0.0096\) & \(+0.0317\) & \(-0.1068\) \\
+ & Wine & \(+0.0694\) & \(-0.3200\) & \(-0.2207\) \\
+\midrule
+DAMI & Arrhythmia & \(+0.0459\) & \(+0.0449\) & \(-0.0367\) \\
+ & Cardiotocography & \(+0.0178\) & \(-0.0019\) & \(-0.0097\) \\
+ & HeartDisease & \(+0.0852\) & \(+0.1363\) & \(-0.0610\) \\
+ & Hepatitis & \(+0.0969\) & \(+0.0498\) & \(-0.0722\) \\
+ & InternetAds & \(+0.1120\) & \(+0.1359\) & \(-0.0458\) \\
+ & Ionosphere & \(-0.0052\) & \(+0.1044\) & \(+0.2295\) \\
+ & KDDCup99 & \(-0.0371\) & \(-0.0785\) & \(-0.1444\) \\
+ & Lymphography & \(-0.0500\) & \(0\) & \(+0.0500\) \\
+ & Pima & \(+0.1294\) & \(+0.1006\) & \(-0.0378\) \\
+ & Shuttle & \(+0.0063\) & \(-0.1378\) & \(+0.0263\) \\
+ & SpamBase & \(-0.0193\) & \(-0.0237\) & \(-0.0375\) \\
+ & Stamps & \(+0.1412\) & \(+0.1870\) & \(-0.0300\) \\
+ & Waveform & \(+0.0089\) & \(-0.0030\) & \(+0.0160\) \\
+ & WBC & \(0\) & \(+0.0167\) & \(+0.0167\) \\
+ & WDBC & \(-0.1086\) & \(-0.2050\) & \(-0.0047\) \\
+ & WPBC & \(+0.0001\) & \(+0.0057\) & \(-0.0211\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Component Contributions in ECODBackground}
 \label{sec:ablation-results}
 \AblationTable
-Ở Bảng~\ref{tab:ablation}, hai bước đầu giữ nguyên ba nhánh của
-ECODPaper, chỉ đổi xác suất sang dạng làm trơn ở bước hai.
-Tiếp theo, nhóm gộp hai đuôi đã làm trơn với trọng số $0{,}5$,
-rồi thay bằng trọng số học từ $A/N$. Bài ECOD đã thử cách lấy
-trung bình hai tổng điểm đuôi trong biến thể ECOD-B
-~\cite{ecod2022}. Đối chứng của chúng tôi giữ xác suất làm
-trơn và tham chiếu huấn luyện cố định để kiểm phần thay đổi
-phép gộp trong pipeline hiện tại.
+The first two rows of Table~\ref{tab:ablation} use the three
+branches of ECODPaper. The second row changes only the tail
+probabilities by adding smoothing. We then average the two
+smoothed tails with weights of $0.5$ and replace those fixed
+weights with the learned $A/N$ weights. The original paper
+also averaged the two tail sums in ECOD-B~\cite{ecod2022}.
+Our comparison keeps smoothing and the training reference
+fixed to examine the effect of changing the aggregation rule
+in this pipeline.
 
-Làm trơn riêng giảm AP macro $0{,}00125$. Bước đổi phép gộp đem
-lại mức tăng lớn nhất trong chuỗi, khoảng $+0{,}12845$. Học
-trọng số bổ sung $+0{,}02525$ AP trên sáu bộ và $+0{,}00107$
-khi bỏ Satimage-2. Trọng số đều còn cho AP cao hơn trọng số
-học ở AI4I ($0{,}17018$ so với $0{,}16406$) và Mammography
-($0{,}46310$ so với $0{,}45174$). Trong pilot cùng Main6,
-A-only chuẩn hóa trung bình điểm đuôi của $A$ mà không chia
-cho điểm nền $N$. AP macro của A-only là $0{,}59946$ so với
-$0{,}59700$ của $A/N$. Có lợi ích thêm ở một số bộ, nhưng
-trọng số học chỉ giải thích một phần mức tăng của phương pháp.
-Cỡ nhóm, sai lệch của điểm mồi và độ đại diện của $N$ là các
-giải thích cần thử riêng.
+Smoothing alone reduces macro AP by $0.00125$. Changing the
+aggregation rule produces the largest gain in the sequence,
+about $+0.12845$. Learning the weights adds $+0.02525$ AP
+across all six datasets and $+0.00107$ with Satimage-2
+excluded. Equal weights outperform learned weights on AI4I
+($0.17018$ versus $0.16406$) and Mammography ($0.46310$
+versus $0.45174$). In an exploratory comparison on the same
+30 splits, A-only assigns weights proportional to
+$\mu_{Aj}^t+\epsilon$ and normalizes them to sum to one
+within each feature. A-only reaches macro AP of $0.59946$
+and ROC-AUC of $0.88630$, compared with $0.59700$ and
+$0.88045$ for $A/N$. Both learned weighting rules exceed
+equal weighting in macro AP. This comparison provides
+limited evidence for the benefit of the background group
+$N$ in the denominator.
 
-\subsection{Phép ghép PCA trên tập xác thực}
+\subsection{PCA Fusion on Validation Sets}
 \label{sec:pca-results}
 \PCATable
-Main6 từng dùng ở giai đoạn phát triển. Ở Bảng~\ref{tab:pca},
-phép ghép tăng AP trên 5/6 bộ, nổi bật ở Ionosphere
-($+0{,}18502$), Satimage-2 ($+0{,}11749$) và AI4I
-($+0{,}06652$). Mammography giảm $0{,}03098$ và giảm ở cả
-năm seed. Đánh giá mở rộng cho 11/1/18 mục tăng/hòa/giảm AP,
-tương ứng 107/27/166 trong 300 cặp mục--seed. DAMI Ionosphere
-tăng $0{,}22950$. ODDS Wine và DAMI KDDCup99 giảm
-$0{,}22065$ và $0{,}14435$. DAMI InternetAds là ví dụ hai
-chỉ số đổi ngược chiều, AP giảm $0{,}04583$ trong khi AUC tăng
-$0{,}01426$.
+Main6 served as development data. Fusion increases AP by
+$0.1850$ on Ionosphere, $0.1175$ on Satimage-2, $0.0665$
+on AI4I, $0.0098$ on Cardio, and $0.0032$ on Breastw.
+Mammography loses $0.0310$ on average, with a decrease on
+all five splits. Extended30 has 11 wins, 1 tie, and 18
+losses by mean AP, corresponding to 107/27/166 across 300
+entry--seed pairs. Table~\ref{tab:extended-deltas} shows
+gains on DAMI Ionosphere and losses on ODDS Wine and DAMI
+KDDCup99. On DAMI InternetAds, AP falls by $0.04583$
+while ROC-AUC increases by $0.01426$.
 
-Khi dùng riêng từng nhánh, AP macro của nhánh PCA thấp hơn
-nhánh gốc ở cả hai bộ. Điểm ghép vượt nhánh đơn có AP cao hơn
-ở 3/6 bộ Main6, và thắng/hòa/thua 6/1/23 mục Extended30.
-Đối chiếu theo AP trung bình của từng mục với nhánh tốt nhất là
-phân tích mô tả sau khi chấm, dùng nhãn tập đánh giá.
-Trong pilot Main6, thay PCA bằng một phép xoay trực
-giao ngẫu nhiên lấy cùng số trục cho AP macro $0{,}59035$,
-so với $0{,}59700$ của nhánh gốc và $0{,}65552$ của ghép PCA.
-Đối chứng này khảo sát vai trò của cách chọn trục trên một
-phép xoay cụ thể.
+In Table~\ref{tab:pca}, the PCA-only branch has lower macro
+AP than the original-feature branch on both suites. Fusion
+outperforms the better individual branch on 3 of 6 Main6
+datasets and records 6 wins, 1 tie, and 23 losses on
+Extended30. This comparison uses the better mean AP of
+the two branches for each dataset entry. We identify that
+branch after evaluation using the evaluation labels. In an
+exploratory Main6 experiment, we replace PCA with a random
+orthogonal rotation fixed for each input dimensionality
+(seed 20261122), keeping the same number of target axes
+and the same fusion weights. This control reaches macro
+AP of $0.59035$, compared with $0.59700$ for the original
+branch and $0.65552$ for PCA fusion. The result pertains
+to the rotation tested. A separate control that combines
+scores with residual rarity for correlated feature pairs
+reaches AP of $0.48190$. When we keep PCA and vary the
+weighting rule in both branches, fusion reaches $0.65547$
+with A-only weights and $0.62354$ with equal weights.
+The gain on Main6 appears under both learned weighting
+rules on the data used for development.
 
-Trong hai mô phỏng, mỗi seed dùng $1\,000$ hàng huấn luyện
-Gaussian hai chiều, tương quan $0{,}95$, và 500 hàng đánh giá
-gồm 50 bất thường. Hai mô hình nhận cùng ma trận sinh trực tiếp.
-Hoán vị
-cột thứ hai trong nhóm bất thường bảo toàn tập giá trị biên
-của chính nhóm đó nhưng phá quan hệ ghép cặp. Qua mười seed,
-AP trung bình tăng từ $0{,}10854$ lên $0{,}23731$ khi ghép
-PCA. Nếu dịch cột thứ nhất của mẫu bất thường thêm 5 đơn vị,
-AP tăng từ $0{,}63646$ lên $0{,}93346$. Hai kết quả minh họa
-vai trò của tổ hợp tuyến tính trong các thiết lập tương quan
-mạnh đã kiểm soát.
+For each seed, the two simulations use $1\,000$ bivariate
+Gaussian training observations with correlation $0.95$ and
+500 evaluation observations, including 50 anomalies. The
+two models receive the same matrices directly from the
+generator. Permuting the second feature within the anomaly
+group preserves that group's marginal values and breaks
+the pairing between features. Across ten seeds, adding
+PCA raises mean AP from $0.10854$ to $0.23731$. Shifting
+the first feature of the anomalies by five units raises
+AP from $0.63646$ with Background to $0.93346$ with fusion.
+These results illustrate how linear combinations can help
+under controlled, strongly correlated settings.
 
-\subsection{Đánh giá trên HTRU2 và PageBlocks}
+\subsection{External Evaluation on HTRU2 and PageBlocks}
 \label{sec:external-results}
 \ExternalTable
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=.94\textwidth]{generated/external-pr.pdf}
-\caption{Đường precision--recall tính từ điểm thô trên hai tập
-đánh giá ngoài. Các ngưỡng gộp toàn bộ điểm bằng nhau. Đường
-ngang mảnh là tỷ lệ mẫu dương của từng tập.}
+\caption{Precision--recall curves from raw scores on the two
+external evaluation sets. Each threshold groups tied scores.
+Thin horizontal lines mark the positive class rates.}
 \label{fig:external-pr}
 \end{figure*}
-Bảng~\ref{tab:external} báo cả bốn cách tính điểm. Background
-tăng AP so với Paper $0{,}08343$ ở HTRU2 và $0{,}17133$ ở
-PageBlocks. So với Background, phép ghép có
-$\Delta\mathrm{AP}=-0{,}175795$ và $-0{,}019394$, trung bình
-$-0{,}097595$. \textbf{PCA 50/50 không đạt tiêu chí xác nhận
-đặt trước.} ROC-AUC cũng giảm trên cả hai tập. Hạng PCA được
-giữ là 8 và 10, tương ứng toàn bộ số chiều còn hạng số. Từ cùng
-mô hình, nhánh PCA riêng có AP thấp hơn nhánh gốc trên cả hai
-bộ.
+Table~\ref{tab:external} reports all four scoring variants.
+Relative to Background, fusion reduces AP by $0.175795$
+on HTRU2 and $0.019394$ on PageBlocks, a mean drop of
+$0.097595$. The 50/50 fusion rule misses the prespecified
+confirmation criterion. ROC-AUC also decreases on both
+datasets. PCA retains all numerically independent
+dimensions, eight on HTRU2 and ten on PageBlocks, and
+the PCA-only branch has lower AP than the original-feature
+branch on both. Relative to Paper, Background improves AP
+by $0.08343$ on HTRU2 and $0.17133$ on PageBlocks.
 
-Sau khi chấm, nhóm đọc lại thứ hạng để mô tả cơ chế.
-Hình~\ref{fig:external-pr} cho thấy khác biệt rõ ở phần đầu
-đường cong HTRU2. Trong 100 hạng đầu, số dương giảm từ 92 xuống
-67 sau ghép. Xét hết 328 mẫu dương, có 278 tụt, 49 tăng và 1
-giữ hạng. Trung vị tụt 66 bậc. PageBlocks có 53/102 mẫu dương
-tụt, 47 tăng và 2 giữ hạng. Tăng từ 43 lên 45 dương trong 100
-vị trí đầu đi cùng mức giảm từ 13 xuống 10 trong 20 vị trí
-đầu. Vì AP dùng nhiều ngưỡng, ưu thế ở một ngân sách kiểm tra
-cụ thể vẫn có thể đi cùng AP thấp hơn.
+We examined rank changes after scoring. Fig.~\ref{fig:external-pr}
+shows a gap early in the HTRU2 curve. The number of positives
+in the top 100 falls from 92 to 67 with fusion. Of 328
+positives, 278 move down, 49 move up, and one remains in
+place. The median drop is 66 ranks. On PageBlocks, 53 of
+102 positives move down, 47 move up, and two retain their
+ranks. Fusion increases the number of positives in the
+top 100 from 43 to 45 and decreases the number in the top
+20 from 13 to 10. AP evaluates multiple thresholds, so
+higher yield at one review budget can accompany lower AP.
 
-\subsection{Ca giải thích theo hạng và theo đặc trưng}
+\subsection{Examples of Rank and Feature Contributions}
 \label{sec:cases}
 \RankTable
-Trên xác thực AI4I seed 0, AP của Paper, Background và
-ghép lần lượt là $0{,}076413$, $0{,}133761$ và $0{,}230564$.
-ROC-AUC lần lượt là $0{,}761973$, $0{,}816390$ và $0{,}847141$. Hai ca
-xác thực ở Bảng~\ref{tab:ranks} dùng cùng quy tắc ghép. Tọa độ
-PCA đưa AI4I dòng 1123 từ hạng 145 lên 50. Mammography dòng
-2229 tụt từ 38 xuống 68 vì nhánh PCA xếp mẫu này thấp hơn.
-Ở đánh giá ngoài, dòng HTRU2 2074 từ 92 xuống 212, còn
-PageBlocks 4369 từ 217 lên 89. Dòng PageBlocks 4925 tụt
-từ 32 xuống 94. Hạng trung bình với điểm bằng nhau và cùng mã
-hàng giúp đối chiếu các dịch chuyển, vốn là quan sát về cách
-mô hình ưu tiên mẫu.
+On AI4I validation at seed 0, Paper, Background, and fusion
+achieve APs of $0.076413$, $0.133761$, and $0.230564$.
+Their ROC-AUC values are $0.761973$, $0.816390$, and
+$0.847141$. The two validation examples in
+Table~\ref{tab:ranks} use the same fusion rule. The PCA
+coordinates help move AI4I row 1123 from rank 145 to 50.
+Mammography row 2229 drops from 38 to 68, in line with
+its lower rank in the PCA branch. In the external
+evaluation, HTRU2 row 2074 drops from 92 to 212. PageBlocks
+row 4369 rises from 217 to 89, while row 4925 drops from
+32 to~94. We compare the same row IDs and use average
+ranks for ties to track how fusion changes their priority.
 
 \begin{table}[!t]
 \centering\footnotesize
-\caption{AI4I xác thực, seed 0. Cảnh báo của Background dùng
-phân vị 95\% điểm huấn luyện, xấp xỉ $7{,}262$.}
+\caption{AI4I validation at seed 0. Background flags observations
+at or above the 95th percentile of its training scores, about $7.262$.}
 \label{tab:feature-cases}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrrl@{}}
 \toprule
-Nhãn/cảnh báo & Dòng & Điểm & Đóng góp lớn nhất \\
+Label/alert & Row & Score & Largest contribution \\
 \midrule
-1/1 (TP) & 1391 & $9{,}804$ & Tốc độ quay ($3{,}843$) \\
-0/1 (FP) & 400  & $7{,}673$ & Mô-men xoắn ($2{,}476$) \\
-1/0 (FN) & 207  & $4{,}984$ & Mô-men xoắn ($1{,}889$) \\
-0/0 (TN) & 3    & $4{,}671$ & Độ mòn dụng cụ ($1{,}555$) \\
+1/1 (TP) & 1391 & $9.804$ & Rotational speed ($3.843$) \\
+0/1 (FP) & 400  & $7.673$ & Torque ($2.476$) \\
+1/0 (FN) & 207  & $4.984$ & Torque ($1.889$) \\
+0/0 (TN) & 3    & $4.671$ & Tool wear ($1.555$) \\
 \bottomrule
 \end{tabular}
 \end{table}
-Bảng~\ref{tab:feature-cases} dùng dòng lưu đầu tiên thuộc mỗi
-ô của ma trận nhầm lẫn trên xác thực. Ở dòng 1391, chỉ khoảng
-$0{,}05$\% hàng huấn luyện có tốc độ quay từ $2\,737$ vòng/phút
-trở lên và đóng góp của tốc độ là $3{,}843$. Dòng 400 có
-mô-men xoắn thấp hiếm gặp nhưng mang nhãn 0. Dòng 207 có
-mô-men xoắn đáng chú ý, song tổng điểm vẫn dưới ngưỡng. Tổng
-đóng góp giải thích vì sao mô hình xếp một quan sát cao hoặc
-thấp trong biểu diễn đã chọn. Nhãn sự cố và đóng góp điểm
-cung cấp hai loại thông tin khác nhau khi đọc cảnh báo.
-Ở tập kiểm tra giữ riêng của cùng seed, Background phát
-hiện 22/68 mẫu dương và có 97 cảnh báo sai theo ngưỡng huấn
-luyện. Paper phát hiện 12/68 và có 104 cảnh báo sai theo
-ngưỡng của chính nó. Đây là phép đếm trên tập giữ riêng,
-tách khỏi bốn ca xác thực trong bảng.
+Table~\ref{tab:feature-cases} shows the first recorded
+validation row in each cell of the confusion matrix.
+Only about $0.05$\% of the training rows reach
+$2\,737$ rpm or more, and rotational speed contributes
+$3.843$ to the score of row 1391. Row 400 has unusually
+low torque and a negative label. Torque contributes to
+the score of row 207, which falls below the threshold.
+Summing the contributions explains why the model ranks
+an observation high or low in the chosen representation.
+The failure label records the outcome, while the
+contributions show what drove the detector's score.
+On the held-out test set for the same seed, Background
+flags 22 of 68 positives and issues 97 false alerts
+at the training-derived threshold. Paper flags 12 of 68
+positives and issues 104 false alerts at its own threshold.
+These counts are from the held-out split. The four examples
+in the table are from validation.
 
-\subsection{Trùng vector và độ nhạy khi chia theo nhóm}
+\subsection{Duplicate Vectors and Grouped-Split Sensitivity}
 \label{sec:duplicates}
-Kiểm kê 36 mục Main6/Extended30 và 330 lần chia xác minh hash
-snapshot và mã hàng giữa ba phần. Mã hàng tách biệt vẫn có thể
-ứng với vector giống nhau. Breastw có 234 hàng dư khi đếm mỗi
-vector một lần. Qua các seed Main6, 24--31 vector chung giữa
-huấn luyện và xác thực, và 24--26 vector chung giữa huấn luyện
-và kiểm tra. Mammography có $3\,335$ hàng dư và một nhóm mang
-cả hai nhãn. Chỉ 1--3 vector chung giữa huấn luyện và xác thực
-đã chiếm 642--693 hàng xác thực. DAMI Cardiotocography có hai
-nhóm vector mâu thuẫn nhãn. Mỗi dòng được giữ trong kết quả
-lịch sử vì trùng đặc trưng chưa đủ để xác định dòng ghi nhầm.
+The audit covers 36 Main6 and Extended30 entries and
+330 splits. It verifies the snapshot hashes and checks
+row IDs across training, validation, and test sets.
+Distinct row IDs can correspond to identical vectors.
+Breastw has 234 rows beyond the number of distinct vectors.
+Across Main6 seeds, 24--31 vectors appear in both training
+and validation, and 24--26 appear in both training and
+test. Mammography has $3\,335$ rows beyond the number
+of distinct vectors and one group with both labels.
+Only 1--3 vectors shared across training and validation
+account for 642--693 validation rows. DAMI Cardiotocography
+has two vector groups with conflicting labels. We retain
+all rows in the historical results because identical
+features can arise from distinct observations.
 
-Toàn bộ $5\,801$ vector phân biệt của Satimage-2 xuất hiện
-trong ODDS Satellite. Trong số vector chung, có $1\,333$ vector
-mang nhãn 0 ở Satimage-2 và nhãn 1 ở Satellite. Khi bỏ đồng
-thời cả hai mục, $\Delta\mathrm{AP}$ và $\Delta$ROC-AUC của
-Background trên Extended30 giữ riêng còn $+0{,}01483$ và
-$+0{,}02065$ trên 28 mục. Mức tăng ở bảng chính vì thế chịu
-ảnh hưởng của cách đếm các nguồn có liên hệ.
+All $5\,801$ distinct Satimage-2 vectors appear in ODDS
+Satellite. Of these, $1\,333$ are labeled 0 in Satimage-2
+and 1 in Satellite. Removing both entries leaves held-out
+Extended30 gains of $+0.01483$ in AP and $+0.02065$ in
+ROC-AUC for Background across 28 entries. The gains
+in the main table therefore depend in part on counting
+related sources separately.
 
 \GroupTable
-Bảng~\ref{tab:groups} báo độ nhạy của Breastw và Mammography.
-Phép thử đầu giữ nguyên tập kiểm tra cũ và chia
-pool phát triển theo nhóm vector giống hệt. Với mỗi seed 0--4,
-nhóm lấy fold đầu của StratifiedGroupKFold bốn phần. Phép chia
-cố gắng cân đối tỷ lệ nhãn trong ràng buộc giữ hàng cùng vector
-ở cùng phần. Từ
-cùng train, ba mô hình được chấm trên xác thực, tổng cộng 30
-kết quả. Breastw tương đối ổn định. Ở Mammography, cỡ xác thực
-tăng từ $2\,237$ lên $2\,697$ trong khi vẫn có 52 dương. AP
-của cả ba mô hình đổi rõ rệt so với cách chia theo hàng.
+Table~\ref{tab:groups} reports sensitivity on Breastw
+and Mammography. The first experiment keeps the original
+test set and groups identical vectors within the development
+pool. At each seed from 0 to 4, we use the first fold of
+four-fold StratifiedGroupKFold. The splitter seeks similar
+class proportions while assigning rows with the same vector
+to one partition. We fit the three models to the same
+training data and evaluate on validation, yielding 30
+results. Breastw is relatively stable. For Mammography,
+validation grows from $2\,237$ to $2\,697$ rows with
+52 positives in both cases. AP changes for all three
+models compared with the row-level split.
 
-Phép thử thứ hai tách nhóm vector ở cả ba phần. Nhóm dùng
-fold đầu của StratifiedGroupKFold năm phần với seed 2026 lấy
-một tập kiểm tra mới, rồi dùng phép chia bốn phần như trên
-trong pool còn lại. Có 30 lần khớp mô hình, mỗi lần chấm hai
-tập, cho 60 bản ghi. Ở Mammography, chênh AP ghép trừ Background
-là $-0{,}13264\pm0{,}01031$ trên xác thực và
-$+0{,}23673\pm0{,}02901$ trên kiểm tra. Một nhóm gồm $3\,329$
-hàng đi cùng nhau vào test, chiếm $98{,}7$\% trong $3\,374$
-hàng. Cả hai phần có 52 mẫu dương với tỷ lệ tương ứng
-$2{,}66$\% và $1{,}54$\%. Sự đổi dấu phản ánh độ nhạy với
-phân bổ nhóm và thành phần tập chấm. Thiết kế này thay đổi
-cả hai yếu tố cùng lúc.
+The second experiment separates vector groups across all
+three partitions. We use the first fold of five-fold
+StratifiedGroupKFold at seed 2026 for a new test set.
+We then apply the same four-fold procedure to the
+remaining pool. We fit 30 models and evaluate each on two
+sets, yielding 60 records. On Mammography, the AP
+difference between fusion and Background is
+$-0.13264\pm0.01031$ on validation and
+$+0.23673\pm0.02901$ on test. One group of $3\,329$ rows
+goes into the test set, making up $98.7$\% of its
+$3\,374$ rows. Both evaluation sets contain 52 positives,
+with positive rates of $2.66$\% and $1.54$\%, respectively.
+The difference changes sign as both the group assignment
+and the evaluation set composition change.
 
-\subsection{Thời gian và chi phí mô hình}
+\subsection{Runtime and Model Cost}
 \label{sec:runtime}
 \TimingTable
-Trong xác thực Main6, thời gian khớp trung bình theo mục
-tăng từ $1{,}70$ lên $10{,}46$ ms với Background. Trên
-Extended30, hai số là $4{,}55$ và $20{,}48$ ms. Thời gian
-chấm lần lượt khoảng $2{,}76/3{,}03$ và $5{,}87/5{,}52$ ms
-(Paper/Background). Chi phí học thêm xuất phát từ tính điểm
-đuôi trên tập huấn luyện và ước lượng trọng số. Điểm xác
-thực PCA tái sử dụng thời gian của đối chứng ở lượt trước.
+On Main6 validation, mean fit time per entry rises from
+$1.70$ to $10.46$ ms when moving from Paper to Background.
+On Extended30, it rises from $4.55$ to $20.48$ ms. Scoring
+takes about $2.76$ and $3.03$ ms for Paper and Background,
+respectively, on Main6, and $5.87$ and $5.52$ ms on
+Extended30. Background takes longer to fit because it
+scores the training tails and estimates weights. The PCA
+comparison reuses timings for the baselines from earlier
+runs.
 
-Bảng~\ref{tab:timing} tách thời gian khớp và chấm trên hai
-split ngoài, ngoài thời gian tiền xử lý. Nhánh ghép thực hiện
-SVD và khớp hai bộ phát hiện nên có chi phí bổ sung phù hợp
-với Mục~\ref{sec:method}. Đây là số đo một lượt cho từng bộ trên
-cùng máy. Khi chiều tăng, full SVD và việc giữ tham chiếu
-của nhánh thứ hai cần được tính vào tài nguyên triển khai.
+Table~\ref{tab:timing} reports fitting and scoring times
+separately for the external datasets, excluding preprocessing.
+Fusion performs SVD and fits two detectors, adding the work
+described in Section~\ref{sec:method}. These measurements
+come from one run per dataset on the same machine. As
+dimensionality grows, SVD and storage for the second
+reference matter for deployment.
