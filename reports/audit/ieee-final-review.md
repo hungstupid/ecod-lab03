@@ -27,4 +27,4 @@ ngoài dùng cho dữ liệu quá lớn phải công khai ít nhất hai năm.
 
 Đại diện nhóm nộp `[Group-ID].zip` trên Moodle, gồm PDF IEEE, mã nguồn hoặc
 link GitHub và video demo Lab 03 tối đa 30 phút.
-[Tác giả](../ieee/authors.md) · [Bản rà video tuần 3](../../docs/history.md#báo-cáo-và-bản-rà).
+[Video demo của Nhóm 4 (29:44)](https://drive.google.com/file/d/1F0qQ6wrvb6yq5Pcjudirg4_31UEfnBGS/view?usp=drive_link) · [Clip minh họa tuần 3 (2:34)](https://raw.githubusercontent.com/hungstupid/ecod-lab03/8e6e161e6b44b8c6311b2d94513f0de95736c866/reports/week3/week3-review.mp4) · [Tác giả](../ieee/authors.md).
