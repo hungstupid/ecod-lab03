@@ -6,7 +6,7 @@ evaluation on HTRU2 and PageBlocks.
 [PDF](main.pdf) · [LaTeX](main.tex) · [Authors](authors.md) ·
 [Lab 03 rubric review](../audit/ieee-final-review.md).
 
-[Group 4 project demonstration (29:44)](https://drive.google.com/file/d/1F0qQ6wrvb6yq5Pcjudirg4_31UEfnBGS/view?usp=drive_link) · [Week 3 walkthrough (2:34)](https://raw.githubusercontent.com/hungstupid/ecod-lab03/8e6e161e6b44b8c6311b2d94513f0de95736c866/reports/week3/week3-review.mp4).
+[Group 4 project demonstration (29:44)](https://drive.google.com/file/d/1F0qQ6wrvb6yq5Pcjudirg4_31UEfnBGS/view?usp=drive_link).
 
 ## Build the PDF
 

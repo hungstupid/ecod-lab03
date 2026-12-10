@@ -4,7 +4,7 @@
 
 **[Đọc báo cáo IEEE tiếng Anh (PDF)](reports/ieee/main.pdf)** · [Nguồn LaTeX và cách build](reports/ieee/README.md).
 
-[Video demo của Nhóm 4 (29:44)](https://drive.google.com/file/d/1F0qQ6wrvb6yq5Pcjudirg4_31UEfnBGS/view?usp=drive_link) · [Clip minh họa tuần 3 (2:34)](https://raw.githubusercontent.com/hungstupid/ecod-lab03/8e6e161e6b44b8c6311b2d94513f0de95736c866/reports/week3/week3-review.mp4).
+[Video demo của Nhóm 4 (29:44)](https://drive.google.com/file/d/1F0qQ6wrvb6yq5Pcjudirg4_31UEfnBGS/view?usp=drive_link).
 
 ## Ba mô hình
 
