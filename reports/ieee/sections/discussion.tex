@@ -4,20 +4,22 @@
 The strongest evidence for ECODBackground is its paired AP
 improvement over ECODPaper on both held-out suites.
 Satimage-2 accounts for about 67\% of the total Main6
-held-out AP gain, and the two satellite datasets share many
-feature vectors. The gain remains positive, at a smaller
-magnitude, after excluding Satimage-2 from Main6. The
-ablation attributes the largest step to changing the
-aggregation rule. Taking the maximum of three sums retains
-one branch for the entire observation. Averaging the
-smoothed tails retains evidence from both sides of each
-feature and may suit data with rare values scattered
-across both tails. The size of the gain is specific to
-the order of changes in the ablation. Learned $A/N$
-weights improve AP on Main6 and reduce macro ROC-AUC from
-$0.89224$ with equal weights to $0.88045$. An improvement
-near the top of the ranking can coincide with fewer
-correctly ordered positive--negative pairs overall.
+held-out AP gain. On Extended30 the mean paired AP gain per
+entry is $0.04988$ and the median is $0.01789$, each computed
+after averaging the ten seeds within each entry. Gains on a
+few entries lift the mean despite losses on ten others.
+
+Taking the maximum of three sums selects one branch for the
+entire observation. Averaging the smoothed tails lets both
+sides of each feature contribute. This change produces the
+largest step in the Main6 validation ablation. Learning $A/N$
+weights then raises macro AP and lowers macro ROC-AUC from
+$0.89224$ to $0.88045$. A-only slightly exceeds $A/N$ on
+both metrics on these splits (Section~\ref{sec:ablation-results}).
+The held-out comparison tests the complete method. Establishing
+an independent benefit from the background denominator would
+require evaluating A-only and $A/N$ on fresh data under the
+same scoring rule.
 
 \textit{Combining representations.}
 The permutation simulation preserves the marginal values of
@@ -92,20 +94,28 @@ improvement.
 
 \section*{Reproducibility}
 \label{sec:reproducibility}
-The \href{https://drive.google.com/file/d/1F0qQ6wrvb6yq5Pcjudirg4_31UEfnBGS/view?usp=drive_link}{Group 4 project demonstration}
-accompanies the report.
-
-The repository provides
-\href{https://github.com/hungstupid/ecod-lab03/blob/main/reports/ieee/README.md}{PDF build and AI4I run instructions}.
-The study record at \texttt{6d3eae0} contains the
+The \href{https://drive.google.com/file/d/1F0qQ6wrvb6yq5Pcjudirg4_31UEfnBGS/view?usp=drive_link}{project video}
+demonstrates the \href{https://github.com/hungstupid/ecod-lab03/blob/d5af2a7/README.md}{AI4I run}
+on seed 0. To check nine tables against the versioned
+inputs, run this command from the repository root.
+\par\smallskip
+{\centering\footnotesize
+\verb|python reports/ieee/generate_tables.py --check|\par}
+\smallskip\noindent
+The
+\href{https://github.com/hungstupid/ecod-lab03/blob/d5af2a7/reports/audit/mechanism-per-run.csv}{ablation CSV}
+gives the five-split AP values used in our five-dataset comparison.
+The study record links the
 \href{https://github.com/hungstupid/ecod-lab03/blob/6d3eae0/reports/week2/datasets.md}{dataset sources}
 and \href{https://github.com/hungstupid/ecod-lab03/blob/6d3eae0/reports/audit/paired.csv}{per-split differences}.
 The verification code at \texttt{7992bc3} (Background)
-and \texttt{7a1ff16} (PCA) reads the score archives, labels,
-row IDs, and fitted model states. The repository also
-contains per-row scores and SHA-256 verification scripts
-for the two external datasets. The PDF builds from the
-included tables and figures.
+and \texttt{7a1ff16} (PCA) reads the historical score archives,
+which require access to draft releases. The
+\href{https://github.com/hungstupid/ecod-lab03/tree/d5af2a7/reports/week4}{external evaluation files}
+are public and include the row IDs, labels, and scores needed
+to recompute AP and ROC-AUC.
+\href{https://github.com/hungstupid/ecod-lab03/blob/d5af2a7/reports/ieee/README.md}{Build instructions}
+use the included tables and figures.
 
 \smallskip
 \noindent\begin{minipage}{\columnwidth}
