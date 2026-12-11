@@ -113,9 +113,11 @@ are given in Section~\ref{sec:method}.
 The data loaders in \texttt{src/ecod\_lab/data} download the
 datasets, check labels and row IDs, and prepare the split
 feature matrices. The \texttt{week2} and
-\texttt{issue20\_benchmark} runners call \texttt{fit} on the
-training features to estimate the detector's statistics.
-After fitting, \texttt{decision\_function} returns one score
+\texttt{issue20\_benchmark} runners pass only the training features
+to \texttt{fit}. ECODPaper stores the sorted columns and their
+skewness. Background also learns the tail weights
+in~\eqref{eq:background-weights}. The fitted model's
+\texttt{decision\_function} returns one score
 per evaluation row in input order. Background and the fused
 model also provide an \texttt{explain} method for feature or
 axis contributions. The evaluation code aligns scores and

@@ -174,19 +174,22 @@ DAMI & Arrhythmia & \(+0.0459\) & \(+0.0449\) & \(-0.0367\) \\
 \subsection{Component Contributions in ECODBackground}
 \label{sec:ablation-results}
 \AblationTable
-The first two rows of Table~\ref{tab:ablation} use the three
-branches of ECODPaper. The second row changes only the tail
-probabilities by adding smoothing. We then average the two
-smoothed tails with weights of $0.5$ and replace those fixed
-weights with the learned $A/N$ weights. The original paper
-also averaged the two tail sums in ECOD-B~\cite{ecod2022}.
-Our comparison keeps smoothing and the training reference
-fixed to examine the effect of changing the aggregation rule
-in this pipeline.
+Li et al.'s ECOD-B already averages the left and right tail
+sums. In their Table~III, mean AP across 30 entries is $0.564$
+for ECOD and $0.476$ for ECOD-B~\cite{ecod2022}. The ordering
+persists on the five ODDS names shared with Main6.
+Averaging those published rows gives $0.715$ and $0.631$,
+respectively. On our validation splits for those five datasets,
+the three-branch rule gives $0.515$ and equal tail weights give
+$0.652$, with smoothing and the training reference fixed for both.
+Thus the reversal persists when the dataset names match. The
+snapshots, splits, and scoring protocols can still differ, and
+this comparison does not isolate the cause.
 
-Smoothing alone reduces macro AP by $0.00125$. Changing the
-aggregation rule produces the largest gain in the sequence,
-about $+0.12845$. Learning the weights adds $+0.02525$ AP
+Table~\ref{tab:ablation} includes AI4I as the sixth dataset.
+Starting from ECODPaper, smoothing alone reduces macro AP
+by $0.00125$. Switching to equal tail weights then gives the
+largest gain, $+0.12845$. Learning the weights adds $+0.02525$ AP
 across all six datasets and $+0.00107$ with Satimage-2
 excluded. Equal weights outperform learned weights on AI4I
 ($0.17018$ versus $0.16406$) and Mammography ($0.46310$
@@ -235,6 +238,15 @@ with A-only weights and $0.62354$ with equal weights.
 The gain on Main6 appears under both learned weighting
 rules on the data used for development.
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.94\textwidth]{generated/external-pr.pdf}
+\caption{Precision--recall curves from raw scores on the two
+external evaluation sets. Each threshold groups tied scores.
+Thin horizontal lines mark the positive class rates.}
+\label{fig:external-pr}
+\end{figure*}
+
 For each seed, the two simulations use $1\,000$ bivariate
 Gaussian training observations with correlation $0.95$ and
 500 evaluation observations, including 50 anomalies. The
@@ -251,14 +263,6 @@ under controlled, strongly correlated settings.
 \subsection{External Evaluation on HTRU2 and PageBlocks}
 \label{sec:external-results}
 \ExternalTable
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=.94\textwidth]{generated/external-pr.pdf}
-\caption{Precision--recall curves from raw scores on the two
-external evaluation sets. Each threshold groups tied scores.
-Thin horizontal lines mark the positive class rates.}
-\label{fig:external-pr}
-\end{figure*}
 Table~\ref{tab:external} reports all four scoring variants.
 Relative to Background, fusion reduces AP by $0.175795$
 on HTRU2 and $0.019394$ on PageBlocks, a mean drop of
@@ -325,12 +329,13 @@ Summing the contributions explains why the model ranks
 an observation high or low in the chosen representation.
 The failure label records the outcome, while the
 contributions show what drove the detector's score.
-On the held-out test set for the same seed, Background
-flags 22 of 68 positives and issues 97 false alerts
-at the training-derived threshold. Paper flags 12 of 68
-positives and issues 104 false alerts at its own threshold.
-These counts are from the held-out split. The four examples
-in the table are from validation.
+On the held-out AI4I test set for the same seed, each model
+uses its own 95th-percentile training threshold. Paper finds
+12 of 68 failures in 116 alerts (104 false alerts). Background
+finds 22 in 119 alerts (97 false alerts). At similar review
+workloads, recall rises from $17.6\%$ to $32.4\%$, while 46 failures
+still fall below Background's threshold. The four examples in
+Table~\ref{tab:feature-cases} come from validation.
 
 \subsection{Duplicate Vectors and Grouped-Split Sensitivity}
 \label{sec:duplicates}
