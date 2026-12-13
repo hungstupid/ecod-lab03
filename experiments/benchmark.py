@@ -10,7 +10,7 @@ from time import perf_counter
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score, roc_auc_score
+from ecod_lab.evaluation.metrics import metrics
 from sklearn.model_selection import StratifiedShuffleSplit
 from threadpoolctl import threadpool_limits
 
@@ -53,12 +53,6 @@ def detect(X, model, seed=None, q=0.9):
     else:
         return baseline(model, X, seed), None
     return obj.fit(X).decision_scores_, obj
-
-
-def metrics(y, s):
-    if s.shape != y.shape or not np.isfinite(s).all() or set(np.unique(y)) != {0, 1}:
-        raise ValueError("Invalid ranking or labels")
-    return dict(ap=average_precision_score(y, s), auc=roc_auc_score(y, s))
 
 
 def subsets(y):

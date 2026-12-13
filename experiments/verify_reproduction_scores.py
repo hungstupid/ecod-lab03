@@ -5,27 +5,12 @@ from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
-from scipy.stats import rankdata
+from ecod_lab.evaluation.metrics import independent
 from .benchmark import OUT, cases, jobs, subsets, REPRO
 from .snapshots import R1
 from .analyze import export
 from ecod_lab.data.datasets import sha256_file
 from ecod_lab.data.benchmark import array_hash
-
-
-def independent(y, s):
-    """AP at complete tie blocks and Mann-Whitney AUC with midranks."""
-    if s.shape != y.shape or not np.isfinite(s).all():
-        raise ValueError("Invalid scores")
-    order = np.argsort(-s)
-    ends = np.r_[np.flatnonzero(np.diff(s[order])), len(s) - 1]
-    positives = y.sum()
-    tp = np.cumsum(y[order])[ends]
-    ap = np.dot(np.diff(np.r_[0, tp]), tp / (ends + 1)) / positives
-    auc = (rankdata(s)[y == 1].sum() - positives * (positives + 1) / 2) / (
-        positives * (len(y) - positives)
-    )
-    return ap, auc
 
 
 def verify(root=OUT, download=False):

@@ -180,3 +180,53 @@ class Integration(unittest.TestCase):
         with patch.object(ECOD, "decision_function", spy):
             detect(X, "PyOD")
         self.assertEqual(sizes, [(200, False)])
+
+
+class Contracts(unittest.TestCase):
+    def test_zero_skew_goes_right(self):
+        X = np.array([[1, 0], [2, 4], [3, 3], [4, 4], [5, 4]], float)
+        p = ECODPaper().fit(X)
+        self.assertEqual(p.skewness_[0], 0)
+        self.assertLess(p.skewness_[1], 0)
+        mixed = -np.log(p.right_probabilities_[:, 0]) - np.log(
+            p.left_probabilities_[:, 1]
+        )
+        expected = np.maximum.reduce(
+            [
+                mixed,
+                -np.log(p.left_probabilities_).sum(1),
+                -np.log(p.right_probabilities_).sum(1),
+            ]
+        )
+        close(p.decision_scores_, expected)
+        # Reorder the second column to put both selected extremes in one row.
+        X[:, 1] = X[::-1, 1].copy()
+        close(p.fit(X).decision_scores_[-1], 2 * np.log(5))
+
+    def test_tiny_background_and_multiplicity(self):
+        X = np.array([[0], [1], [2], [3], [4]])
+        b = ECODBackground(0.2).fit(X)
+        self.assertLess(b.group_counts_["N"], 3)
+        close(b.weights_left_, 0.5)
+        before = ECODPaper().fit(X).left_probabilities_
+        after = ECODPaper().fit(np.vstack([X, [[0]]])).left_probabilities_
+        close(before[0], 0.2)
+        close(after[0], 1 / 3)
+
+    def test_baselines_match_library_outputs(self):
+        from sklearn.neighbors import LocalOutlierFactor
+        from sklearn.ensemble import IsolationForest
+        from pyod.models.hbos import HBOS
+        from pyod.models.ecod import ECOD
+
+        X = np.random.default_rng(9).normal(size=(60, 4))
+        close(detect(X, "PyOD")[0], ECOD().fit(X).decision_scores_)
+        close(
+            detect(X, "LOF")[0],
+            -LocalOutlierFactor(novelty=False).fit(X).negative_outlier_factor_,
+        )
+        close(
+            detect(X, "IForest", 5)[0],
+            -IsolationForest(random_state=5).fit(X).score_samples(X),
+        )
+        close(detect(X, "HBOS")[0], HBOS().fit(X).decision_scores_)

@@ -1,11 +1,3 @@
-# Xử lý dữ liệu
+# Dữ liệu
 
-Phần đọc dữ liệu và chia tập của Hưng (issue #3):
-
-- `datasets.py`: nguồn cố định/SHA-256, bộ đọc MAT/NPZ/AI4I CSV, trả `Dataset.X` và `Dataset.y` riêng.
-- `splits.py`: test 20% seed 2026; train/validation 3:1 trên phần còn lại, seeds 0–4; lưu/đọc và kiểm tra chỉ số dòng. `split_content_sha256` định danh nội dung chỉ số, độc lập header ZIP; không đổi cách chia.
-- `preprocessing.py`: median, bỏ cột hằng và chuẩn hóa; tất cả chỉ fit trên train.
-- `prepare.py`: CLI tải, kiểm kê chất lượng và lưu chỉ số; không gọi detector.
-
-Chạy từ gốc repository: `PYTHONPATH=src python3 -m ecod_lab.data.prepare --download`.
-Xem [nguồn và mô tả dữ liệu](../../../data/README.md) cùng [hướng dẫn chạy](../../../experiments/README.md).
+`datasets.py` kiểm hash và đọc Main6 bằng danh sách cột cho phép. `benchmark.py` kiểm archive, member ARFF và hash mảng kèm chỉ số gốc. [Bộ điều phối](../../../experiments/snapshots.py) nối manifest với các bộ bổ sung. `preprocessing.preprocess(X)` trả về ma trận chuẩn hóa một lần và vị trí cột được giữ. Xem [nguồn dữ liệu](../../../data/README.md).
