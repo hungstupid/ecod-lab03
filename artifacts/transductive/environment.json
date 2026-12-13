@@ -1,0 +1,24 @@
+{
+  "revision": "720c6454a50bb8535fa4ed3faba12512ecdf4ac4",
+  "python": "3.12.15",
+  "system": "macOS-14.6.1-arm64-arm-64bit",
+  "threads": 1,
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pyod": "3.6.7",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numba": "0.68.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "params": {
+    "IForest": "100 trees, auto sample size, seeds 0..9",
+    "LOF": "20 neighbors, novelty=False",
+    "HBOS": "10 bins, alpha=.1, tol=.5",
+    "PyOD": "ECOD n_jobs=1",
+    "PCA": "full, rank cutoff, 12 decimals, equal fusion",
+    "Background": "linear quantile, min A=2, min N=3",
+    "preprocessing": "median, remove constants, z-score"
+  }
+}

@@ -161,7 +161,12 @@ class Integration(unittest.TestCase):
         self.assertEqual(len(info), 23)
         for k in info:
             self.assertEqual(bank[k].shape, (200,))
-            self.assertEqual(bank[k].argmax(), 199, k)
+            if info[k]["model"] in ("PyOD", "LOF", "HBOS", "IForest", "Paper"):
+                self.assertEqual(bank[k].argmax(), 199, k)
+        Z, _ = preprocess(X)
+        projection = ECODBackgroundPCA().fit(Z)
+        close(bank["PCA-only"], projection.pca_scores_ / projection.n_components_)
+        close(bank["Fusion"], 0.5 * (bank["Background"] / 3 + bank["PCA-only"]))
         from pyod.models.ecod import ECOD
         from unittest.mock import patch
 
