@@ -34,18 +34,17 @@
 % The default PDF trailer ID depends on the build path.
 \pdftrailerid{}
 
-\newcommand{\reporttitle}{Tail Reweighting in ECOD\\
+\newcommand{\reporttitle}{Transductive Tail Reweighting in ECOD\\
 and an Evaluation of PCA Score Fusion}
 \newcommand{\reportauthors}{Tiet Trong Khiem, Nguyen Khang Hy,
 Nguyen Duc Hung, Tran Thien Phuc}
 \hypersetup{
-  pdftitle={Tail Reweighting in ECOD and an Evaluation of PCA Score Fusion},
+  pdftitle={Transductive Tail Reweighting in ECOD and an Evaluation of PCA Score Fusion},
   pdfauthor={\reportauthors},
   pdfsubject={Unsupervised anomaly detection in tabular data},
   pdfkeywords={Anomaly detection, ECOD, tail reweighting, PCA},
   pdflang={en}
 }
-\input{generated/tables.tex}
 \title{\reporttitle}
 \author{\IEEEauthorblockN{\reportauthors}
 \IEEEauthorblockA{Faculty of Information Technology\\
@@ -56,68 +55,452 @@ Ho Chi Minh City, Vietnam}}
 \maketitle
 
 \begin{abstract}
-ECOD ranks observations by their rarity in the tails of individual
-feature distributions. The way it combines tail scores affects the
-ranking, and marginal scores can miss unusual relationships between
-features. We study ECODBackground, which learns tail weights by
-contrasting suspected anomalies with a background group, and a variant
-that combines scores from the original features with scores from
-principal component analysis (PCA). On held-out test sets,
-ECODBackground improved macro-average precision (AP) over ECODPaper
-by $0.1951$ on Main6 and $0.0499$ on Extended30. The macro area under
-the receiver operating characteristic curve (ROC-AUC) also increased
-on both suites. Changing the tail aggregation rule produced
-the largest gain in the Main6 ablation. Equal-weight PCA fusion
-increased validation AP by $0.0585$ on Main6 and reduced it by $0.0106$
-on Extended30. Under a protocol fixed in advance, fusion reduced AP
-on both HTRU2 and PageBlocks, with a mean change of $-0.0976$ relative
-to ECODBackground. It missed the prespecified confirmation criterion.
-The experiments support ECODBackground as the main improvement.
+Can a suspicious subset indicate which tail of each feature deserves more weight?
+We rank every row of an unlabelled batch and evaluate only after scoring.
+Our two-group estimator improves macro average precision (AP) over the
+published ECOD formula by 0.1688 on six datasets and 0.0592 on an overlapping
+30-entry benchmark. The second gain falls to 0.0353 without Satimage-2.
+Most of the gain survives removal of the background denominator.
+Adding a separate principal-component branch improves AP on the six datasets
+but reduces it on average across the 30 entries and on both additional datasets.
+A controlled dependence experiment helps explain when the projection can help.
+These results concern ranking within a batch. They leave performance on future observations open.
 \end{abstract}
-
 \begin{IEEEkeywords}
-anomaly detection, ECOD, empirical cumulative distribution function,
-tail reweighting, principal component analysis
+outlier detection, empirical distribution, tail weighting, principal component analysis
 \end{IEEEkeywords}
 
 \section{Introduction}
-\label{sec:intro}
-A monitoring system can collect thousands of observations before
-enough failures are labeled to train a supervised detector. When
-reviewers can investigate only a few alerts, they need the most
-relevant observations near the top of the list. We study unsupervised anomaly
-detection in tabular data. The detector estimates what is typical
-from an unlabeled reference feature matrix and assigns an anomaly
-score to each new observation. We use labels for splitting the data
-and evaluating the rankings.
+A maintenance engineer can inspect a completed log before choosing which events to review.
+Failures may be rare, labels expensive and unusual records concentrated in different directions on different sensors.
+Learning empirical distributions from the log gives an ordering without labelled examples or a specified fault mechanism.
+We study this task using \emph{ECOD: Unsupervised Outlier Detection Using Empirical
+Cumulative Distribution Functions} by Li et al.~\cite{ecodjournal,ecod2022}.
+Its transparent scoring rule allows a direct comparison between mathematical and software definitions.
+The paper appeared in IEEE Transactions on Knowledge and Data Engineering
+(2023 issue, DOI 10.1109/TKDE.2022.3159580), a journal listed in SCImago's first quartile for Information Systems in 2023~\cite{scimago}.
 
-Li et al.\ introduced ECOD in \emph{ECOD: Unsupervised Outlier
-Detection Using Empirical Cumulative Distribution Functions},
-first released as a preprint in 2022~\cite{ecod2022}. The peer-reviewed
-article appeared online that year and was published in volume 35,
-issue 12 of \emph{IEEE Transactions on Knowledge and Data Engineering}
-in 2023~\cite{ecodjournal}. SCImago ranked the journal in the first
-quartile for Information Systems in 2023~\cite{scimago}. We chose ECOD
-because it estimates tail probabilities without specifying a
-parametric distribution and lets us trace a score back to its
-individual features.
+Let $X\in\mathbb R^{n\times d}$ denote the available features after preprocessing.
+A transductive detector maps $X$ to $S(X)\in\mathbb R^n$, with larger scores indicating greater atypicality.
+The labels $y$ are unavailable to the detector. This definition makes the reference set explicit.
+Adding a row can change earlier ranks, including through a change in the empirical distribution.
+Our first question is whether learning a direction per feature helps more than changing the aggregation alone.
+Our second asks whether a rotation can expose anomalies hidden in marginal distributions.
 
-We test two hypotheses. First, a tail may be more informative when
-its scores are higher for suspected anomalies than for the training
-background. Second, an observation with typical values on individual
-features may be rare along a linear combination of those features.
-We implement ECODBackground, isolate the changes to tail aggregation
-and weighting in an ablation, and evaluate the addition of PCA on
-the same data and splits.
+\section{Related Work and the Reference Study}
+Unsupervised outlier detection relies on a relationship between statistical rarity and domain relevance~\cite{survey}.
+LOF compares local reachability densities~\cite{lof}. Isolation Forest exploits short paths through random partitions~\cite{iforest}.
+HBOS approximates marginal densities with histograms~\cite{hbos}.
+ECOD uses cumulative probabilities, avoiding a bin count and a neighbourhood size.
+Its product model can count correlated evidence several times.
+Local ensembles such as LSCP select competent detectors near a query~\cite{lscp}.
+MetaOD learns selection across tasks~\cite{meta}. The difficulty of unsupervised model selection~\cite{ma}
+motivates reporting all fixed variants on every dataset.
 
-\input{sections/related-work.tex}
-\input{sections/method.tex}
-\input{sections/experiments.tex}
-\input{sections/results.tex}
-\input{sections/discussion.tex}
+Section 4 of Li et al.~\cite{ecod2022} compares 30 ODDS and DAMI entries.
+The 11 alternatives include our three conventional baselines, ABOD, CBLOF, KNN, LODA,
+LSCP, one-class SVM, PCA and SUOD. Their PCA detector differs from scoring
+projected coordinates with our weighting rule.
+The authors describe single-process PyOD~\cite{pyod}, a Windows laptop with an
+i5-8265U and 8 GB of RAM, 60\% training, 40\% testing and ten independent trials.
+Tables II--III favor automatic aggregation over left, right and equal tails.
+The text reports mean ROC and AP of 0.824 and 0.564 there, versus 0.825 and 0.565
+in Tables IV--V. We use the latter tables for individual comparisons.
+Table VI varies sample size and dimension. Table VII lists mean times of 0.228 s
+for ECOD and 0.046 s for HBOS. Those timings belong to the published environment.
+The critical-difference analysis uses paired tests with Holm correction.
+Neither the split description nor today's library alone determines which rows entered
+each original detector's reference at scoring time.
 
-% Balance the final reference columns in the English layout.
-\IEEEtriggeratref{10}
+\section{Scoring Rules}
+\subsection{Empirical tails and ECODPaper}
+For every column $j$, Eqs.~(1)--(2) of the paper give
+\begin{align}
+ p^L_{ij}&=n^{-1}\sum_{k=1}^n {\bf1}\{x_{kj}\le x_{ij}\},\\
+ p^R_{ij}&=n^{-1}\sum_{k=1}^n {\bf1}\{x_{kj}\ge x_{ij}\}.
+\end{align}
+The term $k=i$ contributes one on each side. Both probabilities lie in
+$[1/n,1]$, so $L=-\ln p^L$ and $R=-\ln p^R$ are finite in $[0,\ln n]$.
+No smoothing or probability floor is needed. Ties count with full multiplicity.
+For $(1,2,2,4,5)$, both copies of 2 have probabilities $3/5$ and $4/5$.
+Under marginal independence the joint estimates in Eq.~(3) are products,
+\begin{equation}
+ \widehat F_i^t=\prod_j p^t_{ij},\quad t\in\{L,R\}.
+\end{equation}
+Working with natural logs avoids underflow of the product.
+Writing $z_{ij}=x_{ij}-\bar x_j$, use the sample coefficient in Algorithm~1,
+\[
+ \gamma_j=\frac{n^{-1}\sum_i z_{ij}^3}
+ {[(n-1)^{-1}\sum_i z_{ij}^2]^{3/2}}.
+\]
+For a constant or singleton column we set $\gamma_j=0$ and both tail scores vanish.
+Let $T_{ij}$ equal $L_{ij}$ for $\gamma_j<0$ and $R_{ij}$ otherwise.
+The three sums determine a single winner per row,
+\begin{align}
+ S_L(i)&=\sum_j L_{ij},\\
+ S_R(i)&=\sum_j R_{ij},\qquad S_T(i)=\sum_j T_{ij},\\
+ S_P(i)&=\max\{S_L(i),S_R(i),S_T(i)\}.
+\end{align}
+This score ranks observations. It is not a calibrated failure probability.
+
+\subsection{Implementation comparison}
+Both inspected PyOD versions (0.9.9 and 3.6.7) take maxima within columns before summation~\cite{pyodecod,oldpyod}.
+For nonzero library skewness the selected side is already bounded by
+$\max(L,R)$. At exact zero the sign expression adds $L+R$.
+For two oppositely ordered columns containing $1,\ldots,5$, the first row
+therefore receives $2\ln5$ under this local rule and $\ln5$ under Eq.~(6).
+The library's post-fit scoring function concatenates stored and incoming rows.
+We instantiate a fresh estimator and read \texttt{decision\_scores\_} immediately after fitting.
+Zhao explains the one-batch motivation in issue 401 and discusses sample independence in 426.
+Issue 453 discusses the aggregation discrepancy~\cite{issues}.
+These exchanges do not identify the code that produced Tables IV and V.
+
+\subsection{ECODBackground}
+A single winning sum can suppress strong evidence when different coordinates
+are unusual on opposite sides. We first collect evidence locally,
+\[
+ e_i=\sum_j\begin{cases}
+ \max(L_{ij},R_{ij}) & \gamma_j\ne0,\\
+ L_{ij}+R_{ij} & \gamma_j=0 .
+ \end{cases}
+\]
+This seed follows the local rule above and permits mixed directions.
+For a linearly interpolated quantile $h=Q_{0.90}(e)$, set
+$A=\{i:e_i\ge h\}$ and $N=\{i:e_i<h\}$. Ties may put more than a tenth
+of the batch in $A$. Both groups are proxies.
+
+For each feature, let $(a,b)$ be the means of $(L,R)$ in $A$ and $(c,f)$
+their means in $N$. Large scores in $A$ may also be common in $N$.
+To discount that evidence, normalize the two contrasts $a/c$ and $b/f$.
+For valid denominators this is equivalent to
+\begin{equation}
+ u=af,\quad v=bc,\quad w_L=\frac{u}{u+v},\quad w_R=1-w_L .
+\end{equation}
+With $c=0$, $a>0$ and $f>0$, the left weight tends to one. The reverse case
+gives zero. If $u+v=0$, including an indeterminate $0/0$ side, we use
+$(1/2,1/2)$. We also retain equal weights when $|A|<2$ or $|N|<3$ to avoid
+estimating contrasts from nearly empty groups. These are group-size heuristics.
+Every valid weight pair is nonnegative and sums to one.
+\begin{equation}
+ B_i=\sum_j (w_{Lj}L_{ij}+w_{Rj}R_{ij}).
+\end{equation}
+A-only normalizes $(a,b)$ directly, using equal weights when $|A|<2$
+or $a+b=0$. Equal uses fixed halves, exactly ECOD-B in Section 4.2 of Li et al.~\cite{ecod2022}.
+Our proposed contribution is the directional contrast and its use in two spaces.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,box/.style={draw=blue!45!black,fill=blue!4,rounded corners=2pt,minimum height=5mm,text width=35mm,align=center},arr/.style={-{Stealth},thick,blue!45!black}]
+\foreach \row/\a/\b/\c/\d in {
+0/Unlabelled batch/Median and scaling/Score all rows/Join labels for metrics,
+1/ECODPaper/Inclusive tails/Three sums/Maximum per row,
+2/ECODBackground/Local seed and groups/Contrast per tail/Weighted sum,
+3/ECODBackgroundPCA/Original and full SVD/Two separate group fits/Mean per axis then fuse}
+{\foreach \col/\txt in {0/\a,1/\b,2/\c,3/\d}
+{\node[box] (n\col) at (4.42*\col,-.65*\row) {\txt};}
+\draw[arr] (n0)--(n1);\draw[arr] (n1)--(n2);\draw[arr] (n2)--(n3);}
+\end{tikzpicture}
+\caption{The evaluation flow and the three scoring paths. Only the final metric step receives labels.}
+\label{fig:flow}
+\end{figure*}
+
+\subsection{ECODBackgroundPCA}
+If $x_1$ and $x_2$ usually agree, a modest difference can be rare even when
+both values are central. Full SVD of centered standardized features yields
+singular values $\sigma_j$ and axes $V$. We retain $r$ singular values above
+$\sigma_1\max(n,d)\epsilon_{\rm machine}$, including small resolved directions.
+We project the centered matrix onto $V_r$, divide each coordinate by
+$\sigma_j/\sqrt{n-1}$ and round to 12 decimals to reduce spurious tie breaking.
+An axis sign reversal swaps tails and weights. Repeated singular values can
+still yield different bases. Rank zero has no projected score.
+Independent fits in the original and projected spaces give
+\[
+ F_i=\tfrac12 B_i(X)/d+\tfrac12 B_i(Z)/r .
+\]
+PCA-only reports $B_i(Z)/r$. Axis counts control dimension scale,
+but score dispersions may differ. The fusion coefficient stays fixed.
+
+\subsection{Implementation and cost}
+The following pseudocode uses the same matrix throughout.
+\begin{quote}\footnotesize
+\textbf{Tails}$(X)$: sort each feature, search the two boundaries of every tie block,
+compute the inclusive fractions, negative logs and skewness.\\
+\textbf{Paper}$(X)$: call Tails, form the sign-selected matrix, sum each matrix by row and take the largest sum.\\
+\textbf{Background}$(X)$: call Tails, compute $e$, partition by $h$, compute group means and apply (7) with fallback. Return (8).\\
+\textbf{Fusion}$(X)$: compute $Z$ with full SVD, call Background independently on $X$ and $Z$, normalize each vector and average.
+\end{quote}
+Sorting and binary searches take $O(dn\log n)$ time.
+Skewness, seed, group means and final sums cost $O(nd)$, and group assignment costs $O(n)$
+after quantile selection (bounded by sorting). Stored tail matrices cost $O(nd)$.
+PyOD also sorts columns. A full SVD costs $O(nd\min(n,d))$, or $O(nd^2)$ for
+tall and $O(n^2d)$ for wide matrices. The projected pass adds $O(rn\log n)$.
+Fusion adds the original pass. Reduced factors and coordinates need
+$O(nd+(n+d)r)$ space, excluding solver workspace.
+With fixed bins HBOS takes linear time in $nd$ and stores histograms and scores.
+For $t$ isolation trees of sample size $m$, typical construction and traversal cost
+$O(t(m+n)\log m)$ with $O(tm)$ nodes, plus input handling.
+Brute-force LOF can require $O(n^2d)$ distance work and stores $O(nk)$ neighbours
+plus search buffers. Tree acceleration depends on dimension and geometry.
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{generated/mechanisms}
+\caption{The tie at 2 counts on both sides. The AI4I seed curve highlights the suspect region. Blue and orange indicate left and right weights. In the final panel red observations break the Gaussian relationship and spread along the narrow direction (green).}
+\end{figure*}
+
+\section{Experimental Setup}
+\subsection{Protocol and data}
+In a generalization study, training estimates parameters, validation informs choices and an untouched test measures future prediction.
+Here every method receives the same complete $X$ and returns one score per row.
+This follows the input and output of Algorithm~1 as a research choice.
+ADBench Appendix C distinguishes this setting from its own inductive evaluation~\cite{adbench}.
+We isolate labels from preprocessing, group construction, hyperparameters and score direction.
+They enter snapshot integrity checks and post-ranking evaluation, including stratified metric sampling.
+The redesign followed inspection of historical results. All comparisons are exploratory.
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Main6. Extra counts rows beyond distinct feature vectors. PPV is the labelled positive fraction in $A$.}
+\label{tab:data}\input{generated/inventory}
+\end{table}
+
+Table~\ref{tab:data} includes five ODDS-style entries~\cite{odds} mirrored by ADBench
+(Breastw and Mammography, NPZ) and PyOD (three MAT files)~\cite{adbenchdata,pyoddata}.
+Breastw is the prepared 683-row version. Ionosphere has 33 features.
+UCI AI4I~\cite{ai4i} is a synthetic predictive maintenance dataset absent from the paper's Table I.
+Only air and process temperatures, speed, torque and wear are inputs.
+We exclude identifiers, product type and failure flags. Machine failure is the target.
+We keep repeated rows, including conflicting labels for an identical vector in Mammography.
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Comparable evaluation. IV and V are published ROC-AUC and AP. Each block shows our R1 score, its signed difference from the printed cell, R2 mean and sample SD across subsets. Both ECOD implementations use the same paper cell.}
+\label{tab:r}\input{generated/repro}
+\end{table*}
+
+Extended30 reuses the first five snapshots and includes 14 ODDS-style and
+16 DAMI entries in total~\cite{dami}. The manifest preserves source versions,
+including normalized and deduplicated ARFF files. We exclude ID and outlier fields
+and interpret \emph{yes} as positive. Numeric features need no additional categorical encoding.
+Four shape differences from the printed list matter. ODDS WBC uses 378 rows.
+DAMI Ionosphere, KDDCup99 and Shuttle use $351\times32$, $48113\times40$
+and $1013\times9$. The ODDS Shuttle snapshot contains 10,000 of 49,097 rows
+selected uniformly without replacement at seed 2026 before this study.
+We score all rows of each pinned snapshot. HTRU2~\cite{htru2}
+(17,898 rows, eight features, 1,639 positives) and the ADBench PageBlocks
+version~\cite{pageblocks,adbenchdata} (5,393 rows, ten features, 510 positives)
+give 33 distinct snapshots across the three suites. Both additional datasets
+were examined in earlier work.
+
+A shared transformation imputes column medians, removes constant columns
+and standardizes once for distance and covariance comparisons.
+The snapshots have no missing cells. Source normalization may predate this transformation.
+A common scale avoids arbitrary units dominating LOF or PCA.
+
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\caption{Macro AP and ROC-AUC on Main6 (M) and Extended30 (E). Rank is mean AP rank on E. Time is the median total on E in ms.}
+\label{tab:macro}\input{generated/macro}
+\end{table}
+
+\subsection{Baselines and comparable evaluation}
+Isolation Forest uses 100 trees, automatic subsampling and seeds 0--9.
+We negate scikit-learn's sample scores. LOF uses 20 neighbours with novelty
+disabled and negates its stored negative outlier factor~\cite{sklearnod}.
+Duplicate values triggered LOF warnings for Breastw and Mammography.
+We retain these results and the fixed neighbourhood size.
+PyOD HBOS uses ten bins, $\alpha=0.1$ and tolerance 0.5.
+Its histogram regularization is internal to HBOS.
+Both PyOD models supply stored fit scores.
+
+For decreasing score thresholds $k$, let $P_k$ and $R_k$ be precision and recall.
+Average precision $\sum_k(R_k-R_{k-1})P_k$ starts at $R_0=0$
+and processes ties together. AP emphasizes retrieving positives early and depends on prevalence.
+ROC-AUC equals the probability that a random positive outranks a random negative,
+with half credit for ties. It measures pair ordering even when early precision is poor.
+We use scikit-learn and independently check cumulative counts and midranks.
+We average forest metrics over seeds before taking dataset means, report sample deviations
+and use average ranks for ties. Paired differences within $10^{-12}$ count as ties.
+Related dataset versions and the small Main6 suite discourage significance claims.
+
+R1 evaluates the five matched datasets on every scored row.
+R2 is full-data transductive scoring with repeated 40\% evaluation subsets.
+For each seed 0--9 we sample stratified indices shared by every score vector,
+rounding the size up. Forest seeds are crossed with these subsets.
+We first average over forests within a subset, then summarize across subsets.
+There are no refits for R2. The remaining rows also influenced the scores.
+The original seeds, exact snapshots, preprocessing, library revision and reference
+construction per detector are insufficiently specified for an exact replay.
+
+
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Extended30 paired AP differences. Excl. omits Satimage-2. W/T/L counts wins, ties and losses.}
+\label{tab:ab}\input{generated/pairs}
+\end{table}
+
+\section{Results and Discussion}
+Tables~\ref{tab:ext} and~\ref{tab:auc} give both metrics for each Extended30 entry.
+\subsection{What reproduces?}
+Table~\ref{tab:r} shows close agreement for some cells. For example,
+Breastw forest ROC-AUC is 0.9873 versus 0.9870.
+The largest ECOD AP discrepancy is Satimage-2. Paper obtains
+0.0801 and PyOD 0.6597 against the printed 0.8600.
+Subsampling the metric rows leaves the gap large.
+Aggregation changes rankings even with the same observations.
+Version differences, scaling, neighbourhood ties, parameter defaults,
+random draws and finite precision remain possible contributors.
+Proximity to a published number cannot establish which code generated it.
+
+\subsection{Paired effects}
+Table~\ref{tab:macro} and Fig.~\ref{fig:results} separate ranking quality from runtime.
+Background gains 0.1688 AP and 0.0361 ROC-AUC over Paper on Main6,
+winning AP on all six entries. The median AP difference is 0.0586.
+On Extended30 the gains are 0.0592 and 0.0312, with 21 AP wins, one tie and eight losses.
+Removing one dataset at a time gives mean AP gains of 0.0526 to 0.2011
+on Main6 and 0.0353 to 0.0689 on Extended30.
+Satimage-2 contributes 0.7498 to the sum of differences.
+Its removal reduces the means to the lower endpoints.
+DAMI WDBC loses 0.2219. The AP advantage over PyOD is 0.0271 on Main6 but falls to
+$-0.0015$ without Satimage-2. On Extended30 these differences
+are 0.0413 and 0.0368.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{generated/results}
+\caption{Extended30. The middle panel orders entries by AP change from lowest to highest. Each pair of marks represents the same snapshot. Timing includes the common transformation.}
+\label{fig:results}
+\end{figure*}
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Full-data AP on Main6 and the two additional snapshots. IF averages ten forests. PC is the projected branch.}
+\label{tab:extra}\input{generated/Main6}\par\smallskip\input{generated/Additional}
+\end{table*}
+
+\subsection{Where does the gain come from?}
+Paper, Equal, A-only, Background, PCA-only and Fusion
+define ablations A0 through A5. Table~\ref{tab:ab} and Fig.~\ref{fig:sens}
+show distinct mechanisms. On Main6 changing aggregation alone adds 0.1437 AP,
+learning from $A$ adds 0.0259, and including $N$ subtracts 0.0008.
+On Extended30 equal weighting loses its advantage when Satimage-2 is omitted.
+Learning from $A$ adds 0.0395 and wins 23 times.
+The incremental gain from $N$ is 0.0025 with a median below 0.0001
+and a mean ROC-AUC change of $-0.0008$.
+InternetAds gains 0.0394 over A-only and KDDCup99 loses 0.0141.
+The denominator has limited support as a general improvement.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.95\textwidth]{generated/sensitivity}
+\caption{Within-snapshot ablations and sensitivity of Background to the seed quantile. A/N denotes Background and PC denotes PCA-only. The dashed guide marks the retained setting.}
+\label{fig:sens}
+\end{figure*}
+
+\subsection{Sensitivity and failure cases}
+Raising the quantile from 0.80 to 0.975 reduces the average suspect fraction
+from 20.08\% to 2.60\% on Extended30. Its positive fraction rises from
+34.21\% to 52.39\%, while the fraction of positives left in $N$
+rises from 44.20\% to 79.99\%. At 0.90 these latter quantities are 43.11\%
+and 56.96\%. At 0.95 AP reaches 0.5379 but ROC-AUC falls to 0.8116.
+We retain 0.90. InternetAds has 209 zero tail denominators after constant removal.
+The limiting rule produces extreme weights even when evidence is sparse.
+
+For Background minus Paper AP, descriptive Spearman correlations with prevalence,
+sample size, dimension, excess duplicate count, average within-column tie fraction,
+mean absolute feature correlation and mean absolute skewness are respectively
+0.229, 0.155, $-0.080$, 0.015, 0.256, $-0.041$ and $-0.163$.
+Ties use one minus the distinct fraction per column.
+These associations confound data source and task. They cannot isolate the effect
+of changing prevalence. To isolate multiplicity in the duplicate simulation, we also compare the
+same 1,000 original positions before and after repetition. The mean absolute
+left probability change is 0.00485, the mean absolute left weight change
+is 0.01929 and 0.91\% of original rows change groups. Mean AP moves
+from 0.2467 to 0.2538 on these positions and to 0.2541 when repeated
+positions also count in evaluation.
+
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\caption{Mean synthetic AP over ten trials. Rotation varies the axes of one fixed sample. The other designs vary the generated sample.}
+\label{tab:sim}\input{generated/synthetic}
+\end{table}
+
+\subsection{Projection and additional data}
+Fusion leads Main6 on macro AP, gaining 0.0587 over Background.
+On Extended30 it gains 0.0087 ROC-AUC but loses 0.0030 AP,
+with AP losses on 18 entries. A gain of 0.2648 on DAMI Ionosphere
+coexists with a loss of 0.1528 on ODDS Lympho.
+PCA-only loses 0.1237 AP on average.
+Table~\ref{tab:extra} shows that fusion also loses 0.1712 and 0.0261
+AP on HTRU2 and PageBlocks. Background beats A-only by 0.0166 and 0.0023 there.
+HBOS achieves 0.8204 on HTRU2. Equal achieves 0.5287 on PageBlocks.
+Neither additional evaluation constitutes independent confirmation.
+
+
+\subsection{Synthetic mechanisms}
+We generate 1,000 bivariate standard Gaussian rows per seed (0--9),
+with 5\% designated positives. The null leaves all rows unchanged.
+We shift the first coordinate of positives by $-3$, $+3$ or alternating signs.
+Variants of the right shift use correlation 0.98, exponentiation,
+integer rounding, two extra copies of 100 randomly selected rows,
+100 total rows, 20 dimensions or 25\% positives.
+The break design permutes the second coordinate among positives at correlation
+0.98, preserving their marginal values. The rotation design takes the seed-zero
+break sample and applies the same orthogonal transformation to every method
+within each trial. Gaussian QR with diagonal sign correction and determinant
+one uses seeds 1000--1009. PCA remains data-dependent.
+
+Table~\ref{tab:sim} places the null near the 0.05 prevalence.
+Breaking dependence gives PCA-only AP 0.3312 against 0.0560 for Background.
+Fusion dilutes the signal to 0.1147.
+On right shifts Background trails Equal, and rounding widens that gap.
+Exponentiation preserves ranks and Background AP here, while PCA changes.
+Adding noise dimensions lowers Background AP from 0.2467 to 0.0905.
+The rotated sample illustrates axis sensitivity. Its mean cannot be compared
+as a paired treatment against ten independently generated break samples.
+
+\subsection{Explanation and computational cost}
+For AI4I, fusion ranks zero-based row 847 first. Its original score is 13.8999
+and its projected mean is 3.9968. With five features, fusion yields 3.3884.
+Torque contributes most on the original branch and PC4 on the other.
+Row 5152 ranks fourth yet carries label zero. Speed is its largest original
+contribution. An extreme operating condition need not be a recorded failure.
+The suspect set contains 150 of 339 failures among 1,000 rows.
+These explanations decompose scores without implying causal diagnoses.
+
+We timed the common transformation and each full detector separately with
+a monotonic clock after warm-up on an Apple M1 with 8 GB of memory.
+We requested one numerical thread and excluded I/O and evaluation.
+Each total includes preprocessing once. Forest totals average the ten runs.
+InternetAds has 1,555 features. Its transformation took 0.1445 s,
+Background a further 0.1821 s and fusion a further 2.2187 s
+when run as a separate detector. Single timings are sensitive to system load.
+We make no peak memory claim.
+
+\section{Limitations and Future Work}
+The batch protocol does not measure generalization to new records.
+Changing the batch changes the ECDF, group membership and axes.
+The quantile is heuristic. False positives in $A$, anomalies in $N$ and
+unstable small means can reinforce the wrong direction. Correlation alone
+does not imply anomalous dependence. PCA is sensitive to extreme rows and
+nearly tied axes. Dataset versions and preparation may differ from the paper.
+Historical inspection influenced the redesign. Concurrent changes to protocol
+and probability estimation prevent attributing historical differences to either one.
+Future studies could freeze a robust contrast and adaptive fusion rule before
+examining new datasets, then separately evaluate future or streaming observations.
+
+\section{Conclusion}
+Full-data Background improves AP over the published rule on both suites.
+The ablations support learning direction from suspicious rows more strongly
+than dividing by background means. Projection helps in controlled dependence
+failures but offers no consistent gain across the benchmark.
+We therefore report both branches and retain the fixed combination for comparison.
+
+\section*{Reproducibility}
+Python 3.12.15, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0
+and PyOD 3.6.7 were used. The repository includes pinned source hashes,
+runner revision \texttt{720c645}, raw rankings and shared metric indices.
+The verifier checks 1,669 full score vectors and 700 subset evaluations
+against independent AP and ROC-AUC formulas. The accompanying results
+provide per-dataset ROC-AUC, standard deviations and leave-one-out means.
+
+\begin{table*}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Extended30 AP by manifest entry. The five repeated Main6 rows are shown for reference and count once within this suite.}
+\label{tab:ext}\input{generated/Extended30}
+\par\medskip
+\caption{Extended30 ROC-AUC in the same order. Each entry uses the complete snapshot.}
+\label{tab:auc}\input{generated/Extended30-auc}
+\end{table*}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}
