@@ -1,0 +1,28 @@
+[
+  {
+    "id": "htru2",
+    "source_url": "https://archive.ics.uci.edu/static/public/372/htru2.zip",
+    "file": "htru2.zip",
+    "sha256": "ba442c076dd22a8952700f26e38499fc1806037dcf7bea0e125e6bfba393f379",
+    "member": "HTRU_2.csv",
+    "member_sha256": "b13b4d8929e96ecd196e464c1c8a454c3ac2ffa631015f6388957531a9923f59",
+    "shape": [
+      17898,
+      8
+    ],
+    "positives": 1639,
+    "content_sha256": "47ee53ccc8128254ec205ed4fdb9bf025fb1cee2821bf802d328aa83dc7c100f"
+  },
+  {
+    "id": "page-blocks",
+    "source_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/27_PageBlocks.npz",
+    "file": "27_PageBlocks.npz",
+    "sha256": "10a9b4d5bb5d3b9083caab4c4062f665610eada703c3d927bf7c34b1f2d0d223",
+    "shape": [
+      5393,
+      10
+    ],
+    "positives": 510,
+    "content_sha256": "60920dc8dd0d47f324db82524167cacaa013851c6d70ee98d25aa3436b4b19e7"
+  }
+]
