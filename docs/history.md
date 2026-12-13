@@ -1,21 +1,10 @@
 # Lịch sử và đóng góp
 
-## Báo cáo và bản rà
+[Bản trước khi đổi phương pháp](https://github.com/hungstupid/ecod-lab03/tree/09692d2cb6fd3ecd1103cf785421bf89e038df3f) giữ nguyên mã, báo cáo, phân tích, số liệu và hướng dẫn các tuần. Dùng `git show 09692d2:reports/README.md` để truy vết từng đợt. [Video cũ](https://drive.google.com/file/d/1F0qQ6wrvb6yq5Pcjudirg4_31UEfnBGS/view) thuộc giao thức cũ.
 
-Các revision dưới đây giữ đường dẫn gốc. Có thể đọc từng file bằng `git show REVISION:PATH` hoặc tải mã nguồn của revision để chạy lại hướng dẫn cùng thời điểm.
+CSV tái lập ban đầu và SHA-256 vẫn ở [artifacts/reproduction-table4](../artifacts/reproduction-table4/). Các điểm thô bổ sung, tóm tắt và checksum gốc nằm trong [history/week4](../artifacts/history/week4/). Đường dẫn trong provenance lịch sử được hiểu theo revision gốc. Chương trình hiện hành chỉ đọc [transductive](../artifacts/transductive/).
 
-| Tư liệu | Revision và đường dẫn |
-| --- | --- |
-| Demo tổng hợp và validation tuần 1 | [Snapshot `8e6e161`](https://github.com/hungstupid/ecod-lab03/tree/8e6e161e6b44b8c6311b2d94513f0de95736c866) chứa `reports/demo-validation/`, `reports/demo-analysis.md`, `reports/week1-validation/`, `reports/week1-handoff.md`, `reports/runtime-update.csv` và các proof tích hợp `docs/hung-integration.md`, `docs/integration-check-hung-head.json`, `docs/pr8-main-integration-check.json`. |
-| IEEE tuần 2 và tuần 3 | [Nguồn và bảng cũ tại `8e6e161`](https://github.com/hungstupid/ecod-lab03/tree/8e6e161e6b44b8c6311b2d94513f0de95736c866/reports/ieee) chứa `generate_week2.py`, các đầu ra `week2-*`, `week3-*` và cách build đúng phiên bản. [Rà tuần 2 và rubric lịch sử](https://github.com/hungstupid/ecod-lab03/tree/8e6e161e6b44b8c6311b2d94513f0de95736c866/reports/week2). |
-| Phần viết dữ liệu và setup | [Các bản bàn giao tại `78b511f`](https://github.com/hungstupid/ecod-lab03/tree/78b511f308946d1174405f99cc219b669d3225f2/reports/sources) và [experimental setup tuần 1](https://github.com/hungstupid/ecod-lab03/blob/78b511f308946d1174405f99cc219b669d3225f2/reports/experimental-setup.md). Hướng dẫn hiện hành nằm ở [nguồn dữ liệu](../data/README.md) và [pipeline](week2-handoff.md#luồng-từ-dữ-liệu-đến-bảng). |
-| Rà nghiệm thu và kiểm kê | [Hồ sơ tại `78b511f`](https://github.com/hungstupid/ecod-lab03/tree/78b511f308946d1174405f99cc219b669d3225f2/reports/audit) chứa `submission-readiness.md`, `issue20-acceptance.md`, `file-inventory.csv` và bảng rà IEEE chi tiết. [Đối chiếu đề đang dùng](../reports/audit/ieee-final-review.md). |
-
-`experiments/week2-dependencies.json` ghi hash tại `source_revision` của
-từng mục và hash sau tích hợp tại [`37f6b1f`](https://github.com/hungstupid/ecod-lab03/commit/37f6b1f709268174c5cf2e0202b14a24a0a7ef13).
-Các tên cũ của phần tái lập Bảng IV còn trong [snapshot tuần 1](https://github.com/hungstupid/ecod-lab03/tree/8e6e161e6b44b8c6311b2d94513f0de95736c866/reports/sources).
-Ba tệp đó giữ nguyên bản Git tại [ghi chú tái lập](reproduction-table4.md) và
-[CSV cùng checksum](../artifacts/reproduction-table4/). [Kiểm chứng theo revision](reproducibility.md).
+Khi rà soát, các lệnh chia dữ liệu, phát điểm ngoài tập, ghép truy vấn và học trọng số từ tham chiếu cũ đều thuộc pipeline đã nghỉ. Tên test trong kiểm thử, tham số test_size của bộ lấy chỉ số R2, tên thuộc tính X_train trong test kiểm tra PyOD và mô tả phương pháp gốc có nghĩa khác. Bộ lọc hạng SVD dùng độ chính xác máy. Alpha của HBOS là tham số riêng của histogram. Không áp dụng hai đại lượng này cho xác suất ECDF.
 
 ## Đóng góp
 

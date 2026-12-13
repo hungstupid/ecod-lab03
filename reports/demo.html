@@ -1,0 +1,38 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ECOD · Lab 03</title><style>
+*{box-sizing:border-box}body{margin:0;color:#102e46;background:#0a2539;font:2.05vw Arial,sans-serif}section{background:#fbfaf4;width:100vw;height:56.25vw;position:relative;padding:4vw 6vw;display:none}section.active{display:block}header,footer{color:#176860;display:flex;justify-content:space-between;font:bold 1.4vw Arial;border-top:.22vw solid #176860;padding-top:1vw}footer{position:absolute;bottom:3vw;width:88vw;border-color:#acbaba;font-size:1.28vw}h1{font: bold 4vw Georgia,serif;margin:3.2vw 0 2.3vw}h2{font:bold 2.6vw Arial;color:#b5421d;margin:0 0 2.6vw}article{white-space:pre-wrap;line-height:1.55}pre{font:1.41vw/1.45 Menlo,monospace;background:#102e46;color:white;padding:1.7vw;overflow-wrap:anywhere;white-space:pre-wrap}span{color:#586677}</style><section><header>01    /    Bài toán<span>NHÓM 4   /   LAB 03</span></header><h1>Phát hiện ngoại lệ với ECOD</h1><h2>10.000 dòng nhật ký → 10.000 điểm</h2><article>AI4I    /    Nhiệt độ không khí và quy trình, tốc độ, mô-men xoắn, độ mòn
+
+Xếp hạng tất cả các dòng trong cùng một lô.
+Chỉ đối chiếu nhãn hỏng sau khi có điểm.</article><footer>ECOD   /   Transductive<span>Giọng đọc tổng hợp   •   1 / 9</span></footer></section><section><header>02    /    Thuật toán<span>NHÓM 4   /   LAB 03</span></header><h1>Mỗi dòng đều được đếm ở cả hai đuôi</h1><h2>1     2     2     4     5</h2><article>Tại 2     •     P(trái) = 3/5     và     P(phải) = 4/5
+Tại 5     •     −ln P(phải) = ln 5
+
+ECODPaper lấy giá trị lớn nhất trong ba tổng trái, phải và tự động.</article><footer>ECOD   /   Transductive<span>Giọng đọc tổng hợp   •   2 / 9</span></footer></section><section><header>03    /    Cải tiến<span>NHÓM 4   /   LAB 03</span></header><h1>Học hướng đuôi từ hai nhóm</h1><h2>A lấy từ phân vị 90 của điểm sơ bộ</h2><article>A có trung bình (2, 1)     •     N có trung bình (1, 2)
+Tương phản (2, 0,5)     →     Trọng số (0,8, 0,2)
+
+Nếu tổng hai tích chéo bằng 0, dùng trọng số đều.</article><footer>ECOD   /   Transductive<span>Giọng đọc tổng hợp   •   3 / 9</span></footer></section><section><header>04    /    Mã nguồn<span>NHÓM 4   /   LAB 03</span></header><h1>Hai nhánh học độc lập</h1><h2>src/ecod_lab/models/ecod_background_pca.py</h2><pre>self.pca_model_ = ECODBackground().fit(np.round(coords, 12))
+self.pca_scores_ = self.pca_model_.decision_scores_
+if self.pca_only:
+    self.decision_scores_ = self.pca_scores_ / r
+else:
+    self.original_model_ = ECODBackground().fit(X)
+    self.original_scores_ = self.original_model_.decision_scores_
+    self.decision_scores_ = (
+        0.5 * self.original_scores_ / d + 0.5 * self.pca_scores_ / r
+    )</pre><footer>ECOD   /   Transductive<span>Giọng đọc tổng hợp   •   4 / 9</span></footer></section><section><header>05    /    Demo thật<span>NHÓM 4   /   LAB 03</span></header><h1>Xếp hạng toàn bộ AI4I</h1><h2>python -m experiments.demo_evaluation --output results/ai4i</h2><pre> row   Paper  Background    PCA  Fusion raw_group PC_group                raw_top PC_top
+ 847 19.1787     13.8999 3.9968  3.3884         A        A            Torque [Nm]    PC4
+4296 21.1284     11.6631 4.0657  3.1992         A        A            Torque [Nm]    PC4
+1784 19.0822     12.6961 3.8094  3.1743         A        A            Torque [Nm]    PC4
+5152 23.9072     13.6646 3.5770  3.1550         A        A Rotational speed [rpm]    PC1
+ 463 18.1513     11.8107 3.7938  3.0780         A        A            Torque [Nm]    PC5</pre><footer>ECOD   /   Transductive<span>Giọng đọc tổng hợp   •   5 / 9</span></footer></section><section><header>06    /    Diễn giải<span>NHÓM 4   /   LAB 03</span></header><h1>Điểm cao có đồng nghĩa hỏng máy?</h1><h2>Hạng 1     •     Dòng 847     •     Nhãn 1</h2><article>0,5 × 13,8999 / 5  +  0,5 × 3,9968  ≈  3,3884
+
+Hạng 4     •     Dòng 5152     •     Nhãn 0
+Tốc độ quay đóng góp lớn nhất trên các cột gốc.</article><footer>ECOD   /   Transductive<span>Giọng đọc tổng hợp   •   6 / 9</span></footer></section><section><header>07    /    Đối chiếu bài báo<span>NHÓM 4   /   LAB 03</span></header><h1>Cùng một bảng điểm, hai cách đánh giá</h1><h2>33 snapshot     •     10 mô hình</h2><article>R1     Tính AP và ROC-AUC trên toàn tập.
+R2     Dùng 10 tập chỉ số 40% chung sau khi chấm.
+
+AP Satimage-2     •     Bài báo 0,8600     Paper 0,0801     PyOD 0,6597</article><footer>ECOD   /   Transductive<span>Giọng đọc tổng hợp   •   7 / 9</span></footer></section><section><header>08    /    Ablation<span>NHÓM 4   /   LAB 03</span></header><h1>Phần nào tạo ra mức tăng AP?</h1><h2>Background − Paper trên Extended30     +0,0592</h2><article>Equal − Paper                         +0,0172
+A-only − Equal                         +0,0395
+Background − A-only                +0,0025
+
+Bỏ Satimage-2, mức tăng tổng còn +0,0353.</article><footer>ECOD   /   Transductive<span>Giọng đọc tổng hợp   •   8 / 9</span></footer></section><section><header>09    /    Kết luận<span>NHÓM 4   /   LAB 03</span></header><h1>PCA hữu ích trong điều kiện nào?</h1><h2>Fusion − Background     •     ΔAP</h2><article>Main6     +0,0587                   Extended30     −0,0030
+HTRU2     −0,1712                  PageBlocks     −0,0261
+
+Phá tương quan trong mô phỏng     •     A/N 0,0560     PCA-only 0,3312</article><footer>ECOD   /   Transductive<span>Giọng đọc tổng hợp   •   9 / 9</span></footer></section><script>let n=0,p=[...document.querySelectorAll("section")];function show(i){n=(i+p.length)%p.length;p.forEach((s,k)=>s.classList.toggle("active",k===n))}show(0);onkeydown=e=>{if(e.key==="ArrowRight")show(n+1);if(e.key==="ArrowLeft")show(n-1)};onclick=()=>show(n+1)</script></html>

@@ -1,8 +1,5 @@
-# Hướng dẫn đóng góp
+# Đóng góp
 
-Tạo nhánh từ `main` đã cập nhật. Nếu thay đổi phụ thuộc vào một PR đang mở, lấy nhánh của PR đó làm gốc và chọn nó làm base để review đúng phần thay đổi. Mô tả mục đích, revision, lệnh đã chạy và giới hạn trong PR. Nhờ một thành viên khác kiểm tra trước khi merge.
+Tạo nhánh riêng và giữ nguyên bằng chứng tại revision đã công bố. Mô tả thay đổi, lệnh chạy và giới hạn. Khi sửa mô hình, bổ sung ví dụ tính tay và đối chiếu độc lập. Gọi fit trên X không nhãn và đọc điểm của chính X. Chỉ ghép nhãn sau chấm. Ghim phiên bản dữ liệu, hash, tham số và seed thích hợp. Không dùng metric để đổi hướng điểm hay chọn cấu hình theo từng bộ.
 
-- Chạy [test và demo](tests/README.md) trên thay đổi có liên quan. Khi sửa thuật toán, đối chiếu cả ví dụ tính tay và hành vi trên dữ liệu biên.
-- Với thực nghiệm mới, ghi dataset, split, seed, môi trường, nguồn code và checksum. Dùng cùng giao thức cho mô hình và đối chứng. Fit trên train, giữ nhãn ngoài detector và giữ test ngoài bước chọn tham số.
-- Lưu dữ liệu tải về và lượt chạy mới trong `data/` và `results/`. Đưa lên Git bằng chứng nghiên cứu cần chia sẻ cùng cách tái lập và nguồn trích dẫn. Giữ thông tin xác thực và môi trường ảo ở máy chạy.
-- Nếu sửa báo cáo, kiểm đường dẫn tài liệu, bảng, hình và [bản build IEEE](reports/ieee/README.md).
+Chạy [kiểm thử và xác minh](README.md#cài-đặt-và-chạy), dùng thư mục mới trong results cho replay. Kiểm tra bảng và build PDF khi sửa báo cáo. Không đưa dữ liệu nguồn, khóa truy cập hay môi trường ảo vào Git.
