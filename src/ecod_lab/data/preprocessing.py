@@ -1,24 +1,16 @@
-"""Train-only numerical preprocessing shared by all detector factories."""
+"""One common transformation of a complete numeric snapshot."""
 
 from sklearn.feature_selection import VarianceThreshold
 from sklearn.impute import SimpleImputer
-from sklearn.pipeline import Pipeline
+from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 
-def make_preprocessor():
-    return Pipeline([
-        ("imputer", SimpleImputer(strategy="median", keep_empty_features=True)),
-        ("nonconstant", VarianceThreshold(threshold=0.0)),
-        ("scaler", StandardScaler()),
-    ])
-
-
-def preprocessing_state(pipeline):
-    return {
-        "order": ["train_median_imputation", "drop_train_constants", "standard_scale"],
-        "imputer_statistics": pipeline["imputer"].statistics_.tolist(),
-        "kept_feature_indices": pipeline["nonconstant"].get_support(indices=True).tolist(),
-        "scaler_mean": pipeline["scaler"].mean_.tolist(),
-        "scaler_scale": pipeline["scaler"].scale_.tolist(),
-    }
+def preprocess(X):
+    keep = VarianceThreshold()
+    flow = make_pipeline(
+        SimpleImputer(strategy="median", keep_empty_features=True),
+        keep,
+        StandardScaler(),
+    )
+    return flow.fit_transform(X), keep.get_support(indices=True)

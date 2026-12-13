@@ -61,8 +61,14 @@ def load_entry(entry, root, download=False):
                 cache.parent.mkdir(parents=True, exist_ok=True)
                 cache.write_bytes(content)
             records, _ = arff.loadarff(io.StringIO(content.decode("utf-8")))
-            target = next(name for name in records.dtype.names if name.lower() == "outlier")
-            features = tuple(name for name in records.dtype.names if name.lower() not in ("id", "outlier"))
+            target = next(
+                name for name in records.dtype.names if name.lower() == "outlier"
+            )
+            features = tuple(
+                name
+                for name in records.dtype.names
+                if name.lower() not in ("id", "outlier")
+            )
             X = np.column_stack([records[name].astype(float) for name in features])
             labels = records[target].astype(str)
             if not np.isin(labels, ["yes", "no"]).all():
@@ -83,8 +89,11 @@ def load_entry(entry, root, download=False):
         raise ValueError("Original source dimensions differ")
     selection = entry.get("sampling", {})
     if selection.get("max_rows") and len(y) > selection["max_rows"]:
-        positions = np.sort(np.random.default_rng(selection["seed"]).choice(
-            len(y), selection["max_rows"], replace=False))
+        positions = np.sort(
+            np.random.default_rng(selection["seed"]).choice(
+                len(y), selection["max_rows"], replace=False
+            )
+        )
         X, y, ids = X[positions], y[positions], ids[positions]
     if "shape" in entry and list(X.shape) != entry["shape"]:
         raise ValueError("Pinned dataset dimensions differ")

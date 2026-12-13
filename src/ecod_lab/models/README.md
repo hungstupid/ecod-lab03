@@ -19,7 +19,7 @@ from ecod_lab.models import ECODBackground
 
 model = ECODBackground(reference_mode="train").fit(X_train)
 scores = model.decision_function(X_query)  # điểm lớn hơn = bất thường hơn
-details = model.explain(X_query)          # xác suất, điểm đuôi, đóng góp cột
+details = model.explain(X_query)  # xác suất, điểm đuôi, đóng góp cột
 config = model.params
 ```
 
