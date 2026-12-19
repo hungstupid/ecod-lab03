@@ -16,10 +16,10 @@ def read(name):
 def make(check=False):
     def emit(path, text):
         if check:
-            if path.read_text() != text:
+            if path.read_text(encoding="utf-8") != text:
                 raise ValueError(str(path))
         else:
-            path.write_text(text)
+            path.write_text(text, encoding="utf-8")
 
     def table(name, head, rows, left=1):
         fmt = "l" * left + "r" * (len(head) - left)
