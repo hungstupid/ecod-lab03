@@ -1,23 +1,6 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "suite": "extended30",
-  "paper_source": "https://arxiv.org/html/2201.00382v3#S4.T1",
-  "seed_rule": "No prior manifest found in repository/dependency trees; fixed 0..9 before fitting",
-  "seeds": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-  ],
-  "test_seed": 2026,
-  "test_fraction": 0.2,
-  "validation_fraction_of_remaining": 0.25,
   "datasets": [
     {
       "id": "odds-arrhythmia",
@@ -363,7 +346,7 @@
       "sampling": {
         "max_rows": 10000,
         "seed": 2026,
-        "method": "uniform source rows without replacement, before splits"
+        "method": "uniform source rows without replacement"
       },
       "shape": [
         10000,
@@ -1091,6 +1074,5 @@
       "source_anomalies": 47,
       "full_source_used": true
     }
-  ],
-  "manifest_fixed_before_benchmark_utc": "2026-11-17T11:49:39.021807+00:00"
+  ]
 }

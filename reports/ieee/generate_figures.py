@@ -1,167 +1,160 @@
-"""Rebuild the vector figures in the IEEE report from tracked scores."""
+"""Vector panels drawn from the experiments and fitted explanations."""
 
-from __future__ import annotations
+import matplotlib as mpl
 
-import argparse
-import csv
-from pathlib import Path
-from statistics import fmean
-
-import matplotlib
-
-matplotlib.use("Agg")
-
+mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.ticker import FuncFormatter
-from sklearn.metrics import average_precision_score, precision_recall_curve
+from generate_tables import read, GEN
+from ecod_lab.data.preprocessing import preprocess
+from ecod_lab.models import ECODBackgroundPCA
+from experiments.snapshots import load, simulate
 
-ROOT = Path(__file__).resolve().parents[2]
-PAPER = "ecod-paper"
-BACKGROUND = "ecod-background-train"
-ENTRY_NAMES = {
-    "ai4i": "AI4I",
-    "breastw": "Breastw",
-    "cardio": "Cardio",
-    "ionosphere": "Ionosphere",
-    "mammography": "Mammography",
-    "satimage-2": "Satimage-2",
-}
-INK = "#243946"
-ORANGE = "#9a3e24"
-FIGURE_META = {"Creator": "ECOD Lab03 · generate_figures.py", "CreationDate": None}
-
-
-def records(path):
-    with path.open(newline="", encoding="utf-8") as stream:
-        return list(csv.DictReader(stream))
-
-
-def paired_main6_deltas(path):
-    values = {}
-    for row in records(path):
-        if row["model"] not in (PAPER, BACKGROUND):
-            continue
-        key = (row["dataset"], int(row["seed"]), row["model"])
-        if row["status"] != "complete" or key in values:
-            raise ValueError(f"Incomplete or duplicate paired run in {path}: {key}")
-        values[key] = float(row["ap"])
-    expected = {
-        (dataset, seed, model)
-        for dataset in ENTRY_NAMES
-        for seed in range(5)
-        for model in (PAPER, BACKGROUND)
-    }
-    if values.keys() != expected:
-        raise ValueError(f"Unexpected Main6 run matrix in {path}")
-    return {
-        dataset: fmean(
-            values[dataset, seed, BACKGROUND] - values[dataset, seed, PAPER]
-            for seed in range(5)
-        )
-        for dataset in ENTRY_NAMES
-    }
-
-
-def format_tick(value, _position):
-    return f"{value:g}".replace("-", "−")
-
-
-def plot_main6(output):
-    report = ROOT / "reports/week2"
-    validation = paired_main6_deltas(report / "main6-per-run.csv")
-    test = paired_main6_deltas(report / "heldout-main6-per-run.csv")
-    entries = sorted(ENTRY_NAMES, key=test.__getitem__)
-    positions = np.arange(len(entries))
-
-    fig, ax = plt.subplots(figsize=(3.45, 2.22))
-    fig.subplots_adjust(left=0.30, right=0.96, bottom=0.22, top=0.83)
-    ax.axvline(0, color="0.4", linewidth=0.85)
-    ax.scatter([validation[e] for e in entries], positions + 0.12,
-               s=27, facecolors="white", edgecolors=INK, linewidth=1.1,
-               marker="o", label="Validation", zorder=3)
-    ax.scatter([test[e] for e in entries], positions - 0.12,
-               s=24, color=ORANGE, marker="s", label="Held-out test", zorder=3)
-    ax.set_yticks(positions, [ENTRY_NAMES[entry] for entry in entries])
-    ax.set_ylim(-0.5, len(entries) - 0.5)
-    ax.set_xlim(-0.035, 0.84)
-    ax.set_xticks(np.arange(5) / 5)
-    ax.xaxis.set_major_formatter(FuncFormatter(format_tick))
-    ax.set_xlabel("ΔAP (Background − Paper)")
-    ax.grid(axis="y", color="0.87", linewidth=0.6)
-    ax.legend(loc="lower left", bbox_to_anchor=(-0.26, 1.025), ncol=2,
-              frameon=False, borderaxespad=0)
-    fig.savefig(output, metadata=FIGURE_META)
-    plt.close(fig)
-
-
-def plot_external(output):
-    week4 = ROOT / "reports/week4"
-    summary = {
-        (row["dataset"], row["method"]): float(row["ap"])
-        for row in records(week4 / "summary.csv")
-    }
-    styles = (
-        ("paper", "Paper", "#606060", (0, (4, 2))),
-        ("background", "Background", INK, "-"),
-        ("pca", "50/50 fusion", ORANGE, (0, (5, 1.6, 1.2, 1.6))),
-        ("pca_only", "PCA-only", "#565069", (0, (1, 2))),
-    )
-
-    fig, axes = plt.subplots(ncols=2, figsize=(7.12, 2.55), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.10, right=0.98, bottom=0.23, top=0.77, wspace=0.18)
-    for ax, (key, name) in zip(axes, (("htru2", "HTRU2"), ("page-blocks", "PageBlocks"))):
-        scores = records(week4 / f"{key}-scores.csv")
-        labels = np.array([int(row["y_true"]) for row in scores])
-        if len({int(row["row_id"]) for row in scores}) != len(scores):
-            raise ValueError(f"Duplicate evaluation row IDs for {key}")
-        ax.axhline(float(labels.mean()), color="0.70", linewidth=0.7, zorder=1)
-        for method, legend, color, line in styles:
-            values = np.array([float(row[method]) for row in scores])
-            ap = average_precision_score(labels, values)
-            np.testing.assert_allclose(ap, summary[key, method], atol=1e-12, rtol=0)
-            precision, recall, _ = precision_recall_curve(labels, values)
-            ax.step(recall[::-1], precision[::-1], where="pre", linewidth=1.2,
-                    color=color, linestyle=line, label=legend)
-        ax.set_title(name, pad=6, fontweight="bold")
-        ax.set_xlim(0, 1)
-        ax.set_ylim(0, 1.02)
-        ax.set_xticks(np.linspace(0, 1, 6))
-        ax.set_yticks(np.linspace(0, 1, 5))
-        ax.xaxis.set_major_formatter(FuncFormatter(format_tick))
-        ax.yaxis.set_major_formatter(FuncFormatter(format_tick))
-        ax.grid(color="0.90", linewidth=0.5)
-    axes[0].set_ylabel("Precision")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False)
-    fig.supxlabel("Recall", x=0.54, y=0.045, fontsize=9)
-    fig.savefig(output, metadata=FIGURE_META)
-    plt.close(fig)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", required=True, type=Path)
-    args = parser.parse_args()
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    paths = args.output_dir / "main6-deltas.pdf", args.output_dir / "external-pr.pdf"
-    if any(path.exists() for path in paths):
-        parser.error("Choose an output directory without existing report figures.")
-    with matplotlib.rc_context({
-        "font.family": "DejaVu Serif",
-        "font.size": 9,
-        "legend.fontsize": 8.4,
-        "axes.labelcolor": INK,
+teal = "#00766c"
+navy = "#224975"
+red = "#ba4521"
+mpl.rcParams.update(
+    {
+        "font.size": 8,
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "axes.edgecolor": "0.40",
-        "xtick.color": INK,
-        "ytick.color": INK,
+        "axes.labelcolor": navy,
+        "text.color": navy,
         "pdf.fonttype": 42,
-    }):
-        plot_main6(paths[0])
-        plot_external(paths[1])
+        "axes.linewidth": 0.6,
+        "lines.linewidth": 1.3,
+    }
+)
+
+
+def save(fig, name):
+    fig.savefig(
+        GEN / (name + ".pdf"),
+        bbox_inches="tight",
+        pad_inches=0.035,
+        metadata={"CreationDate": None},
+    )
+    plt.close(fig)
+
+
+def mechanisms():
+    fig, axes = plt.subplots(1, 4, figsize=(7.1, 1.65), layout="constrained")
+    ax = axes[0]
+    ax.step([1, 2, 4, 5], [0.2, 0.6, 0.8, 1], where="post", color=navy, label="Left")
+    ax.step([1, 2, 4, 5], [1, 0.8, 0.4, 0.2], where="pre", color=red, label="Right")
+    ax.scatter([2, 2], [0.6, 0.8], c=[navy, red], s=13)
+    ax.set(
+        xticks=[1, 2, 4, 5],
+        ylim=(0, 1.07),
+        title="Inclusive tails",
+        xlabel="Observed value",
+    )
+    ax.legend(
+        frameon=False,
+        fontsize=7,
+        loc="lower center",
+        ncol=2,
+        columnspacing=0.5,
+        handlelength=1,
+    )
+    b = ECODBackgroundPCA().fit(preprocess(load("ai4i")[0])[0]).original_model_
+    ax = axes[1]
+    e = np.sort(b.seed_scores_)
+    ax.plot(np.arange(1, len(e) + 1) / len(e), e, color=navy)
+    ax.axhline(b.seed_threshold_, linestyle="--", color=red)
+    ax.text(0.1, b.seed_threshold_ + 0.6, "90th percentile", fontsize=7)
+    ax.fill_between([0.9, 1], 0, e.max(), color=red, alpha=0.18)
+    ax.set(title="AI4I seed", xlabel="Fraction of rows", xlim=(0, 1))
+    ax = axes[2]
+    ax.barh(range(5), b.weights_left_, color=navy)
+    ax.barh(range(5), b.weights_right_, left=b.weights_left_, color=red)
+    ax.set(
+        yticks=range(5),
+        yticklabels=["Air", "Process", "Speed", "Torque", "Wear"],
+        xlim=(0, 1),
+        xlabel="Left  /  Right",
+        title="AI4I weights",
+    )
+    X, y = simulate("break", 0)
+    ax = axes[3]
+    for k, c in [(0, navy), (1, red)]:
+        ax.scatter(
+            *X[y == k].T, s=2, alpha=0.75 if k else 0.2, color=c, rasterized=True
+        )
+    ax.plot([-2, 2], [2, -2], color=teal)
+    ax.set(
+        title="Dependence", xlabel="First feature", xticks=[-2, 0, 2], yticks=[-2, 0, 2]
+    )
+    save(fig, "mechanisms")
+
+
+def results():
+    fig, axes = plt.subplots(1, 3, figsize=(7.05, 2.35), layout="constrained")
+    macro = read("macro")
+    a = macro[(macro.metric == "ap") & (macro.suite == "Extended30")]
+    names = a.model.tolist()
+    axes[0].barh(
+        names, a["mean"], color=[teal if n == "Background" else navy for n in names]
+    )
+    axes[0].invert_yaxis()
+    axes[0].set(xlim=(0, 0.6), title="Extended30", xlabel="Macro AP")
+    d = read("deltas")
+    d = (
+        d[(d.model == "Background") & (d.vs == "Paper") & (d.suite == "Extended30")]
+        .pivot(index="dataset", columns="metric", values="delta")
+        .sort_values("ap")
+    )
+    for metric, color, marker in [("ap", navy, "o"), ("auc", red, "x")]:
+        axes[1].scatter(
+            d[metric], range(30), color=color, marker=marker, s=11, label=metric.upper()
+        )
+    axes[1].axvline(0, color="gray", lw=0.6)
+    axes[1].legend(frameon=False, loc="center right", fontsize=7)
+    axes[1].set(
+        title="Background − Paper",
+        xlabel="Paired difference",
+        yticks=[0, 14, 29],
+        yticklabels=["1", "15", "30"],
+    )
+    axes[2].barh(names, a.median_total_ms, color=teal)
+    axes[2].invert_yaxis()
+    axes[2].set(
+        title="Median full batch",
+        xlabel="Milliseconds (log)",
+        xscale="log",
+        xlim=(1, 100),
+    )
+    save(fig, "results")
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7, 1.8), layout="constrained")
+    p = read("paired")
+    g = read("sensitivity")
+    for suite, c, m, offset in [
+        ("Main6", navy, "o", -0.12),
+        ("Extended30", red, "s", 0.12),
+    ]:
+        data = p[(p.suite == suite) & (p.metric == "ap")].iloc[[0, 1, 2, 6, 7]]
+        ax.barh(np.arange(5) + offset, data["mean"], height=0.24, color=c, label=suite)
+        a = g[g.suite == suite]
+        bx.plot(a.q, a.ap, marker=m, color=c, label=suite, ms=4)
+    ax.set(
+        yticks=range(5),
+        yticklabels=[
+            "Equal − Paper",
+            "A-only − Equal",
+            "A/N − A-only",
+            "PC − A/N",
+            "Fusion − A/N",
+        ],
+        xlabel="Mean AP difference",
+    )
+    ax.invert_yaxis()
+    ax.axvline(0, color="gray", lw=0.6)
+    bx.axvline(0.90, color="gray", ls="--", lw=0.7)
+    bx.set(xticks=a.q, xlabel="Seed quantile", ylabel="Macro AP")
+    bx.legend(loc="center", frameon=False, ncol=2, fontsize=7)
+    save(fig, "sensitivity")
 
 
 if __name__ == "__main__":
-    main()
+    mechanisms()
+    results()

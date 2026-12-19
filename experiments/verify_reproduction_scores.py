@@ -1,58 +1,116 @@
-"""Verify a Table IV replay's declared run matrix and raw ROC-AUC scores."""
+"""Check source snapshots, complete run grid and each metric from raw scores."""
 
 import argparse
-import csv
-import json
 from pathlib import Path
-
+import json
 import numpy as np
-from sklearn.metrics import roc_auc_score
+import pandas as pd
+from ecod_lab.evaluation.metrics import independent
+from .benchmark import OUT, cases, jobs, subsets, REPRO
+from .snapshots import R1
+from .analyze import export
+from ecod_lab.data.datasets import sha256_file
+from ecod_lab.data.benchmark import array_hash
 
 
-def verify(run):
-    manifest = json.loads((run / "run.json").read_text(encoding="utf-8"))
-    if (manifest["protocol"] != "equivalent_to_paper_table4_pool_only"
-            or manifest["test_scored"] is not False):
-        raise ValueError("Expected the Table IV development-pool protocol.")
-    models = [spec["name"] for spec in manifest["models"]]
-    expected = {(dataset, trial, model) for dataset in manifest["pool_sizes"]
-                for trial in range(int(manifest["args"]["trials"])) for model in models}
-    with (run / "trials.csv").open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.DictReader(stream))
-    index = {(row["dataset"], int(row["trial"]), row["model"]): row for row in rows}
-    if not expected or len(set(models)) != len(models) or len(index) != len(rows) or index.keys() != expected:
-        raise ValueError("Missing, duplicate or unexpected Table IV trials.")
-    files = {key: run / "scores" / key[0] / f"trial_{key[1]}" / f"{key[2]}.npz" for key in index}
-    if set(files.values()) != set((run / "scores").rglob("*.npz")):
-        raise ValueError("Missing or unexpected Table IV raw score files.")
-    worst = 0.0
-    for key, row in index.items():
-        if row["status"] != "ok" or row["error"] or (key[2] == "hbos" and row["backend"] != "pyod"):
-            raise ValueError(f"Reproduction trial failed or used an unexpected backend: {key}")
-        with np.load(files[key], allow_pickle=False) as raw:
-            scores, labels, ids = raw["scores"], raw["y_true"], raw["row_indices"]
-        if (scores.ndim != 1 or scores.shape != labels.shape or scores.shape != ids.shape
-                or not np.isfinite(scores).all() or scores.dtype.kind not in "biuf"
-                or labels.dtype.kind not in "biuf" or not np.array_equal(np.unique(labels), (0, 1))
-                or ids.dtype.kind not in "iu" or np.any(ids < 0) or len(np.unique(ids)) != len(ids)
-                or len(ids) != int(row["n_eval"]) or int(labels.sum()) != int(row["n_anomaly_eval"])):
-            raise ValueError(f"Invalid Table IV score rows: {key}")
-        saved = float(row["roc_auc"])
-        if not np.isfinite(saved) or not 0 <= saved <= 1:
-            raise ValueError(f"Invalid Table IV AUC: {key}")
-        worst = max(worst, abs(float(roc_auc_score(labels, scores)) - saved))
-    if worst > 1e-12:
-        raise ValueError(f"Recomputed Table IV ROC-AUC differs by {worst:.3g}.")
-    return len(index), worst
-
-
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", type=Path)
-    args = parser.parse_args(argv)
-    trials, difference = verify(args.run)
-    print(f"Verified {trials} Table IV trials, max |Δ ROC-AUC| {difference:.3g}")
+def verify(root=OUT, download=False):
+    df = pd.read_csv(root / "runs.csv")
+    env = json.loads((root / "environment.json").read_text())
+    if not all(
+        env.get(k) for k in ["revision", "params", "python", "packages", "system"]
+    ):
+        raise ValueError("Incomplete provenance")
+    unique = ["file", "key", "scope", "subset"]
+    if (
+        df.duplicated(unique).any()
+        or not (df.status.eq("ok") & df.protocol.eq("transductive")).all()
+    ):
+        raise ValueError("Duplicate or invalid records")
+    if (
+        not np.isfinite(df[["model_s", "prep_s", "total_s"]]).all().all()
+        or (df.model_s <= 0).any()
+    ):
+        raise ValueError("Invalid times")
+    np.testing.assert_allclose(df.total_s, df.model_s + df.prep_s)
+    files = set()
+    for name, i, X, y, ids, digest, url in cases(download):
+        filename = name + ("" if i is None else f"-{i}") + ".npz"
+        files.add(filename)
+        path = root / filename
+        part = df[df.file == filename]
+        for col, val in dict(
+            dataset=name,
+            source=url,
+            n=len(y),
+            features=X.shape[1],
+            anomalies=y.sum(),
+            source_sha256=digest,
+            content_sha256=array_hash(X, y, ids),
+            sha256=sha256_file(path),
+            reference_size=len(y),
+            scored_sample_count=len(y),
+        ).items():
+            if not part[col].eq(val).all():
+                raise ValueError((name, col))
+        expected = {}
+        with np.load(path, allow_pickle=False) as z:
+            np.testing.assert_array_equal(ids, z["ids"])
+            np.testing.assert_array_equal(y, z["y"])
+            idxs = dict(subsets(y)) if name in R1 else {}
+            for j, idx in idxs.items():
+                np.testing.assert_array_equal(idx, z[f"idx{j}"])
+            keys = {"ids", "y", *(f"idx{j}" for j in idxs)}
+            for key, model, seed, q in jobs(i is None):
+                keys.add(key)
+                if model == "Background":
+                    keys.add("A" + key)
+                expected[key, "full", -1] = (model, seed, q, slice(None))
+                if model in REPRO:
+                    for j, idx in idxs.items():
+                        expected[key, "R2", j] = (model, seed, q, idx)
+            if set(z.files) != keys or len(expected) != len(part):
+                raise ValueError(filename)
+            for r in part.itertuples():
+                model, seed, q, idx = expected.pop(
+                    (r.key, r.scope, -1 if pd.isna(r.subset) else r.subset)
+                )
+                if r.model != model or r.evaluated_sample_count != len(y[idx]):
+                    raise ValueError((name, model))
+                for value, want in [
+                    (r.seed, seed),
+                    (r.trial, i),
+                    (
+                        r.q,
+                        q
+                        if model in ("Background", "A-only", "Fusion", "PCA-only")
+                        else None,
+                    ),
+                ]:
+                    if (None if pd.isna(value) else value) != want:
+                        raise ValueError((name, r.key, value, want))
+                if model == "Background":
+                    A = z["A" + r.key]
+                    np.testing.assert_array_equal(
+                        [r.group, r.positives_A, r.positives_N],
+                        [A.sum(), y[A].sum(), y[~A].sum()],
+                    )
+                np.testing.assert_allclose(
+                    independent(y[idx], z[r.key][idx]),
+                    [r.ap, r.auc],
+                    rtol=0,
+                    atol=1e-12,
+                )
+    if set(df.file) != files or {p.name for p in root.glob("*.npz")} != files:
+        raise ValueError("Unexpected files")
+    export(root, check=True)
+    print(
+        f"Verified {len(files)} raw files, {len(df)} metric pairs and derived CSV tables."
+    )
 
 
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser()
+    p.add_argument("--root", type=Path, default=OUT)
+    p.add_argument("--download", action="store_true")
+    args = p.parse_args()
+    verify(args.root, args.download)
